@@ -86,7 +86,7 @@
                     <a class="guide-cover" href="EmuBuddy-Manual.pdf"><img src="img/manual-cover.jpg" width="560" height="720" alt="The cover of the EmuBuddy User&rsquo;s Guide"></a>
                     <div>
                         <h3>Read the manual</h3>
-                        <p>62 pages with a picture of every window: getting started, disks, sharing files, the Internet, cards, printing, the Launcher, and what to do when something goes wrong. A PDF of 1.8&nbsp;MB.</p>
+                        <p>69 pages with a picture of every window: getting started, disks, sharing files, the Internet, every card, printing, the Launcher, and what to do when something goes wrong. A PDF of 1.9&nbsp;MB.</p>
                         <a class="btn default" href="EmuBuddy-Manual.pdf">User&rsquo;s Guide (PDF)</a>
                     </div>
                 </div>
@@ -138,8 +138,28 @@
                 <p>New in 1.3 and experimental: with FujiNet-PC running on your computer, the IIgs gets a FujiNet with its disk drives and its network device, after the hard disks or as a card of its own that it starts up from.</p>
             </div>
             <div class="feature">
+                <h3>PC Transporter</h3>
+                <p>New: Applied Engineering&rsquo;s IBM PC on a card, with its NEC V30, 768&nbsp;KB and CGA graphics. The IIgs runs MS-DOS or FreeDOS; the window shows the PC&rsquo;s screen (<kbd>Ctrl</kbd>-<kbd>F5</kbd> switches), and PC floppy images go in its two TransDrives. Needs the card&rsquo;s system disk and your DOS.</p>
+            </div>
+            <div class="feature">
+                <h3>Second Sight VGA</h3>
+                <p>New: Sequential Systems&rsquo; VGA card. While a program uses one of its modes, the window shows the card&rsquo;s picture: up to 640&times;480 in 256 or 32,768 colours.</p>
+            </div>
+            <div class="feature">
+                <h3>Sound cards that talk</h3>
+                <p>New: the Mockingboard with one or two SSI-263 speech chips, Applied Engineering&rsquo;s Phasor with four sound chips, and the Votrax SC-01 of the first Mockingboards (with its ROM). Both cards pass mb-audit.</p>
+            </div>
+            <div class="feature">
+                <h3>Video Overlay Card</h3>
+                <p>Apple&rsquo;s card in slot 3, for its interlaced Super Hi-Res mode: 640&times;400 or 320&times;400 pixels for the programs written for it.</p>
+            </div>
+            <div class="feature">
+                <h3>Up to 14 MB</h3>
+                <p>New: memory from none to 14&nbsp;MB, as much as a IIgs with a modern AppleSqueezer card, for big GS/OS set-ups and RAM disks.</p>
+            </div>
+            <div class="feature">
                 <h3>Configurable slots</h3>
-                <p>Choose the card for every slot in a window, not in a text file: printer, modem, Mockingboard, Uthernet II, hard disks, SCSI, FujiNet.</p>
+                <p>Choose the card for every slot in a window, not in a text file: printer, modem, Mockingboard, Phasor, Uthernet II, Second Sight, Video Overlay Card, PC Transporter, hard disks, SCSI, FujiNet.</p>
             </div>
             <div class="feature">
                 <h3>Speed</h3>
@@ -196,7 +216,7 @@
                 <figcaption><b>Fig. 3</b> Drop Destination: where dropped files go.</figcaption>
             </figure>
             <figure>
-                <div class="monitor"><div class="glass"><img src="img/drives.png" width="1408" height="1004" loading="lazy" alt="The Drives window with floppies, a SCSI card with seven hard disks and shared folders"></div></div>
+                <div class="monitor"><div class="glass"><img src="img/drives.png" width="1408" height="1004" loading="lazy" alt="The Drives window with the IIgs drives, the PC Transporter&rsquo;s two PC floppy drives and the hard disks"></div></div>
                 <figcaption><b>Fig. 4</b> Drives: drop disks or folders on a row.</figcaption>
             </figure>
         </div>
@@ -282,8 +302,12 @@
             <tr><th>Option</th><th>Cards</th></tr>
             <tr><td><code>-sl1 &lt;card&gt;</code></td><td><code>imagewriter</code>, <code>postscript</code>, <code>modem</code>, <code>none</code> (printer port)</td></tr>
             <tr><td><code>-sl2 &lt;card&gt;</code></td><td><code>modem</code>, <code>imagewriter</code>, <code>postscript</code>, <code>fujinet</code>, <code>none</code> (modem port; <code>fujinet</code>: the FujiNet as a card of its own)</td></tr>
-            <tr><td><code>-sl3 &lt;card&gt;</code></td><td><code>uthernet2</code>, <code>voc</code>, <code>none</code></td></tr>
-            <tr><td><code>-sl4 &lt;card&gt;</code></td><td><code>mockingboard</code>, <code>uthernet2</code>, <code>none</code></td></tr>
+            <tr><td><code>-sl3 &lt;card&gt;</code></td><td><code>uthernet2</code>, <code>voc</code> (Video Overlay Card), <code>secondsight</code> (Second Sight VGA card), <code>none</code></td></tr>
+            <tr><td><code>-sl4 &lt;card&gt;</code></td><td><code>mockingboard</code>, <code>phasor</code>, <code>uthernet2</code>, <code>pctransporter</code> (PC Transporter), <code>none</code></td></tr>
+            <tr><td><code>-mbspeech &lt;n&gt;</code></td><td>SSI-263 speech chips on the Mockingboard or Phasor: <code>0</code>, <code>1</code> (default) or <code>2</code></td></tr>
+            <tr><td><code>-sc01 on</code> | <code>off</code></td><td>the Votrax SC-01 on the Mockingboard or Phasor (on when its ROM is found); <code>-sc01rom &lt;file&gt;</code> names its ROM (<code>sc01a.bin</code> or MAME&rsquo;s <code>votrax.zip</code>)</td></tr>
+            <tr><td><code>-cgarom &lt;file&gt;</code></td><td>the PC Transporter&rsquo;s CGA character ROM (<code>5788005.u33</code> or MAME&rsquo;s <code>cga.zip</code>)</td></tr>
+            <tr><td><code>-pcflop1 &lt;img&gt;</code> <code>-pcflop2 &lt;img&gt;</code></td><td>PC disk images (<code>.img</code>, 360K / 720K) in the PC Transporter&rsquo;s TransDrive 1 (5.25&Prime;) and 2 (3.5&Prime;)</td></tr>
             <tr><td><code>-sl7 &lt;card&gt;</code></td><td><code>hd</code> (the Hard Disk Card; <code>scsi</code> means the same), <code>hsscsi</code> (the High-Speed SCSI Card), <code>none</code></td></tr>
         </table>
         <p>Slots 5 and 6 hold the built-in drives. As on a real IIgs, a card is only used when its slot is set to &ldquo;Your Card&rdquo; in the IIgs Control Panel.</p>
@@ -293,7 +317,7 @@
             <tr><th>Option</th><th>Meaning</th></tr>
             <tr><td><code>-rom &lt;file&gt;</code></td><td>the IIgs ROM file (ROM 01 or ROM 03)</td></tr>
             <tr><td><code>-rompath &lt;folder&gt;</code></td><td>look for the ROM file in this folder</td></tr>
-            <tr><td><code>-ramsize &lt;n&gt;M</code></td><td>memory expansion, <code>0M</code> to <code>8M</code></td></tr>
+            <tr><td><code>-ramsize &lt;n&gt;M</code></td><td>memory expansion, <code>0M</code> to <code>14M</code> (more than 8&nbsp;MB as with an AppleSqueezer)</td></tr>
             <tr><td><code>-mhz &lt;n&gt;</code></td><td><code>1</code>, <code>2.8</code> (stock), <code>8</code>, <code>16</code>, <code>32</code>, <code>64</code>, <code>128</code> (ZipGS) or <code>max</code></td></tr>
             <tr><td><code>-nothrottle</code></td><td>as fast as possible (same as <code>-mhz max</code>)</td></tr>
         </table>
