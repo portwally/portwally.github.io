@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://portwally.com/64can/">
+    <title>C64Can - a Commodore 64 emulator for the Apple IIgs</title>
+    <link rel="icon" type="image/png" href="img/icon.png">
+    <link rel="apple-touch-icon" href="img/icon.png">
+    <meta name="description" content="C64Can is a Commodore 64 emulator that runs on the Apple IIgs, written in 65816 assembly. It runs disk images, cartridges, tapes and programs, plays the SID's three voices on the Ensoniq chip, and has a launcher for GS/OS with folders, saved states and a picture of every game. In development.">
+    <meta name="keywords" content="Apple IIgs, Commodore 64, C64 emulator, GS/OS, 65816, SID, Ensoniq, D64, CRT, T64, TAP, Merlin 32, retro computing">
+    <meta property="og:title" content="C64Can">
+    <meta property="og:description" content="A Commodore 64 that runs on an Apple IIgs.">
+    <meta property="og:image" content="https://portwally.com/64can/img/launcher.png">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="frame">
+<a class="back" href="../">&larr; portwally.com</a>
+
+<main class="screen">
+    <p class="boot"><b>**** C64CAN FOR THE APPLE IIGS ****</b><b>65816 ASSEMBLY &nbsp; 4 MB RAM SYSTEM</b></p>
+
+    <header class="hero">
+        <div>
+            <h1>C64CAN</h1>
+            <div class="rainbow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="lede">A Commodore 64 that runs on an Apple IIgs. Disks, cartridges and tapes, the three voices of the SID, and a launcher for your games.</p>
+            <p class="prompt">Ready.</p>
+            <a class="go" href="#get">LOAD"C64CAN",8,1</a>
+        </div>
+        <figure>
+            <div class="shot"><img src="img/launcher.png" width="640" height="400" alt="The C64Can launcher on the Apple IIgs desktop: a list of disk images on the left, the chosen disk's directory in the C64's blue on the right, and the options below"></div>
+            <figcaption>The launcher under GS/OS. Left: your games. Right: the chosen disk&rsquo;s directory, as a C64 shows it.</figcaption>
+        </figure>
+    </header>
+
+    <h2><span class="ln">10 REM</span> What it is</h2>
+    <p>Two machines shared the shop windows of the eighties, and their owners did not share much else. C64Can ends the quarrel late: it makes an Apple IIgs behave like a Commodore 64. The 6510 processor, the VIC&rsquo;s sprites and raster tricks, the two CIAs with their timers and the SID are rebuilt in 65816 assembly, and the C64&rsquo;s own programs run on them unchanged.</p>
+    <p>It is a program for the IIgs itself, not for the Mac or PC next to it. It starts from GS/OS or from a ProDOS disk and takes the whole machine over while it runs.</p>
+
+    <h2><span class="ln">20 REM</span> What it runs</h2>
+    <ul class="list">
+        <li><b>Disks</b> D64 images in drive 8 and drive 9. What the C64 saves is kept in the image.</li>
+        <li><b>Carts</b> CRT files: 8K and 16K cartridges, Magic Desk and EasyFlash.</li>
+        <li><b>Tapes</b> T64 and TAP files.</li>
+        <li><b>PRG</b> Program files, put into memory and run directly.</li>
+        <li><b>Sound</b> The SID&rsquo;s three voices, with their envelopes and the filter, on the Ensoniq chip.</li>
+        <li><b>Sticks</b> The keypad or a joystick in either port, two joysticks, paddles, the mouse as a 1351, autofire.</li>
+        <li><b>States</b> Three saved states for every title. Go on where you were.</li>
+        <li><b>Picture</b> Text, bitmaps, multicolour, sprites, raster splits and scrolling, on the Super Hi-Res screen.</li>
+    </ul>
+
+    <h2><span class="ln">30 REM</span> The launcher</h2>
+    <div class="split">
+        <div>
+            <p>Under GS/OS a launcher lists your disk images, cartridges, tapes and programs. Put them in folders and the launcher shows the folders; a letter jumps to the next title that begins with it, and the Recent menu has the last five you started.</p>
+            <p>Choose a disk and its directory appears beside the list, in the C64&rsquo;s own colours. <kbd>Return</kbd> starts the title, and it loads and runs by itself. If you want another file of the disk, choose it with <kbd>Left</kbd> and <kbd>Right</kbd> first.</p>
+            <p>A title can have a picture too: take one from inside the game, and the launcher shows it in the directory&rsquo;s place the next time.</p>
+        </div>
+        <figure>
+            <div class="shot"><img src="img/folders.png" width="640" height="400" alt="The launcher's list showing five folders: disks A to G, disks H to W, cartridges, tapes and programs" loading="lazy"></div>
+            <figcaption>Folders keep a large collection in order.</figcaption>
+        </figure>
+    </div>
+
+    <h2><span class="ln">40 REM</span> The options</h2>
+    <div class="split">
+        <div>
+            <p>One window has all settings. They hold for all titles, or for one title alone if it needs something else: its joystick in the other port, say, or no frame skipping.</p>
+            <table>
+                <thead><tr><th>Option</th><td>Choices</td></tr></thead>
+                <tbody>
+                    <tr><th>Load and run</th><td>yes, no</td></tr>
+                    <tr><th>Joystick</th><td>port 2, port 1, or two joysticks</td></tr>
+                    <tr><th>In that port</th><td>a joystick, paddles, a 1351 mouse</td></tr>
+                    <tr><th>Autofire</th><td>off, on</td></tr>
+                    <tr><th>Sound</th><td>on, off; the volume; both channels or one</td></tr>
+                    <tr><th>Picture</th><td>frames left out when behind, never, every 2nd, every 4th</td></tr>
+                    <tr><th>Colours</th><td>standard, Colodore</td></tr>
+                    <tr><th>Speed</th><td>as a C64, or no limit</td></tr>
+                    <tr><th>Disk writes</th><td>kept, not kept</td></tr>
+                    <tr><th>ROM files</th><td>the standard ones, or others you put beside them</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <figure>
+            <div class="shot"><img src="img/options.png" width="640" height="400" alt="The options window with thirteen rows, from Load and run to Settings for all titles" loading="lazy"></div>
+            <figcaption>The options window. A click or <kbd>Return</kbd> changes a row.</figcaption>
+        </figure>
+    </div>
+
+    <h2><span class="ln">50 REM</span> In a game</h2>
+    <div class="split">
+        <div>
+            <p><kbd>Tab</kbd> stops the C64 and opens a menu. From there you put another disk into the drive for games on more than one, switch the sound or the frame skipping, save the state of the whole machine, or take the picture the launcher will show.</p>
+            <p>A saved state is the C64 exactly as it was: memory, processor, video and sound. Each title has three. In the launcher, choose &ldquo;go on&rdquo; and the game starts where you left it.</p>
+            <p>The function keys are <kbd>Control</kbd> with <kbd>1</kbd> to <kbd>8</kbd>. The joystick is the numeric keypad, with Open-Apple or Option as fire, or a real one in the game port.</p>
+        </div>
+        <div class="menu">
+<pre class="listing" aria-label="The menu in a game">   <span class="hi">**** C64CAN ****</span>
+
+   <span class="rev">RESUME                          </span>
+   JOYSTICK: PORT 2
+   AUTOFIRE: OFF
+   DISK: DEVOLUTION.D64
+   SOUND: ON
+   PICTURE: LEFT OUT WHEN BEHIND
+   SPEED: AS A C64
+
+   SAVE STATE 1
+   LOAD STATE 1
+   TAKE A PICTURE FOR THE LAUNCHER
+
+   RESET THE C64
+   QUIT TO THE APPLE IIGS</pre>
+        </div>
+    </div>
+
+    <h2><span class="ln">60 REM</span> On the screen</h2>
+    <p>Straight from the IIgs&rsquo;s Super Hi-Res screen, 320 by 200 in sixteen colours a line.</p>
+    <div class="row3">
+        <figure>
+            <div class="shot"><img src="img/basic.png" width="640" height="400" alt="The C64's start screen with its BASIC prompt, shown by the Apple IIgs" loading="lazy"></div>
+            <figcaption>Where every C64 begins.</figcaption>
+        </figure>
+        <figure>
+            <div class="shot"><img src="img/devolution.png" width="640" height="400" alt="A loading picture of the game Devolution: a creature with a deer's skull beside a loading bar" loading="lazy"></div>
+            <figcaption>Devolution, a homebrew game, loading from its disk.</figcaption>
+        </figure>
+        <figure>
+            <div class="shot"><img src="img/veggies.png" width="640" height="400" alt="The title screen of the game Veggies vs Undead: sunflowers on a lawn and a menu of Day, Night and Nightmare" loading="lazy"></div>
+            <figcaption>Veggies vs Undead, another homebrew game.</figcaption>
+        </figure>
+    </div>
+
+    <h2><span class="ln">70 REM</span> What it needs</h2>
+    <ul class="list">
+        <li><b>Machine</b> An Apple IIgs with an accelerator, 7 MHz or more. On a plain 2.8 MHz IIgs games run at a fraction of their speed.</li>
+        <li><b>Memory</b> 4 MB.</li>
+        <li><b>System</b> System 6 (GS/OS) for the launcher. From a ProDOS 8 disk it starts with a plain menu.</li>
+        <li><b>ROMs</b> The C64&rsquo;s BASIC, KERNAL and character ROM. They are not part of C64Can.</li>
+        <li><b>Or</b> An emulator that runs the IIgs faster than a real one, such as <a href="../EmuBuddy/">EmuBuddy</a>.</li>
+    </ul>
+
+    <h2><span class="ln">80 REM</span> How it is made</h2>
+    <p>C64Can is written in 65816 assembly with Merlin 32. The 65816 can run most 6502 code itself, so the C64&rsquo;s programs are not interpreted one instruction at a time: they are translated, block by block as they run, into code the IIgs executes directly. What cannot be translated goes through an interpreter.</p>
+    <p>The picture is drawn only where it changed, and when the IIgs falls behind, frames are left out before the game is allowed to slow down. The SID&rsquo;s waveforms are tables in the Ensoniq&rsquo;s memory, with a second set that has been through the filter.</p>
+    <p>It is tested against Klaus Dormann&rsquo;s 6502 test, which it passes, and Wolfgang Lorenz&rsquo;s suite for the C64, of which 268 of 306 tests pass.</p>
+
+    <h2 id="get"><span class="ln">90 REM</span> How to get it</h2>
+<pre class="listing"><span class="rev">0 "C64CAN          " 26 2A</span>
+0    "NOT OUT YET"      PRG
+0    "IN DEVELOPMENT"   PRG
+664 BLOCKS FREE.</pre>
+    <p style="margin-top:14px">C64Can is still being written. The disk image will be on this page when it is ready, and it will be free. The C64&rsquo;s ROMs will not be on it: you bring your own.</p>
+
+    <h2><span class="ln">99 REM</span> More for the Apple IIgs</h2>
+    <p>By Walter Tengler. <a href="../">All of it on one page</a>.</p>
+    <div class="dir">
+        <div>
+            <h3>Apple IIgs</h3>
+            <ul>
+                <li><a href="../GSLauncher/">GSLauncher</a></li>
+                <li><a href="../GSCommander/">GS Commander</a></li>
+                <li><a href="../MegaconvertGS/">MegaconvertGS</a></li>
+                <li><a href="../Conquer-GS/">Conquer GS</a></li>
+                <li><a href="../TileTown/">TileTown</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Apple II tools for the Mac</h3>
+            <ul>
+                <li><a href="../EmuBuddy/">EmuBuddy</a></li>
+                <li><a href="../Demos/">IIgs Demos</a></li>
+                <li><a href="../GSRemap/">GS Remap</a></li>
+                <li><a href="../RetroBrowse/">RetroBrowse</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>More retro for the Mac</h3>
+            <ul>
+                <li><a href="../RetroGraphicsConverter/">Retro Graphics Converter</a></li>
+                <li><a href="../Bitpast/">BitPast</a></li>
+                <li><a href="../RetroTube/">Retro Tube</a></li>
+                <li><a href="../Retro%20Computing/">1977: all retro tools</a></li>
+            </ul>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <span>&copy; 2026 Walter Tengler</span>
+    <span>Commodore 64 is a trademark of its owner. This page is dressed as its screen.</span>
+</footer>
+</div>
+</body>
+</html>
