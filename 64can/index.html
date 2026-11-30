@@ -33,6 +33,7 @@
             <p class="lede">A Commodore 64 that runs on an Apple IIgs. Disks, cartridges and tapes, the three voices of the SID, and a launcher for your games.</p>
             <p class="prompt">Ready.</p>
             <a class="go" href="#get">LOAD"C64CAN",8,1</a>
+            <a class="go" href="#manual">The manual</a>
         </div>
         <figure>
             <div class="shot"><img src="img/launcher.png" width="640" height="400" alt="The C64Can launcher on the Apple IIgs desktop: a list of disk images on the left, the chosen disk's directory in the C64's blue on the right, and the options below"></div>
@@ -152,6 +153,10 @@
     <p>C64Can is written in 65816 assembly with Merlin 32. The 65816 can run most 6502 code itself, so the C64&rsquo;s programs are not interpreted one instruction at a time: they are translated, block by block as they run, into code the IIgs executes directly. What cannot be translated goes through an interpreter.</p>
     <p>The picture is drawn only where it changed, and when the IIgs falls behind, frames are left out before the game is allowed to slow down. The SID&rsquo;s waveforms are tables in the Ensoniq&rsquo;s memory, with a second set that has been through the filter.</p>
     <p>It is tested against Klaus Dormann&rsquo;s 6502 test, which it passes, and Wolfgang Lorenz&rsquo;s suite for the C64, of which 268 of 306 tests pass.</p>
+
+    <h2 id="manual"><span class="ln">85 REM</span> The manual</h2>
+    <p>The User&rsquo;s Guide has 41 pages: getting started, the launcher and its options, the keys and controllers, the menu in a game, disks, cartridges and tapes, and what to do when something goes wrong. It is a preliminary edition, as C64Can is.</p>
+    <a class="go" href="C64Can-Manual.pdf" download>LOAD"MANUAL",8 (PDF, 0.8 MB)</a>
 
     <h2 id="get"><span class="ln">90 REM</span> How to get it</h2>
 <pre class="listing"><span class="rev">0 "C64CAN          " 26 2A</span>
