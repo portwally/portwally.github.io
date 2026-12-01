@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron Front - Tower Defence for the Apple IIgs</title>
+    <meta name="description" content="Iron Front is a tower-defence game for the Apple IIgs, in development: five towers, six kinds of enemy, three battlefields, written in 65816 assembly.">
+    <meta name="keywords" content="Iron Front, Apple IIgs, tower defence, tower defense, 65816 assembly, Super Hi-Res, Ensoniq, retro game, homebrew, ProDOS, GS/OS">
+    <meta name="author" content="Walter Tengler">
+    <link rel="canonical" href="https://portwally.com/iron-front/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Iron Front - tower defence for the Apple IIgs">
+    <meta property="og:description" content="Iron Front is a tower-defence game for the Apple IIgs, in development: five towers, six kinds of enemy, three battlefields, written in 65816 assembly.">
+    <meta property="og:image" content="https://portwally.com/iron-front/screens/title.png">
+    <meta property="og:url" content="https://portwally.com/iron-front/">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap">
+    <style>
+body{margin:0;background:#0f1f17}
+a{color:#f2b233}a:hover{color:#ffd77a}
+.if-map{background-color:#0f1f17;background-image:linear-gradient(#1c3326 1px,transparent 1px),linear-gradient(90deg,#1c3326 1px,transparent 1px),linear-gradient(#162a1f 1px,transparent 1px),linear-gradient(90deg,#162a1f 1px,transparent 1px);background-size:128px 128px,128px 128px,32px 32px,32px 32px}
+.if-shot{image-rendering:pixelated;display:block;width:100%;height:auto;border:1px solid #6f8f6a}
+.if-leg{display:flex;gap:24px;border-left:3px dashed #f2b233;margin-left:22px;padding:0 0 56px 0}
+.if-pin{flex:0 0 46px;height:46px;margin-left:-25px;border-radius:50%;background:#0f1f17;border:3px solid #f2b233;color:#f2b233;display:flex;align-items:center;justify-content:center;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:18px}
+.if-body{flex:1 1 0;min-width:0;padding-top:4px}
+.if-table{width:100%;border-collapse:collapse;font-size:14px}
+.if-table th{text-align:left;color:#9db894;font-weight:500;letter-spacing:.08em;border-bottom:1px solid #6f8f6a;padding:6px 12px 6px 0}
+.if-table td{border-bottom:1px solid #223a2c;padding:8px 12px 8px 0;vertical-align:top}
+.if-scroll{overflow-x:auto}
+@media (max-width:640px){.if-leg{margin-left:6px;gap:12px}.if-pin{flex-basis:36px;height:36px;margin-left:-20px;font-size:14px}}
+    </style>
+</head>
+<body>
+<div class="if-map" style="font-family: 'IBM Plex Mono', ui-monospace, monospace; color: #d7e3c8; line-height: 1.55">
+
+  <header style="border-bottom: 1px solid #6f8f6a; background: #0b1711; padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; justify-content: space-between; font-size: 13px; letter-spacing: 0.08em">
+    <div style="display: flex; gap: 16px; align-items: center">
+      <a href="https://portwally.com" style="color: #d7e3c8; text-decoration: none; font-weight: 700">PORTWALLY.COM</a>
+      <span style="color: #9db894">SHEET IF-1 &middot; GRID 20 &times; 9 &middot; SCALE 1 CELL : 16 PX</span>
+    </div>
+    <nav aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 6px 22px">
+      <a href="#base">BASE</a>
+      <a href="#terrain">TERRAIN</a>
+      <a href="#towers">TOWERS</a>
+      <a href="#enemy">ENEMY</a>
+      <a href="#controls">CONTROLS</a>
+      <a href="#gate">DOWNLOAD</a>
+    </nav>
+  </header>
+
+  <section style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 48px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+    <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+      <div style="font-size: 13px; letter-spacing: 0.14em; color: #9db894">OPERATION &middot; APPLE IIGS &middot; 65816 ASSEMBLY</div>
+      <h1 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: clamp(56px, 9vw, 124px); line-height: 0.9; letter-spacing: 0.02em; color: #f4f8ea">IRON<br>FRONT</h1>
+      <p style="margin: 0; font-size: 18px; max-width: 30em">Your base is on the left of the map. The enemy enters on the right and follows the road, wave after wave. Build gun towers beside it and hold the line.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+        <a href="#gate" style="display: inline-block; background: #f2b233; color: #0f1f17; text-decoration: none; font-weight: 700; letter-spacing: 0.1em; padding: 14px 22px">THE DISK</a>
+        <span style="border: 1px solid #e5533d; color: #ff8a73; letter-spacing: 0.14em; padding: 8px 12px; font-size: 13px">IN DEVELOPMENT</span>
+      </div>
+    </div>
+    <figure style="flex: 1 1 460px; min-width: 0; margin: 0">
+      <img class="if-shot" src="screens/title.png" alt="The title picture: tanks and a fortress at sunset under the words Iron Front">
+      <figcaption style="font-size: 12px; letter-spacing: 0.1em; color: #9db894; padding-top: 8px">REF. PHOTO 01 &mdash; THE TITLE PICTURE, 320 &times; 200, 16 COLOURS A LINE</figcaption>
+    </figure>
+  </section>
+
+  <div style="max-width: 1180px; margin: 0 auto; padding: 0 24px 0">
+
+    <section id="base" class="if-leg">
+      <div class="if-pin" aria-hidden="true">A</div>
+      <div class="if-body">
+        <div style="font-size: 13px; letter-spacing: 0.14em; color: #9db894">WAYPOINT A &middot; YOUR BASE</div>
+        <h2 style="margin: 2px 0 16px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 40px; line-height: 1; color: #f4f8ea">THE SITUATION</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border: 1px solid #6f8f6a; background: #0b1711; margin-bottom: 20px">
+          <div style="padding: 14px 16px; border-right: 1px solid #223a2c"><div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 38px; line-height: 1; color: #f2b233">5</div><div style="font-size: 12px; letter-spacing: 0.1em">TOWERS, 3 LEVELS EACH</div></div>
+          <div style="padding: 14px 16px; border-right: 1px solid #223a2c"><div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 38px; line-height: 1; color: #f2b233">6</div><div style="font-size: 12px; letter-spacing: 0.1em">KINDS OF ENEMY</div></div>
+          <div style="padding: 14px 16px; border-right: 1px solid #223a2c"><div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 38px; line-height: 1; color: #f2b233">3</div><div style="font-size: 12px; letter-spacing: 0.1em">BATTLEFIELDS</div></div>
+          <div style="padding: 14px 16px; border-right: 1px solid #223a2c"><div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 38px; line-height: 1; color: #f2b233">20+</div><div style="font-size: 12px; letter-spacing: 0.1em">WAVES, THEN HARDER</div></div>
+          <div style="padding: 14px 16px"><div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 38px; line-height: 1; color: #f2b233">4</div><div style="font-size: 12px; letter-spacing: 0.1em">TUNES ON THE ENSONIQ</div></div>
+        </div>
+        <p style="margin: 0 0 12px; font-size: 16px; max-width: 46em">Every enemy destroyed pays, every wave won pays more. Spend it on towers, upgrade the ones that hold, sell the ones that do not: a sold tower gives back five eighths of what went into it.</p>
+        <p style="margin: 0; font-size: 16px; max-width: 46em">Three games can be saved on the disk, with the options: music and effects each have their own volume.</p>
+      </div>
+    </section>
+
+    <section id="terrain" class="if-leg">
+      <div class="if-pin" aria-hidden="true">B</div>
+      <div class="if-body">
+        <div style="font-size: 13px; letter-spacing: 0.14em; color: #9db894">WAYPOINT B &middot; THREE SHEETS</div>
+        <h2 style="margin: 2px 0 16px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 40px; line-height: 1; color: #f4f8ea">TERRAIN</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px">
+          <figure style="margin: 0"><img class="if-shot" src="screens/valley.png" alt="Green Valley: a winding road through grass, towers along it"><figcaption style="padding-top: 8px; font-size: 14px"><strong style="color: #f4f8ea">SHEET 1 &middot; GREEN VALLEY</strong><br>A long road with room beside it.</figcaption></figure>
+          <figure style="margin: 0"><img class="if-shot" src="screens/desert.png" alt="Desert: a road through sand under pyramids"><figcaption style="padding-top: 8px; font-size: 14px"><strong style="color: #f4f8ea">SHEET 2 &middot; DESERT</strong><br>Tight bends, little cover.</figcaption></figure>
+          <figure style="margin: 0"><img class="if-shot" src="screens/winter.png" alt="Winter: a road through snow"><figcaption style="padding-top: 8px; font-size: 14px"><strong style="color: #f4f8ea">SHEET 3 &middot; WINTER</strong><br>Its own road, its own tune.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="towers" class="if-leg">
+      <div class="if-pin" aria-hidden="true">C</div>
+      <div class="if-body">
+        <div style="font-size: 13px; letter-spacing: 0.14em; color: #9db894">WAYPOINT C &middot; BLUE FORCE</div>
+        <h2 style="margin: 2px 0 16px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 40px; line-height: 1; color: #f4f8ea">TOWERS</h2>
+        <div class="if-scroll">
+        <table class="if-table">
+          <thead><tr><th>TOWER</th><th>COST</th><th>GOOD FOR</th></tr></thead>
+          <tbody>
+            <tr><td style="color: #8fc4ff">CANNON</td><td>$50</td><td>The all-rounder on the ground.</td></tr>
+            <tr><td style="color: #8fc4ff">RAPID FIRE</td><td>$80</td><td>Infantry and runners; weak on armour.</td></tr>
+            <tr><td style="color: #8fc4ff">ARTILLERY</td><td>$150</td><td>Long range; its shells burst.</td></tr>
+            <tr><td style="color: #8fc4ff">ANTI-AIR</td><td>$110</td><td>Aircraft, and only aircraft.</td></tr>
+            <tr><td style="color: #8fc4ff">LASER</td><td>$300</td><td>From wave 10. Armour does not stop it.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="enemy" class="if-leg">
+      <div class="if-pin" aria-hidden="true">D</div>
+      <div class="if-body">
+        <div style="font-size: 13px; letter-spacing: 0.14em; color: #9db894">WAYPOINT D &middot; RED FORCE</div>
+        <h2 style="margin: 2px 0 16px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 40px; line-height: 1; color: #f4f8ea">ENEMY</h2>
+        <div class="if-scroll">
+        <table class="if-table">
+          <thead><tr><th>UNIT</th><th>PAYS</th><th>KNOWN FOR</th></tr></thead>
+          <tbody>
+            <tr><td style="color: #ff8a73">INFANTRY</td><td>$3</td><td>Many of them.</td></tr>
+            <tr><td style="color: #ff8a73">RUNNERS</td><td>$3</td><td>Twice as fast.</td></tr>
+            <tr><td style="color: #ff8a73">ARMOURED CAR</td><td>$8</td><td>Light armour, quick.</td></tr>
+            <tr><td style="color: #ff8a73">TANK</td><td>$16</td><td>Heavy armour, slow.</td></tr>
+            <tr><td style="color: #ff8a73">AIRCRAFT</td><td>$10</td><td>Ignores the road: straight for the base.</td></tr>
+            <tr><td style="color: #ff8a73">BOSS</td><td>$100</td><td>Every fifth wave.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="controls" class="if-leg">
+      <div class="if-pin" aria-hidden="true">E</div>
+      <div class="if-body">
+        <div style="font-size: 13px; letter-spacing: 0.14em; color: #9db894">WAYPOINT E &middot; COMMAND</div>
+        <h2 style="margin: 2px 0 16px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 40px; line-height: 1; color: #f4f8ea">CONTROLS</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px">
+          <div style="border: 1px solid #6f8f6a; padding: 16px; background: #0b1711">
+            <h3 style="margin: 0 0 8px; font-size: 15px; letter-spacing: 0.12em; color: #f2b233">KEYBOARD</h3>
+            <p style="margin: 0; font-size: 14px">Arrows move the cursor. Return builds or upgrades. 1&ndash;5 choose the tower. U upgrades, S sells, Space sends the next wave, Escape opens the menu.</p>
+          </div>
+          <div style="border: 1px solid #6f8f6a; padding: 16px; background: #0b1711">
+            <h3 style="margin: 0 0 8px; font-size: 15px; letter-spacing: 0.12em; color: #f2b233">MOUSE</h3>
+            <p style="margin: 0; font-size: 14px">The cursor follows the pointer. Click free ground to build, click a tower to choose it, then UPGRADE or SELL FOR in the panel. Two buttons send the wave and open the menu.</p>
+          </div>
+          <div style="border: 1px solid #6f8f6a; padding: 16px; background: #0b1711">
+            <h3 style="margin: 0 0 8px; font-size: 15px; letter-spacing: 0.12em; color: #f2b233">JOYSTICK</h3>
+            <p style="margin: 0; font-size: 14px">The stick moves the cursor. Button 0 builds or upgrades, button 1 picks the next tower, both together send the next wave.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gate" class="if-leg" style="border-left-color: transparent">
+      <div class="if-pin" aria-hidden="true" style="background: #f2b233; color: #0f1f17">F</div>
+      <div class="if-body">
+        <div style="font-size: 13px; letter-spacing: 0.14em; color: #9db894">WAYPOINT F &middot; THE GATE</div>
+        <h2 style="margin: 2px 0 16px; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 40px; line-height: 1; color: #f4f8ea">DOWNLOAD</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 28px">
+          <div style="flex: 1 1 340px; min-width: 0">
+            <p style="margin: 0 0 16px; font-size: 16px">One 800K ProDOS disk. It boots into the game on its own and starts from the GS/OS Finder.</p>
+            <span style="display: inline-block; border: 1px solid #f2b233; color: #f2b233; font-weight: 700; letter-spacing: 0.1em; padding: 14px 22px">THE DISK FOLLOWS WHEN THE GAME IS DONE</span>
+          </div>
+          <div style="flex: 1 1 340px; min-width: 0; border: 1px dashed #6f8f6a; padding: 16px">
+            <h3 style="margin: 0 0 8px; font-size: 15px; letter-spacing: 0.12em; color: #f2b233">WHAT IT NEEDS</h3>
+            <p style="margin: 0; font-size: 14px">An Apple IIgs, ROM 01 or ROM 3, with 320K of free memory: any ROM 3, or a ROM 01 with a memory card. At the machine's own 2.8 MHz it draws 30 frames a second with ten or so enemies on the field; with an accelerator it stays there. Runs in any IIgs emulator.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer style="border-top: 1px solid #6f8f6a; background: #0b1711; color: #9db894; padding: 18px 24px; font-size: 13px; letter-spacing: 0.08em; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between">
+    <span>&copy; 2026 WALTER TENGLER</span>
+    <span>SHEET IF-1 &middot; DRAWN IN SUPER HI-RES</span>
+  </footer>
+</div>
+</body>
+</html>
