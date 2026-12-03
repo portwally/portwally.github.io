@@ -457,7 +457,7 @@
                 <div class="pic"><img class="px" src="img/weapon-yellow.png" width="720" height="288" alt="The pod on the ship's nose firing yellow shots straight up and straight down" loading="lazy"><span class="num">02</span></div>
                 <div class="body">
                     <h3>The pod</h3>
-                    <p>An armoured pod docks on your nose or your tail and fires your weapon forward or backward. Send it ahead to hover as a shield, and call it back when you need it.</p>
+                    <p>Early in the first stage an armoured pod joins you. Fly into it and it docks on your nose and fires your weapon. Docked or sent off, it hurts whatever it touches and stops the enemy&rsquo;s shots, though not a boss&rsquo;s. Send it ahead to the edge of the screen, and call it back when you need it.</p>
                 </div>
             </article>
             <article class="card c3 rv">
@@ -471,7 +471,7 @@
                 <div class="pic"><img class="px" src="img/fight08.png" width="960" height="600" alt="The boss of stage 8, a horned mask with striking hands, fighting the ship" loading="lazy"><span class="num">04</span></div>
                 <div class="body">
                     <h3>Epic boss battles</h3>
-                    <p>Ten bosses, each fighting its own way: claws that strike out, homing orbs, bouncing shots, rams and charges. Find the weak point and hit it while it is open.</p>
+                    <p>Ten bosses, each fighting its own way and none of them ever still: claws that strike out, homing orbs, bouncing shots, rams and charges. Find the weak point and hit it while it is open.</p>
                 </div>
             </article>
         </div>
@@ -533,7 +533,7 @@
         <div class="rv">
             <p class="kicker">Star chart</p>
             <h2 class="h2">Explore the <em>universe</em></h2>
-            <p class="lede">Ten stages, from the edge of human space to the heart of the enemy. Each one is harder than the last, and each ends with a boss. Click a stage for the full screen.</p>
+            <p class="lede">Ten stages, from the edge of human space to the heart of the enemy. You fly each world twice round: the second time brings more darts and gunners, and then the boss. Each stage is harder than the last. Click a stage for the full screen.</p>
         </div>
         <div class="grid" id="stageGrid"></div>
     </div>
@@ -577,7 +577,7 @@
         <div class="rv">
             <p class="kicker" style="color: var(--red);">Intelligence division</p>
             <h2 class="h2">Enemy <em>database</em></h2>
-            <p class="lede">What we know about the enemy, from the pilots who came back. Bosses can only be hurt in one place, and only while it is open. Below half their strength, the later ones fire twice as fast.</p>
+            <p class="lede">What we know about the enemy, from the pilots who came back. Bosses can only be hurt in one place, and only while it is open, and their shots go straight through the pod. Below half their strength, the later ones fire twice as fast.</p>
             <span class="stamp">Top secret // Eyes only</span>
         </div>
         <div class="files rv">
@@ -688,24 +688,24 @@
     var STAGES = ['The station at dusk', 'The deep sector', 'The red fortress', 'The ice fields', 'The golden dunes',
                   'The toxic marsh', 'The night city', 'The fire mountain', 'The void', 'The core'];
     var WEAPONS = [
-        { name: 'Shot', img: 'weapon-plain', n: 1, pat: 'Straight ahead', from: 'The ship, and the pod',
-          get: 'Always ready', alt: 'The ship and its pod firing single blue shots straight ahead',
+        { name: 'Shot', img: 'weapon-plain', n: 1, pat: 'Straight ahead', from: 'The ship',
+          get: 'Always ready', alt: 'The ship, its pod beside it, firing single blue shots straight ahead',
           text: 'One shot each time you press fire. Quick and reliable: keep tapping and the screen fills with it.' },
-        { name: 'Red', img: 'weapon-red', n: 2, pat: 'Two heavy shots, forward', from: 'The pod, docked on the ship',
+        { name: 'Red', img: 'weapon-red', n: 2, pat: 'Two heavy shots, forward', from: 'The pod on the ship, or the ship’s nose while the pod is away',
           get: 'Red capsule', alt: 'Two pairs of red and white heavy shots leaving the pod',
           text: 'Two heavy shots side by side, straight down the line, each one hurting twice as much as a plain shot. The one for armour.' },
-        { name: 'Blue', img: 'weapon-blue', n: 2, pat: 'Two shots on the diagonal', from: 'The pod, docked on the ship',
+        { name: 'Blue', img: 'weapon-blue', n: 2, pat: 'Two shots on the diagonal', from: 'The pod on the ship, or the ship’s nose while the pod is away',
           get: 'Blue capsule', alt: 'Two blue shots flying away from the pod at an angle, one up and one down',
           text: 'Two shots fanning out at an angle, one up and one down. Catches what comes at you from above and below.' },
-        { name: 'Yellow', img: 'weapon-yellow', n: 2, pat: 'One straight up, one straight down', from: 'The pod, docked on the ship',
+        { name: 'Yellow', img: 'weapon-yellow', n: 2, pat: 'One straight up, one straight down', from: 'The pod on the ship, or the ship’s nose while the pod is away',
           get: 'Yellow capsule', alt: 'Yellow shots rising and falling vertically from the pod',
           text: 'One shot straight up and one straight down, for the guns on the ceiling and the floor while you fly past.' },
         { name: 'Charged blast', img: 'weapon-blast', n: 1, pat: 'A long bolt, straight ahead', from: 'The ship',
           get: 'Hold fire for 2/3 of a second, then let go', alt: 'A long white-blue charged bolt leaving the ship',
           text: 'Hold fire and watch the PWR bar fill; let go and a bolt leaves the ship that strikes five times as hard as a shot.' },
-        { name: 'The pod', img: 'weapon-yellow', n: 0, pat: 'Docks on the nose or the tail', from: 'Your weapon, forward or backward',
-          get: 'Press F, Option or button 1', alt: 'The pod docked on the ship’s nose, firing the yellow weapon',
-          text: 'On the nose it fires your weapon forward; on the tail, backward. Sent off, it hovers at your height, stops enemy shots, and fires a plain shot each time you do. Press again to call it back.' }
+        { name: 'The pod', img: 'weapon-yellow', n: 0, pat: 'Docks on the ship’s nose', from: 'Your weapon',
+          get: 'Arrives early in stage 1: fly into it', alt: 'The pod docked on the ship’s nose, firing the yellow weapon',
+          text: 'On the ship’s nose it fires your weapon. Docked or sent off, it hurts whatever it touches and stops enemy shots, though not a boss’s. Press F, Option or button 1 and it flies ahead to the edge of the screen and hovers at your height, while your weapon fires from the ship’s nose. Press again and it comes back and docks.' }
     ];
     var FOES = [
         { name: 'Drone', code: 'XD-1 // Drone', img: 'drone.png', small: true, t: 1, where: 'Every stage',
@@ -713,25 +713,25 @@
           intel: [['Moves', 'Weaves up and down'], ['Armour', 'One hit'], ['Bounty', '100 points']] },
         { name: 'Dart', code: 'XA-2 // Dart', img: 'dart.png', small: true, t: 2, where: 'Every stage',
           desc: 'A fast interceptor that turns toward your line and tries to ram you.',
-          intel: [['Moves', 'Makes for your line'], ['Armour', 'Two hits'], ['Bounty', '150 points']] },
+          intel: [['Moves', 'Makes for your line'], ['Armour', 'Three hits'], ['Bounty', '150 points']] },
         { name: 'Gunner', code: 'XG-3 // Gunner', img: 'gunner.png', small: true, t: 3, where: 'More of them in every stage',
           desc: 'A drone armed with a gun. Every so often it fires at your side of the screen, and its shots get faster in the later stages.',
-          intel: [['Moves', 'Weaves up and down'], ['Attack', 'Shots aimed at you'], ['Armour', 'Two hits'], ['Bounty', '200 points']] },
+          intel: [['Moves', 'Weaves up and down'], ['Attack', 'Shots aimed at you'], ['Armour', 'Four hits'], ['Bounty', '200 points']] },
         { name: 'Skull', b: 1, moves: 'Drifts up and down, lunges at you now and then', mouth: 'Aimed shots', special: 'A three-way shot from its sting' },
         { name: 'Crab', b: 2, moves: 'Drifts, lunges now and then', mouth: 'Aimed shots', special: 'Both claws shoot out toward you and snap back' },
-        { name: 'Sentinel', b: 3, moves: 'Follows your height', mouth: 'Straight bursts of four', special: 'None: the bursts never stop' },
+        { name: 'Sentinel', b: 3, moves: 'Follows your height, weaving above and below it', mouth: 'Straight bursts of four', special: 'None: the bursts never stop' },
         { name: 'Dragon', b: 4, moves: 'Weaves forward and back', mouth: 'A sweeping fan', special: 'A three-way shot from its tail' },
         { name: 'Jelly', b: 5, moves: 'Bounces around its half of the screen', mouth: 'Aimed shots', special: 'Three shots that bounce off the floor and the ceiling' },
-        { name: 'Warship', b: 6, moves: 'Drifts fast, rams across the screen', mouth: 'Straight bursts', special: 'A wall of three shots from its turrets' },
-        { name: 'Wasp', b: 7, moves: 'Follows your height fast, charges at you', mouth: 'Aimed shots', special: 'A three-way shot from its sting', rage: true },
-        { name: 'Mask', b: 8, moves: 'Slides off the screen and comes back at your height', mouth: 'Rapid aimed shots', special: 'Two slow homing orbs, and its hands strike out', rage: true },
+        { name: 'Warship', b: 6, moves: 'Drifts fast, rams across the screen', mouth: 'Aimed shots', special: 'A wall of three shots from its turrets' },
+        { name: 'Wasp', b: 7, moves: 'Weaves around your height fast, charges at you', mouth: 'Aimed shots', special: 'A three-way shot from its sting', rage: true },
+        { name: 'Mask', b: 8, moves: 'Drifts up and down, slides off the screen and comes back at your height', mouth: 'Rapid aimed shots', special: 'Two slow homing orbs, and its hands strike out', rage: true },
         { name: 'Crystal', b: 9, moves: 'Bounces fast', mouth: 'A rapid fan', special: 'Shots that bounce off the floor and the ceiling', rage: true },
-        { name: 'Heart', b: 10, moves: 'Follows your height fast, lunges', mouth: 'Aimed bursts', special: 'Homing orbs, and its talons strike out', rage: true }
+        { name: 'Heart', b: 10, moves: 'Weaves around your height fast, lunges', mouth: 'Aimed bursts', special: 'Homing orbs, and its talons strike out', rage: true }
     ];
     var BOSSTEXT = {
         1: 'The guardian of the first station. Slow, but it does not leave much room.',
         2: 'Its claws shoot out toward you and snap back. Stay out of their line when they open.',
-        3: 'It does not chase you, it mirrors you. Wherever you fly, it is already level with you.',
+        3: 'It does not chase you, it shadows you. Wherever you fly, it is already there, weaving across your line.',
         4: 'A long creature that never stops moving. Its tail is as dangerous as its mouth.',
         5: 'It bounces around its half of the screen, and its shots bounce too.',
         6: 'A battleship with turrets on its hull. Every few seconds it rams.',
