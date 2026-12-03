@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbweaver: a Jewel-Chain Arcade Puzzle Game for the Apple IIgs</title>
+    <meta name="description" content="Orbweaver is a chain-of-orbs arcade puzzle game for the Apple IIgs, in development: a spider in the middle of a web shoots coloured orbs into a rolling chain. Eight levels, four powers, four tunes, 60 frames a second.">
+    <meta name="keywords" content="Orbweaver, Apple IIgs, puzzle game, arcade, marble shooter, chain shooter, 65816 assembly, Super Hi-Res, Ensoniq, retro game, homebrew, ProDOS, MAME, EmuBuddy">
+    <meta name="author" content="Walter Tengler">
+    <link rel="canonical" href="https://portwally.com/orbweaver/">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Orbweaver for the Apple IIgs">
+    <meta property="og:description" content="A jewel-chain arcade puzzle game for the Apple IIgs, in development. Eight levels, four powers, four tunes, 60 frames a second.">
+    <meta property="og:image" content="https://portwally.com/orbweaver/img/share.jpg">
+    <meta property="og:url" content="https://portwally.com/orbweaver/">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Orbweaver",
+      "description": "A chain-of-orbs arcade puzzle game for the Apple IIgs, in development. Written in 65816 assembly.",
+      "gamePlatform": "Apple IIgs",
+      "genre": ["Puzzle", "Arcade"],
+      "author": { "@type": "Person", "name": "Walter Tengler" },
+      "image": "https://portwally.com/orbweaver/img/share.jpg",
+      "url": "https://portwally.com/orbweaver/"
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Silkscreen:wght@400;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Orbweaver - the jewel arcade: the game's own night, its navy groove
+           and its six orb colours; every screen shown pixel for pixel. */
+        :root {
+            --night: #06081a; --groove: #121a44; --groove2: #1b2660; --rim: #3a4a9a;
+            --red: #ff4b3e; --yellow: #ffd22e; --green: #3fd45a; --blue: #3f8dff; --purple: #b45cff; --white: #eef1ff;
+            --text: #dfe4ff; --dim: #97a0d0; --wrap: 1160px;
+            --display: 'Bungee', system-ui, sans-serif; --pixel: 'Silkscreen', monospace; --body: 'Nunito', system-ui, sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+        body { background: var(--night); color: var(--text); font-family: var(--body); font-size: 1.07rem; line-height: 1.65; overflow-x: hidden;
+            background-image: radial-gradient(circle at 20% 0%, rgba(180,92,255,.16), transparent 45%), radial-gradient(circle at 90% 30%, rgba(63,141,255,.12), transparent 40%); }
+        img { display: block; max-width: 100%; height: auto; }
+        .px { image-rendering: pixelated; image-rendering: crisp-edges; }
+        a { color: var(--yellow); }
+        .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 22px; }
+        .pad { padding: 96px 0; }
+        .kicker { font-family: var(--pixel); color: var(--yellow); letter-spacing: .12em; font-size: .85rem; text-transform: uppercase; }
+        h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; }
+        h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); margin: 10px 0 18px;
+            background: linear-gradient(180deg, #fff3a0 0%, var(--yellow) 40%, #ff7a1c 75%, var(--red) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .lead { color: var(--dim); max-width: 680px; font-size: 1.15rem; }
+
+        /* the orb: a little jewel, lit from the top left */
+        .orb { --c: var(--red); width: 26px; height: 26px; border-radius: 50%; display: inline-block; flex: none;
+            background: radial-gradient(circle at 32% 28%, #fff 0 9%, transparent 10%), radial-gradient(circle at 40% 35%, var(--c), color-mix(in srgb, var(--c) 45%, #000) 78%);
+            box-shadow: 0 2px 0 rgba(0,0,0,.45), inset 0 -3px 5px rgba(0,0,0,.35); }
+        .o-r { --c: var(--red); } .o-y { --c: var(--yellow); } .o-g { --c: var(--green); } .o-b { --c: var(--blue); } .o-p { --c: var(--purple); } .o-w { --c: #c8cde6; }
+        .chain { display: flex; gap: 4px; overflow: hidden; padding: 8px 0; }
+        .hero-chain .track { display: flex; gap: 4px; width: max-content; animation: roll 40s linear infinite; }
+        @keyframes roll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 2px)); } }
+        @media (prefers-reduced-motion: reduce) { .hero-chain .track { animation: none; } }
+
+        /* navigation */
+        .top { position: sticky; top: 0; z-index: 20; background: rgba(6,8,26,.86); backdrop-filter: blur(8px); border-bottom: 1px solid var(--groove2); }
+        .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
+        .brand { font-family: var(--display); color: var(--yellow); text-decoration: none; font-size: 1.25rem; display: flex; gap: 10px; align-items: center; }
+        .brand img { width: 30px; height: 30px; border-radius: 8px; }
+        .top nav { display: flex; gap: 20px; font-family: var(--pixel); font-size: .8rem; }
+        .top nav a { color: var(--dim); text-decoration: none; }
+        .top nav a:hover { color: var(--white); }
+
+        /* hero */
+        .hero { padding: 64px 0 40px; }
+        .hero .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; }
+        .hero h1 { font-size: clamp(3rem, 7.5vw, 5.6rem); background: linear-gradient(180deg, #fff3a0 0%, var(--yellow) 35%, #ff7a1c 70%, var(--red) 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 0 #5a1208); margin: 12px 0 14px; }
+        .hero p.sub { font-size: 1.25rem; color: var(--white); max-width: 520px; }
+        .badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 8px; }
+        .badge { font-family: var(--pixel); font-size: .78rem; padding: 6px 12px; border: 1px solid var(--rim); border-radius: 999px; color: var(--white); background: var(--groove); }
+        .status { margin-top: 26px; display: inline-flex; gap: 12px; align-items: center; padding: 14px 20px; border-radius: 14px; background: var(--groove); border: 1px solid var(--rim); }
+        .status b { font-family: var(--display); color: var(--green); font-weight: 400; }
+        .screen { border-radius: 14px; overflow: hidden; border: 3px solid var(--groove2); box-shadow: 0 0 0 1px #000, 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(180,92,255,.18); background: #000; }
+        .screen img { width: 100%; }
+
+        /* how to play */
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+        .step { background: linear-gradient(180deg, var(--groove), #0b1130); border: 1px solid var(--groove2); border-radius: 18px; padding: 26px; }
+        .step .n { font-family: var(--display); font-size: 2.4rem; color: var(--yellow); }
+        .step h3 { font-size: 1.25rem; margin: 6px 0 8px; color: var(--white); }
+        .step p { color: var(--dim); }
+        .step .chain { margin-top: 14px; }
+        .step .chain .orb { animation: none; width: 20px; height: 20px; }
+        .burst { opacity: .25; transform: scale(.7); }
+
+        /* levels */
+        .levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 40px; }
+        .lv { background: var(--groove); border-radius: 14px; overflow: hidden; border: 1px solid var(--groove2); }
+        .lv img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; }
+        .lv .t { padding: 12px 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+        .lv .t b { font-family: var(--pixel); color: var(--white); font-size: .9rem; }
+        .lv .t span { color: var(--dim); font-size: .85rem; }
+        .lv.small { display: flex; flex-direction: column; justify-content: center; min-height: 100%; padding: 18px; background: repeating-linear-gradient(135deg, var(--groove) 0 14px, #0f1740 14px 28px); }
+        .lv.small b { font-family: var(--pixel); color: var(--white); }
+        .lv.small span { color: var(--dim); font-size: .9rem; }
+
+        /* powers */
+        .powers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 40px; }
+        .pw { text-align: center; padding: 28px 18px; border-radius: 18px; background: radial-gradient(circle at 50% 0%, var(--groove2), var(--groove) 70%); border: 1px solid var(--groove2); }
+        .pw .mark { width: 64px; height: 64px; margin: 0 auto 14px; position: relative; display: grid; place-items: center; }
+        .pw .mark .orb { width: 64px; height: 64px; position: absolute; inset: 0; }
+        .pw .mark i { position: relative; font-style: normal; font-family: var(--display); color: #fff; font-size: 1.5rem; text-shadow: 0 2px 0 #000; }
+        .pw h3 { color: var(--white); font-size: 1.1rem; margin-bottom: 6px; }
+        .pw p { color: var(--dim); font-size: .95rem; }
+
+        /* the machine */
+        .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+        .specs { list-style: none; display: grid; gap: 12px; margin-top: 22px; }
+        .specs li { display: flex; gap: 14px; align-items: flex-start; }
+        .specs li .orb { width: 18px; height: 18px; margin-top: 5px; }
+        .tunes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+        .tune { background: var(--groove); border: 1px solid var(--groove2); border-radius: 12px; padding: 14px 16px; }
+        .tune b { font-family: var(--pixel); color: var(--yellow); display: block; }
+        .tune span { color: var(--dim); font-size: .9rem; }
+
+        /* controls */
+        table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 34px; border: 1px solid var(--groove2); border-radius: 14px; overflow: hidden; }
+        th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--groove2); vertical-align: top; }
+        th { font-family: var(--pixel); font-weight: 400; color: var(--yellow); background: var(--groove); font-size: .85rem; }
+        tr:last-child td { border-bottom: 0; }
+        td:first-child { color: var(--white); font-weight: 800; }
+        td { color: var(--dim); }
+        kbd { font-family: var(--pixel); font-size: .8rem; color: var(--white); background: var(--groove2); border: 1px solid var(--rim); border-bottom-width: 3px; border-radius: 6px; padding: 1px 7px; }
+
+        /* coming */
+        .coming { text-align: center; background: radial-gradient(ellipse at 50% 100%, rgba(255,210,46,.12), transparent 60%); }
+        .coming .lead { margin: 0 auto; }
+        .coming .chain { justify-content: center; margin: 30px 0 0; }
+
+        footer { border-top: 1px solid var(--groove2); background: #04051200; padding: 26px 0 34px; font-size: .9rem; color: var(--dim); }
+        footer p { line-height: 1.9; }
+        footer a { color: var(--dim); }
+        footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 14px; font-family: var(--pixel); font-size: .78rem; }
+
+        @media (max-width: 900px) {
+            .hero .wrap, .split { grid-template-columns: 1fr; }
+            .steps { grid-template-columns: 1fr; }
+            .levels, .powers { grid-template-columns: 1fr 1fr; }
+            .top nav { display: none; }
+            .pad { padding: 70px 0; }
+        }
+        @media (max-width: 520px) {
+            .levels, .powers, .tunes { grid-template-columns: 1fr; }
+            table, thead, tbody, tr, th, td { display: block; }
+            thead { display: none; }
+            td:first-child { padding-bottom: 0; border-bottom: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="top">
+    <div class="wrap">
+        <a class="brand" href="#top"><img src="icon.png" alt="">ORBWEAVER</a>
+        <nav aria-label="Sections">
+            <a href="#play">PLAY</a>
+            <a href="#levels">LEVELS</a>
+            <a href="#powers">POWERS</a>
+            <a href="#machine">THE IIGS</a>
+            <a href="#controls">CONTROLS</a>
+        </nav>
+    </div>
+</header>
+
+<main id="top">
+<section class="hero">
+    <div class="wrap">
+        <div>
+            <span class="kicker">An arcade puzzle game for the Apple IIgs</span>
+            <h1>ORBWEAVER</h1>
+            <p class="sub">A chain of jewels rolls along a winding web. You are the spider in the middle: turn, shoot, match three, and stop the chain before it gets home.</p>
+            <div class="badges">
+                <span class="badge">8 LEVELS</span><span class="badge">6 COLOURS</span><span class="badge">4 POWERS</span><span class="badge">4 TUNES</span><span class="badge">60 FPS</span>
+            </div>
+            <div class="status"><span class="orb o-g"></span><span><b>IN DEVELOPMENT</b><br><span style="color:var(--dim)">Coming to the Apple IIgs, written in 65816 assembly.</span></span></div>
+        </div>
+        <div class="screen"><img class="px" src="img/title.png" width="960" height="600" alt="The Orbweaver title screen: a jewelled spider in a web ringed with coloured orbs"></div>
+    </div>
+    <div class="wrap"><div class="chain hero-chain" aria-hidden="true" style="margin-top:46px"><div class="track">
+        <span class="orb o-r"></span><span class="orb o-r"></span><span class="orb o-y"></span><span class="orb o-b"></span><span class="orb o-b"></span><span class="orb o-g"></span><span class="orb o-p"></span><span class="orb o-p"></span><span class="orb o-p"></span><span class="orb o-y"></span><span class="orb o-w"></span><span class="orb o-r"></span><span class="orb o-g"></span><span class="orb o-g"></span><span class="orb o-b"></span><span class="orb o-y"></span><span class="orb o-y"></span><span class="orb o-p"></span><span class="orb o-r"></span><span class="orb o-w"></span><span class="orb o-b"></span><span class="orb o-g"></span><span class="orb o-y"></span><span class="orb o-r"></span><span class="orb o-r"></span><span class="orb o-p"></span><span class="orb o-b"></span><span class="orb o-b"></span><span class="orb o-g"></span><span class="orb o-y"></span><span class="orb o-w"></span><span class="orb o-r"></span><span class="orb o-p"></span><span class="orb o-g"></span><span class="orb o-b"></span><span class="orb o-y"></span><span class="orb o-r"></span><span class="orb o-g"></span><span class="orb o-p"></span><span class="orb o-b"></span><span class="orb o-y"></span><span class="orb o-r"></span><span class="orb o-w"></span><span class="orb o-g"></span><span class="orb o-p"></span><span class="orb o-b"></span><span class="orb o-y"></span><span class="orb o-r"></span>
+    
+        <span class="orb o-r"></span><span class="orb o-r"></span><span class="orb o-y"></span><span class="orb o-b"></span><span class="orb o-b"></span><span class="orb o-g"></span><span class="orb o-p"></span><span class="orb o-p"></span><span class="orb o-p"></span><span class="orb o-y"></span><span class="orb o-w"></span><span class="orb o-r"></span><span class="orb o-g"></span><span class="orb o-g"></span><span class="orb o-b"></span><span class="orb o-y"></span><span class="orb o-y"></span><span class="orb o-p"></span><span class="orb o-r"></span><span class="orb o-w"></span><span class="orb o-b"></span><span class="orb o-g"></span><span class="orb o-y"></span><span class="orb o-r"></span><span class="orb o-r"></span><span class="orb o-p"></span><span class="orb o-b"></span><span class="orb o-b"></span><span class="orb o-g"></span><span class="orb o-y"></span><span class="orb o-w"></span><span class="orb o-r"></span><span class="orb o-p"></span><span class="orb o-g"></span><span class="orb o-b"></span><span class="orb o-y"></span><span class="orb o-r"></span><span class="orb o-g"></span><span class="orb o-p"></span><span class="orb o-b"></span><span class="orb o-y"></span><span class="orb o-r"></span><span class="orb o-w"></span><span class="orb o-g"></span><span class="orb o-p"></span><span class="orb o-b"></span><span class="orb o-y"></span><span class="orb o-r"></span>
+    </div></div></div>
+</section>
+
+<section class="pad" id="play">
+    <div class="wrap">
+        <span class="kicker">How it plays</span>
+        <h2>Weave, match, burst</h2>
+        <p class="lead">The weaver sits on its plate in the middle of the level and turns through 256 angles. It holds one orb and shows the colour of the next; swap them whenever you like. Clear every orb before the chain's head reaches the hole.</p>
+        <div class="steps">
+            <div class="step"><div class="n">01</div><h3>Shoot into the chain</h3><p>An orb that touches the chain goes in where it hits. The orbs ahead make room.</p>
+                <div class="chain"><span class="orb o-b"></span><span class="orb o-r"></span><span class="orb o-r"></span><span class="orb o-y" style="outline:2px dashed var(--yellow);outline-offset:2px"></span><span class="orb o-g"></span></div></div>
+            <div class="step"><div class="n">02</div><h3>Three of a colour burst</h3><p>Three or more touching orbs of one colour burst, with sparks. The gap stays until the chain behind catches up.</p>
+                <div class="chain"><span class="orb o-b"></span><span class="orb o-r burst"></span><span class="orb o-r burst"></span><span class="orb o-r burst"></span><span class="orb o-g"></span></div></div>
+            <div class="step"><div class="n">03</div><h3>Combos pull back</h3><p>If the orbs on both sides of a gap match, the front rolls back to meet them. Three or more again: another link of the combo, scored higher every time.</p>
+                <div class="chain"><span class="orb o-g"></span><span class="orb o-y"></span><span class="orb o-y"></span><span style="width:26px"></span><span class="orb o-y"></span><span class="orb o-b"></span></div></div>
+        </div>
+        <div class="screen" style="margin-top:46px"><img class="px" src="img/level4.png" width="960" height="600" loading="lazy" alt="Level 4, Moonrise: a spiral of orbs on a starry purple sky, the weaver in the middle aiming"></div>
+    </div>
+</section>
+
+<section class="pad" id="levels" style="background:linear-gradient(180deg, transparent, rgba(18,26,68,.5), transparent)">
+    <div class="wrap">
+        <span class="kicker">Eight levels, four worlds</span>
+        <h2>Jungle, desert, sea and night</h2>
+        <p class="lead">Each level has its own track and picture. Later levels bring more colours, longer chains and faster rolling.</p>
+        <div class="levels">
+            <div class="lv"><img class="px" src="img/level1.png" width="960" height="600" loading="lazy" alt="Level 1, The Coil"><div class="t"><b>1 THE COIL</b><span>jungle</span></div></div>
+            <div class="lv small"><b>2 SWITCHBACK</b><span>desert &middot; 4 colours &middot; 55 orbs</span></div>
+            <div class="lv"><img class="px" src="img/level3.png" width="960" height="600" loading="lazy" alt="Level 3, The Reef"><div class="t"><b>3 THE REEF</b><span>sea</span></div></div>
+            <div class="lv"><img class="px" src="img/level4.png" width="960" height="600" loading="lazy" alt="Level 4, Moonrise"><div class="t"><b>4 MOONRISE</b><span>night</span></div></div>
+            <div class="lv small"><b>5 THE LADDER</b><span>jungle &middot; 5 colours &middot; 80 orbs</span></div>
+            <div class="lv"><img class="px" src="img/level6.png" width="960" height="600" loading="lazy" alt="Level 6, Dry River"><div class="t"><b>6 DRY RIVER</b><span>desert</span></div></div>
+            <div class="lv small"><b>7 THE DEEP</b><span>sea &middot; 6 colours &middot; 90 orbs</span></div>
+            <div class="lv"><img class="px" src="img/level8.png" width="960" height="600" loading="lazy" alt="Level 8, The Nest"><div class="t"><b>8 THE NEST</b><span>night &middot; 110 orbs</span></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="pad" id="powers">
+    <div class="wrap">
+        <span class="kicker">Marked orbs</span>
+        <h2>Four powers</h2>
+        <p class="lead">Every nine seconds an orb on the track picks up a mark. Burst it and its power goes off.</p>
+        <div class="powers">
+            <div class="pw"><div class="mark"><span class="orb o-y"></span><i>&#9733;</i></div><h3>Star</h3><p>Bursts every orb around it.</p></div>
+            <div class="pw"><div class="mark"><span class="orb o-b"></span><i>&#8987;</i></div><h3>Hourglass</h3><p>The chain at half speed for eight seconds.</p></div>
+            <div class="pw"><div class="mark"><span class="orb o-r"></span><i>II</i></div><h3>Two bars</h3><p>The chain stops for three and a half seconds.</p></div>
+            <div class="pw"><div class="mark"><span class="orb o-g"></span><i>&#171;</i></div><h3>Arrows</h3><p>The chain rolls backwards for about two seconds.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="pad" id="machine">
+    <div class="wrap split">
+        <div>
+            <span class="kicker">Made for the machine</span>
+            <h2>Pure Apple IIgs</h2>
+            <ul class="specs">
+                <li><span class="orb o-r"></span><span>320&times;200 Super Hi-Res in 16 colours at a steady 60 frames a second. 50&nbsp;Hz machines keep the game's speed.</span></li>
+                <li><span class="orb o-y"></span><span>Written in 65816 assembly. Every orb is drawn by its own compiled sprite code.</span></li>
+                <li><span class="orb o-g"></span><span>Ensoniq sound: thirteen effects, with each link of a combo sounding higher.</span></li>
+                <li><span class="orb o-b"></span><span>Keyboard, joystick, gamepad or mouse.</span></li>
+                <li><span class="orb o-p"></span><span>Boots from its own 800K ProDOS disk, or starts from the GS/OS Finder on a hard disk.</span></li>
+                <li><span class="orb o-w"></span><span>The five best scores are saved to disk with three-letter names.</span></li>
+            </ul>
+        </div>
+        <div>
+            <div class="screen"><img class="px" src="img/pause.png" width="960" height="600" loading="lazy" alt="The pause box with sliders for the music and sound volume"></div>
+            <div class="tunes">
+                <div class="tune"><b>ORBWEAVER</b><span>the title's theme</span></div>
+                <div class="tune"><b>SPINNERET</b><span>levels 1, 4, 7</span></div>
+                <div class="tune"><b>DEWLINE</b><span>levels 2, 5, 8</span></div>
+                <div class="tune"><b>NIGHT THREAD</b><span>levels 3, 6</span></div>
+            </div>
+            <p style="color:var(--dim);margin-top:12px;font-size:.95rem">Four original tunes on the Ensoniq. Set the music and sound volume in the pause box, or press <kbd>M</kbd>.</p>
+        </div>
+    </div>
+</section>
+
+<section class="pad" id="controls">
+    <div class="wrap">
+        <span class="kicker">Controls</span>
+        <h2>Pick up and play</h2>
+        <table>
+            <thead><tr><th></th><th>Keyboard</th><th>Joystick or pad</th><th>Mouse</th></tr></thead>
+            <tbody>
+                <tr><td>Turn</td><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>stick, faster while held</td><td>move it</td></tr>
+                <tr><td>Shoot</td><td><kbd>Space</kbd> or <kbd>Return</kbd></td><td>button 0</td><td>button</td></tr>
+                <tr><td>Swap orbs</td><td><kbd>X</kbd> <kbd>Tab</kbd> <kbd>&uarr;</kbd> <kbd>&darr;</kbd></td><td>button 1, or up</td><td>second button</td></tr>
+                <tr><td>Pause and volume</td><td><kbd>Esc</kbd></td><td></td><td></td></tr>
+                <tr><td>Music on/off</td><td><kbd>M</kbd></td><td></td><td></td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="pad coming">
+    <div class="wrap">
+        <span class="kicker">Status</span>
+        <h2>The web is nearly spun</h2>
+        <p class="lead">Orbweaver is in development and plays from start to finish on emulated machines. It needs an Apple IIgs with 256K of free memory, or an emulator such as MAME or EmuBuddy.</p>
+        <div class="chain" aria-hidden="true"><span class="orb o-r"></span><span class="orb o-y"></span><span class="orb o-g"></span><span class="orb o-b"></span><span class="orb o-p"></span><span class="orb o-w"></span></div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <p>MORE FOR THE APPLE II:
+            <a href="../EmuBuddy/">EmuBuddy</a> &middot;
+            <a href="../GSLauncher/">GSLauncher</a> &middot;
+            <a href="../GSCommander/">GS Commander</a> &middot;
+            <a href="../MegaconvertGS/">MegaconvertGS</a> &middot;
+            <a href="../Conquer-GS/">Conquer GS</a> &middot;
+            <a href="../Conquer3/">Conquer 3: Sandstorm</a> &middot;
+            <a href="../GTApple/">Grand Theft Apple</a> &middot;
+            <a href="../Terra%20Incognita/">Terra Incognita</a> &middot;
+            <a href="../Gaivota/">GAIVOTA</a> &middot;
+            <a href="../Theos/">Theos</a> &middot;
+            <a href="../iron-front/">Iron Front</a> &middot;
+            <a href="../TenthSun/">Tenth Sun</a> &middot;
+            <a href="../Hyperhaul/">Hyperhaul</a> &middot;
+            <a href="../TileTown/">TileTown</a> &middot;
+            <a href="../TileTown%202/">TileTown 2</a> &middot;
+            <a href="../Demos/">IIgs Demos</a> &middot;
+            <a href="../GSRemap/">GS Remap</a> &middot;
+            <a href="../RetroBrowse/">RetroBrowse</a> &middot;
+            <a href="../AppleIIASCIIArt/">1977 ASCII Art</a> &middot;
+            <a href="../RetroGraphicsConverter/">Retro Graphics Converter</a> &middot;
+            <a href="../Bitpast/">BitPast</a> &middot;
+            <a href="../RetroTube/">Retro Tube</a> &middot;
+            <a href="../RetroTV/">Retro TV</a> &middot;
+            <a href="../Retro%20Computing/">1977: all retro tools</a> &middot;
+            <a href="../64can/">C64Can</a>
+        </p>
+        <div class="row"><span>&copy; 2026 WALTER TENGLER</span><span>320&times;200 &middot; 16 COLOURS &middot; 60 FPS</span></div>
+    </div>
+</footer>
+</body>
+</html>
