@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Orbweaver: a Jewel-Chain Arcade Puzzle Game for the Apple IIgs</title>
-    <meta name="description" content="Orbweaver is a chain-of-orbs arcade puzzle game for the Apple IIgs, in development: a spider in the middle of a web shoots coloured orbs into a rolling chain. Eight levels, four powers, four tunes, 60 frames a second.">
+    <meta name="description" content="Orbweaver is a chain-of-orbs arcade puzzle game for the Apple IIgs, in development: a spider in the middle of a web shoots coloured orbs into a rolling chain. Thirty levels, four powers, four tunes, 60 frames a second.">
     <meta name="keywords" content="Orbweaver, Apple IIgs, puzzle game, arcade, marble shooter, chain shooter, 65816 assembly, Super Hi-Res, Ensoniq, retro game, homebrew, ProDOS, MAME, EmuBuddy">
     <meta name="author" content="Walter Tengler">
     <link rel="canonical" href="https://portwally.com/orbweaver/">
@@ -12,7 +12,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Orbweaver for the Apple IIgs">
-    <meta property="og:description" content="A jewel-chain arcade puzzle game for the Apple IIgs, in development. Eight levels, four powers, four tunes, 60 frames a second.">
+    <meta property="og:description" content="A jewel-chain arcade puzzle game for the Apple IIgs, in development. Thirty levels, four powers, four tunes, 60 frames a second.">
     <meta property="og:image" content="https://portwally.com/orbweaver/img/share.jpg">
     <meta property="og:url" content="https://portwally.com/orbweaver/">
     <meta name="twitter:card" content="summary_large_image">
@@ -99,7 +99,7 @@
         .burst { opacity: .25; transform: scale(.7); }
 
         /* levels */
-        .levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 40px; }
+        .levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 40px; }
         .lv { background: var(--groove); border-radius: 14px; overflow: hidden; border: 1px solid var(--groove2); }
         .lv img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; }
         .lv .t { padding: 12px 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
@@ -147,6 +147,7 @@
         footer a { color: var(--dim); }
         footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 14px; font-family: var(--pixel); font-size: .78rem; }
 
+        @media (max-width: 1100px) { .levels { grid-template-columns: repeat(3, 1fr); } }
         @media (max-width: 900px) {
             .hero .wrap, .split { grid-template-columns: 1fr; }
             .steps { grid-template-columns: 1fr; }
@@ -185,7 +186,7 @@
             <h1>ORBWEAVER</h1>
             <p class="sub">A chain of jewels rolls along a winding web. You are the spider in the middle: turn, shoot, match three, and stop the chain before it gets home.</p>
             <div class="badges">
-                <span class="badge">8 LEVELS</span><span class="badge">6 COLOURS</span><span class="badge">4 POWERS</span><span class="badge">4 TUNES</span><span class="badge">60 FPS</span>
+                <span class="badge">30 LEVELS</span><span class="badge">6 COLOURS</span><span class="badge">4 POWERS</span><span class="badge">4 TUNES</span><span class="badge">60 FPS</span>
             </div>
             <div class="status"><span class="orb o-g"></span><span><b>IN DEVELOPMENT</b><br><span style="color:var(--dim)">Coming to the Apple IIgs, written in 65816 assembly.</span></span></div>
         </div>
@@ -217,18 +218,40 @@
 
 <section class="pad" id="levels" style="background:linear-gradient(180deg, transparent, rgba(18,26,68,.5), transparent)">
     <div class="wrap">
-        <span class="kicker">Eight levels, four worlds</span>
-        <h2>Jungle, desert, sea and night</h2>
-        <p class="lead">Each level has its own track and picture. Later levels bring more colours, longer chains and faster rolling.</p>
+        <span class="kicker">Thirty levels, six worlds</span>
+        <h2>Jungle, desert, sea, night, ice and lava</h2>
+        <p class="lead">Each level has its own track and picture: coils, ladders, a pyramid, a heart, a snail, a butterfly, a web. The chain rolls a little faster every level, and later levels bring more colours and longer chains &mdash; up to 100 orbs.</p>
         <div class="levels">
-            <div class="lv"><img class="px" src="img/level1.png" width="960" height="600" loading="lazy" alt="Level 1, The Coil"><div class="t"><b>1 THE COIL</b><span>jungle</span></div></div>
-            <div class="lv"><img class="px" src="img/level2.png" width="960" height="600" loading="lazy" alt="Level 2, Switchback"><div class="t"><b>2 SWITCHBACK</b><span>desert</span></div></div>
-            <div class="lv"><img class="px" src="img/level3.png" width="960" height="600" loading="lazy" alt="Level 3, The Reef"><div class="t"><b>3 THE REEF</b><span>sea</span></div></div>
-            <div class="lv"><img class="px" src="img/level4.png" width="960" height="600" loading="lazy" alt="Level 4, Moonrise"><div class="t"><b>4 MOONRISE</b><span>night</span></div></div>
-            <div class="lv"><img class="px" src="img/level5.png" width="960" height="600" loading="lazy" alt="Level 5, The Ladder"><div class="t"><b>5 THE LADDER</b><span>jungle</span></div></div>
-            <div class="lv"><img class="px" src="img/level6.png" width="960" height="600" loading="lazy" alt="Level 6, Dry River"><div class="t"><b>6 DRY RIVER</b><span>desert</span></div></div>
-            <div class="lv"><img class="px" src="img/level7.png" width="960" height="600" loading="lazy" alt="Level 7, The Deep"><div class="t"><b>7 THE DEEP</b><span>sea</span></div></div>
-            <div class="lv"><img class="px" src="img/level8.png" width="960" height="600" loading="lazy" alt="Level 8, The Nest"><div class="t"><b>8 THE NEST</b><span>night &middot; 110 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level1.png" width="960" height="600" loading="lazy" alt="Level 1, The Coil"><div class="t"><b>1 THE COIL</b><span>jungle &middot; 45 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level2.png" width="960" height="600" loading="lazy" alt="Level 2, Switchback"><div class="t"><b>2 SWITCHBACK</b><span>desert &middot; 55 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level3.png" width="960" height="600" loading="lazy" alt="Level 3, The Reef"><div class="t"><b>3 THE REEF</b><span>sea &middot; 60 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level4.png" width="960" height="600" loading="lazy" alt="Level 4, Moonrise"><div class="t"><b>4 MOONRISE</b><span>night &middot; 70 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level5.png" width="960" height="600" loading="lazy" alt="Level 5, The Ladder"><div class="t"><b>5 THE LADDER</b><span>jungle &middot; 80 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level6.png" width="960" height="600" loading="lazy" alt="Level 6, Dry River"><div class="t"><b>6 DRY RIVER</b><span>desert &middot; 70 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level7.png" width="960" height="600" loading="lazy" alt="Level 7, The Deep"><div class="t"><b>7 THE DEEP</b><span>sea &middot; 90 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level8.png" width="960" height="600" loading="lazy" alt="Level 8, The Nest"><div class="t"><b>8 THE NEST</b><span>night &middot; 95 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level9.png" width="960" height="600" loading="lazy" alt="Level 9, Icicles"><div class="t"><b>9 ICICLES</b><span>ice &middot; 70 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level10.png" width="960" height="600" loading="lazy" alt="Level 10, Cinder Steps"><div class="t"><b>10 CINDER STEPS</b><span>lava &middot; 72 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level11.png" width="960" height="600" loading="lazy" alt="Level 11, Fern"><div class="t"><b>11 FERN</b><span>jungle &middot; 74 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level12.png" width="960" height="600" loading="lazy" alt="Level 12, Dunes"><div class="t"><b>12 DUNES</b><span>desert &middot; 76 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level13.png" width="960" height="600" loading="lazy" alt="Level 13, Labyrinth"><div class="t"><b>13 LABYRINTH</b><span>sea &middot; 78 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level14.png" width="960" height="600" loading="lazy" alt="Level 14, Pyramid"><div class="t"><b>14 PYRAMID</b><span>desert &middot; 80 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level15.png" width="960" height="600" loading="lazy" alt="Level 15, Honeycomb"><div class="t"><b>15 HONEYCOMB</b><span>jungle &middot; 82 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level16.png" width="960" height="600" loading="lazy" alt="Level 16, Sunburst"><div class="t"><b>16 SUNBURST</b><span>lava &middot; 84 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level17.png" width="960" height="600" loading="lazy" alt="Level 17, Sea Serpent"><div class="t"><b>17 SEA SERPENT</b><span>sea &middot; 86 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level18.png" width="960" height="600" loading="lazy" alt="Level 18, Frozen Temple"><div class="t"><b>18 FROZEN TEMPLE</b><span>ice &middot; 88 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level19.png" width="960" height="600" loading="lazy" alt="Level 19, Heartwood"><div class="t"><b>19 HEARTWOOD</b><span>jungle &middot; 90 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level20.png" width="960" height="600" loading="lazy" alt="Level 20, Star Clover"><div class="t"><b>20 STAR CLOVER</b><span>night &middot; 90 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level21.png" width="960" height="600" loading="lazy" alt="Level 21, Thunderbolt"><div class="t"><b>21 THUNDERBOLT</b><span>night &middot; 92 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level22.png" width="960" height="600" loading="lazy" alt="Level 22, Twin Halls"><div class="t"><b>22 TWIN HALLS</b><span>ice &middot; 92 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level23.png" width="960" height="600" loading="lazy" alt="Level 23, Crossroads"><div class="t"><b>23 CROSSROADS</b><span>desert &middot; 94 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level24.png" width="960" height="600" loading="lazy" alt="Level 24, Chevrons"><div class="t"><b>24 CHEVRONS</b><span>lava &middot; 94 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level25.png" width="960" height="600" loading="lazy" alt="Level 25, The Snail"><div class="t"><b>25 THE SNAIL</b><span>sea &middot; 96 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level26.png" width="960" height="600" loading="lazy" alt="Level 26, Battlements"><div class="t"><b>26 BATTLEMENTS</b><span>night &middot; 96 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level27.png" width="960" height="600" loading="lazy" alt="Level 27, Horseshoe"><div class="t"><b>27 HORSESHOE</b><span>lava &middot; 98 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level28.png" width="960" height="600" loading="lazy" alt="Level 28, Butterfly"><div class="t"><b>28 BUTTERFLY</b><span>ice &middot; 98 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level29.png" width="960" height="600" loading="lazy" alt="Level 29, Tides"><div class="t"><b>29 TIDES</b><span>sea &middot; 100 orbs</span></div></div>
+            <div class="lv"><img class="px" src="img/level30.png" width="960" height="600" loading="lazy" alt="Level 30, The Web"><div class="t"><b>30 THE WEB</b><span>night &middot; 100 orbs</span></div></div>
         </div>
     </div>
 </section>
@@ -265,9 +288,9 @@
             <div class="screen"><img class="px" src="img/pause.png" width="960" height="600" loading="lazy" alt="The pause box with sliders for the music and sound volume"></div>
             <div class="tunes">
                 <div class="tune"><b>ORBWEAVER</b><span>the title's theme</span></div>
-                <div class="tune"><b>SPINNERET</b><span>levels 1, 4, 7</span></div>
-                <div class="tune"><b>DEWLINE</b><span>levels 2, 5, 8</span></div>
-                <div class="tune"><b>NIGHT THREAD</b><span>levels 3, 6</span></div>
+                <div class="tune"><b>SPINNERET</b><span>levels 1, 4, 7 &hellip;</span></div>
+                <div class="tune"><b>DEWLINE</b><span>levels 2, 5, 8 &hellip;</span></div>
+                <div class="tune"><b>NIGHT THREAD</b><span>levels 3, 6, 9 &hellip;</span></div>
             </div>
             <p style="color:var(--dim);margin-top:12px;font-size:.95rem">Four original tunes on the Ensoniq. Set the music and sound volume in the pause box, or press <kbd>M</kbd>.</p>
         </div>
