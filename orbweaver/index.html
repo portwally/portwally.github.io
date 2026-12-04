@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Orbweaver: a Jewel-Chain Arcade Puzzle Game for the Apple IIgs</title>
-    <meta name="description" content="Orbweaver is a chain-of-orbs arcade puzzle game for the Apple IIgs, in development: a spider in the middle of a web shoots coloured orbs into a rolling chain. Thirty levels, four powers, four tunes, 60 frames a second.">
+    <meta name="description" content="Orbweaver is a chain-of-orbs arcade puzzle game for the Apple IIgs, out now on itch.io: a spider in the middle of a web shoots coloured orbs into a rolling chain. Thirty levels, four powers, four tunes, 60 frames a second.">
     <meta name="keywords" content="Orbweaver, Apple IIgs, puzzle game, arcade, marble shooter, chain shooter, 65816 assembly, Super Hi-Res, Ensoniq, retro game, homebrew, ProDOS, MAME, EmuBuddy">
     <meta name="author" content="Walter Tengler">
     <link rel="canonical" href="https://portwally.com/orbweaver/">
@@ -12,7 +12,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Orbweaver for the Apple IIgs">
-    <meta property="og:description" content="A jewel-chain arcade puzzle game for the Apple IIgs, in development. Thirty levels, four powers, four tunes, 60 frames a second.">
+    <meta property="og:description" content="A jewel-chain arcade puzzle game for the Apple IIgs, out now on itch.io. Thirty levels, four powers, four tunes, 60 frames a second.">
     <meta property="og:image" content="https://portwally.com/orbweaver/img/share.jpg">
     <meta property="og:url" content="https://portwally.com/orbweaver/">
     <meta name="twitter:card" content="summary_large_image">
@@ -21,7 +21,7 @@
       "@context": "https://schema.org",
       "@type": "VideoGame",
       "name": "Orbweaver",
-      "description": "A chain-of-orbs arcade puzzle game for the Apple IIgs, in development. Written in 65816 assembly.",
+      "description": "A chain-of-orbs arcade puzzle game for the Apple IIgs, out now on itch.io. Written in 65816 assembly.",
       "gamePlatform": "Apple IIgs",
       "genre": ["Puzzle", "Arcade"],
       "author": { "@type": "Person", "name": "Walter Tengler" },
@@ -137,6 +137,8 @@
         td { color: var(--dim); }
         kbd { font-family: var(--pixel); font-size: .8rem; color: var(--white); background: var(--groove2); border: 1px solid var(--rim); border-bottom-width: 3px; border-radius: 6px; padding: 1px 7px; }
 
+        .btn { display: inline-block; font-family: var(--display); font-size: 1.05rem; letter-spacing: .04em; color: var(--night); background: var(--yellow); padding: 14px 26px; border-radius: 12px; text-decoration: none; box-shadow: 0 6px 0 #b8901a; transition: transform .1s, box-shadow .1s; }
+        .btn:hover { transform: translateY(2px); box-shadow: 0 4px 0 #b8901a; }
         /* coming */
         .coming { text-align: center; background: radial-gradient(ellipse at 50% 100%, rgba(255,210,46,.12), transparent 60%); }
         .coming .lead { margin: 0 auto; }
@@ -174,6 +176,7 @@
             <a href="#powers">POWERS</a>
             <a href="#machine">THE IIGS</a>
             <a href="#controls">CONTROLS</a>
+            <a href="https://portwally.itch.io/orbweaver" target="_blank" rel="noopener" ping="/ping" style="color:var(--yellow)">DOWNLOAD</a>
         </nav>
     </div>
 </header>
@@ -188,7 +191,8 @@
             <div class="badges">
                 <span class="badge">30 LEVELS</span><span class="badge">6 COLOURS</span><span class="badge">4 POWERS</span><span class="badge">4 TUNES</span><span class="badge">60 FPS</span>
             </div>
-            <div class="status"><span class="orb o-g"></span><span><b>IN DEVELOPMENT</b><br><span style="color:var(--dim)">Coming to the Apple IIgs, written in 65816 assembly.</span></span></div>
+            <div class="status"><span class="orb o-g"></span><span><b>OUT NOW</b><br><span style="color:var(--dim)">For the Apple IIgs, written in 65816 assembly.</span></span></div>
+            <div style="margin-top:22px"><a class="btn" href="https://portwally.itch.io/orbweaver" target="_blank" rel="noopener" ping="/ping">DOWNLOAD ON ITCH.IO</a></div>
         </div>
         <div class="screen"><img class="px" src="img/title.png" width="960" height="600" alt="The Orbweaver title screen: a jewelled spider in a web ringed with coloured orbs"></div>
     </div>
@@ -316,9 +320,10 @@
 
 <section class="pad coming">
     <div class="wrap">
-        <span class="kicker">Status</span>
-        <h2>The web is nearly spun</h2>
-        <p class="lead">Orbweaver is in development and plays from start to finish on emulated machines. It needs an Apple IIgs with 256K of free memory, or an emulator such as MAME or EmuBuddy.</p>
+        <span class="kicker">Download</span>
+        <h2>The web is spun</h2>
+        <p class="lead">Orbweaver is out now on itch.io: an 800K ProDOS disk that boots straight into the game, or copy its files to a hard disk and start it from the GS/OS Finder. It needs an Apple IIgs (ROM 01 or 03, 1 MB), or an emulator such as MAME or EmuBuddy.</p>
+        <div style="margin-top:28px"><a class="btn" href="https://portwally.itch.io/orbweaver" target="_blank" rel="noopener" ping="/ping">DOWNLOAD ON ITCH.IO</a></div>
         <div class="chain" aria-hidden="true"><span class="orb o-r"></span><span class="orb o-y"></span><span class="orb o-g"></span><span class="orb o-b"></span><span class="orb o-p"></span><span class="orb o-w"></span></div>
     </div>
 </section>
