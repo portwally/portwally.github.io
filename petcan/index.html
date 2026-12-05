@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://portwally.com/petcan/">
+    <title>PETCan - a Commodore PET emulator for the Apple IIgs</title>
+    <meta name="description" content="PETCan is a Commodore PET emulator that runs on the Apple IIgs, written in 65816 assembly. It is a PET 2001, 3032, 4032 or 8032, runs programs and disk images, and has a launcher for GS/OS. In development.">
+    <link rel="icon" type="image/png" href="img/icon.png">
+    <link rel="apple-touch-icon" href="img/icon.png">
+    <meta name="keywords" content="Apple IIgs, Commodore PET, PET emulator, PET 2001, CBM 3032, CBM 4032, CBM 8032, GS/OS, 65816, D64, D80, D82, Merlin 32, retro computing">
+    <meta property="og:title" content="PETCan">
+    <meta property="og:description" content="A Commodore PET that runs on an Apple IIgs.">
+    <meta property="og:image" content="https://portwally.com/petcan/img/launcher.png">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="frame">
+<a class="back" href="../">&larr; portwally.com</a>
+
+<div class="monitor">
+<main class="screen">
+    <p class="boot"><b>*** PETCAN FOR THE APPLE IIGS ***</b><b>&nbsp;31743 BYTES FREE</b></p>
+
+    <header class="hero">
+        <div>
+            <h1>PETCAN</h1>
+            <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="lede">A Commodore PET that runs on an Apple IIgs. The 2001, the 3032, the 4032 and the 8032, their disks and their programs, on a screen in green, white or amber.</p>
+            <p class="prompt">Ready.</p>
+            <a class="go" href="#get">DLOAD"PETCAN"</a>
+            <a class="go" href="#manual">The manual</a>
+        </div>
+        <figure>
+            <div class="shot"><img src="img/launcher.png" width="640" height="400" alt="The PETCan launcher on the Apple IIgs desktop: a list of titles on the left, the chosen disk's directory in the PET's green on the right, and the options below"></div>
+            <figcaption>The launcher under GS/OS. Left: your titles. Right: the chosen disk&rsquo;s directory, as a PET shows it.</figcaption>
+        </figure>
+    </header>
+
+    <h2><span class="ln">10 REM</span> <span class="rv">What it is</span></h2>
+    <p>In 1977 the PET was one of the first three home computers, beside the Apple II. PETCan puts the two on one desk: it makes an Apple IIgs behave like a Commodore PET. The 6502, the PIAs and the VIA with their timers, the screen and the keyboard are rebuilt in 65816 assembly, and the PET&rsquo;s own ROMs and programs run on them unchanged.</p>
+    <p>It is a program for the IIgs itself, not for the Mac or PC next to it. It starts from GS/OS or from a ProDOS disk and takes the whole machine over while it runs.</p>
+
+    <h2><span class="ln">20 REM</span> <span class="rv">What it runs</span></h2>
+    <ul class="list">
+        <li><b>Models</b> <span>The PET 2001 with BASIC 1, the 3032 with BASIC 2, the 4032 and the 8032 with BASIC 4. 32K, 16K, 8K or 4K of memory.</span></li>
+        <li><b>PRG</b> <span>Program files, loaded and run directly.</span></li>
+        <li><b>Disks</b> <span>D64, D80 and D82 images in drive 8, as a 2031, an 8050 or an 8250. What the PET saves is kept in the image.</span></li>
+        <li><b>Files</b> <span>Sequential and relative files, and the drive&rsquo;s commands.</span></li>
+        <li><b>Screen</b> <span>40 or 80 columns in green, white or amber, 50 or 60 Hz, with the CRTC&rsquo;s tricks.</span></li>
+        <li><b>Sound</b> <span>The tone the PET makes on its CB2 line.</span></li>
+        <li><b>Sticks</b> <span>A joystick at the user port, or two: the keypad, or real ones in the game port.</span></li>
+        <li><b>Keys</b> <span>The graphics keyboard or the business keyboard, and both on the screen.</span></li>
+        <li><b>States</b> <span>Three saved states. Go on where you were.</span></li>
+        <li><b>Printer</b> <span>Device 4 prints into a text file on the IIgs&rsquo;s disk. So does the screen.</span></li>
+    </ul>
+
+    <h2><span class="ln">30 REM</span> <span class="rv">The options</span></h2>
+    <div class="split">
+        <div>
+            <p>One window has all settings. They hold for all titles, or for one title alone if it needs something else: the 3032, say, or a joystick.</p>
+            <table>
+                <thead><tr><th>Option</th><td>Choices</td></tr></thead>
+                <tbody>
+                    <tr><th>Model</th><td>PET 4032, 3032, 8032, 2001</td></tr>
+                    <tr><th>Keyboard</th><td>as the model has, or business</td></tr>
+                    <tr><th>Joystick</th><td>none, keypad and game port, two, Stupid PET Tricks</td></tr>
+                    <tr><th>Screen</th><td>green, white, amber</td></tr>
+                    <tr><th>Frames</th><td>60 Hz, 50 Hz</td></tr>
+                    <tr><th>Memory</th><td>32K, 16K, 8K, 4K</td></tr>
+                    <tr><th>Speed</th><td>as a PET, or no limit</td></tr>
+                    <tr><th>Disk writes</th><td>kept, not kept</td></tr>
+                    <tr><th>Start</th><td>as switched on, or with the saved state</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <figure>
+            <div class="shot"><img src="img/options.png" width="640" height="400" alt="The options window with eleven rows; the menu of Joystick is open" loading="lazy"></div>
+            <figcaption>The options window. Hold the button on a row, and its values drop down in a menu; <kbd>Return</kbd> steps to the next.</figcaption>
+        </figure>
+    </div>
+
+    <h2><span class="ln">40 REM</span> <span class="rv">In the PET</span></h2>
+    <div class="split">
+        <div>
+            <p><kbd>Open-Apple</kbd> <kbd>Option</kbd> <kbd>M</kbd> stops the PET and opens a menu. From there you put another disk into the drive, lift the speed limit, save the state of the whole machine or load it again.</p>
+            <p>A saved state is the PET exactly as it was: memory, processor, screen and chips. There are three.</p>
+            <p><kbd>Esc</kbd> is RUN/STOP, <kbd>Tab</kbd> is RVS, and <kbd>Option</kbd> with a key is the PET&rsquo;s SHIFT, for its graphic characters.</p>
+        </div>
+        <div class="menu">
+<pre class="listing" aria-label="The menu in the PET">   <span class="hi">**** PETCAN ****</span>
+
+   <span class="rev">RESUME                    </span>
+   SPEED: AS A PET
+   DISK: PETROBOTS.D64
+
+   STATE: 1 OF 3 (EMPTY)
+   SAVE THIS STATE
+   LOAD THIS STATE
+
+   RESET THE PET
+   QUIT TO THE APPLE IIGS</pre>
+        </div>
+    </div>
+
+    <h2><span class="ln">50 REM</span> <span class="rv">On the screen</span></h2>
+    <p>Straight from the IIgs&rsquo;s Super Hi-Res screen. <kbd>Open-Apple</kbd> <kbd>Option</kbd> <kbd>K</kbd> puts the PET&rsquo;s keyboard on it: point at a key and click.</p>
+    <div class="row3">
+        <figure>
+            <div class="shot"><img src="img/robots.png" width="640" height="400" alt="The game Attack of the PETSCII Robots on the PET's green screen" loading="lazy"></div>
+            <figcaption>Attack of the PETSCII Robots by David Murray, from its disk.</figcaption>
+        </figure>
+        <figure>
+            <div class="shot"><img src="img/keyboard.png" width="640" height="400" alt="The PET's keyboard over the lower half of the screen, the K key lit under the pointer" loading="lazy"></div>
+            <figcaption>The keyboard on the screen. The key under the pointer is lit.</figcaption>
+        </figure>
+        <figure>
+            <div class="shot"><img src="img/pet8032.png" width="640" height="400" alt="The PET 8032's screen with 80 columns: a short BASIC program listed and run" loading="lazy"></div>
+            <figcaption>The PET 8032, with 80 columns.</figcaption>
+        </figure>
+    </div>
+
+    <h2><span class="ln">60 REM</span> <span class="rv">What it needs</span></h2>
+    <ul class="list">
+        <li><b>Machine</b> <span>An Apple IIgs. At its own 2.8 MHz the PET runs at 60 to 85 percent of its speed, with an accelerator of 8 MHz at full speed.</span></li>
+        <li><b>Memory</b> <span>4 MB.</span></li>
+        <li><b>System</b> <span>System 6 (GS/OS) for the launcher. From a ProDOS 8 disk it starts as a PET 4032.</span></li>
+        <li><b>ROMs</b> <span>The PET&rsquo;s BASIC, KERNAL, editor and character ROM. They are not part of PETCan.</span></li>
+        <li><b>Or</b> <span>An Apple IIgs emulator, such as <a href="../EmuBuddy/">EmuBuddy</a>.</span></li>
+    </ul>
+
+    <h2><span class="ln">70 REM</span> <span class="rv">How it is made</span></h2>
+    <p>PETCan is written in 65816 assembly with Merlin 32. The 65816 can run most 6502 code itself, so the PET&rsquo;s programs are not interpreted one instruction at a time: they are translated, block by block as they run, into code the IIgs executes directly. What cannot be translated goes through an interpreter.</p>
+    <p>It is tested against Klaus Dormann&rsquo;s 6502 test, which it passes.</p>
+
+    <h2 id="manual"><span class="ln">80 REM</span> <span class="rv">The manual</span></h2>
+    <p>The User&rsquo;s Guide has 36 pages: getting started, the launcher and its options, keys and joysticks, the menu, disks, the printer, and what to do when something goes wrong. It is a preliminary edition, as PETCan is.</p>
+    <a class="go" href="PETCan-Manual.pdf" download>DLOAD"MANUAL" (PDF, 0.6 MB)</a>
+
+    <h2 id="get"><span class="ln">90 REM</span> <span class="rv">How to get it</span></h2>
+<pre class="listing"><span class="rev">0 "PETCAN          " 20 2A</span>
+0    "NOT OUT YET"      PRG
+0    "IN DEVELOPMENT"   PRG
+664 BLOCKS FREE.</pre>
+    <p style="margin-top:14px">PETCan is still being written. The disk image will be on this page when it is ready, and it will be free. The PET&rsquo;s ROMs will not be on it: you bring your own.</p>
+
+    <h2><span class="ln">99 REM</span> <span class="rv">More for the Apple IIgs</span></h2>
+    <p>By Walter Tengler. <a href="../">All of it on one page</a>. The same for the other Commodore: <a href="../64can/">C64Can</a>.</p>
+    <div class="dir">
+        <div>
+            <h3>Apple IIgs</h3>
+            <ul>
+                <li><a href="../64can/">C64Can</a></li>
+                <li><a href="../GSLauncher/">GSLauncher</a></li>
+                <li><a href="../GSCommander/">GS Commander</a></li>
+                <li><a href="../MegaconvertGS/">MegaconvertGS</a></li>
+                <li><a href="../Conquer-GS/">Conquer GS</a></li>
+                <li><a href="../Conquer3/">Conquer 3: Sandstorm</a></li>
+                <li><a href="../iron-front/">Iron Front</a></li>
+                <li><a href="../orbweaver/">Orbweaver</a></li>
+                <li><a href="../GTApple/">Grand Theft Apple</a></li>
+                <li><a href="../Terra%20Incognita/">Terra Incognita</a></li>
+                <li><a href="../Gaivota/">GAIVOTA</a></li>
+                <li><a href="../Theos/">Theos</a></li>
+                <li><a href="../TenthSun/">Tenth Sun</a></li>
+                <li><a href="../Hyperhaul/">Hyperhaul</a></li>
+                <li><a href="../TileTown/">TileTown</a></li>
+                <li><a href="../TileTown%202/">TileTown 2</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Apple II tools for the Mac</h3>
+            <ul>
+                <li><a href="../EmuBuddy/">EmuBuddy</a></li>
+                <li><a href="../Demos/">IIgs Demos</a></li>
+                <li><a href="../GSRemap/">GS Remap</a></li>
+                <li><a href="../RetroBrowse/">RetroBrowse</a></li>
+                <li><a href="../AppleIIASCIIArt/">1977 ASCII Art</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>More retro for the Mac</h3>
+            <ul>
+                <li><a href="../RetroGraphicsConverter/">Retro Graphics Converter</a></li>
+                <li><a href="../Bitpast/">BitPast</a></li>
+                <li><a href="../RetroTube/">Retro Tube</a></li>
+                <li><a href="../RetroTV/">Retro TV</a></li>
+                <li><a href="../Retro%20Computing/">1977: all retro tools</a></li>
+            </ul>
+        </div>
+    </div>
+</main>
+</div>
+
+<div class="plate"><span class="name">PETCan &middot; for the Apple IIgs</span><span class="rule"></span></div>
+<div class="keys" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<footer class="footer">
+    <span>&copy; 2026 Walter Tengler</span>
+    <span>PET is a trademark of its owner. This page is dressed as its screen.</span>
+</footer>
+</div>
+</body>
+</html>
