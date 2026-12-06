@@ -241,6 +241,27 @@ h1 {
 }
 [dir="rtl"] .dept-head .pg { margin-left: 0; margin-right: auto; }
 
+/* a subdivision inside a department (the IIgs's emulators) */
+.sub-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    border-top: 3px solid var(--spot);
+    border-bottom: 1px solid var(--rule);
+    padding: 6px 0 4px;
+    margin: 30px 0 6px;
+}
+.sub-head h3 {
+    margin: 0;
+    font-family: var(--head);
+    font-stretch: 75%;
+    font-weight: 900;
+    font-size: 24px;
+    line-height: 1;
+    text-transform: uppercase;
+}
+.sub-head .count { font-style: italic; font-size: 16px; }
+
 /* the listings: each program as a catalog entry */
 .listings {
     display: grid;
