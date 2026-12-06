@@ -46,7 +46,7 @@
             <p class="sub">Menus, windows, drag and drop, printing to PDF, internet and file exchange with your computer &ndash; all without typing a command.</p>
             <a class="btn default" href="#get">Get it</a>
             <a class="btn" href="#features">See what it does</a>
-            <a class="btn" href="EmuBuddy-Manual.pdf?v=1.4.3">Read the manual</a>
+            <a class="btn" href="EmuBuddy-Manual.pdf?v=1.5.0">Read the manual</a>
             <div class="stripes" role="presentation"></div>
             <p class="platforms">macOS (Apple Silicon) &middot; Windows (x64) &middot; Linux (x64, arm64) &middot; free, GPL 3</p>
         </div>
@@ -83,11 +83,11 @@
                     <li>The <b>User&rsquo;s Guide</b>, set in Apple Garamond like the guides of the time</li>
                 </ul>
                 <div class="guide-row">
-                    <a class="guide-cover" href="EmuBuddy-Manual.pdf?v=1.4.3"><img src="img/manual-cover.jpg" width="560" height="720" alt="The cover of the EmuBuddy User&rsquo;s Guide"></a>
+                    <a class="guide-cover" href="EmuBuddy-Manual.pdf?v=1.5.0"><img src="img/manual-cover.jpg" width="560" height="720" alt="The cover of the EmuBuddy User&rsquo;s Guide"></a>
                     <div>
                         <h3>Read the manual</h3>
-                        <p>70 pages with a picture of every window: getting started, disks, sharing files, the Internet, every card, printing, the Launcher, and what to do when something goes wrong. A PDF of 1.9&nbsp;MB.</p>
-                        <a class="btn default" href="EmuBuddy-Manual.pdf?v=1.4.3">User&rsquo;s Guide (PDF)</a>
+                        <p>74 pages with a picture of every window: getting started, disks, sharing files, the Internet, every card, printing, the Launcher, and what to do when something goes wrong. A PDF of 2.0&nbsp;MB.</p>
+                        <a class="btn default" href="EmuBuddy-Manual.pdf?v=1.5.0">User&rsquo;s Guide (PDF)</a>
                     </div>
                 </div>
                 <p class="turn"><a class="btn" href="#" id="boxTurn" role="button">Turn it over</a></p>
@@ -146,6 +146,10 @@
                 <p>New: Sequential Systems&rsquo; VGA card. While a program uses one of its modes, the window shows the card&rsquo;s picture: up to 640&times;480 in 256 or 32,768 colours.</p>
             </div>
             <div class="feature">
+                <h3>ComputerEyes</h3>
+                <p>New in 1.5: Digital Vision&rsquo;s video digitizers take their picture from your computer&rsquo;s camera, or from a picture file. The ComputerEyes/2 scans it into hi-res grey; the Color ComputerEyes GS, with Digital Vision&rsquo;s own ComputerEyes program, into a Super Hi-Res colour picture, with a live view for aiming.</p>
+            </div>
+            <div class="feature">
                 <h3>Sound cards that talk</h3>
                 <p>New: the Mockingboard with one or two SSI-263 speech chips, Applied Engineering&rsquo;s Phasor with four sound chips, and the Votrax SC-01 of the first Mockingboards (with its ROM). Both cards pass mb-audit.</p>
             </div>
@@ -159,7 +163,7 @@
             </div>
             <div class="feature">
                 <h3>Configurable slots</h3>
-                <p>Choose the card for every slot in a window, not in a text file: printer, modem, Mockingboard, Phasor, Uthernet II, Second Sight, Video Overlay Card, PC Transporter, hard disks, SCSI, FujiNet.</p>
+                <p>Choose the card for every slot in a window, not in a text file: printer, modem, Mockingboard, Phasor, Uthernet II, Second Sight, Video Overlay Card, ComputerEyes, PC Transporter, hard disks, SCSI, FujiNet.</p>
             </div>
             <div class="feature">
                 <h3>Speed</h3>
@@ -303,7 +307,8 @@
             <tr><th>Option</th><th>Cards</th></tr>
             <tr><td><code>-sl1 &lt;card&gt;</code></td><td><code>imagewriter</code>, <code>postscript</code>, <code>modem</code>, <code>none</code> (printer port)</td></tr>
             <tr><td><code>-sl2 &lt;card&gt;</code></td><td><code>modem</code>, <code>imagewriter</code>, <code>postscript</code>, <code>fujinet</code>, <code>none</code> (modem port; <code>fujinet</code>: the FujiNet as a card of its own)</td></tr>
-            <tr><td><code>-sl3 &lt;card&gt;</code></td><td><code>uthernet2</code>, <code>voc</code> (Video Overlay Card), <code>secondsight</code> (Second Sight VGA card), <code>none</code></td></tr>
+            <tr><td><code>-sl3 &lt;card&gt;</code></td><td><code>uthernet2</code>, <code>voc</code> (Video Overlay Card), <code>secondsight</code> (Second Sight VGA card), <code>ceyes2</code> (ComputerEyes/2), <code>ceyesgs</code> (Color ComputerEyes GS), <code>none</code></td></tr>
+            <tr><td><code>-ceyes2pic &lt;file&gt;</code></td><td>a PNG or BMP picture that the ComputerEyes cards scan instead of the camera</td></tr>
             <tr><td><code>-sl4 &lt;card&gt;</code></td><td><code>mockingboard</code>, <code>phasor</code>, <code>uthernet2</code>, <code>pctransporter</code> (PC Transporter), <code>none</code></td></tr>
             <tr><td><code>-mbspeech &lt;n&gt;</code></td><td>SSI-263 speech chips on the Mockingboard or Phasor: <code>0</code>, <code>1</code> (default) or <code>2</code></td></tr>
             <tr><td><code>-sc01 on</code> | <code>off</code></td><td>the Votrax SC-01 on the Mockingboard or Phasor (on when its ROM is found); <code>-sc01rom &lt;file&gt;</code> names its ROM (<code>sc01a.bin</code> or MAME&rsquo;s <code>votrax.zip</code>)</td></tr>
@@ -421,15 +426,15 @@
 <section class="win" id="get">
     <div class="title"><h2>Get EmuBuddy</h2></div>
     <div class="body">
-        <p>EmuBuddy <b>1.4.3</b> is free. It runs on <b>macOS (Apple Silicon)</b>, <b>Windows (x64)</b> and <b>Linux (x64 and arm64)</b> and looks the same on all of them. Each download holds EmuBuddy and EmuBuddy Launcher.</p>
+        <p>EmuBuddy <b>1.5.0</b> is free. It runs on <b>macOS (Apple Silicon)</b>, <b>Windows (x64)</b> and <b>Linux (x64 and arm64)</b> and looks the same on all of them. Each download holds EmuBuddy and EmuBuddy Launcher.</p>
         <table>
             <tr><th>Your computer</th><th>Download</th></tr>
-            <tr><td>Mac with Apple Silicon, macOS&nbsp;15 or newer</td><td><a href="https://github.com/portwally/EmuBuddy/releases/download/v1.4.3/EmuBuddy-1.4.3-macOS-arm64.dmg" ping="/ping">EmuBuddy-1.4.3-macOS-arm64.dmg</a> (3.8&nbsp;MB)</td></tr>
-            <tr><td>Windows&nbsp;10 or newer, 64-bit</td><td><a href="https://github.com/portwally/EmuBuddy/releases/download/v1.4.3/EmuBuddy-1.4.3-win64.zip" ping="/ping">EmuBuddy-1.4.3-win64.zip</a> (6.1&nbsp;MB)</td></tr>
-            <tr><td>Linux, 64-bit Intel or AMD</td><td><a href="https://github.com/portwally/EmuBuddy/releases/download/v1.4.3/EmuBuddy-1.4.3-Linux-x86_64.tar.gz" ping="/ping">EmuBuddy-1.4.3-Linux-x86_64.tar.gz</a> (3.3&nbsp;MB)</td></tr>
-            <tr><td>Linux, 64-bit ARM</td><td><a href="https://github.com/portwally/EmuBuddy/releases/download/v1.4.3/EmuBuddy-1.4.3-Linux-aarch64.tar.gz" ping="/ping">EmuBuddy-1.4.3-Linux-aarch64.tar.gz</a> (3.0&nbsp;MB)</td></tr>
+            <tr><td>Mac with Apple Silicon, macOS&nbsp;15 or newer</td><td><a href="https://github.com/portwally/EmuBuddy/releases/download/v1.5.0/EmuBuddy-1.5.0-macOS-arm64.dmg" ping="/ping">EmuBuddy-1.5.0-macOS-arm64.dmg</a> (3.8&nbsp;MB)</td></tr>
+            <tr><td>Windows&nbsp;10 or newer, 64-bit</td><td><a href="https://github.com/portwally/EmuBuddy/releases/download/v1.5.0/EmuBuddy-1.5.0-win64.zip" ping="/ping">EmuBuddy-1.5.0-win64.zip</a> (6.1&nbsp;MB)</td></tr>
+            <tr><td>Linux, 64-bit Intel or AMD</td><td><a href="https://github.com/portwally/EmuBuddy/releases/download/v1.5.0/EmuBuddy-1.5.0-Linux-x86_64.tar.gz" ping="/ping">EmuBuddy-1.5.0-Linux-x86_64.tar.gz</a> (3.3&nbsp;MB)</td></tr>
+            <tr><td>Linux, 64-bit ARM</td><td><a href="https://github.com/portwally/EmuBuddy/releases/download/v1.5.0/EmuBuddy-1.5.0-Linux-aarch64.tar.gz" ping="/ping">EmuBuddy-1.5.0-Linux-aarch64.tar.gz</a> (3.0&nbsp;MB)</td></tr>
         </table>
-        <p>The manual: <a href="EmuBuddy-Manual.pdf?v=1.4.3" download>EmuBuddy User&rsquo;s Guide</a>, 70 pages (PDF), with pictures of every window.</p>
+        <p>The manual: <a href="EmuBuddy-Manual.pdf?v=1.5.0" download>EmuBuddy User&rsquo;s Guide</a>, 74 pages (PDF), with pictures of every window.</p>
         <p>Newer versions, the release notes and the source code are on <a href="https://github.com/portwally/EmuBuddy/releases" ping="/ping">GitHub</a>. The Windows and Linux versions are new and little tested; if something does not work, please <a href="https://github.com/portwally/EmuBuddy/issues">report it there</a>.</p>
         <h3>You need a ROM</h3>
         <p>Like every IIgs emulator, EmuBuddy needs an Apple IIgs ROM file. It is Apple&rsquo;s copyrighted firmware, so it cannot be included. Without one, EmuBuddy shows a <b>ROM Required</b> window. A <b>ROM 03</b> file (256&nbsp;KB) is the usual choice; a ROM 01 file (128&nbsp;KB) works too. Drop the file on the window or choose it with <b>File &rsaquo; Choose ROM File&hellip;</b>; EmuBuddy remembers it. The cleanest way to get one is to read it out of an Apple IIgs you own.</p>
