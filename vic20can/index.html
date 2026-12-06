@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://portwally.com/vic20can/">
+    <title>VIC20Can - a Commodore VIC-20 emulator for the Apple IIgs</title>
+    <meta name="description" content="VIC20Can is a Commodore VIC-20 emulator that runs on the Apple IIgs, written in 65816 assembly. It runs programs, disk images, cartridges and tapes, and has a launcher for GS/OS. Free to download.">
+    <link rel="icon" type="image/png" href="img/icon.png">
+    <link rel="apple-touch-icon" href="img/icon.png">
+    <meta name="keywords" content="Apple IIgs, Commodore VIC-20, VIC-20 emulator, VC-20, GS/OS, 65816, D64, T64, TAP, cartridge, Merlin 32, retro computing">
+    <meta property="og:title" content="VIC20Can">
+    <meta property="og:description" content="A Commodore VIC-20 that runs on an Apple IIgs.">
+    <meta property="og:image" content="https://portwally.com/vic20can/img/main.png">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="frame">
+<a class="back" href="../">&larr; portwally.com</a>
+
+<div class="monitor">
+<main class="screen">
+    <p class="boot"><b>**** VIC20CAN FOR THE APPLE IIGS ****</b><b>3583 BYTES FREE</b></p>
+
+    <header class="hero">
+        <div>
+            <h1>VIC20CAN</h1>
+            <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="lede">A Commodore VIC-20 that runs on an Apple IIgs. Its programs, disks, cartridges and tapes, its colours and its three voices, with the memory expansion each title needs.</p>
+            <p class="prompt">Ready.</p>
+            <a class="go" href="#get">LOAD"VIC20CAN",8</a>
+            <a class="go" href="#manual">The manual</a>
+        </div>
+        <figure>
+            <div class="shot"><img src="img/main.png" width="640" height="400" alt="The VIC20Can launcher on the Apple IIgs desktop: a list of programs, tapes and a disk on the left, the chosen disk's directory in blue on white on the right, and the options below"></div>
+            <figcaption>The launcher under GS/OS. Left: your titles. Right: the chosen disk&rsquo;s directory, as a VIC-20 shows it.</figcaption>
+        </figure>
+    </header>
+
+    <h2><span class="ln">10 REM</span> <span class="rv">What it is</span></h2>
+    <p>VIC20Can makes an Apple IIgs behave like a Commodore VIC-20. The 6502, the two VIAs with their timers, the VIC chip with its colours and its sound, and the keyboard are rebuilt in 65816 assembly, and the VIC-20&rsquo;s own ROMs and programs run on them unchanged.</p>
+    <p>It is a program for the IIgs itself, not for the Mac or PC next to it. It starts from GS/OS or from a ProDOS disk and takes the whole machine over while it runs.</p>
+
+    <h2><span class="ln">20 REM</span> <span class="rv">What it runs</span></h2>
+    <ul class="list">
+        <li><b>PRG</b> Program files, loaded and run directly.</li>
+        <li><b>Disks</b> D64 images in drive 8. What the VIC-20 saves is kept in the image.</li>
+        <li><b>Carts</b> Cartridges of 8K and 16K, in one file or in two. They start by themselves.</li>
+        <li><b>Tapes</b> T64 and TAP files. LOAD takes their programs at once.</li>
+        <li><b>Memory</b> Unexpanded, or with 3K, 8K, 16K or 24K more. A program file gets what it was saved for.</li>
+        <li><b>Screen</b> The VIC&rsquo;s 16 colours, multicolour, tall characters and characters of a program&rsquo;s own.</li>
+        <li><b>Video</b> NTSC at 60 Hz, or PAL at 50 Hz with its own KERNAL.</li>
+        <li><b>Sound</b> Three voices and noise, on the IIgs&rsquo;s Ensoniq chip.</li>
+        <li><b>Stick</b> The joystick: the numeric keypad, or a real one in the game port.</li>
+        <li><b>States</b> Three saved states. Go on where you were.</li>
+    </ul>
+
+    <h2><span class="ln">30 REM</span> <span class="rv">The options</span></h2>
+    <div class="split">
+        <div>
+            <p>One window has all settings. They hold for all titles, or for one title alone if it needs something else: 8K of memory, say, or PAL.</p>
+            <table>
+                <thead><tr><th>Option</th><td>Choices</td></tr></thead>
+                <tbody>
+                    <tr><th>Load and run</th><td>yes, no</td></tr>
+                    <tr><th>Speed</th><td>as a VIC-20, or no limit</td></tr>
+                    <tr><th>Disk writes</th><td>kept, not kept</td></tr>
+                    <tr><th>Memory</th><td>as the file asks, unexpanded, 3K, 8K, 16K, 24K, 3K and 24K, all</td></tr>
+                    <tr><th>Start</th><td>as switched on, or with the saved state</td></tr>
+                    <tr><th>Video</th><td>NTSC (60 Hz), PAL (50 Hz)</td></tr>
+                    <tr><th>Settings</th><td>for all titles, for this title only</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <figure>
+            <div class="shot"><img src="img/options.png" width="640" height="400" alt="The options window with seven rows, from Load and run to Settings" loading="lazy"></div>
+            <figcaption>The options window. Hold the button on a row, and its values drop down in a menu; <kbd>Return</kbd> steps to the next.</figcaption>
+        </figure>
+    </div>
+
+    <h2><span class="ln">40 REM</span> <span class="rv">In the VIC-20</span></h2>
+    <div class="split">
+        <div>
+            <p><kbd>Open-Apple</kbd> <kbd>Option</kbd> <kbd>M</kbd> stops the VIC-20 and opens a menu. From there you put another disk into the drive, lift the speed limit, save the state of the whole machine or load it again.</p>
+            <p>A saved state is the VIC-20 exactly as it was: memory, processor, screen, chips, and the cartridge in it. There are three.</p>
+            <p><kbd>Esc</kbd> is RUN/STOP, <kbd>Tab</kbd> is CTRL, and <kbd>Option</kbd> with a key is the VIC-20&rsquo;s SHIFT, for its graphic characters. The numeric keypad is the joystick.</p>
+        </div>
+        <div class="menu">
+<pre class="listing" aria-label="The menu in the VIC-20">   <span class="hi">**** VIC20CAN ****</span>
+
+   <span class="rev">RESUME                      </span>
+   SPEED: AS A VIC-20
+   DISK 8: TESTDISK.D64
+
+   STATE: 1 OF 3 (EMPTY)
+   SAVE THIS STATE
+   LOAD THIS STATE
+
+   RESET THE VIC-20
+   RESTART TO APPLE IIGS
+   RESTART TO VIC20CAN LAUNCHER</pre>
+        </div>
+    </div>
+
+    <h2><span class="ln">50 REM</span> <span class="rv">On the screen</span></h2>
+    <p>Straight from the IIgs&rsquo;s Super Hi-Res screen: the VIC-20&rsquo;s 22 columns in the middle, its border around them.</p>
+    <div class="row2">
+        <figure>
+            <div class="shot"><img src="img/vic20.png" width="640" height="400" alt="The VIC-20's start screen: CBM BASIC V2, 3583 BYTES FREE, READY., blue on white in a cyan border" loading="lazy"></div>
+            <figcaption>The unexpanded VIC-20 at its start.</figcaption>
+        </figure>
+        <figure>
+            <div class="shot"><img src="img/colors.png" width="640" height="400" alt="Rows of letters in the VIC-20's eight colours, and the same rows in multicolour, on a blue screen" loading="lazy"></div>
+            <figcaption>One of VIC20Can&rsquo;s test programs: the eight colours, and multicolour below them.</figcaption>
+        </figure>
+    </div>
+
+    <h2><span class="ln">60 REM</span> <span class="rv">What it needs</span></h2>
+    <ul class="list">
+        <li><b>Machine</b> An Apple IIgs. At its own 2.8 MHz the VIC-20 runs at about 20 to 97 percent of its speed, depending on the program. An accelerator helps.</li>
+        <li><b>Memory</b> 4 MB.</li>
+        <li><b>System</b> System 6 (GS/OS) for the launcher. From a ProDOS 8 disk it starts as an unexpanded VIC-20.</li>
+        <li><b>ROMs</b> The VIC-20&rsquo;s BASIC, KERNAL and character ROM, and the PAL KERNAL for PAL. They are not part of VIC20Can.</li>
+        <li><b>Or</b> An Apple IIgs emulator, such as MAME.</li>
+    </ul>
+
+    <h2><span class="ln">70 REM</span> <span class="rv">What it does not do</span></h2>
+    <ul class="list">
+        <li><b>Tall</b> A screen taller than the IIgs&rsquo;s 200 lines loses its last rows.</li>
+        <li><b>Splits</b> Colours changed in the middle of the picture are not shown.</li>
+        <li><b>PAL</b> The PAL picture is shown in the NTSC picture&rsquo;s 200 lines.</li>
+        <li><b>Tapes</b> Only the VIC-20&rsquo;s own tape format: no loaders of a program&rsquo;s own, no SAVE to tape.</li>
+        <li><b>Drives</b> One drive, device 8. No second drive, no fast loaders.</li>
+        <li><b>Printer</b> None.</li>
+    </ul>
+
+    <h2><span class="ln">80 REM</span> <span class="rv">How it is made</span></h2>
+    <p>VIC20Can is written in 65816 assembly with Merlin 32. The 65816 can run most 6502 code itself, so the VIC-20&rsquo;s programs are not interpreted one instruction at a time: they are translated, block by block as they run, into code the IIgs executes directly. What cannot be translated goes through an interpreter.</p>
+    <p>It is tested against Klaus Dormann&rsquo;s 6502 test, which it passes, and its pictures are compared with those of the VICE emulator.</p>
+
+    <h2 id="manual"><span class="ln">90 REM</span> <span class="rv">The manual</span></h2>
+    <p>The User&rsquo;s Guide has 41 pages: getting started, the launcher and its options, keys and joysticks, the menu, disks, cartridges and tapes, what to do when something goes wrong, and what VIC20Can does not do.</p>
+    <a class="go" href="VIC20Can-Manual.pdf" download>LOAD"MANUAL",8 (PDF, 0.6 MB)</a>
+
+    <h2 id="get"><span class="ln">95 REM</span> <span class="rv">How to get it</span></h2>
+<pre class="listing"><span class="rev">0 "VIC20CAN 1.0    " 20 2A</span>
+1    "VIC20CAN.2MG"     PRG
+1    "VIC20CAN.PO"      PRG
+1    "README.TXT"       SEQ
+1    "MANUAL.PDF"       SEQ
+660 BLOCKS FREE.</pre>
+    <p style="margin-top:14px">VIC20Can is free. The zip file holds a hard disk of 32 MB with System 6.1 and VIC20Can on it, an 800K ProDOS disk, a README and the manual. No ROMs and no games are on the disks: you bring your own.</p>
+    <a class="go" href="VIC20Can-1.0.zip" download>LOAD"VIC20CAN-1.0.ZIP",8 (ZIP, 2.8 MB)</a>
+
+    <h2><span class="ln">99 REM</span> <span class="rv">More for the Apple IIgs</span></h2>
+    <p>By Walter Tengler. <a href="../">All of it on one page</a>. The other Commodores: <a href="../64can/">C64Can</a> and <a href="../petcan/">PETCan</a>.</p>
+    <div class="dir">
+        <div>
+            <h3>Apple IIgs</h3>
+            <ul>
+                <li><a href="../64can/">C64Can</a></li>
+                <li><a href="../petcan/">PETCan</a></li>
+                <li><a href="../GSLauncher/">GSLauncher</a></li>
+                <li><a href="../GSCommander/">GS Commander</a></li>
+                <li><a href="../MegaconvertGS/">MegaconvertGS</a></li>
+                <li><a href="../Conquer-GS/">Conquer GS</a></li>
+                <li><a href="../Conquer3/">Conquer 3: Sandstorm</a></li>
+                <li><a href="../Conquer4/">Conquer 4: Mirage</a></li>
+                <li><a href="../iron-front/">Iron Front</a></li>
+                <li><a href="../orbweaver/">Orbweaver</a></li>
+                <li><a href="../GTApple/">Grand Theft Apple</a></li>
+                <li><a href="../Terra%20Incognita/">Terra Incognita</a></li>
+                <li><a href="../Gaivota/">GAIVOTA</a></li>
+                <li><a href="../Theos/">Theos</a></li>
+                <li><a href="../TenthSun/">Tenth Sun</a></li>
+                <li><a href="../Hyperhaul/">Hyperhaul</a></li>
+                <li><a href="../TileTown/">TileTown</a></li>
+                <li><a href="../TileTown%202/">TileTown 2</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Apple II tools for the Mac</h3>
+            <ul>
+                <li><a href="../EmuBuddy/">EmuBuddy</a></li>
+                <li><a href="../Demos/">IIgs Demos</a></li>
+                <li><a href="../GSRemap/">GS Remap</a></li>
+                <li><a href="../RetroBrowse/">RetroBrowse</a></li>
+                <li><a href="../AppleIIASCIIArt/">1977 ASCII Art</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>More retro for the Mac</h3>
+            <ul>
+                <li><a href="../RetroGraphicsConverter/">Retro Graphics Converter</a></li>
+                <li><a href="../Bitpast/">BitPast</a></li>
+                <li><a href="../RetroTube/">Retro Tube</a></li>
+                <li><a href="../RetroTV/">Retro TV</a></li>
+                <li><a href="../Retro%20Computing/">1977: all retro tools</a></li>
+            </ul>
+        </div>
+    </div>
+</main>
+</div>
+
+<div class="plate"><span class="name">VIC20Can &middot; for the Apple IIgs</span><span class="rule"></span></div>
+<div class="keys" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<footer class="footer">
+    <span>&copy; 2026 Walter Tengler</span>
+    <span>VIC-20 is a trademark of its owner. This page is dressed as its screen.</span>
+</footer>
+</div>
+</body>
+</html>
