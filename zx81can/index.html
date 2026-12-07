@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://portwally.com/zx81can/">
+    <title>ZX81Can - a Sinclair ZX81 emulator for the Apple IIgs</title>
+    <meta name="description" content="ZX81Can is a Sinclair ZX81 emulator that runs on the Apple IIgs, written in 65816 assembly. It runs ZX81 BASIC and .P programs, pseudo hi-res games included, and has a launcher for GS/OS. In development.">
+    <link rel="icon" type="image/png" href="img/icon.png">
+    <link rel="apple-touch-icon" href="img/icon.png">
+    <meta name="keywords" content="Apple IIgs, Sinclair ZX81, Timex Sinclair 1000, ZX81 emulator, Z80, GS/OS, 65816, .P files, pseudo hi-res, WRX, Merlin 32, retro computing">
+    <meta property="og:title" content="ZX81Can">
+    <meta property="og:description" content="A Sinclair ZX81 that runs on an Apple IIgs.">
+    <meta property="og:image" content="https://portwally.com/zx81can/img/launcher.png">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="frame">
+<a class="back" href="../">&larr; portwally.com</a>
+
+<div class="monitor">
+<main class="screen">
+    <header class="hero">
+        <div>
+            <h1>ZX81CAN</h1>
+            <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="lede">A Sinclair ZX81 that runs on an Apple IIgs. Its BASIC, its programs from .P files, the tricks its games play with the picture, and its keyboard on the IIgs&rsquo;s.</p>
+            <p class="prompt"><span class="k">K</span></p>
+            <a class="go" href="#get">Get ZX81Can</a>
+            <a class="go" href="#manual">The manual</a>
+        </div>
+        <figure>
+            <div class="shot"><img src="img/launcher.png" width="640" height="400" alt="The ZX81Can launcher on the Apple IIgs desktop: a list of .P programs on the left, the keys on the right, the chosen program's name, size and memory below"></div>
+            <figcaption>The launcher under GS/OS. Left: your programs. Right: the keys, and the chosen program&rsquo;s size and memory.</figcaption>
+        </figure>
+    </header>
+
+    <h2><span class="ln">10</span> <span class="rv">WHAT IT IS</span></h2>
+    <p>ZX81Can makes an Apple IIgs behave like a Sinclair ZX81. The Z80, the ULA that makes the picture from the Z80&rsquo;s own fetches, the NMI that counts the lines, and the keyboard are rebuilt in 65816 assembly, and the ZX81&rsquo;s own 8K ROM runs on them unchanged.</p>
+    <p>It is a program for the IIgs itself, not for the Mac or PC next to it. It starts from GS/OS or from a ProDOS disk and takes the whole machine over while it runs.</p>
+
+    <h2><span class="ln">20</span> <span class="rv">WHAT IT RUNS</span></h2>
+    <ul class="list">
+        <li><b>BASIC</b> The ZX81&rsquo;s BASIC, typed on the IIgs&rsquo;s keyboard, FAST and SLOW.</li>
+        <li><b>.P files</b> Programs from disk: LOAD "NAME", or chosen in the launcher.</li>
+        <li><b>SAVE</b> SAVE "NAME" writes NAME.P, next to the others.</li>
+        <li><b>Memory</b> 1K or 16K, as the program asks, or as you choose.</li>
+        <li><b>Hi-res</b> Pseudo hi-res and WRX: the picture made line by line as the Z80 runs it.</li>
+        <li><b>Keys</b> Held as long as you hold them; the keypad or a joystick as 5, 6, 7, 8 and 0.</li>
+        <li><b>TV</b> A UK ZX81 at 50 Hz, or a Timex Sinclair 1000 at 60.</li>
+        <li><b>States</b> Three saved states. Go on where you were.</li>
+    </ul>
+
+    <h2><span class="ln">30</span> <span class="rv">THE OPTIONS</span></h2>
+    <div class="split">
+        <div>
+            <p>One window has the settings. They hold for all titles, or for one title alone if it needs something else. Left and right in the list choose a program&rsquo;s memory.</p>
+            <table>
+                <thead><tr><th>Option</th><td>Choices</td></tr></thead>
+                <tbody>
+                    <tr><th>Start</th><td>as switched on, or with the first saved state</td></tr>
+                    <tr><th>Speed</th><td>as a ZX81, or no limit</td></tr>
+                    <tr><th>TV</th><td>PAL, 50 Hz (ZX81), or NTSC, 60 Hz (TS1000)</td></tr>
+                    <tr><th>Settings</th><td>for all titles, for this title only</td></tr>
+                    <tr><th>Memory</th><td>as the file asks, 1K, 16K</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <figure>
+            <div class="shot"><img src="img/options.png" width="640" height="400" alt="The options window with four rows: Start, Speed, TV and Settings" loading="lazy"></div>
+            <figcaption>The options window. Hold the button on a row, and its values drop down in a menu; <kbd>Return</kbd> steps to the next.</figcaption>
+        </figure>
+    </div>
+
+    <h2><span class="ln">40</span> <span class="rv">IN THE ZX81</span></h2>
+    <div class="split">
+        <div>
+            <p><kbd>Open-Apple</kbd>-<kbd>Option</kbd>-<kbd>M</kbd> stops the ZX81 and opens a menu. From there you lift the speed limit, save the state of the whole machine or load it again, reset the ZX81, or go back to the IIgs.</p>
+            <p>The keys are where the IIgs has the same legend. <kbd>Option</kbd> is SHIFT, <kbd>Delete</kbd> is RUBOUT, the arrows move the cursor, <kbd>Esc</kbd> is BREAK, <kbd>Tab</kbd> is FUNCTION, <kbd>Control</kbd>-<kbd>G</kbd> is GRAPHICS and <kbd>Control</kbd>-<kbd>E</kbd> is EDIT.</p>
+        </div>
+        <div class="menu">
+<pre class="listing" aria-label="The menu in the ZX81">   <span class="hi">**** ZX81CAN ****</span>
+
+   <span class="rev">RESUME                      </span>
+   SPEED: AS A ZX81
+
+   STATE: 1 OF 3 (EMPTY)
+   SAVE THIS STATE
+   LOAD THIS STATE
+
+   RESET THE ZX81
+   RESTART TO APPLE IIGS
+   RESTART TO ZX81CAN LAUNCHER</pre>
+        </div>
+    </div>
+
+    <h2><span class="ln">50</span> <span class="rv">ON THE SCREEN</span></h2>
+    <p>On the IIgs&rsquo;s Super Hi-Res screen, a ZX81 dot a dot. The usual display is drawn row by row; a program that puts code in the display or points the ULA at its own patterns gets the picture as the Z80 makes it.</p>
+    <div class="row2">
+        <figure>
+            <div class="shot"><img src="img/mazogs.png" width="640" height="400" alt="Mazogs: its title, the maze adventure's figures in block graphics" loading="lazy"></div>
+            <figcaption>Mazogs.</figcaption>
+        </figure>
+        <figure>
+            <div class="shot"><img src="img/rocketman.png" width="640" height="400" alt="Rocket Man: its title in pseudo hi-res, a bird and FROM THE COSMIC COCKEREL" loading="lazy"></div>
+            <figcaption>Rocket Man, in pseudo hi-res.</figcaption>
+        </figure>
+        <figure>
+            <div class="shot"><img src="img/galaxians.png" width="640" height="400" alt="ZX Galaxians: the aliens in formation and diving, the score at the right" loading="lazy"></div>
+            <figcaption>ZX Galaxians.</figcaption>
+        </figure>
+        <figure>
+            <div class="shot"><img src="img/basic.png" width="640" height="400" alt="A BASIC program's output: HELLO FROM ZX81CAN and the squares of 1 to 12, report 0/40" loading="lazy"></div>
+            <figcaption>BASIC, typed on the IIgs.</figcaption>
+        </figure>
+    </div>
+
+    <h2><span class="ln">60</span> <span class="rv">WHAT IT NEEDS</span></h2>
+    <ul class="list">
+        <li><b>Machine</b> An Apple IIgs. On a stock one BASIC runs at about a third of a ZX81&rsquo;s pace, a game&rsquo;s own machine code slower. An accelerator helps.</li>
+        <li><b>Memory</b> 2 MB.</li>
+        <li><b>System</b> System 6 (GS/OS) for the launcher. From a ProDOS 8 disk it starts at the K cursor, and LOAD "NAME" takes a .P file from the disk.</li>
+        <li><b>ROM</b> The ZX81&rsquo;s ROM, 8K, as a file named ROM.</li>
+        <li><b>Or</b> An Apple IIgs emulator, such as MAME.</li>
+    </ul>
+
+    <h2><span class="ln">70</span> <span class="rv">WHAT IT DOES NOT DO</span></h2>
+    <ul class="list">
+        <li><b>Tape</b> No tapes: programs come from .P files.</li>
+        <li><b>Speed</b> Slower than a ZX81 on a stock IIgs.</li>
+        <li><b>Memory</b> 1K or 16K, no 32K or 64K packs.</li>
+        <li><b>Boards</b> No printer, no UDG or CHR$128 boards, no sound boards.</li>
+        <li><b>SAVE</b> Seven SAVEs a session; the files are made at the next start.</li>
+    </ul>
+
+    <h2><span class="ln">80</span> <span class="rv">HOW IT IS MADE</span></h2>
+    <p>ZX81Can is written in 65816 assembly with Merlin 32. Its Z80 is generated by a program, one routine an instruction, flags and all; the ROM&rsquo;s code is also translated, block by block as it runs, into 65816 code that keeps every T-state, so the lines and the picture come out as on the ZX81.</p>
+    <p>Every Z80 instruction is tested against MAME&rsquo;s ZX81, 54,748 tests of registers, flags and memory, and 13,328 of the T-states. The picture made as the Z80 runs it is compared dot by dot with the one drawn row by row.</p>
+
+    <h2 id="manual"><span class="ln">90</span> <span class="rv">THE MANUAL</span></h2>
+    <p>The User&rsquo;s Guide: getting started, BASIC on the IIgs&rsquo;s keyboard, the launcher and its options, LOAD and SAVE, the menu and saved states, starting without GS/OS, what to do when something goes wrong, and what ZX81Can does not do.</p>
+    <a class="go" href="ZX81Can-Manual.pdf" download ping="/ping">The manual (PDF, 0.6 MB)</a>
+
+    <h2 id="get"><span class="ln">100</span> <span class="rv">HOW TO GET IT</span></h2>
+<pre class="listing"><span class="rev">ZX81CAN                   </span>
+  NOT OUT YET
+  IN DEVELOPMENT</pre>
+    <p style="margin-top:14px">ZX81Can is still being tested. The disks will be on this page when it is ready, and they will be free.</p>
+
+    <h2><span class="ln">110</span> <span class="rv">MORE FOR THE APPLE IIGS</span></h2>
+    <p>By Walter Tengler. <a href="../">All of it on one page</a>. The others: <a href="../64can/">C64Can</a>, <a href="../petcan/">PETCan</a>, <a href="../vic20can/">VIC20Can</a> and <a href="../5200can/">5200Can</a>.</p>
+    <div class="dir">
+        <div>
+            <h3>Apple IIgs</h3>
+            <ul>
+                <li><a href="../64can/">C64Can</a></li>
+                <li><a href="../petcan/">PETCan</a></li>
+                <li><a href="../vic20can/">VIC20Can</a></li>
+                <li><a href="../5200can/">5200Can</a></li>
+                <li><a href="../GSLauncher/">GSLauncher</a></li>
+                <li><a href="../GSCommander/">GS Commander</a></li>
+                <li><a href="../MegaconvertGS/">MegaconvertGS</a></li>
+                <li><a href="../Conquer-GS/">Conquer GS</a></li>
+                <li><a href="../Conquer3/">Conquer 3: Sandstorm</a></li>
+                <li><a href="../Conquer4/">Conquer 4: Mirage</a></li>
+                <li><a href="../iron-front/">Iron Front</a></li>
+                <li><a href="../orbweaver/">Orbweaver</a></li>
+                <li><a href="../GTApple/">Grand Theft Apple</a></li>
+                <li><a href="../Terra%20Incognita/">Terra Incognita</a></li>
+                <li><a href="../Gaivota/">GAIVOTA</a></li>
+                <li><a href="../Theos/">Theos</a></li>
+                <li><a href="../TenthSun/">Tenth Sun</a></li>
+                <li><a href="../Hyperhaul/">Hyperhaul</a></li>
+                <li><a href="../TileTown/">TileTown</a></li>
+                <li><a href="../TileTown%202/">TileTown 2</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Apple II tools for the Mac</h3>
+            <ul>
+                <li><a href="../EmuBuddy/">EmuBuddy</a></li>
+                <li><a href="../Demos/">IIgs Demos</a></li>
+                <li><a href="../GSRemap/">GS Remap</a></li>
+                <li><a href="../RetroBrowse/">RetroBrowse</a></li>
+                <li><a href="../AppleIIASCIIArt/">1977 ASCII Art</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>More retro for the Mac</h3>
+            <ul>
+                <li><a href="../RetroGraphicsConverter/">Retro Graphics Converter</a></li>
+                <li><a href="../Bitpast/">BitPast</a></li>
+                <li><a href="../RetroTube/">Retro Tube</a></li>
+                <li><a href="../RetroTV/">Retro TV</a></li>
+                <li><a href="../Retro%20Computing/">1977: all retro tools</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="report">0/110</p>
+</main>
+</div>
+
+<div class="plate"><span class="name"><span class="sn">sinclair</span> ZX81<b>Can</b></span><span class="rule"></span></div>
+<div class="keys" aria-hidden="true"><i>1<s>EDIT</s></i><i>2<s>AND</s></i><i>3<s>THEN</s></i><i>4<s>TO</s></i><i>5<s>&larr;</s></i><i>6<s>&darr;</s></i><i>7<s>&uarr;</s></i><i>8<s>&rarr;</s></i><i>9<s>GRAPHICS</s></i><i>0<s>RUBOUT</s></i></div>
+
+<footer class="footer">
+    <span>&copy; 2026 Walter Tengler</span>
+    <span>Sinclair and ZX81 are trademarks of their owners. This page is dressed as the computer.</span>
+</footer>
+</div>
+</body>
+</html>
