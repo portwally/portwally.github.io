@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://portwally.com/128Can/">
+    <title>C128Can - a Commodore 128 emulator for the Apple IIgs</title>
+    <meta name="description" content="C128Can is a Commodore 128 emulator that runs on the Apple IIgs, written in 65816 assembly. BASIC 7.0 in 40 and 80 columns, C64 mode, D64, D71 and D81 disks, and a launcher for GS/OS. In development.">
+    <link rel="icon" type="image/png" href="img/icon.png">
+    <link rel="apple-touch-icon" href="img/icon.png">
+    <meta name="keywords" content="Apple IIgs, Commodore 128, C128 emulator, C64 mode, BASIC 7.0, VDC, 80 columns, GS/OS, 65816, D64, D71, D81, 1571, Merlin 32, retro computing">
+    <meta property="og:title" content="C128Can">
+    <meta property="og:description" content="A Commodore 128 that runs on an Apple IIgs.">
+    <meta property="og:image" content="https://portwally.com/128Can/img/main.png">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="frame">
+<a class="back" href="../">&larr; portwally.com</a>
+
+<div class="monitor">
+<main class="screen">
+    <p class="boot"><b>COMMODORE BASIC V7.0 122365 BYTES FREE</b><b>(C)1986 COMMODORE ELECTRONICS, LTD.</b></p>
+
+    <header class="hero">
+        <div>
+            <h1>C128CAN</h1>
+            <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="lede">A Commodore 128 that runs on an Apple IIgs. BASIC 7.0 in 40 and in 80 columns, both banks of its memory, and its C64 mode for the C64&rsquo;s games, from disks, cartridges and tapes.</p>
+            <p class="prompt">Ready.</p>
+            <a class="go" href="#get">DLOAD"C128CAN"</a>
+            <a class="go" href="#manual">The manual</a>
+        </div>
+        <figure>
+            <div class="shot"><img src="img/main.png" width="640" height="400" alt="The C128Can launcher on the Apple IIgs desktop: a list of disks, a cartridge and programs on the left, the chosen disk's directory in light green on dark grey in a green border on the right, and the options below"></div>
+            <figcaption>The launcher under GS/OS. Left: your titles. Right: the chosen disk&rsquo;s directory, in the C128&rsquo;s colours.</figcaption>
+        </figure>
+    </header>
+
+    <h2><span class="ln">10 REM</span> <span class="rv">What it is</span></h2>
+    <p>C128Can makes an Apple IIgs behave like a Commodore 128. The 8502, the MMU with its two banks of RAM, the VIC-IIe for 40 columns, the VDC for 80, the two CIAs and the SID are rebuilt in 65816 assembly, and the C128&rsquo;s own ROMs run on them unchanged.</p>
+    <p>It is a program for the IIgs itself, not for the Mac or PC next to it. It starts from GS/OS or from a ProDOS disk and takes the whole machine over while it runs. It grew out of <a href="../64can/">C64Can</a>.</p>
+
+    <h2><span class="ln">20 REM</span> <span class="rv">What it runs</span></h2>
+    <ul class="list">
+        <li><b>BASIC</b> BASIC 7.0 with 122365 bytes free: GRAPHIC, CIRCLE, SPRITE, PLAY, SOUND and the rest.</li>
+        <li><b>40 col</b> The VIC-IIe&rsquo;s screen, with its graphics, sprites and split screens.</li>
+        <li><b>80 col</b> The VDC&rsquo;s text screen and its bitmap, on the IIgs&rsquo;s 640-dot Super Hi-Res.</li>
+        <li><b>C64</b> GO64, or a start as a C64, with the C128&rsquo;s own C64 ROMs. Games run about as fast as in C64Can.</li>
+        <li><b>Disks</b> D64, D71 (both sides) and D81 images in drives 8 and 9. DIRECTORY, DLOAD, DSAVE, BOOT.</li>
+        <li><b>Drive</b> With the 1571&rsquo;s ROM its own processor runs too, for the fast loaders of C64 games.</li>
+        <li><b>Carts</b> C64 cartridges: 8K, 16K, Magic Desk and EasyFlash.</li>
+        <li><b>Tapes</b> T64 and TAP files, with the loaders of a game&rsquo;s own.</li>
+        <li><b>PRG</b> Program files of the C128 or the C64, loaded and run directly.</li>
+        <li><b>REU</b> A 1750 with 512K, in C64 mode.</li>
+        <li><b>Colours</b> Eight colour sets for the 40-column screen.</li>
+        <li><b>States</b> Three saved states a title: both banks, the 80-column screen, everything.</li>
+    </ul>
+
+    <h2><span class="ln">30 REM</span> <span class="rv">40 and 80 columns</span></h2>
+    <p>A real C128 has two screens, and the 80-column one wants a monitor of its own. C128Can shows the one the C128 is typing on. <kbd>ESC</kbd> <kbd>X</kbd> switches, as on a C128, and so does GRAPHIC 5. An option holds the 40/80 key down at the start.</p>
+    <div class="row2">
+        <figure>
+            <div class="shot"><img src="img/basic40.png" width="640" height="400" alt="The C128's start screen in 40 columns: COMMODORE BASIC V7.0 122365 BYTES FREE and READY, light green on dark grey" loading="lazy"></div>
+            <figcaption>The C128 at its start, in 40 columns.</figcaption>
+        </figure>
+        <figure>
+            <div class="shot"><img src="img/basic80.png" width="640" height="400" alt="The 80-column screen: a short BASIC program, listed and run, in light cyan on black" loading="lazy"></div>
+            <figcaption>The 80-column screen, on 640-dot Super Hi-Res.</figcaption>
+        </figure>
+    </div>
+
+    <h2><span class="ln">40 REM</span> <span class="rv">C64 mode</span></h2>
+    <div class="split">
+        <div>
+            <p>Most games for a Commodore were made for the C64, and the C128 runs them in its C64 mode. C128Can goes there by itself for a C64 program, a cartridge or a tape. For a C64 disk, set the title to start as a C64 once, and it remembers.</p>
+            <p>In C64 mode C128Can has C64Can&rsquo;s tricks back: its translator rules, its cartridges and tapes, the REU, and the drive&rsquo;s own processor for fast loaders.</p>
+        </div>
+        <figure>
+            <div class="shot"><img src="img/c64game.png" width="640" height="400" alt="The title screen of Ball and Chain, a C64 game" loading="lazy"></div>
+            <figcaption>Ball &amp; Chain, a C64 game, on the C128 in C64 mode.</figcaption>
+        </figure>
+    </div>
+
+    <h2><span class="ln">50 REM</span> <span class="rv">The options</span></h2>
+    <div class="split">
+        <div>
+            <p>One window has all settings. They hold for all titles, or for one title alone if it needs something else: a C64 disk wants to start as a C64, a game its joystick in port 1.</p>
+            <table>
+                <thead><tr><th>Option</th><td>Choices</td></tr></thead>
+                <tbody>
+                    <tr><th>Starts as</th><td>a C128, a C64, a C64 with a 512K REU</td></tr>
+                    <tr><th>40/80 key</th><td>up (40 columns), down (80 columns)</td></tr>
+                    <tr><th>C128</th><td>PAL (50 Hz), NTSC (60 Hz)</td></tr>
+                    <tr><th>Speed</th><td>as a C128, or no limit</td></tr>
+                    <tr><th>Colours</th><td>eight sets, from Colodore to VICE classic</td></tr>
+                    <tr><th>Joystick</th><td>port 2, port 1, two joysticks; paddles, a 1351 mouse</td></tr>
+                    <tr><th>Disk writes</th><td>kept, not kept</td></tr>
+                    <tr><th>Settings</th><td>for all titles, for this title only</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <figure>
+            <div class="shot"><img src="img/options.png" width="640" height="400" alt="The options window with fifteen rows, from Load and run to Settings" loading="lazy"></div>
+            <figcaption>The options window. Hold the button on a row, and its values drop down in a menu; <kbd>Return</kbd> steps to the next.</figcaption>
+        </figure>
+    </div>
+
+    <h2><span class="ln">60 REM</span> <span class="rv">In the C128</span></h2>
+    <div class="split">
+        <div>
+            <p><kbd>Tab</kbd> stops the C128 and opens a menu. From there you put another disk into the drive, lift the speed limit, take a picture for the launcher, save the state of the whole machine or load it again.</p>
+            <p><kbd>Esc</kbd> is RUN/STOP. The C128&rsquo;s own keys are <kbd>Option</kbd> with a key: ESC, TAB, HELP, LINE FEED, ALT and NO SCROLL, or F9 to F12 on an extended keyboard. The numeric keypad is the joystick, and <kbd>Open-Apple</kbd> <kbd>Option</kbd> <kbd>K</kbd> shows a keyboard on the screen for the keys the IIgs has not.</p>
+        </div>
+        <div class="menu">
+<pre class="listing" aria-label="The menu in the C128">   <span class="hi">**** C128CAN 1.0 ****</span>
+   <span class="rev">RESUME</span>
+
+   JOYSTICK: PORT 2
+   AUTOFIRE: OFF
+   DISK: DEVOLUTION.D64
+   SOUND: ON
+   SPEED: AS A C128
+
+   SAVE STATE 1
+   LOAD STATE 1
+   TAKE A PICTURE FOR THE LAUNCHER
+
+   RESET THE C128
+   RESTART TO APPLE IIGS
+   RESTART TO C128CAN LAUNCHER</pre>
+        </div>
+    </div>
+    <figure style="margin-top:26px">
+        <div class="shot"><img src="img/keyboard.png" width="640" height="400" alt="The keyboard on the screen over a game's loading picture: the keys in blue, with their graphic characters, and the J key under the mouse pointer" loading="lazy"></div>
+        <figcaption>The keyboard on the screen: click a key, and the C128 gets it.</figcaption>
+    </figure>
+
+    <h2><span class="ln">70 REM</span> <span class="rv">What it needs</span></h2>
+    <ul class="list">
+        <li><b>Machine</b> An Apple IIgs with an accelerator, 7 MHz or more.</li>
+        <li><b>Memory</b> 4 MB; more for a D71 or D81 in drive 9.</li>
+        <li><b>System</b> System 6 (GS/OS) for the launcher. From a ProDOS 8 disk it shows a plain start menu.</li>
+        <li><b>ROMs</b> The C128&rsquo;s BASIC, KERNAL and character ROM; the C64&rsquo;s two for C64 mode; the 1571&rsquo;s if you like. They are not part of C128Can.</li>
+        <li><b>Or</b> An Apple IIgs emulator, such as EmuBuddy or MAME.</li>
+    </ul>
+
+    <h2><span class="ln">80 REM</span> <span class="rv">What it does not do</span></h2>
+    <ul class="list">
+        <li><b>Z80</b> The C128&rsquo;s third processor, and with it CP/M.</li>
+        <li><b>80 col</b> Four colours in a row of text, no smooth scrolling, no characters taller than 8 dots.</li>
+        <li><b>Keypad</b> The C128&rsquo;s own numeric keypad: the IIgs&rsquo;s is the joystick.</li>
+        <li><b>Carts</b> Cartridges made for the C128 itself.</li>
+        <li><b>Disks</b> Formatting, COLLECT, relative files, G64 images.</li>
+        <li><b>Border</b> What a program draws in the border of the 40-column screen.</li>
+    </ul>
+
+    <h2><span class="ln">90 REM</span> <span class="rv">How it is made</span></h2>
+    <p>C128Can is written in 65816 assembly with Merlin 32. The 65816 can run most 8502 code itself, so the C128&rsquo;s programs are not interpreted one instruction at a time: they are translated, block by block as they run, into code the IIgs executes directly. Machine code runs about three times, BASIC about 2.3 times as fast as with the interpreter alone.</p>
+    <p>Its screens are compared with those of the VICE emulator&rsquo;s C128, and its C64 mode with C64Can.</p>
+
+    <h2 id="manual"><span class="ln">100 REM</span> <span class="rv">The manual</span></h2>
+    <p>The User&rsquo;s Guide has 49 pages: getting started, the launcher and its options, 128 mode and C64 mode, keys and joysticks, the menu, disks, cartridges and tapes, what to do when something goes wrong, and what C128Can does not do.</p>
+    <a class="go" href="C128Can-Manual.pdf" download>DLOAD"MANUAL" (PDF, 0.9 MB)</a>
+
+    <h2 id="get"><span class="ln">110 REM</span> <span class="rv">How to get it</span></h2>
+<pre class="listing"><span class="rev">0 "C128CAN         " 28 2A</span>
+0    "NOT OUT YET"      PRG
+0    "IN DEVELOPMENT"   PRG
+1328 BLOCKS FREE.</pre>
+    <p style="margin-top:14px">C128Can is still being tested. The disks will be on this page when it is ready, and they will be free. The C128&rsquo;s ROMs will not be on them: you bring your own.</p>
+
+    <h2><span class="ln">120 REM</span> <span class="rv">More for the Apple IIgs</span></h2>
+    <p>By Walter Tengler. <a href="../">All of it on one page</a>. The other Commodores: <a href="../64can/">C64Can</a>, <a href="../vic20can/">VIC20Can</a> and <a href="../petcan/">PETCan</a>.</p>
+    <div class="dir">
+        <div>
+            <h3>Apple IIgs</h3>
+            <ul>
+                <li><a href="../64can/">C64Can</a></li>
+                <li><a href="../petcan/">PETCan</a></li>
+                <li><a href="../vic20can/">VIC20Can</a></li>
+                <li><a href="../5200can/">5200Can</a></li>
+                <li><a href="../zx81can/">ZX81Can</a></li>
+                <li><a href="../GSLauncher/">GSLauncher</a></li>
+                <li><a href="../GSCommander/">GS Commander</a></li>
+                <li><a href="../MegaconvertGS/">MegaconvertGS</a></li>
+                <li><a href="../Conquer-GS/">Conquer GS</a></li>
+                <li><a href="../Conquer3/">Conquer 3: Sandstorm</a></li>
+                <li><a href="../Conquer4/">Conquer 4: Mirage</a></li>
+                <li><a href="../iron-front/">Iron Front</a></li>
+                <li><a href="../orbweaver/">Orbweaver</a></li>
+                <li><a href="../GTApple/">Grand Theft Apple</a></li>
+                <li><a href="../Terra%20Incognita/">Terra Incognita</a></li>
+                <li><a href="../Gaivota/">GAIVOTA</a></li>
+                <li><a href="../Theos/">Theos</a></li>
+                <li><a href="../TenthSun/">Tenth Sun</a></li>
+                <li><a href="../Hyperhaul/">Hyperhaul</a></li>
+                <li><a href="../TileTown/">TileTown</a></li>
+                <li><a href="../TileTown%202/">TileTown 2</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Apple II tools for the Mac</h3>
+            <ul>
+                <li><a href="../EmuBuddy/">EmuBuddy</a></li>
+                <li><a href="../Demos/">IIgs Demos</a></li>
+                <li><a href="../GSRemap/">GS Remap</a></li>
+                <li><a href="../RetroBrowse/">RetroBrowse</a></li>
+                <li><a href="../AppleIIASCIIArt/">1977 ASCII Art</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>More retro for the Mac</h3>
+            <ul>
+                <li><a href="../RetroGraphicsConverter/">Retro Graphics Converter</a></li>
+                <li><a href="../Bitpast/">BitPast</a></li>
+                <li><a href="../RetroTube/">Retro Tube</a></li>
+                <li><a href="../RetroTV/">Retro TV</a></li>
+                <li><a href="../Retro%20Computing/">1977: all retro tools</a></li>
+            </ul>
+        </div>
+    </div>
+</main>
+</div>
+
+<div class="plate"><span class="name">Commodore 128 &middot; C128Can for the Apple IIgs</span><span class="rule"></span></div>
+<div class="keys" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<footer class="footer">
+    <span>&copy; 2026 Walter Tengler</span>
+    <span>Commodore 128 is a trademark of its owner. This page is dressed as its screen.</span>
+</footer>
+</div>
+</body>
+</html>
