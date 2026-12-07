@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://portwally.com/2600Can/">
+    <title>2600Can - an Atari 2600 emulator for the Apple IIgs</title>
+    <meta name="description" content="2600Can is an Atari 2600 (VCS) emulator that runs on the Apple IIgs, written in 65816 assembly. It runs 2600 cartridges and has a launcher for GS/OS. In development.">
+    <link rel="icon" type="image/png" href="img/icon.png">
+    <link rel="apple-touch-icon" href="img/icon.png">
+    <meta name="keywords" content="Apple IIgs, Atari 2600, VCS, 2600 emulator, GS/OS, 65816, TIA, RIOT, 6507, cartridge, Merlin 32, retro computing">
+    <meta property="og:title" content="2600Can">
+    <meta property="og:description" content="An Atari 2600 that runs on an Apple IIgs.">
+    <meta property="og:image" content="https://portwally.com/2600Can/img/main.png">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="frame">
+<a class="back" href="../">&larr; portwally.com</a>
+
+<div class="monitor">
+<main class="screen">
+    <p class="boot"><b>2600CAN</b><b>Copyright 2026 for the Apple IIgs</b></p>
+
+    <header class="hero">
+        <div>
+            <h1>2600CAN</h1>
+            <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="lede">An Atari 2600 that runs on an Apple IIgs. Its cartridges, its colours and players, its two voices, and the joystick, the paddles and the console&rsquo;s switches on the IIgs&rsquo;s keyboard and game port.</p>
+            <p class="prompt">Press Reset</p>
+            <a class="go" href="#get">Get 2600Can</a>
+            <a class="go" href="#manual">The manual</a>
+        </div>
+        <figure>
+            <div class="shot"><img src="img/main.png" width="640" height="400" alt="The 2600Can launcher on the Apple IIgs desktop: a list of cartridges on the left, the 2600's keys on the right, the chosen cartridge's name and size below"></div>
+            <figcaption>The launcher under GS/OS. Left: your cartridges. Right: the keys, and the chosen cartridge&rsquo;s size.</figcaption>
+        </figure>
+    </header>
+
+    <h2><span class="ln">1</span> <span class="rv">What it is</span></h2>
+    <p>2600Can makes an Apple IIgs behave like an Atari 2600, the Video Computer System. The 6507, the TIA with its playfield, players, missiles and ball, and the RIOT with its memory, timer and ports are rebuilt in 65816 assembly, and the 2600&rsquo;s own cartridges run on them unchanged.</p>
+    <p>It is a program for the IIgs itself, not for the Mac or PC next to it. It starts from GS/OS or from a ProDOS disk and takes the whole machine over while it runs.</p>
+
+    <h2><span class="ln">2</span> <span class="rv">What it runs</span></h2>
+    <ul class="list">
+        <li><b>Carts</b> 2K and 4K cartridges, and 8K, 16K and 32K ones that switch their banks.</li>
+        <li><b>Banks</b> F8, F6, F4 and the Superchip, Parker Brothers&rsquo; E0, Tigervision&rsquo;s 3F, M Network&rsquo;s E7, Activision&rsquo;s FE: found by itself.</li>
+        <li><b>Screen</b> The TIA line by line as the program writes it: playfield, players, missiles, ball, HMOVE and collisions.</li>
+        <li><b>Sound</b> The TIA&rsquo;s two channels and their distortions, on the IIgs&rsquo;s Ensoniq chip.</li>
+        <li><b>Stick</b> The arrow keys, the numeric keypad, or a joystick in the game port.</li>
+        <li><b>Paddles</b> The game port&rsquo;s paddles, or the arrow keys.</li>
+        <li><b>Console</b> RESET, SELECT, both difficulty switches and colour or black and white on the keyboard.</li>
+        <li><b>States</b> Three saved states. Go on where you were.</li>
+    </ul>
+
+    <h2><span class="ln">3</span> <span class="rv">The options</span></h2>
+    <div class="split">
+        <div>
+            <p>One window has the settings. They hold for all titles, or for one title alone if it needs something else.</p>
+            <table>
+                <thead><tr><th>Option</th><td>Choices</td></tr></thead>
+                <tbody>
+                    <tr><th>Start</th><td>as switched on, or with the first saved state</td></tr>
+                    <tr><th>Speed</th><td>as a 2600, or no limit</td></tr>
+                    <tr><th>Settings</th><td>for all titles, for this title only</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <figure>
+            <div class="shot"><img src="img/options.png" width="640" height="400" alt="The options window with three rows: Start, Speed and Settings" loading="lazy"></div>
+            <figcaption>The options window. Hold the button on a row, and its values drop down in a menu; <kbd>Return</kbd> steps to the next.</figcaption>
+        </figure>
+    </div>
+
+    <h2><span class="ln">4</span> <span class="rv">In the 2600</span></h2>
+    <div class="split">
+        <div>
+            <p><kbd>Tab</kbd> stops the 2600 and opens a menu. From there you lift the speed limit, save the state of the whole machine or load it again, restart the cartridge, or go back to the IIgs.</p>
+            <p>The arrow keys move the joystick, <kbd>Space</kbd> or <kbd>Open-Apple</kbd> is its button. <kbd>R</kbd> is RESET, <kbd>S</kbd> is SELECT, <kbd>1</kbd> and <kbd>2</kbd> flip the difficulty switches, and <kbd>P</kbd> changes to the paddles.</p>
+        </div>
+        <div class="menu">
+<pre class="listing" aria-label="The menu in the 2600">   <span class="hi">**** 2600CAN ****</span>
+
+   <span class="rev">RESUME                      </span>
+   SPEED: AS A 2600
+
+   STATE: 1 OF 3 (EMPTY)
+   SAVE THIS STATE
+   LOAD THIS STATE
+
+   RESTART THE CARTRIDGE
+
+   RESTART TO APPLE IIGS
+   RESTART TO 2600CAN LAUNCHER</pre>
+        </div>
+    </div>
+
+    <h2><span class="ln">5</span> <span class="rv">On the screen</span></h2>
+    <p>Straight from the IIgs&rsquo;s Super Hi-Res screen, 160 colour clocks wide, sixteen palettes shared out over the picture as the game changes its colours line by line.</p>
+    <div class="row2">
+        <figure>
+            <div class="shot"><img src="img/pitfall.png" width="640" height="400" alt="Pitfall!: Pitfall Harry in the jungle, the trees, a hole with a ladder, a log and the wall underground" loading="lazy"></div>
+            <figcaption>Pitfall!</figcaption>
+        </figure>
+        <figure>
+            <div class="shot"><img src="img/combat.png" width="640" height="400" alt="Combat: a red and a blue tank on a green field" loading="lazy"></div>
+            <figcaption>Combat.</figcaption>
+        </figure>
+        <figure>
+            <div class="shot"><img src="img/freeway.png" width="640" height="400" alt="Freeway: ten lanes of a grey road, cars at their right end" loading="lazy"></div>
+            <figcaption>Freeway.</figcaption>
+        </figure>
+        <figure>
+            <div class="shot"><img src="img/dragster.png" width="640" height="400" alt="Dragster: two dragsters at the start, one above the other" loading="lazy"></div>
+            <figcaption>Dragster.</figcaption>
+        </figure>
+    </div>
+
+    <h2><span class="ln">6</span> <span class="rv">What it needs</span></h2>
+    <ul class="list">
+        <li><b>Machine</b> An Apple IIgs. At its own 2.8 MHz it shows from 1 to 5 of the 2600&rsquo;s 60 pictures a second: Asteroids 4.5, Combat 2.8, Pitfall! 1.8. An accelerator helps.</li>
+        <li><b>Memory</b> 2 MB. Cartridges over 4K need 1.5 MB at least.</li>
+        <li><b>System</b> System 6 (GS/OS) for the launcher. From a ProDOS 8 disk it starts the cartridge named CART.</li>
+        <li><b>Carts</b> Your own. They are not part of 2600Can.</li>
+        <li><b>Or</b> An Apple IIgs emulator, such as MAME.</li>
+    </ul>
+
+    <h2><span class="ln">7</span> <span class="rv">What it does not do</span></h2>
+    <ul class="list">
+        <li><b>Ports</b> The left port only. No games for two at once.</li>
+        <li><b>Stick</b> All the way or in the middle, one direction at a time on the keys.</li>
+        <li><b>Speed</b> Slower than a 2600 on a stock IIgs.</li>
+        <li><b>Sound</b> No speech or samples played through the volume.</li>
+        <li><b>Carts</b> Not the rarer bank switching (FA, DPC, 3E, UA), nothing over 32K.</li>
+        <li><b>Others</b> No keyboard or driving controllers.</li>
+    </ul>
+
+    <h2><span class="ln">8</span> <span class="rv">How it is made</span></h2>
+    <p>2600Can is written in 65816 assembly with Merlin 32. The 65816 can run most 6502 code itself, so most cartridges are not interpreted one instruction at a time: they are translated, block by block as they run, into code the IIgs executes directly. The 2600 has no frame buffer; its program races the beam. 2600Can notes what is written on each line, draws the line from it, and leaves alone the lines that did not change.</p>
+    <p>Its pictures, memory and sound are compared with those of MAME&rsquo;s 2600, frame by frame.</p>
+
+    <h2 id="manual"><span class="ln">9</span> <span class="rv">The manual</span></h2>
+    <p>The User&rsquo;s Guide has 31 pages: getting started, the launcher and its options, the joystick, the paddles and the console&rsquo;s switches, the menu and saved states, starting without GS/OS, what to do when something goes wrong, and what 2600Can does not do.</p>
+    <a class="go" href="2600Can-Manual.pdf" download ping="/ping">The manual (PDF, 0.5 MB)</a>
+
+    <h2 id="get"><span class="ln">10</span> <span class="rv">How to get it</span></h2>
+<pre class="listing"><span class="rev">2600CAN                   </span>
+  NOT OUT YET
+  IN DEVELOPMENT</pre>
+    <p style="margin-top:14px">2600Can is still being tested. The disks will be on this page when it is ready, and they will be free. The cartridges will not be on them: you bring your own.</p>
+
+    <h2><span class="ln">11</span> <span class="rv">More for the Apple IIgs</span></h2>
+    <p>By Walter Tengler. <a href="../">All of it on one page</a>. The others: <a href="../64can/">C64Can</a>, <a href="../petcan/">PETCan</a>, <a href="../vic20can/">VIC20Can</a>, <a href="../128Can/">C128Can</a>, <a href="../5200can/">5200Can</a> and <a href="../zx81can/">ZX81Can</a>.</p>
+    <div class="dir">
+        <div>
+            <h3>Apple IIgs</h3>
+            <ul>
+                <li><a href="../64can/">C64Can</a></li>
+                <li><a href="../petcan/">PETCan</a></li>
+                <li><a href="../vic20can/">VIC20Can</a></li>
+                <li><a href="../zx81can/">ZX81Can</a></li>
+                <li><a href="../128Can/">C128Can</a></li>
+                <li><a href="../5200can/">5200Can</a></li>
+                <li><a href="../GSLauncher/">GSLauncher</a></li>
+                <li><a href="../GSCommander/">GS Commander</a></li>
+                <li><a href="../MegaconvertGS/">MegaconvertGS</a></li>
+                <li><a href="../Conquer-GS/">Conquer GS</a></li>
+                <li><a href="../Conquer3/">Conquer 3: Sandstorm</a></li>
+                <li><a href="../Conquer4/">Conquer 4: Mirage</a></li>
+                <li><a href="../iron-front/">Iron Front</a></li>
+                <li><a href="../orbweaver/">Orbweaver</a></li>
+                <li><a href="../GTApple/">Grand Theft Apple</a></li>
+                <li><a href="../Terra%20Incognita/">Terra Incognita</a></li>
+                <li><a href="../Gaivota/">GAIVOTA</a></li>
+                <li><a href="../Theos/">Theos</a></li>
+                <li><a href="../TenthSun/">Tenth Sun</a></li>
+                <li><a href="../Hyperhaul/">Hyperhaul</a></li>
+                <li><a href="../TileTown/">TileTown</a></li>
+                <li><a href="../TileTown%202/">TileTown 2</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Apple II tools for the Mac</h3>
+            <ul>
+                <li><a href="../EmuBuddy/">EmuBuddy</a></li>
+                <li><a href="../Demos/">IIgs Demos</a></li>
+                <li><a href="../GSRemap/">GS Remap</a></li>
+                <li><a href="../RetroBrowse/">RetroBrowse</a></li>
+                <li><a href="../AppleIIASCIIArt/">1977 ASCII Art</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>More retro for the Mac</h3>
+            <ul>
+                <li><a href="../RetroGraphicsConverter/">Retro Graphics Converter</a></li>
+                <li><a href="../Bitpast/">BitPast</a></li>
+                <li><a href="../RetroTube/">Retro Tube</a></li>
+                <li><a href="../RetroTV/">Retro TV</a></li>
+                <li><a href="../Retro%20Computing/">1977: all retro tools</a></li>
+            </ul>
+        </div>
+    </div>
+</main>
+</div>
+
+<div class="plate"><span class="name">2600Can &middot; for the Apple IIgs</span><span class="rule"></span></div>
+<div class="console" aria-hidden="true"><div><i></i><span>Power</span></div><div><i></i><span>TV Type</span></div><div><i></i><span>Left Difficulty</span></div><div><i></i><span>Right Difficulty</span></div><div><i></i><span>Game Select</span></div><div><i></i><span>Game Reset</span></div></div>
+
+<footer class="footer">
+    <span>&copy; 2026 Walter Tengler</span>
+    <span>Atari and 2600 are trademarks of their owners. This page is dressed as the console.</span>
+</footer>
+</div>
+</body>
+</html>

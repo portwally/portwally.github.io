@@ -1,0 +1,131 @@
+/* 2600Can: a page set as an Atari 2600. The page is the console's black
+   case, the screen sits in a wooden television, and under it is the console's
+   woodgrain front with its six switches. The stripes are Atari's colours of
+   the time, as on the launcher's banner. (The names --green, --bright, --dim
+   are PETCan's: here white, orange and grey.) */
+:root {
+    --case: #161618;
+    --case-dark: #3a3a3e;
+    --bezel: #6b4020;
+    --border: #000000;
+    --screen: #000000;
+    --green: #f5f5f0;
+    --bright: #f39a00;
+    --dim: #8f8f96;
+    --text: #e6e6e0;
+    --white: #ff6a2a;
+    --amber: #ffcf3a;
+    --plate: #d9d4c8;
+    --px: "VT323", "Courier New", monospace;
+    --mono: "IBM Plex Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--case); }
+body { margin: 0; color: var(--text); font-family: var(--mono); font-size: 16px; line-height: 1.65; }
+a { color: var(--bright); }
+a:hover { color: var(--white); }
+a:focus-visible, .go:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+.frame { max-width: 1120px; margin: 0 auto; padding: 18px 28px 40px; }
+.back { display: inline-block; font-family: var(--px); font-size: 19px; text-transform: uppercase; letter-spacing: .06em;
+    color: #9a9aa0; text-decoration: none; padding: 2px 0 12px; }
+.back:hover { color: #fff; }
+
+/* the monitor: a dark surround with round corners, the tube inside */
+.monitor { background: repeating-linear-gradient(92deg, #0000 0 7px, #00000014 7px 9px, #0000 9px 23px, #ffffff0a 23px 24px), linear-gradient(#8a5a30, var(--bezel) 45%, #4a2a12); border-radius: 18px; padding: 26px; box-shadow: 0 2px 0 #fff8 inset, 0 18px 30px -18px #000; }
+.screen { position: relative; background: var(--screen); border-radius: 6px; padding: 38px 46px 50px; overflow: hidden;
+    border: 34px solid var(--border); }
+.screen::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(255, 255, 255, .03) 3px 4px); }
+
+.boot { font-family: var(--px); font-size: 22px; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 30px; color: var(--green); line-height: 1.25; }
+.boot b { display: block; font-weight: 400; }
+
+h1 { font-family: var(--px); font-weight: 400; font-size: clamp(60px, 11vw, 128px); line-height: .8; margin: 0; color: var(--green);
+    letter-spacing: .03em; }
+
+/* Atari's stripes of the time, as on the launcher's banner */
+.stripes { display: grid; grid-template-rows: repeat(6, 1fr); row-gap: 3px; height: 50px; margin: 20px 0 22px; max-width: 520px; }
+.stripes i:nth-child(1) { background: #f6c700; } .stripes i:nth-child(2) { background: #f39a00; }
+.stripes i:nth-child(3) { background: #ea6a0a; } .stripes i:nth-child(4) { background: #d9391c; }
+.stripes i:nth-child(5) { background: #b01e1e; } .stripes i:nth-child(6) { background: #6e1414; }
+
+.lede { font-size: 20px; line-height: 1.55; max-width: 32em; margin: 0 0 8px; color: var(--bright); }
+.prompt { font-family: var(--px); text-transform: uppercase; font-size: 22px; margin: 22px 0 6px; color: var(--green); }
+.prompt::after { content: ""; display: inline-block; width: .55em; height: .85em; background: var(--green); margin-left: .3em;
+    vertical-align: -.08em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .prompt::after { animation: none; } }
+
+.go { display: inline-block; margin: 10px 8px 0 0; font-family: var(--px); text-transform: uppercase; background: var(--green);
+    color: var(--screen); padding: 6px 16px; text-decoration: none; font-size: 22px; }
+.go:hover { background: var(--bright); color: #000; }
+.note { font-size: 14px; color: var(--text); }
+
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+figure { margin: 0; }
+.shot { border: 8px solid #2a2a2e; border-radius: 10px; background: #000; overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+figcaption { font-size: 13px; line-height: 1.5; color: var(--text); margin-top: 8px; }
+
+/* a heading is a line of BASIC, its words in reverse as the RVS key prints them */
+h2 { font-family: var(--px); text-transform: uppercase; font-size: 26px; font-weight: 400; color: var(--green); margin: 56px 0 14px; letter-spacing: .03em; line-height: 1.1; }
+h2 .ln { color: var(--dim); }
+h2 .rv { background: var(--bright); color: #000; padding: 0 .35em; }
+
+p { max-width: 46em; margin: 0 0 14px; }
+.list { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 44px; }
+.list li { break-inside: avoid; padding: 7px 0 7px 5.6em; text-indent: -5.6em; border-bottom: 1px dashed rgba(255, 255, 255, .18); }
+.list li b { font-family: var(--px); font-weight: 400; color: var(--bright); display: inline-block; width: 5.1em; text-indent: 0; text-transform: uppercase; font-size: 19px; line-height: 1; }
+
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin: 18px 0 6px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+
+.listing { font-family: var(--px); text-transform: uppercase; font-size: 21px; line-height: 1.12; margin: 0; color: var(--green); white-space: pre-wrap; overflow-x: auto; }
+.listing .rev { background: var(--green); color: var(--screen); }
+.listing .hi { color: var(--bright); }
+/* the menu is on the IIgs's text screen: green on black */
+.menu .listing, .menu .listing .hi { color: #3fe052; }
+.menu .listing .rev { background: #3fe052; color: #000; }
+.menu { border: 8px solid #2a2a2e; border-radius: 10px; padding: 16px 20px 18px; background: #000; }
+
+table { border-collapse: collapse; width: 100%; max-width: 52em; }
+th, td { text-align: left; vertical-align: top; padding: 7px 14px 7px 0; border-bottom: 1px dashed rgba(255, 255, 255, .18); }
+th { font-family: var(--px); font-weight: 400; font-size: 19px; line-height: 1.2; text-transform: uppercase; color: var(--bright); white-space: nowrap; width: 9em; }
+thead th { color: var(--dim); border-bottom: 2px solid var(--dim); }
+kbd { font-family: var(--px); font-size: 17px; text-transform: uppercase; background: var(--green); color: var(--screen); padding: 0 6px; }
+
+.dir { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 36px; margin-top: 10px; }
+.dir h3 { font-family: var(--px); font-weight: 400; font-size: 19px; text-transform: uppercase; color: var(--bright); margin: 0 0 6px; }
+.dir ul { list-style: none; margin: 0; padding: 0; }
+.dir li { font-size: 14.5px; padding: 2px 0; }
+.dir a { text-decoration: none; }
+.dir a:hover { text-decoration: underline; }
+
+/* under the monitor: the name plate, and the console's woodgrain front with its six switches */
+.plate { display: flex; align-items: center; gap: 16px; margin: 20px 6px 0; }
+.plate .name { background: var(--plate); color: #111; font-family: var(--mono); font-weight: 600; font-size: 13px; letter-spacing: .18em;
+    text-transform: uppercase; padding: 7px 16px; border-radius: 3px; white-space: nowrap; }
+.plate .rule { flex: 1; height: 2px; background: var(--case-dark); }
+.console { display: flex; justify-content: center; gap: 34px; margin: 26px auto 0; padding: 18px 34px 14px; width: max-content; border-radius: 6px;
+    background: repeating-linear-gradient(90deg, #0000 0 5px, #00000022 5px 7px, #0000 7px 17px, #ffffff10 17px 18px), linear-gradient(#7a4a24, #5a3416);
+    box-shadow: 0 2px 0 #ffffff22 inset, 0 10px 20px -12px #000; }
+.console div { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.console i { width: 14px; height: 34px; border-radius: 3px; background: linear-gradient(90deg, #8d8d93, #e6e6ea 45%, #8d8d93); box-shadow: 0 3px 0 #1a1a1a; }
+.console div:nth-child(2n) i { transform: translateY(6px); }
+.console span { font: 400 15px/1 var(--px); text-transform: uppercase; letter-spacing: .06em; color: #f0e6d6; white-space: nowrap; }
+
+.footer { font-family: var(--px); text-transform: uppercase; font-size: 18px; color: #9a9aa0; padding: 16px 8px 0; display: flex;
+    justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 800px) {
+    .frame { padding: 10px 10px 28px; }
+    .monitor { padding: 12px; border-radius: 20px; }
+    .screen { padding: 24px 16px 32px; border-width: 14px; }
+    .hero, .row2, .split, .dir { grid-template-columns: 1fr; }
+    .hero { gap: 26px; }
+    .list { columns: 1; }
+    .lede { font-size: 18px; }
+    th { width: auto; white-space: normal; }
+    .console { display: none; }
+}
