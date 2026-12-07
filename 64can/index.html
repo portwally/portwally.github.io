@@ -7,7 +7,7 @@
     <title>C64Can - a Commodore 64 emulator for the Apple IIgs</title>
     <link rel="icon" type="image/png" href="img/icon.png">
     <link rel="apple-touch-icon" href="img/icon.png">
-    <meta name="description" content="C64Can is a Commodore 64 emulator that runs on the Apple IIgs, written in 65816 assembly. It runs disk images, cartridges, tapes and programs, plays the SID's three voices on the Ensoniq chip, and has a launcher for GS/OS with folders, saved states and a picture of every game. Version 1.0, free.">
+    <meta name="description" content="C64Can is a Commodore 64 emulator that runs on the Apple IIgs, written in 65816 assembly. It runs disk images, cartridges, tapes and programs, plays the SID's three voices on the Ensoniq chip, and has a launcher for GS/OS with folders, saved states and a picture of every game. Version 1.1, free.">
     <meta name="keywords" content="Apple IIgs, Commodore 64, C64 emulator, GS/OS, 65816, SID, Ensoniq, D64, D81, CRT, T64, TAP, REU, GEOS, Merlin 32, retro computing">
     <meta property="og:title" content="C64Can">
     <meta property="og:description" content="A Commodore 64 that runs on an Apple IIgs.">
@@ -85,7 +85,7 @@
                     <tr><th>Autofire</th><td>off, on</td></tr>
                     <tr><th>Sound</th><td>on, off; the volume; both channels or one</td></tr>
                     <tr><th>Picture</th><td>frames left out when behind, never, every 2nd, every 4th</td></tr>
-                    <tr><th>Colours</th><td>standard, Colodore</td></tr>
+                    <tr><th>Colours</th><td>eight sets: standard, Colodore, Pepto PAL, Pepto NTSC, Community Colors, early PAL (6569R1), C64C (8565R2), VICE classic</td></tr>
                     <tr><th>Speed</th><td>as a C64, or no limit</td></tr>
                     <tr><th>Disk writes</th><td>kept, not kept</td></tr>
                     <tr><th>ROM files</th><td>the standard ones, or others you put beside them</td></tr>
@@ -106,7 +106,7 @@
             <p>The function keys are <kbd>Control</kbd> with <kbd>1</kbd> to <kbd>8</kbd>. The joystick is the numeric keypad, with Open-Apple or Option as fire, or a real one in the game port.</p>
         </div>
         <div class="menu">
-<pre class="listing" aria-label="The menu in a game">   <span class="hi">**** C64CAN 1.0 ****</span>
+<pre class="listing" aria-label="The menu in a game">   <span class="hi">**** C64CAN 1.1 ****</span>
 
    <span class="rev">RESUME                          </span>
    JOYSTICK: PORT 2
@@ -174,20 +174,20 @@
     <p>It is tested against Klaus Dormann&rsquo;s 6502 test, which it passes, and Wolfgang Lorenz&rsquo;s suite for the C64, of which 268 of 306 tests pass.</p>
 
     <h2 id="manual"><span class="ln">85 REM</span> The manual</h2>
-    <p>The User&rsquo;s Guide has 48 pages: getting started, the launcher and its options, the keys and controllers with the keyboard on the screen, the menu in a game, disks, cartridges and tapes, and what to do when something goes wrong. It is the first edition, for C64Can 1.0.</p>
+    <p>The User&rsquo;s Guide has 48 pages: getting started, the launcher and its options, the keys and controllers with the keyboard on the screen, the menu in a game, disks, cartridges and tapes, and what to do when something goes wrong. It is the second edition, for C64Can 1.1.</p>
     <a class="go" href="C64Can-Manual.pdf" download>LOAD"MANUAL",8 (PDF, 0.9 MB)</a>
 
     <h2 id="get"><span class="ln">90 REM</span> How to get it</h2>
 <pre class="listing"><span class="rev">0 "C64CAN          " 10 2A</span>
-12   "C64CAN 1.0"       PRG
+12   "C64CAN 1.1"       PRG
 652 BLOCKS FREE.</pre>
-    <p style="margin-top:14px">C64Can 1.0 is free. The download has two disks, the manual and a read-me:</p>
+    <p style="margin-top:14px">C64Can 1.1 is free. New in 1.1: eight sets of the C64&rsquo;s colours to choose from, among them Pepto&rsquo;s PAL and NTSC measurements. The download has two disks, the manual and a read-me:</p>
     <ul>
         <li><b>C64Can.2mg</b> A 32 MB hard disk with System 6.1 that starts the launcher. Use it in an emulator, or on a hard disk or CF card of a real IIgs.</li>
         <li><b>C64Can.po</b> An 800K disk with C64Can alone, to start from ProDOS 8 or to copy to a System 6 disk of your own.</li>
     </ul>
     <p>The C64&rsquo;s ROMs are not on them: you bring your own. Chapter 1 of the manual says which files and where they go.</p>
-    <a class="go" href="C64Can-1.0.zip" download>LOAD"C64CAN",8 (ZIP, 2.9 MB)</a>
+    <a class="go" href="C64Can-1.1.zip" download>LOAD"C64CAN",8 (ZIP, 2.9 MB)</a>
 
     <h2><span class="ln">99 REM</span> More for the Apple IIgs</h2>
     <p>By Walter Tengler. <a href="../">All of it on one page</a>.</p>
