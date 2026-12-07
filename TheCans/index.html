@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cans - eight-bit machines in an Apple IIgs</title>
+<meta name="description" content="The Cans: emulators of the Commodore 64, PET, VIC-20 and 128, the Atari 2600 and 5200 and the Sinclair ZX81 that run on the Apple IIgs itself, written in 65816 assembly.">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #16141f;
+    --shelf: #2a2638;
+    --ink: #e9e6f5;
+    --dim: #a39fb8;
+    --px: "Silkscreen", "Courier New", monospace;
+    --mono: "IBM Plex Mono", Menlo, Consolas, monospace;
+    /* the six colours of the Apple logo */
+    --a1: #61bb46; --a2: #fdb827; --a3: #f5821f; --a4: #e03a3e; --a5: #963d97; --a6: #009ddc;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; color: var(--ink); font-family: var(--mono); font-size: 16px; line-height: 1.6; }
+a { color: #fff; }
+a:focus-visible { outline: 3px solid var(--a2); outline-offset: 3px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 18px 28px 60px; }
+.back { font-family: var(--px); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); text-decoration: none; }
+.back:hover { color: #fff; }
+
+/* the head */
+.stripes { display: flex; flex-direction: column; height: 36px; width: 100%; margin: 34px 0 26px; }
+.stripes i { flex: 1; }
+.stripes i:nth-child(1) { background: var(--a1); } .stripes i:nth-child(2) { background: var(--a2); }
+.stripes i:nth-child(3) { background: var(--a3); } .stripes i:nth-child(4) { background: var(--a4); }
+.stripes i:nth-child(5) { background: var(--a5); } .stripes i:nth-child(6) { background: var(--a6); }
+h1 { font-family: var(--px); font-weight: 700; font-size: clamp(54px, 11vw, 128px); line-height: .9; margin: 0; letter-spacing: .02em; }
+h1 small { display: block; font-size: .2em; font-weight: 400; color: var(--dim); letter-spacing: .08em; margin-top: 18px; }
+.lede { font-size: 20px; max-width: 40em; margin: 26px 0 0; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 26px 0 0; padding: 0; list-style: none; font-family: var(--px); font-size: 13px; text-transform: uppercase; color: var(--dim); }
+.facts b { color: #fff; font-weight: 400; }
+
+h2 { font-family: var(--px); font-weight: 400; text-transform: uppercase; font-size: 20px; color: var(--a2); margin: 64px 0 20px; letter-spacing: .04em; }
+
+/* the shelf of cans */
+.shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 26px; }
+.item { display: flex; flex-direction: column; }
+
+/* a can: lid, label, base */
+.can { position: relative; padding: 16px 0; margin: 0 6px; display: flex; }
+.can .label { flex: 1; }
+.can::before, .can::after {
+    content: ""; position: absolute; left: -6px; right: -6px; height: 22px; border-radius: 50%;
+    background: linear-gradient(90deg, #6d6a78, #e8e6ee 30%, #fafafa 45%, #8d8a99 75%, #5b5866);
+}
+.can::before { top: 4px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.35); }
+.can::after { bottom: 4px; box-shadow: 0 6px 12px rgba(0,0,0,.5); }
+.label {
+    position: relative; z-index: 1; padding: 22px 18px 18px; min-height: 400px;
+    background: var(--c-label);
+    box-shadow: inset 14px 0 18px -8px rgba(0,0,0,.45), inset -18px 0 22px -8px rgba(0,0,0,.55), inset 46px 0 30px -40px rgba(255,255,255,.35);
+    color: var(--c-ink);
+}
+.brand { font-family: var(--px); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; opacity: .8; }
+.name { font-family: var(--px); font-weight: 700; font-size: 34px; line-height: 1; margin: 4px 0 14px; }
+.tv { border: 8px solid var(--c-border); background: #000; aspect-ratio: 8 / 5; overflow: hidden; container-type: inline-size; }
+.tv img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.tag { margin: 12px 0 0; font-size: 14px; line-height: 1.45; }
+.chip { position: absolute; z-index: 2; top: 30px; right: 14px; font-family: var(--px); font-size: 11px; text-transform: uppercase; padding: 3px 8px; letter-spacing: .06em; transform: rotate(4deg); }
+.chip.out { background: var(--a1); color: #0b2a05; }
+.chip.dev { background: var(--a2); color: #3a2600; }
+
+.about { padding: 18px 6px 0; font-size: 14px; color: var(--dim); flex: 1; }
+.about ul { list-style: none; margin: 0; padding: 0; }
+.about li { padding: 5px 0; border-bottom: 1px dashed #3a3650; }
+.about li b { font-family: var(--px); font-weight: 400; color: var(--ink); text-transform: uppercase; font-size: 12px; display: inline-block; width: 6.2em; }
+.more { display: inline-block; margin: 16px 6px 0; font-family: var(--px); text-transform: uppercase; font-size: 13px; text-decoration: none; padding: 9px 14px; background: var(--shelf); color: #fff; }
+.more:hover { background: #fff; color: var(--bg); }
+.more.soon { color: var(--dim); background: none; border: 1px dashed #4a4562; }
+
+/* each machine's colours */
+.c64  { --c-label: #3e31a2; --c-ink: #a59df0; --c-border: #7c70da; }
+.pet  { --c-label: #1d2b1d; --c-ink: #5bff5b; --c-border: #364636; }
+.vic  { --c-label: #f2efe6; --c-ink: #2b2b9b; --c-border: #6ec7c6; }
+.c128 { --c-label: #3b3b3b; --c-ink: #a9ff9f; --c-border: #a9ff9f; }
+.zx81 { --c-label: #0d0d0d; --c-ink: #f4f4f4; --c-border: #f4f4f4; }
+.zx81 .label::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: 10px; height: 6px; background: repeating-linear-gradient(90deg, #f4f4f4 0 4px, transparent 4px 8px); }
+.a2600 { --c-label: repeating-linear-gradient(90deg, #5b3518 0 9px, #6b4120 9px 15px, #4d2c13 15px 22px); --c-ink: #f2d49b; --c-border: #111; }
+.a5200 { --c-label: linear-gradient(180deg, #1b1b1b, #2c2c2c); --c-ink: #d8d8d8; --c-border: #8f8f8f; }
+.a5200 .name { background: linear-gradient(180deg, #fff, #8e8e8e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.c64 .label::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: 10px; height: 6px;
+    background: linear-gradient(90deg, #c46c71 0 20%, #f78200 20% 40%, #edf171 40% 60%, #a9ff9f 60% 80%, #75cec8 80%); }
+
+
+/* what they share */
+.common { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.common div { background: var(--shelf); padding: 18px 20px; border-top: 6px solid var(--k); }
+.common h3 { font-family: var(--px); font-weight: 400; text-transform: uppercase; font-size: 14px; margin: 0 0 8px; color: #fff; }
+.common p { margin: 0; font-size: 14px; color: var(--dim); }
+
+.needs { max-width: 46em; }
+.needs p { color: var(--dim); }
+footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid #2f2b40; font-size: 13px; color: var(--dim); }
+footer p { margin: 0 0 10px; }
+footer b { font-family: var(--px); font-weight: 400; text-transform: uppercase; font-size: 11px; color: var(--ink); }
+footer a { color: var(--dim); }
+footer a:hover { color: #fff; }
+
+@media (max-width: 1100px) { .shelf { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 980px) { .shelf, .common { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .shelf, .common { grid-template-columns: 1fr; } .wrap { padding: 14px 16px 40px; } .label { min-height: 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">&larr; portwally.com</a>
+
+<header>
+    <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h1>THE CANS<small>Seven eight-bit machines, canned for the Apple IIgs</small></h1>
+    <p class="lede">The Cans are emulators of Commodore, Atari and Sinclair computers and consoles that run on the Apple IIgs itself. Not on the Mac or PC beside it: each one is written in 65816 assembly, starts from GS/OS or a ProDOS disk, and takes the whole IIgs over while it runs.</p>
+    <ul class="facts">
+        <li><b>7</b> machines</li>
+        <li><b>2</b> released</li>
+        <li><b>5</b> in the works</li>
+        <li><b>65816</b> assembly</li>
+        <li><b>0</b> euros</li>
+    </ul>
+</header>
+
+<h2>The shelf</h2>
+<div class="shelf">
+
+    <article class="item c64">
+        <div class="can"><div class="label">
+            <span class="chip out">1.1 out</span>
+            <div class="brand">Commodore</div>
+            <div class="name">C64Can</div>
+            <div class="tv"><img src="img/c64.png" width="640" height="400" alt="Devolution, a homebrew game, loading in C64Can"></div>
+            <p class="tag">The Commodore 64: disks, cartridges, tapes and the SID's three voices.</p>
+        </div></div>
+        <div class="about"><ul>
+            <li><b>Runs</b> D64, D81, CRT, T64, TAP, PRG</li>
+            <li><b>Sound</b> SID on the Ensoniq</li>
+            <li><b>Extras</b> GEOS, REU, 8 palettes</li>
+        </ul></div>
+        <a class="more" href="../64can/">LOAD"C64CAN",8,1</a>
+    </article>
+
+    <article class="item pet">
+        <div class="can"><div class="label">
+            <span class="chip out">1.0 out</span>
+            <div class="brand">Commodore</div>
+            <div class="name">PETCan</div>
+            <div class="tv"><img src="img/pet.png" width="640" height="400" alt="BASIC on PETCan's PET 8032 screen in green, with 80 columns"></div>
+            <p class="tag">The Commodore PET: the 2001, 3032, 4032 and 8032, in green, white or amber.</p>
+        </div></div>
+        <div class="about"><ul>
+            <li><b>Models</b> 2001, 3032, 4032, 8032</li>
+            <li><b>Screen</b> 40 and 80 columns</li>
+            <li><b>Runs</b> disks and programs</li>
+        </ul></div>
+        <a class="more" href="../petcan/">LOAD"PETCAN",8</a>
+    </article>
+
+    <article class="item vic">
+        <div class="can"><div class="label">
+            <span class="chip dev">In the works</span>
+            <div class="brand">Commodore</div>
+            <div class="name">VIC20Can</div>
+            <div class="tv"><img src="img/vic20.png" width="640" height="400" alt="The title screen of Shamus running in VIC20Can"></div>
+            <p class="tag">The VIC-20, the friendly computer: 22 columns, cartridges and the 1541.</p>
+        </div></div>
+        <div class="about"><ul>
+            <li><b>Runs</b> cartridges, D64 disks, PRG</li>
+            <li><b>Memory</b> expansions to 35K</li>
+            <li><b>Video</b> NTSC and PAL</li>
+        </ul></div>
+        <a class="more" href="../vic20can/">In the works &rarr;</a>
+    </article>
+
+    <article class="item c128">
+        <div class="can"><div class="label">
+            <span class="chip dev">In the works</span>
+            <div class="brand">Commodore</div>
+            <div class="name">C128Can</div>
+            <div class="tv"><img src="img/c128.png" width="640" height="400" alt="The C128's BASIC 7.0 start screen in C128Can"></div>
+            <p class="tag">The Commodore 128: BASIC 7, 128K, and 80 columns on the IIgs's 640 screen.</p>
+        </div></div>
+        <div class="about"><ul>
+            <li><b>Modes</b> 128 mode, C64 mode</li>
+            <li><b>Screen</b> 40 and 80 columns</li>
+            <li><b>Disks</b> D64, D71, D81</li>
+        </ul></div>
+        <a class="more" href="../128Can/">In the works &rarr;</a>
+    </article>
+
+    <article class="item a2600">
+        <div class="can"><div class="label">
+            <span class="chip dev">In the works</span>
+            <div class="brand">Atari</div>
+            <div class="name">2600Can</div>
+            <div class="tv"><img src="img/2600.png" width="640" height="400" alt="Pitfall's jungle running in 2600Can"></div>
+            <p class="tag">The Atari 2600: the console that raced the beam, line by line.</p>
+        </div></div>
+        <div class="about"><ul>
+            <li><b>Runs</b> cartridges, bank-switched too</li>
+            <li><b>Video</b> TIA, one palette a line</li>
+            <li><b>BIOS</b> none needed</li>
+        </ul></div>
+        <a class="more" href="../2600Can/">In the works &rarr;</a>
+    </article>
+
+    <article class="item a5200">
+        <div class="can"><div class="label">
+            <span class="chip dev">In the works</span>
+            <div class="brand">Atari</div>
+            <div class="name">5200Can</div>
+            <div class="tv"><img src="img/5200.png" width="640" height="400" alt="Congo Bongo running in 5200Can"></div>
+            <p class="tag">The Atari 5200 SuperSystem: ANTIC, GTIA and POKEY in a IIgs.</p>
+        </div></div>
+        <div class="about"><ul>
+            <li><b>Runs</b> cartridges up to 32K</li>
+            <li><b>Sticks</b> analog stick and keypad</li>
+            <li><b>Tested</b> with 215 cartridges</li>
+        </ul></div>
+        <a class="more" href="../5200can/">In the works &rarr;</a>
+    </article>
+
+    <article class="item zx81">
+        <div class="can"><div class="label">
+            <span class="chip dev">In the works</span>
+            <div class="brand">Sinclair</div>
+            <div class="name">ZX81Can</div>
+            <div class="tv"><img src="img/zx81.png" width="640" height="400" alt="The title screen of Mazogs running in ZX81Can"></div>
+            <p class="tag">The Sinclair ZX81: a Z80 in a IIgs, and the first Can that isn't a 6502.</p>
+        </div></div>
+        <div class="about"><ul>
+            <li><b>Runs</b> .P programs, ZX81 BASIC</li>
+            <li><b>Screen</b> pseudo hi-res too</li>
+            <li><b>CPU</b> Z80, translated</li>
+        </ul></div>
+        <a class="more" href="../zx81can/">In the works &rarr;</a>
+    </article>
+
+</div>
+
+<h2>What every can has</h2>
+<div class="common">
+    <div style="--k: var(--a1)"><h3>A launcher</h3><p>A GS/OS program lists your disks, cartridges and tapes in folders, with a picture of each game.</p></div>
+    <div style="--k: var(--a2)"><h3>A menu in the game</h3><p>Tab stops the machine: swap disks, change the sound, or quit straight back to the launcher.</p></div>
+    <div style="--k: var(--a3)"><h3>Saved states</h3><p>The whole machine is saved, memory, processor, video and sound. Go on where you were.</p></div>
+    <div style="--k: var(--a4)"><h3>Translated code</h3><p>Programs are translated block by block into 65816 code, not interpreted one instruction at a time. Even the ZX81's Z80.</p></div>
+    <div style="--k: var(--a5)"><h3>Ensoniq sound</h3><p>The SID, the VIC, POKEY and the TIA are played on the IIgs's own sound chip.</p></div>
+    <div style="--k: var(--a6)"><h3>A manual</h3><p>Each released can comes with a printed-style guide, free with the download.</p></div>
+</div>
+
+<h2>What they need</h2>
+<div class="needs">
+    <p>An Apple IIgs with an accelerator, 7 MHz or more, and 4 MB of memory. Or an emulator that runs the IIgs faster than a real one, such as EmuBuddy. System 6 for the launchers.</p>
+    <p>The machines' own ROMs are not part of the Cans: you bring your own. The 2600 needs none.</p>
+</div>
+
+<footer>
+    <p><b>Apple IIgs:</b> <a href="../64can/">C64Can</a> &middot; <a href="../petcan/">PETCan</a> &middot; <a href="../vic20can/">VIC20Can</a> &middot; <a href="../zx81can/">ZX81Can</a> &middot; <a href="../128Can/">C128Can</a> &middot; <a href="../5200can/">5200Can</a> &middot; <a href="../2600Can/">2600Can</a> &middot; <a href="../GSLauncher/">GSLauncher</a> &middot; <a href="../GSCommander/">GS Commander</a> &middot; <a href="../MegaconvertGS/">MegaconvertGS</a> &middot; <a href="../Conquer-GS/">Conquer GS</a> &middot; <a href="../Conquer3/">Conquer 3: Sandstorm</a> &middot; <a href="../Conquer4/">Conquer 4: Mirage</a> &middot; <a href="../iron-front/">Iron Front</a> &middot; <a href="../orbweaver/">Orbweaver</a> &middot; <a href="../GTApple/">Grand Theft Apple</a> &middot; <a href="../Terra%20Incognita/">Terra Incognita</a> &middot; <a href="../Gaivota/">GAIVOTA</a> &middot; <a href="../Theos/">Theos</a> &middot; <a href="../TenthSun/">Tenth Sun</a> &middot; <a href="../Hyperhaul/">Hyperhaul</a> &middot; <a href="../TileTown/">TileTown</a> &middot; <a href="../TileTown%202/">TileTown 2</a></p>
+    <p><b>Apple II tools for the Mac:</b> <a href="../EmuBuddy/">EmuBuddy</a> &middot; <a href="../Demos/">IIgs Demos</a> &middot; <a href="../GSRemap/">GS Remap</a> &middot; <a href="../RetroBrowse/">RetroBrowse</a> &middot; <a href="../AppleIIASCIIArt/">1977 ASCII Art</a></p>
+    <p><b>More retro for the Mac:</b> <a href="../RetroGraphicsConverter/">Retro Graphics Converter</a> &middot; <a href="../Bitpast/">BitPast</a> &middot; <a href="../RetroTube/">Retro Tube</a> &middot; <a href="../RetroTV/">Retro TV</a> &middot; <a href="../Retro%20Computing/">1977: all retro tools</a></p>
+    <p>The Cans are made by Walter Tengler. <a href="../">All of it on one page</a>. Commodore, Atari and Sinclair are trademarks of their owners; the Cans are not connected to them.</p>
+</footer>
+</div>
+</body>
+</html>
