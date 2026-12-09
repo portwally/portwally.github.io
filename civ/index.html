@@ -51,8 +51,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-
 #dock button.on{background:linear-gradient(#7a5f2c,#4a3818);border-color:var(--gold2);color:#fff6dc}
 #dock svg{width:16px;height:16px}
 /* minimap */
-#mini{position:fixed;left:10px;bottom:10px;width:200px;height:190px;z-index:5;padding:5px}
-#mini canvas{width:100%;height:100%;display:block;border-radius:6px;cursor:pointer}
+#mini{position:fixed;left:10px;bottom:10px;width:236px;height:224px;z-index:5;padding:5px;display:none}
+body.mini-on #mini{display:block}
+#mini canvas{width:100%;height:100%;display:block;border-radius:6px;cursor:crosshair;touch-action:none}
+#mini canvas.drag{cursor:grabbing}
+#miniBtn{position:fixed;left:10px;top:60px;z-index:5}
+#miniBtn.on{border-color:var(--gold2);color:#fff6dc;background:linear-gradient(#7a5f2c,#4a3818)}
 /* legend */
 #legend{position:fixed;right:10px;bottom:70px;width:330px;max-width:calc(100vw - 20px);padding:12px 14px;z-index:5;display:none}
 #legend h3{margin:0 0 4px;font:800 17px Cinzel,serif;color:var(--gold2)}
@@ -98,7 +102,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 #loading small{display:block;font:15px "Source Sans 3";color:var(--mute);margin-top:8px}
 @media(max-width:760px){
  #help{display:none}
- #mini{display:none}
+ #mini{left:10px;bottom:66px;width:150px;height:142px}
  #top{flex-wrap:wrap}
  #yields{order:3;flex:1 1 100%}
  #searchwrap{flex:1 1 120px}
@@ -126,7 +130,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <button id="help" class="panel ibtn" title="Controls and help (?)" aria-label="Help">?</button>
 </div>
 
-<div id="mini" class="panel"><canvas id="minic" aria-label="Minimap"></canvas></div>
+<button id="miniBtn" class="panel ibtn" title="Show the minimap" aria-label="Show the minimap" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg></button>
+<div id="mini" class="panel"><canvas id="minic" aria-label="Minimap: click or drag to jump"></canvas></div>
 <div id="legend" class="panel" aria-live="polite"></div>
 <div id="dock" class="panel" role="toolbar" aria-label="Lenses"></div>
 <div id="tip" class="panel"></div>
@@ -645,17 +650,43 @@ function drawMini() {
 }
 function miniGeom() { const s = Math.min(mc.width / W.width, mc.height / W.height); return { s, ox: (mc.width - W.width * s) / 2, oy: (mc.height - W.height * s) / 2 }; }
 function drawMiniView() {
-  if (!miniImg || !mc.width) return;
-  const { s, ox, oy } = miniGeom();
-  mctx.fillStyle = '#0a2340'; mctx.fillRect(0, 0, mc.width, mc.height);
+  if (!miniOn() || !miniImg || !mc.width) return;
+  const { s, ox, oy } = miniGeom(), Wd = mc.width, Ht = mc.height;
+  mctx.fillStyle = '#0a2340'; mctx.fillRect(0, 0, Wd, Ht);
   mctx.drawImage(miniImg, ox, oy, W.width * s, W.height * s);
   const [a, b] = toWorld(0, 0), [c, d] = toWorld(VW, VH);
-  mctx.strokeStyle = '#ffe9a8'; mctx.lineWidth = 1.5 * dpr; mctx.strokeRect(ox + a * s, oy + b * s, (c - a) * s, (d - b) * s);
+  const x0 = Math.max(0, ox + a * s), y0 = Math.max(0, oy + b * s), x1 = Math.min(Wd, ox + c * s), y1 = Math.min(Ht, oy + d * s);
+  if (x1 - x0 < Wd - 2 || y1 - y0 < Ht - 2) {   // dim what is off screen
+    mctx.fillStyle = 'rgba(4,8,16,.42)';
+    mctx.beginPath(); mctx.rect(0, 0, Wd, Ht); mctx.rect(x0, y0, x1 - x0, y1 - y0); mctx.fill('evenodd');
+  }
+  mctx.strokeStyle = 'rgba(0,0,0,.55)'; mctx.lineWidth = 3.5 * dpr; mctx.strokeRect(x0 + dpr, y0 + dpr, x1 - x0 - 2 * dpr, y1 - y0 - 2 * dpr);
+  mctx.strokeStyle = '#ffe9a8'; mctx.lineWidth = 1.6 * dpr; mctx.strokeRect(x0 + dpr, y0 + dpr, x1 - x0 - 2 * dpr, y1 - y0 - 2 * dpr);
 }
-mc.addEventListener('pointerdown', e => {
+let miniDrag = false;
+const miniJump = e => {
   const r = mc.getBoundingClientRect(), { s, ox, oy } = miniGeom();
-  cam.x = ((e.clientX - r.left) * dpr - ox) / s; cam.y = ((e.clientY - r.top) * dpr - oy) / s; redraw();
-});
+  cam.x = Math.max(0, Math.min(W.width, ((e.clientX - r.left) * dpr - ox) / s));
+  cam.y = Math.max(0, Math.min(W.height, ((e.clientY - r.top) * dpr - oy) / s));
+  userMoved = true; redraw();
+};
+mc.addEventListener('pointerdown', e => { e.preventDefault(); miniDrag = true; mc.setPointerCapture(e.pointerId); mc.classList.add('drag'); if (anim) cancelAnimationFrame(anim); miniJump(e); });
+mc.addEventListener('pointermove', e => { if (miniDrag) miniJump(e); });
+const miniEnd = () => { miniDrag = false; mc.classList.remove('drag'); };
+mc.addEventListener('pointerup', miniEnd); mc.addEventListener('pointercancel', miniEnd);
+mc.addEventListener('wheel', e => { e.preventDefault(); zoomAt(VW / 2, VH / 2, e.deltaY < 0 ? 1.25 : 1 / 1.25); }, { passive: false });
+const miniBtn = $('#miniBtn');
+function miniOn() { return document.body.classList.contains('mini-on'); }
+function setMini(on, save) {
+  document.body.classList.toggle('mini-on', on);
+  const t = on ? 'Hide the minimap' : 'Show the minimap';
+  miniBtn.title = t + ' (N)'; miniBtn.setAttribute('aria-label', t); miniBtn.setAttribute('aria-pressed', on); miniBtn.classList.toggle('on', on);
+  if (save) try { localStorage.setItem('pt-mini', on ? '1' : '0'); } catch (e) {}
+  if (on) { drawMini(); drawMiniView(); }
+}
+function placeMiniBtn() { const t = $('#top').getBoundingClientRect(); miniBtn.style.top = Math.round(t.bottom + 8) + 'px'; }
+miniBtn.onclick = () => setMini(!miniOn(), true);
+{ let pref = null; try { pref = localStorage.getItem('pt-mini'); } catch (e) {} setMini(pref ? pref === '1' : innerWidth > 760, false); }
 
 /* ---------- hit testing ---------- */
 function cellAt(wx, wy) {
@@ -903,6 +934,7 @@ addEventListener('keydown', e => {
   if (e.key === '/') { e.preventDefault(); sIn.focus(); }
   else if (e.key === 'Escape') { modal.style.display = 'none'; sheet.style.display = 'none'; S.sel = null; hideTip(); redraw(); }
   else if (e.key.toLowerCase() === 'l') { const ks = ['terrain', ...LENSES.map(l => l.key)]; setLens(ks[(ks.indexOf(S.lens) + 1) % ks.length]); }
+  else if (e.key.toLowerCase() === 'n' && !e.metaKey && !e.ctrlKey) setMini(!miniOn(), true);
   else if (e.key.toLowerCase() === 'r') { if (window.PTX && PTX.toggleLandmarks) PTX.toggleLandmarks(); else S.res = !S.res; renderDock(); redraw(); }
   else if (e.key === '+' || e.key === '=') zoomAt(VW / 2, VH / 2, 1.4);
   else if (e.key === '-') zoomAt(VW / 2, VH / 2, 1 / 1.4);
@@ -916,7 +948,7 @@ $('#share').onclick = async () => {
 /* ---------- boot ---------- */
 function resize() {
   dpr = Math.min(2, devicePixelRatio || 1); VW = innerWidth; VH = innerHeight;
-  cv.width = VW * dpr; cv.height = VH * dpr; if (!userMoved) fit(); drawMini(); if (S.lens !== 'terrain') renderLegend(); redraw();
+  cv.width = VW * dpr; cv.height = VH * dpr; if (!userMoved) fit(); drawMini(); placeMiniBtn(); if (S.lens !== 'terrain') renderLegend(); redraw();
 }
 const ro = new ResizeObserver(resize); ro.observe(document.body);
 resize(); renderDock();

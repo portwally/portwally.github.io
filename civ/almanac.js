@@ -180,7 +180,7 @@ const page = {
   controls() {
     const k = (...a) => a.map(x => `<kbd>${esc(x)}</kbd>`).join('');
     return `<h2>Controls</h2>` + tbl(null, [
-      [`<b>Move</b>`, ''], [k('Drag'), 'Pan the map'], [k('Scroll') + ' or pinch', 'Zoom in and out'], [k('Two fingers'), 'Pinch to zoom, drag to pan (touch)'], ['Minimap', 'Click to jump'],
+      [`<b>Move</b>`, ''], [k('Drag'), 'Pan the map'], [k('Scroll') + ' or pinch', 'Zoom in and out'], [k('Two fingers'), 'Pinch to zoom, drag to pan (touch)'], ['Minimap', 'Click or drag to move the view; scroll on it to zoom'], [k('N'), 'Show or hide the minimap (or the map button at the top left)'],
       [`<b>Explore</b>`, ''], ['Hover a hexagon', 'Municipality, terrain, land cover and statistics'], ['Click a hexagon or banner', 'Open the municipality or city'], [k('/'), 'Search municipalities, districts and cities'],
       [k('L'), 'Next lens'], ['Legend', 'Hover or drag the scale to show only that range'], [k('R'), 'Show or hide wonders and resources'], [k('M'), 'Map layers'],
       [`<b>Panels</b>`, ''], [k('A'), 'Advisors'], [k('?'), 'This Almanac'], [k('Esc'), 'Close the Almanac, search, advisors, then the side panel']]) +
