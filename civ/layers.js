@@ -266,5 +266,6 @@
   PTX.layers = ON;
   PTX.setLayer = (k, v) => { if (ON[k] === v) return; ON[k] = v; try { localStorage.setItem('pt-layers', JSON.stringify(ON)); } catch (er) {} if (!menu.hidden) renderMenu(); PT.renderDock && PT.renderDock(); redraw(); };
   PTX.toggleLandmarks = () => { const v = !(ON.wonders || ON.resources); ON.wonders = ON.resources = v; try { localStorage.setItem('pt-layers', JSON.stringify(ON)); } catch (er) {} if (!menu.hidden) renderMenu(); redraw(); };
+  PTX.toggleResources = () => { PTX.setLayer('resources', !ON.resources); (PT.toast || (() => {}))(ON.resources ? 'Resources shown' : 'Resources hidden'); };
   PT.renderDock && PT.renderDock();
 })();

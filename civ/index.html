@@ -207,6 +207,7 @@ const ICON = {
   density: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c.8-5 4-7 8-7s7.2 2 8 7z" fill="currentColor"/></svg>',
   income: '<svg viewBox="0 0 24 24"><text x="12" y="18" font-size="17" text-anchor="middle" fill="currentColor" font-weight="700">€</text></svg>',
   degrees: '<svg viewBox="0 0 24 24"><path d="M12 4L1 9l11 5 9-4.1V16h2V9z" fill="currentColor"/><path d="M6 12.5V17c0 1.5 3 3 6 3s6-1.5 6-3v-4.5l-6 2.7z" fill="currentColor"/></svg>',
+  gem: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3L7.5 9 12 21l4.5-12L15 3"/></svg>',
   grid: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>',
   growth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>',
   old65: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="5" r="2.5" fill="currentColor"/><path d="M10 9v6l-3 6M10 15l3 6M7 11l3-2 3 3M17 10v11M17 10c0-2 3-2 3 0"/></svg>',
@@ -910,7 +911,7 @@ function help(tab = 'about') {
   const tabs = [['about', 'About'], ['yields', 'Yields'], ['lenses', 'Lenses'], ['terrain', 'Terrain'], ['sources', 'Sources']];
   let body = '';
   if (tab === 'about') body = `<p>Portugal drawn as the world map of a turn-based strategy game: ${int(MUNI.length)} municipalities and ${DIST.length} districts and autonomous regions laid on a board of ${int(owner.filter(o => o >= 0).length)} hexagons, each about ${(2.598 * R * R).toFixed(0)} km². The resources along the top are real national totals, the banners are real cities, and the lenses recolour the map with real municipal statistics.</p>
-  <p>Drag to pan, scroll or pinch to zoom, hover a tile to inspect it, click a tile, banner or yield for its report. Keys: <b>/</b> search, <b>L</b> cycle lenses, <b>R</b> landmarks, <b>M</b> map layers (roads, railways, ports & airports, military, wonders, trade routes, resources), <b>A</b> advisors, <b>Esc</b> close.</p>
+  <p>Drag to pan, scroll or pinch to zoom, hover a tile to inspect it, click a tile, banner or yield for its report. Keys: <b>/</b> search, <b>L</b> cycle lenses, <b>R</b> resources, <b>M</b> map layers (roads, railways, ports & airports, military, wonders, trade routes, resources), <b>A</b> advisors, <b>Esc</b> close.</p>
   <p>Open a city's banner and choose <b>Open city view</b> for its citizens, districts and economy. The pillared button in the top bar opens the <b>advisors</b>: dashboards on the economy, prosperity, people, knowledge, culture and land, plus an explorer for any two numbers.</p>
   <p>The Azores and Madeira sit in boxes in the Atlantic: islands are enlarged and pulled closer together so they are readable, as in most maps of Portugal.</p>
   <p>Inspired by <a href="https://karpathy.ai/usaciv/">usaciv</a>, the same idea for the United States. This is an independent rebuild with its own code and data.</p>`;
@@ -927,7 +928,8 @@ $('#almanacBtn').onclick = () => window.PTX && PTX.openAlmanac ? PTX.openAlmanac
 /* ---------- dock & legend ---------- */
 const dock = $('#dock');
 function renderDock() {
-  dock.innerHTML = `<button data-a="res" class="${(window.PTX && PTX.layers ? (PTX.layers.wonders || PTX.layers.resources) : S.res) ? 'on' : ''}" title="Wonders and resources (R)">${ICON.res}<span>Landmarks</span></button><button data-a="labels" class="${S.labels ? 'on' : ''}" title="Region names">${ICON.labels}<span>Names</span></button><button data-l="terrain" class="${S.lens === 'terrain' ? 'on' : ''}" title="Terrain (no lens)">${ICON.terrain}<span>Terrain</span></button>` +
+  const resOn = window.PTX && PTX.layers ? !!PTX.layers.resources : S.res;
+  dock.innerHTML = `<button data-a="res" class="${resOn ? 'on' : ''}" aria-pressed="${resOn}" title="Resources on tiles (R)" aria-label="Resources on tiles (R)">${ICON.gem}<span>Resources</span></button><button data-a="labels" class="${S.labels ? 'on' : ''}" title="Region names">${ICON.labels}<span>Names</span></button><button data-l="terrain" class="${S.lens === 'terrain' ? 'on' : ''}" title="Terrain (no lens)">${ICON.terrain}<span>Terrain</span></button>` +
     LENSES.filter(L => L.quick).map(L => `<button data-l="${L.key}" class="${S.lens === L.key ? 'on' : ''}" title="${esc(L.label)} lens">${ICON[L.key]}<span>${esc(L.short || L.label)}</span></button>`).join('') +
     (() => { const cur = LENSES.find(L => L.key === S.lens && !L.quick); return `<button data-a="lenses" class="${cur ? 'on' : ''}" title="All lenses (L cycles)" aria-label="All lenses${cur ? ': ' + esc(cur.label) + ' on' : ''}" aria-haspopup="dialog" aria-expanded="${lensMenuOpen()}">${cur ? ICON[cur.key] || ICON.grid : ICON.grid}${cur ? `<span>${esc(cur.short || cur.label)}</span>` : ''}<svg viewBox="0 0 24 24" style="width:10px;height:10px;margin-left:-2px"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>`; })();
   if (window.PTX && PTX.dockExtra) dock.insertAdjacentHTML('afterbegin', PTX.dockExtra());
@@ -935,7 +937,7 @@ function renderDock() {
 dock.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.l) setLens(b.dataset.l);
-  if (b.dataset.a === 'res') { if (window.PTX && PTX.toggleLandmarks) PTX.toggleLandmarks(); else S.res = !S.res; renderDock(); redraw(); }
+  if (b.dataset.a === 'res') { if (window.PTX && PTX.toggleResources) PTX.toggleResources(); else S.res = !S.res; renderDock(); redraw(); }
   if (b.dataset.a === 'layers' && window.PTX && PTX.toggleLayers) PTX.toggleLayers();
   if (b.dataset.a === 'labels') { S.labels = !S.labels; renderDock(); redraw(); }
   if (b.dataset.a === 'lenses') { e.stopPropagation(); openLensMenu(!lensMenuOpen()); }
@@ -1129,7 +1131,7 @@ addEventListener('keydown', e => {
   else if (e.key === 'Escape') { modal.style.display = 'none'; sheet.style.display = 'none'; S.sel = null; hideTip(); redraw(); }
   else if (e.key.toLowerCase() === 'l' && !e.metaKey && !e.ctrlKey) { const ks = ['terrain', ...LENSES.map(l => l.key)]; setLens(ks[(ks.indexOf(S.lens) + (e.shiftKey ? ks.length - 1 : 1)) % ks.length]); if (lensMenuOpen()) renderLensMenu(); }
   else if (e.key.toLowerCase() === 'n' && !e.metaKey && !e.ctrlKey) setMini(!miniOn(), true);
-  else if (e.key.toLowerCase() === 'r') { if (window.PTX && PTX.toggleLandmarks) PTX.toggleLandmarks(); else S.res = !S.res; renderDock(); redraw(); }
+  else if (e.key.toLowerCase() === 'r' && !e.metaKey && !e.ctrlKey) { if (window.PTX && PTX.toggleResources) PTX.toggleResources(); else S.res = !S.res; renderDock(); redraw(); }
   else if (e.key === '+' || e.key === '=') zoomAt(VW / 2, VH / 2, 1.4);
   else if (e.key === '-') zoomAt(VW / 2, VH / 2, 1 / 1.4);
 });
@@ -1251,7 +1253,7 @@ const fromHash = () => {
 addEventListener('hashchange', fromHash);
 window.PT = { W, D, S, MUNI, DIST, CITIES, SITES, muniIdx, distData, dcode, cellsOf, owner, muni, elev, terr, T, N, cx, cy, hexPath, toScreen, toWorld, cam,
   get VW() { return VW; }, get VH() { return VH; }, redraw, flyTo, openCity, openMuni, openDistrict, setLens, HOOKS, esc, fmtN, eur, pct, int, ICON, distColor,
-  closeSheet: () => { sheet.style.display = 'none'; S.sel = null; redraw(); }, hideTip, showTip, fromHash, LENSES, LGROUPS, lensRange, fmtLens, PAL, openLensMenu, renderDock, glyph, project, SUB, get bannerBoxes() { return bannerBoxes; } };
+  closeSheet: () => { sheet.style.display = 'none'; S.sel = null; redraw(); }, hideTip, showTip, fromHash, toast: (m, t) => toast(m, t), LENSES, LGROUPS, lensRange, fmtLens, PAL, openLensMenu, renderDock, glyph, project, SUB, get bannerBoxes() { return bannerBoxes; } };
 let pending = 4;
 for (const src of ['city.js', 'advisors.js', 'layers.js', 'almanac.js']) { const el = document.createElement('script'); el.src = src; el.async = false; el.onload = el.onerror = () => { if (--pending === 0) fromHash(); }; document.body.appendChild(el); }
 document.fonts && document.fonts.ready.then(redraw);

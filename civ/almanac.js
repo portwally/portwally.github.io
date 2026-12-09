@@ -142,7 +142,7 @@ const page = {
   resources() {
     const PTS = D.points || {}, R = (D.sites || []).filter(s => s.kind !== 'wonder'), PL = PTS.power || [];
     const by = {}; for (const p of PL) { const t = p.type; by[t] = by[t] || { n: 0, mw: 0, closed: 0 }; by[t].n++; by[t].mw += p.status === 'operating' ? (p.capacity_mw || 0) : 0; if (p.status !== 'operating') by[t].closed++; }
-    return `<h2>Resources</h2><p>Resources mark what Portugal grows, catches, digs and generates, on the hexagons where it happens. Press <kbd>R</kbd> or the <b>Landmarks</b> button to show or hide them together with the wonders.</p>
+    return `<h2>Resources</h2><p>Resources mark what Portugal grows, catches, digs and generates, on the hexagons where it happens. Press <kbd>R</kbd> or the <b>Resources</b> button (the gem) in the bottom bar to show or hide them; wonders have their own switch in the Map layers menu.</p>
 <h3>Landmark resources</h3>` + tbl(['Resource', 'What it is'], R.map(s => [`<b>${esc(s.name)}</b>`, esc(s.desc || '')])) +
       `<h3>Power plants</h3><p>The ${PL.length} largest power stations: big dams and pumped storage, gas and former coal plants, and the largest wind, solar, biomass and geothermal sites. Icons are sized by capacity. Capacity, type and status come from OpenStreetMap tags and have not been checked plant by plant; the closed Sines and Pego coal plants are greyed out.</p>` +
       tbl(['Type', 'Plants', 'Operating capacity'], Object.entries(by).sort((a, b) => b[1].mw - a[1].mw).map(([t, v]) => [esc(t[0].toUpperCase() + t.slice(1)), String(v.n) + (v.closed ? ` (${v.closed} closed)` : ''), v.mw ? int(v.mw) + ' MW' : '—']), [1, 2]) +
@@ -182,7 +182,7 @@ const page = {
     return `<h2>Controls</h2>` + tbl(null, [
       [`<b>Move</b>`, ''], [k('Drag'), 'Pan the map'], [k('Scroll') + ' or pinch', 'Zoom in and out'], [k('Two fingers'), 'Pinch to zoom, drag to pan (touch)'], ['Minimap', 'Click or drag to move the view; scroll on it to zoom'], [k('N'), 'Show or hide the minimap (or the map button at the top left)'],
       [`<b>Explore</b>`, ''], ['Hover a hexagon', 'Municipality, terrain, land cover and statistics'], ['Click a hexagon or banner', 'Open the municipality or city'], [k('/') + ' ' + k('Ctrl K'), 'Search cities, municipalities, districts, wonders, parks, ports, airports, power plants, mines and military bases; ↑ ↓ and Enter to jump'],
-      [k('L') + ' ' + k('Shift L'), 'Next / previous lens'], ['All lenses', 'The button at the end of the lens bar opens every lens, grouped'], ['Legend', 'Hover or drag the scale to show only that range'], [k('R'), 'Show or hide wonders and resources'], [k('M'), 'Map layers'],
+      [k('L') + ' ' + k('Shift L'), 'Next / previous lens'], ['All lenses', 'The button at the end of the lens bar opens every lens, grouped'], ['Legend', 'Hover or drag the scale to show only that range'], [k('R'), 'Show or hide resources on the tiles (or the gem button)'], [k('M'), 'Map layers'],
       [`<b>Panels</b>`, ''], [k('A'), 'Advisors'], [k('?'), 'This Almanac'], [k('Esc'), 'Close the Almanac, search, advisors, then the side panel']]) +
       `<p class="mut">The link in the address bar reopens the current lens, city, advisor or Almanac page.</p>`;
   },
