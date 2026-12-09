@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Iberia as a strategy game</title>
+<title>Peninsula Iberica - Data in Graphics</title>
 <meta name="claude:search" content="An interactive hex-tile map of Portugal and Spain styled like a turn-based strategy game, drawn from official statistics. Pan and zoom across districts and provinces, the Azores, Madeira and the Canary Islands with real land cover and relief, toggle map layers for roads, railways, ports and airports, military bases, wonders and parks, trade routes and resources, see advisor overlays tint the map, hover tiles, open municipalities and cities, and switch lenses for population density, income and higher education, open a city view with citizen pictograms and districts, or consult advisor dashboards, and read the Almanac explaining every number and its source. Similar to a civilization-style world map or a census atlas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap">
@@ -160,7 +160,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </style>
 </head>
 <body>
-<div id="loading">Iberia as a strategy game<small id="loadmsg">Loading the map…</small></div>
+<div id="loading">Peninsula Iberica - Data in Graphics<small id="loadmsg">Loading the map…</small></div>
 <canvas id="map" aria-label="Hex map of Portugal and Spain"></canvas>
 
 <div id="top">
@@ -1647,7 +1647,7 @@ function help(tab = 'about') {
   if (tab === 'lenses') body = LENSES.map(L => `<h3>${esc(L.label)}</h3><p>${esc(L.desc)}</p><p style="color:#b9ab8c">${esc(L.source)}</p>`).join('');
   if (tab === 'terrain') body = `<p>Every hexagon is split into seven patches (a centre and six wedges), and each patch shows what really covers the ground there, from the Copernicus CORINE Land Cover 2018 map (100 m). The little trees, vines, olive groves, fields and houses are drawn from the same data.</p><p>Relief is real too: each patch takes its SRTM 90 m elevation, slopes are shaded as if lit from the north-west, high ground turns rocky above 750 m and peaks appear above 1,000 m. The sea is coloured by GEBCO depth, so the continental shelf and the Nazaré canyon show. Spain is dimmed for context.</p><table><tbody>${Object.entries(T).filter(([k]) => !['ocean', 'coast'].includes(k)).map(([, t]) => `<tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${t.c};vertical-align:-2px"></span> ${esc(t.name)}</td></tr>`).join('')}</tbody></table>`;
   if (tab === 'sources') body = `<table><tbody>${D.sources.map(s => `<tr><td><b>${esc(s.what)}</b></td><td>${esc(s.src)}${s.url ? ` — <a href="${esc(s.url)}">link</a>` : ''}</td></tr>`).join('')}</tbody></table>`;
-  openModal(`<h2>Iberia as a strategy game</h2><div class="tabs">${tabs.map(([k, l]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div>${body}`);
+  openModal(`<h2>Peninsula Iberica - Data in Graphics</h2><div class="tabs">${tabs.map(([k, l]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div>${body}`);
   mbody.querySelectorAll('[data-t]').forEach(b => b.onclick = () => help(b.dataset.t));
 }
 $('#help').onclick = () => window.PTX && PTX.openAlmanac ? PTX.openAlmanac('controls') : help(); $('#emblem').onclick = () => window.PTX && PTX.openAlmanac ? PTX.openAlmanac('about') : help('about');
