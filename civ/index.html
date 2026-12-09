@@ -989,6 +989,37 @@ function hillCluster(g, x, y, w, h, col, lf, rng) {
     if (rng() < .7) { const bx = px + (rng() - .5) * pw * .6, by = py - ph * (.55 + rng() * .2); oBush(g, bx, by, pw * .18, '#6f8a3e'); }
   }
 }
+/* --- forest trees: Portuguese species --- */
+function oOak(g, x, y, s, col) { // oak, chestnut: a broad crown of several blobs
+  oShadow(g, x, y, s * .7, s * .22);
+  g.fillStyle = '#5b4128'; g.fillRect(x - s * .07, y - s * .5, s * .14, s * .5);
+  const cy_ = y - s * .85, d = rgbMul(col, .72), m = col, l = rgbMul(col, 1.22);
+  g.fillStyle = d; g.beginPath(); g.arc(x + s * .2, cy_ + s * .12, s * .42, 0, 7); g.arc(x - s * .25, cy_ + s * .14, s * .38, 0, 7); g.arc(x, cy_ + s * .22, s * .4, 0, 7); g.fill();
+  g.fillStyle = m; g.beginPath(); g.arc(x - s * .05, cy_ - s * .05, s * .42, 0, 7); g.arc(x - s * .3, cy_ + s * .05, s * .3, 0, 7); g.arc(x + s * .25, cy_, s * .3, 0, 7); g.fill();
+  g.fillStyle = l; g.beginPath(); g.arc(x - s * .18, cy_ - s * .2, s * .18, 0, 7); g.arc(x + s * .08, cy_ - s * .24, s * .12, 0, 7); g.fill();
+}
+function oEuca(g, x, y, s, col) { // eucalyptus: pale trunk, tall loose blue-green crown
+  oShadow(g, x, y, s * .45, s * .16);
+  g.strokeStyle = '#d9d2c2'; g.lineWidth = s * .1; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + s * .06, y - s * .6, x - s * .02, y - s * 1.1); g.stroke();
+  const d = rgbMul(col, .72), l = rgbMul(col, 1.18);
+  g.fillStyle = d; g.beginPath(); g.ellipse(x + s * .06, y - s * 1.15, s * .3, s * .55, .1, 0, 7); g.ellipse(x - s * .14, y - s * .9, s * .2, s * .3, -.3, 0, 7); g.fill();
+  g.fillStyle = col; g.beginPath(); g.ellipse(x - s * .02, y - s * 1.25, s * .24, s * .45, -.05, 0, 7); g.fill();
+  g.fillStyle = l; g.beginPath(); g.ellipse(x - s * .09, y - s * 1.42, s * .1, s * .18, -.2, 0, 7); g.fill();
+}
+function oStonePine(g, x, y, s) { // pinheiro-manso: bare trunk, flat umbrella crown
+  oShadow(g, x, y, s * .8, s * .2);
+  g.strokeStyle = '#6a4a30'; g.lineWidth = s * .1; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x - s * .12, y - s * .6, x + s * .02, y - s * 1); g.moveTo(x - s * .04, y - s * .8); g.lineTo(x - s * .35, y - s * 1.02); g.moveTo(x + s * .01, y - s * .9); g.lineTo(x + s * .32, y - s * 1.05); g.stroke();
+  g.fillStyle = '#2f5a30'; g.beginPath(); g.ellipse(x, y - s * 1.08, s * .72, s * .24, 0, 0, 7); g.fill();
+  g.fillStyle = '#3f7038'; g.beginPath(); g.ellipse(x - s * .06, y - s * 1.16, s * .6, s * .17, 0, 0, 7); g.fill();
+  g.fillStyle = '#5a8a48'; g.beginPath(); g.ellipse(x - s * .2, y - s * 1.22, s * .28, s * .07, 0, 0, 7); g.fill();
+}
+function oMaritime(g, x, y, s) { // pinheiro-bravo: tall trunk, ragged crown in the upper half
+  oShadow(g, x, y, s * .45, s * .15);
+  g.strokeStyle = '#6a4a30'; g.lineWidth = s * .09; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + s * .03, y - s * 1.15); g.stroke();
+  const tiers = [[0, 1.45, .2], [-.1, 1.22, .27], [.12, 1.08, .26], [-.05, .88, .3]];
+  g.fillStyle = '#244a2c'; g.beginPath(); for (const [dx, h, r] of tiers) { g.moveTo(x + dx * s + r * s * 1.05, y - h * s); g.ellipse(x + dx * s, y - h * s, r * s * 1.05, r * s * .62, 0, 0, 7); } g.fill();
+  g.fillStyle = '#33603a'; g.beginPath(); for (const [dx, h, r] of tiers) { g.moveTo(x + dx * s - s * .04 + r * s * .8, y - h * s - s * .05); g.ellipse(x + dx * s - s * .04, y - h * s - s * .05, r * s * .8, r * s * .42, 0, 0, 7); } g.fill();
+}
 /* --- one tile --- */
 function paintTile(k, rp) {
   const W2 = 2.1, TOP = 1.8, H2 = TOP + 1.12;
@@ -1052,6 +1083,13 @@ function paintTile(k, rp) {
   }
   // beaches: dune ripples
   for (const fl of fields) if (fl.cls === 'beach') { g.strokeStyle = 'rgba(180,150,95,.5)'; g.lineWidth = .014; g.beginPath(); for (let t = -1; t <= 1; t++) g.arc(fl.mx + t * .1, fl.my + t * .06, .08, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }
+  // forests: groves with clearings, darker ground under the canopy
+  const FOREST = { broadleaf: 1, conifer: 1, mixedforest: 1, transwood: .55 };
+  const fj = []; for (let q = 0; q < 7; q++) if (FOREST[sub[q]]) fj.push(q);
+  const groves = [];
+  for (let i = 0; fj.length && i < 2 + fj.length; i++) { const jj = fj[i % fj.length]; groves.push([U_SX[jj] + (rng() - .5) * .45, U_SY[jj] + (rng() - .5) * .45, .28 + rng() * .3]); }
+  for (const [gx, gy, gr] of groves) { const sh = g.createRadialGradient(gx, gy, 0, gx, gy, gr * 1.1); sh.addColorStop(0, 'rgba(30,60,25,.3)'); sh.addColorStop(1, 'rgba(30,60,25,0)'); g.fillStyle = sh; g.beginPath(); g.arc(gx, gy, gr * 1.1, 0, 7); g.fill(); }
+  const clump = (x, y) => { let v = .3; for (const [gx, gy, gr] of groves) v = Math.max(v, .3 + .95 * Math.exp(-((x - gx) ** 2 + (y - gy) ** 2) / (gr * gr))); return v; };
   // light: slope shading plus a soft bevel
   const bev = g.createLinearGradient(-.6, -1, .6, 1); bev.addColorStop(0, 'rgba(255,245,215,.14)'); bev.addColorStop(.5, 'rgba(0,0,0,0)'); bev.addColorStop(1, 'rgba(20,15,5,.16)');
   g.fillStyle = bev; g.fillRect(-1.1, -1.1, 2.2, 2.2);
@@ -1102,10 +1140,7 @@ function paintTile(k, rp) {
     const s = .16 + rng() * .05, hi = e[jj] > 1400, rr = rng();
     let fn = null;
     switch (cls) {
-      case 'broadleaf': fn = () => oTree(g, x, y, s * 1.05, rr < .4 ? '#3f7a2f' : rr < .75 ? '#4b8a36' : '#5a8f3a'); break;
-      case 'conifer': fn = () => oPine(g, x, y, s * .95, rr < .5 ? '#2b5a34' : '#33663a'); break;
-      case 'mixedforest': fn = rr < .5 ? () => oPine(g, x, y, s * .9, '#2f5e36') : () => oTree(g, x, y, s, '#457f33'); break;
-      case 'transwood': fn = rr < .45 ? () => oTree(g, x, y, s * .75, '#5f8f3c') : () => oBush(g, x, y, s * .8, '#6f8a3e'); break;
+      case 'broadleaf': case 'conifer': case 'mixedforest': case 'transwood': break; // drawn by the forest pass
       case 'montado': fn = () => oCork(g, x, y, s * 1.05); break;
       case 'olive': case 'orchard': {
         const a = th, ux = Math.cos(a), uy = Math.sin(a), u = Math.round((x * ux + y * uy) / .15) * .15, v = Math.round((-x * uy + y * ux) / .15) * .15;
@@ -1130,6 +1165,31 @@ function paintTile(k, rp) {
   }
   // a farmhouse (monte) on open farmland
   if (FARM.has(maj) && nUrban === 0 && rng() < .45) { const x = (rng() - .5) * .8, y = (rng() - .5) * .8; if (inHex(x, y, .8)) objs.push([y, () => { oHouse(g, x, y, .17, .2); oHouse(g, x + .14, y + .06, .13, .9); oTree(g, x - .14, y - .02, .14, '#4f8a36'); }]); }
+  if (fj.length) {
+    const south = cy(k) > 365, north = cy(k) < 230, fstep = .085;
+    for (let fx = -1; fx <= 1; fx += fstep) for (let fy = -1; fy <= 1; fy += fstep) {
+      const x = fx + (rng() - .5) * fstep * 1.1, y = fy + (rng() - .5) * fstep * 1.1, rr = rng(), r2 = rng(), sz = .13 + rng() * .07, r3 = rng(), r4 = rng();
+      if (!inHex(x, y, .92) || inBlock(x, y)) continue;
+      const jj = nearest(x, y), cls = sub[jj], dens = FOREST[cls]; if (!dens) continue;
+      if (rr > dens * .62 * clump(x, y) * (mountain ? .45 : lowMtn ? .7 : 1)) continue;
+      const hiAlt = e[jj] > 850;
+      let kind;
+      if (cls === 'broadleaf') kind = r2 < (north ? .45 : south ? .4 : .6) ? 'euca' : 'oak';
+      else if (cls === 'conifer') kind = hiAlt ? (r2 < .7 ? 'fir' : 'mar') : south ? (r2 < .5 ? 'stone' : 'mar') : (r2 < .75 ? 'mar' : 'fir');
+      else if (cls === 'mixedforest') kind = r2 < .3 ? 'oak' : r2 < .55 ? 'euca' : r2 < .85 ? 'mar' : (south ? 'stone' : 'fir');
+      else kind = r2 < .4 ? 'euca' : r2 < .65 ? 'oak' : 'bush';
+      const s2 = sz * (cls === 'transwood' ? .7 : 1);
+      const oakCols = ['#3f7a2f', '#4b8a36', '#557f2e', '#5a8f3a'], autumn = ['#b98d34', '#c27a2e'];
+      const oc = north && r4 < .1 ? autumn[Math.floor(r3 * 2)] : oakCols[Math.floor(r3 * 4)];
+      const fn = kind === 'euca' ? () => oEuca(g, x, y, s2 * 1.05, r3 < .3 ? '#557f5a' : r3 < .7 ? '#5f8a62' : '#6a9468')
+        : kind === 'oak' ? () => oOak(g, x, y, s2, oc)
+        : kind === 'stone' ? () => oStonePine(g, x, y, s2 * 1.05)
+        : kind === 'mar' ? () => oMaritime(g, x, y, s2 * 1.05)
+        : kind === 'fir' ? () => oPine(g, x, y, s2 * .9, r3 < .5 ? '#2b5a34' : '#33663a')
+        : () => oBush(g, x, y, s2 * .8, '#6f8a3e');
+      objs.push([y, fn]);
+    }
+  }
   objs.sort((a, b) => a[0] - b[0]);
   for (const [, fn] of objs) fn();
   // hex edge: dark outside, light inside
