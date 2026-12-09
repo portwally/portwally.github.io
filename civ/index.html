@@ -97,6 +97,24 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:6px 6px;border-bottom:1px solid rgba(201,164,92,.18);text-align:left;vertical-align:top}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cvbtn{display:flex;justify-content:space-between;align-items:center;width:100%;margin:0 0 12px;padding:10px 14px;min-height:44px;border-radius:8px;border:1px solid var(--gold2);background:linear-gradient(#7a5f2c,#4a3818);color:#fff6dc;font:800 15px Cinzel,serif;letter-spacing:.06em}
+#lensmenu{position:fixed;right:10px;bottom:64px;z-index:8;display:none;flex-direction:column;width:min(600px,calc(100vw - 20px));max-height:calc(100vh - 150px);overflow:hidden;padding:0}
+#lensmenu .lh{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+#lensmenu .lh h3{margin:0;font:800 17px Cinzel,serif;letter-spacing:.08em;color:var(--gold2);text-transform:uppercase}
+#lensmenu .lh .close{position:static}
+#lensmenu .lb{overflow:auto;padding:4px 14px 14px}
+#lensmenu h4{display:flex;align-items:center;gap:7px;margin:14px 0 7px;font:800 13px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+#lensmenu h4 svg{width:14px;height:14px}
+#lensmenu .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:7px}
+#lensmenu .lt{position:relative;display:flex;align-items:center;gap:9px;min-height:48px;padding:8px 10px 12px;border-radius:8px;border:1px solid #4a3a28;background:linear-gradient(#1f1812,#16110c);text-align:left;font-weight:600;color:var(--ink);overflow:hidden}
+#lensmenu .lt:hover,#lensmenu .lt:focus-visible{border-color:var(--gold)}
+#lensmenu .lt.on{border-color:var(--gold2);background:linear-gradient(#6a5226,#3e2f15);color:#fff6dc}
+#lensmenu .li{width:28px;height:28px;flex:none;border-radius:50%;border:1px solid #6a5438;display:grid;place-items:center;background:#120d09;color:var(--gold2)}
+#lensmenu .li svg{width:16px;height:16px}
+#lensmenu .ln{flex:1;line-height:1.15}
+#lensmenu .lg{position:absolute;left:8px;right:8px;bottom:5px;height:3px;border-radius:2px;opacity:.9}
+#lensmenu .lnote{color:var(--mute);font-size:13px;margin:14px 2px 0}
+#lensmenu kbd{border:1px solid #6a5438;border-radius:4px;padding:0 5px;font-size:12px}
+@media(max-width:760px){#lensmenu{bottom:62px;max-height:calc(100vh - 190px)}#lensmenu .lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #sharemenu{position:fixed;top:58px;z-index:9;display:none;padding:6px;min-width:250px}
 #sharemenu button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:1px solid transparent;border-radius:7px;padding:9px 10px;text-align:left;color:var(--ink);font-weight:600}
 #sharemenu button:hover,#sharemenu button:focus-visible{border-color:#5a4630;background:rgba(255,255,255,.04)}
@@ -115,6 +133,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
  #sheet{top:auto;bottom:66px;left:10px;right:10px;width:auto;max-height:55vh}
  #legend{bottom:66px;left:10px;width:auto}
  #dock button span{display:none}
+ #dock{gap:3px;flex-wrap:nowrap}
+ #dock button{padding:8px 9px}
  .y{padding:5px 7px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -176,6 +196,27 @@ const ICON = {
   density: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c.8-5 4-7 8-7s7.2 2 8 7z" fill="currentColor"/></svg>',
   income: '<svg viewBox="0 0 24 24"><text x="12" y="18" font-size="17" text-anchor="middle" fill="currentColor" font-weight="700">€</text></svg>',
   degrees: '<svg viewBox="0 0 24 24"><path d="M12 4L1 9l11 5 9-4.1V16h2V9z" fill="currentColor"/><path d="M6 12.5V17c0 1.5 3 3 6 3s6-1.5 6-3v-4.5l-6 2.7z" fill="currentColor"/></svg>',
+  grid: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>',
+  growth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>',
+  old65: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="5" r="2.5" fill="currentColor"/><path d="M10 9v6l-3 6M10 15l3 6M7 11l3-2 3 3M17 10v11M17 10c0-2 3-2 3 0"/></svg>',
+  bornAbroad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+  earnings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h5M3 9h18"/><circle cx="16.5" cy="12.5" r=".8" fill="currentColor"/></svg>',
+  ipc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h2l2.5 11h10L20 8H6.3"/><circle cx="9" cy="19" r="1.5" fill="currentColor"/><circle cx="17" cy="19" r="1.5" fill="currentColor"/></svg>',
+  house: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>',
+  rent: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M17 12v3M20 12v2"/></svg>',
+  sciJobs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 001.3 2h11.4a1.5 1.5 0 001.3-2l-5-10V3"/><path d="M7 15h10"/></svg>',
+  farmJobs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21V8M12 9c-3-.4-4.5-2.5-4.5-5.5 3 .4 4.5 2.5 4.5 5.5zm0 4c3-.4 4.5-2.5 4.5-5.5-3 .4-4.5 2.5-4.5 5.5zm0 4c-3-.4-4.5-2.5-4.5-5 3 .3 4.5 2.3 4.5 5z"/></svg>',
+  indJobs: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z"/></svg>',
+  hotelJobs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 00-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>',
+  car: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="7.5" cy="16.5" r="1.8" fill="currentColor"/><circle cx="16.5" cy="16.5" r="1.8" fill="currentColor"/></svg>',
+  transit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 21l1.5-3M16 21l-1.5-3"/><circle cx="8.5" cy="14.5" r="1" fill="currentColor"/><circle cx="15.5" cy="14.5" r="1" fill="currentColor"/></svg>',
+  walk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="2" fill="currentColor"/><path d="M10 21l2-6 3 3v3M12 15l1-6-3 2-2 3M13 9l2 3h3"/></svg>',
+  exportsPc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 16h18l-2 4H5zM6 16V9h12v7M9 9V5h6v4"/></svg>',
+  elecPc: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+  forest: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l6 9h-3l4 6h-6v5h-2v-5H5l4-6H6z"/></svg>',
+  farmland: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 20L9 8h6l7 12zM5 15h14M9 8l-2 12M15 8l2 12M12 8v12"/></svg>',
+  builtup: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 21V9h6v12zM10 21V3h7v18zM18 21v-9h3v9z"/></svg>',
+  elevM: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg>',
   res: '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="currentColor"/></svg>',
   labels: '<svg viewBox="0 0 24 24"><path d="M3 5h18v4H3zM3 11h12v4H3zM3 17h16v3H3z" fill="currentColor"/></svg>',
 };
@@ -279,12 +320,57 @@ function coverMix(k) {
 const terr = new Array(N); for (let k = 0; k < N; k++) terr[k] = terrainOf(k);
 
 /* ---------- lenses ---------- */
-const LENSES = D.lenses; // [{key,label,unit,scale,desc,source}]
-const PAL = {
-  density: ['#160b39', '#420a68', '#6a176e', '#932667', '#bc3754', '#dd513a', '#f37819', '#fca50a', '#f6d746', '#fcffa4'],
-  income: ['#0d1b3e', '#123e6b', '#126e8a', '#1f9a8a', '#52c07a', '#a5d75e', '#f2e45c'],
-  degrees: ['#1d1135', '#2f2a6b', '#2b5592', '#2a80a8', '#3aa9b0', '#7fd0b0', '#d6f3c5'],
+/* Every lens colours each municipality by one measure. The first three come from data.json; the rest are
+   derived here from municipal fields already in data.json (Censos 2021, INE) or from the terrain samples. */
+const PALS = {
+  magma: ['#160b39', '#420a68', '#6a176e', '#932667', '#bc3754', '#dd513a', '#f37819', '#fca50a', '#f6d746', '#fcffa4'],
+  viridis: ['#0d1b3e', '#123e6b', '#126e8a', '#1f9a8a', '#52c07a', '#a5d75e', '#f2e45c'],
+  blues: ['#1d1135', '#2f2a6b', '#2b5592', '#2a80a8', '#3aa9b0', '#7fd0b0', '#d6f3c5'],
+  div: ['#8e1f2a', '#c8553d', '#eba574', '#f3e3c3', '#a4d38c', '#4e9f4e', '#1f6b3a'],
+  amber: ['#20130b', '#4a2611', '#7a3a10', '#ad5a12', '#d9861d', '#f2b544', '#fbe39a'],
+  rose: ['#1a0f2e', '#3b1648', '#681e5c', '#97305f', '#c4515c', '#e5815e', '#f8c08a'],
+  teal: ['#0b1c24', '#0f3a45', '#125a63', '#1a7d7a', '#3aa48a', '#7fc79a', '#cde9b8'],
+  green: ['#13200f', '#1f3a17', '#2c5a1f', '#3f7d27', '#63a33a', '#9ac85a', '#d8eb94'],
+  wheat: ['#1d1a10', '#3c3317', '#5f501c', '#8a7222', '#b7962e', '#dcbf52', '#f6e7a0'],
+  steel: ['#15161c', '#2a2e3a', '#424a5c', '#5e6a80', '#8290a6', '#acb8c8', '#e2e8ef'],
+  fire: ['#1c0d0d', '#43140f', '#73200f', '#a5340f', '#d45a14', '#f08b2a', '#fcd277'],
+  earth: ['#1c3a2a', '#3d5f34', '#7a8a45', '#b0a25a', '#c79d6b', '#d8c3a5', '#f4efe7'],
 };
+const LGROUPS = ['People', 'Prosperity', 'Knowledge & work', 'Daily life', 'Trade & energy', 'Land'];
+const cellsOfMuni = MUNI.map(() => []); for (let k = 0; k < N; k++) if (muni[k] >= 0 && owner[k] >= 0) cellsOfMuni[muni[k]].push(k);
+const share = (o, keys) => { if (!o) return null; const t = Object.values(o).reduce((a, b) => a + (b || 0), 0); return t ? keys.reduce((a, k) => a + (o[k] || 0), 0) / t : null; };
+const coverShare = (i, cls) => { let n = 0, t = 0; for (const k of cellsOfMuni[i]) for (const c of SUB[k] || []) { t++; if (cls.includes(c)) n++; } return t ? n / t : null; };
+const perJob = (m, v) => m.employed ? v / m.employed : null;
+const XL = [
+  { key: 'growth', label: 'Population growth', short: 'Growth', group: 'People', scale: 'div', fmt: 'sgn', pal: 'div', f: m => m.popSeries && m.popSeries['2021'] ? m.popSeries['2025'] / m.popSeries['2021'] - 1 : null, desc: 'Change in resident population from 2021 to 2025. Red is shrinking, green is growing; the scale is centred on zero.', source: 'INE annual population estimates (0012918)' },
+  { key: 'old65', label: 'Aged 65 and over', short: 'Aged 65+', group: 'People', fmt: 'pct', pal: 'rose', f: m => share(m.age, ['a65']), desc: 'Share of residents aged 65 or older.', source: 'INE, Censos 2021 (0012295)' },
+  { key: 'bornAbroad', label: 'Born abroad', group: 'People', fmt: 'pct', pal: 'teal', f: m => m.born && m.born.total ? m.born.abroad / m.born.total : null, desc: 'Share of residents born outside Portugal, including Portuguese citizens born in the former colonies and in emigrant families.', source: 'INE, Censos 2021 (0012295)' },
+  { key: 'earnings', label: 'Monthly earnings', short: 'Earnings', group: 'Prosperity', fmt: 'eurmo', pal: 'viridis', desc: 'Average gross monthly earnings of employees, by municipality of the workplace.', source: 'INE 0012656, 2024' },
+  { key: 'ipc', label: 'Purchasing power', group: 'Prosperity', fmt: 'idx', pal: 'amber', desc: 'Purchasing power per person, as an index where Portugal = 100.', source: 'INE 0014580, 2023' },
+  { key: 'unemp', label: 'Unemployment', group: 'Prosperity', fmt: 'pct', pal: 'fire', desc: 'Unemployed as a share of the active population.', source: 'INE, Censos 2021 (0012304, 0012305)' },
+  { key: 'house', label: 'House prices', group: 'Prosperity', scale: 'log', fmt: 'eurm2', pal: 'magma', desc: 'Median value per m² of family dwellings sold.', source: 'INE 0012255, 2025' },
+  { key: 'rent', label: 'Rents', group: 'Prosperity', fmt: 'eurm2r', pal: 'magma', desc: 'Median rent per m² of new lease contracts. Not published for municipalities with too few new leases (shown grey).', source: 'INE 0014698, 2025' },
+  { key: 'sciJobs', label: 'Science & tech jobs', short: 'Science jobs', group: 'Knowledge & work', fmt: 'pct', pal: 'blues', f: m => perJob(m, m.sci), desc: 'Share of employed residents working in information & communication or professional, scientific & technical services (CAE J + M).', source: 'INE, Censos 2021 (0012344)' },
+  { key: 'farmJobs', label: 'Farming & fishing jobs', short: 'Farm jobs', group: 'Knowledge & work', fmt: 'pct', pal: 'wheat', f: m => perJob(m, m.food), desc: 'Share of employed residents working in agriculture, forestry and fishing (CAE A).', source: 'INE, Censos 2021 (0012344)' },
+  { key: 'indJobs', label: 'Industry jobs', group: 'Knowledge & work', fmt: 'pct', pal: 'steel', f: m => perJob(m, m.prod), desc: 'Share of employed residents working in mining, manufacturing, energy, water and construction (CAE B–F).', source: 'INE, Censos 2021 (0012344)' },
+  { key: 'hotelJobs', label: 'Tourism jobs', group: 'Knowledge & work', fmt: 'pct', pal: 'amber', f: m => perJob(m, m.jobs && m.jobs.I), desc: 'Share of employed residents working in hotels and restaurants (CAE I).', source: 'INE, Censos 2021 (0012344)' },
+  { key: 'car', label: 'Drive to work', short: 'By car', group: 'Daily life', fmt: 'pct', pal: 'fire', f: m => share(m.commute, ['car']), desc: 'Share of commuting residents (workers and students) who travel mainly by car.', source: 'INE, Censos 2021 (0012371)' },
+  { key: 'transit', label: 'Public transport', short: 'Transit', group: 'Daily life', fmt: 'pct', pal: 'teal', f: m => share(m.commute, ['bus', 'rail']), desc: 'Share of commuting residents who travel mainly by bus, coach, metro or train.', source: 'INE, Censos 2021 (0012371)' },
+  { key: 'walk', label: 'Walk to work', short: 'On foot', group: 'Daily life', fmt: 'pct', pal: 'green', f: m => share(m.commute, ['walk']), desc: 'Share of commuting residents who mainly walk.', source: 'INE, Censos 2021 (0012371)' },
+  { key: 'exportsPc', label: 'Exports per resident', short: 'Exports', group: 'Trade & energy', scale: 'log', fmt: 'eur', pal: 'viridis', f: m => m.exports != null && m.pop ? m.exports / m.pop : null, desc: 'Goods exported by firms headquartered in the municipality, per resident. Head offices concentrate exports, so Lisbon counts firms whose factories are elsewhere.', source: 'INE 0012347, 2025' },
+  { key: 'elecPc', label: 'Electricity per resident', short: 'Electricity', group: 'Trade & energy', scale: 'log', fmt: 'kwh', pal: 'amber', f: m => m.elec != null && m.pop ? m.elec / m.pop : null, desc: 'Electricity consumed in the municipality (homes, business and industry) per resident.', source: 'DGEG via INE 0014156, 2024' },
+  { key: 'forest', label: 'Forest', group: 'Land', fmt: 'pct', pal: 'green', f: (m, i) => coverShare(i, ['broadleaf', 'conifer', 'mixedforest']), desc: 'Share of the land that is forest: broad-leaved (mostly eucalyptus and oak), coniferous and mixed.', source: 'Copernicus CORINE Land Cover 2018, 7 samples per hexagon' },
+  { key: 'farmland', label: 'Farmland', group: 'Land', fmt: 'pct', pal: 'wheat', f: (m, i) => coverShare(i, ['arable', 'rice', 'vineyard', 'orchard', 'olive', 'pasture', 'mosaic', 'montado']), desc: 'Share of the land that is farmed: arable land, vineyards, orchards, olive groves, pastures, mixed farmland and montado.', source: 'Copernicus CORINE Land Cover 2018, 7 samples per hexagon' },
+  { key: 'builtup', label: 'Built-up', group: 'Land', scale: 'log', fmt: 'pct', pal: 'steel', f: (m, i) => coverShare(i, ['urban', 'industrial']), desc: 'Share of the land covered by towns, industry, roads, ports and airports.', source: 'Copernicus CORINE Land Cover 2018, 7 samples per hexagon' },
+  { key: 'elevM', label: 'Elevation', group: 'Land', fmt: 'm', pal: 'earth', f: (m, i) => { const c = cellsOfMuni[i]; return c.length ? c.reduce((a, k) => a + elev[k], 0) / c.length : null; }, desc: 'Mean elevation of the municipality\'s hexagons.', source: 'SRTM 90 m' },
+];
+const LENSES = D.lenses.map(L => Object.assign({}, L, { quick: true, group: { density: 'People', income: 'Prosperity', degrees: 'Knowledge & work' }[L.key], fmt: { density: 'dens', income: 'euryr', degrees: 'pct' }[L.key], pal: { density: 'magma', income: 'viridis', degrees: 'blues' }[L.key] }));
+for (const L of XL) {
+  if (L.f) MUNI.forEach((m, i) => { const v = L.f(m, i); m[L.key] = v == null || !isFinite(v) ? null : v; });
+  delete L.f; LENSES.push(L);
+}
+LENSES.sort((a, b) => LGROUPS.indexOf(a.group) - LGROUPS.indexOf(b.group));
+const PAL = {}; for (const L of LENSES) PAL[L.key] = PALS[L.pal] || PALS.viridis;
 function hex2rgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
 function ramp(pal, t) {
   t = Math.max(0, Math.min(1, t)); const x = t * (pal.length - 1), i = Math.min(pal.length - 2, Math.floor(x)), f = x - i;
@@ -293,16 +379,22 @@ function ramp(pal, t) {
 }
 const lensRange = {};
 for (const L of LENSES) {
-  const vals = MUNI.map(m => m[L.key]).filter(v => v != null && v > 0).sort((a, b) => a - b);
-  const lo = vals[Math.floor(vals.length * .02)], hi = vals[Math.floor(vals.length * .98)];
+  const vals = MUNI.map(m => m[L.key]).filter(v => v != null && isFinite(v) && (L.scale !== 'log' || v > 0)).sort((a, b) => a - b);
+  let lo = vals[Math.floor(vals.length * .02)], hi = vals[Math.min(vals.length - 1, Math.floor(vals.length * .98))];
+  if (L.scale === 'div') { const m = Math.max(Math.abs(lo), Math.abs(hi)) || 1; lo = -m; hi = m; }
   lensRange[L.key] = { lo, hi, vals };
 }
 function lensT(L, v) {
   const { lo, hi } = lensRange[L.key];
-  if (L.scale === 'log') return (Math.log(v) - Math.log(lo)) / (Math.log(hi) - Math.log(lo));
+  if (L.scale === 'log') return v > 0 ? (Math.log(v) - Math.log(lo)) / (Math.log(hi) - Math.log(lo)) : 0;
   return (v - lo) / (hi - lo);
 }
-const fmtLens = (L, v) => v == null ? '—' : L.key === 'density' ? (v >= 100 ? int(v) : v.toFixed(1)) + ' /km²' : L.key === 'income' ? '€' + int(v) + (L.unit || '') : pct(v);
+const LFMT = {
+  dens: v => (v >= 100 ? int(v) : v.toFixed(1)) + ' /km²', euryr: v => '€' + int(v) + '/yr', eur: v => '€' + int(v), eurmo: v => '€' + int(v) + '/month',
+  eurm2: v => '€' + int(v) + '/m²', eurm2r: v => '€' + v.toFixed(2) + '/m²', idx: v => v.toFixed(0), kwh: v => int(v) + ' kWh', m: v => int(v) + ' m',
+  pct: v => pct(v), sgn: v => (v > 0 ? '+' : v < 0 ? '−' : '') + (Math.abs(v) * 100).toFixed(1) + '%',
+};
+const fmtLens = (L, v) => v == null || !isFinite(v) ? '—' : (LFMT[L.fmt] || LFMT.pct)(v);
 
 /* ---------- state ---------- */
 const S = { lens: 'terrain', res: true, labels: true, hover: -1, sel: null, filter: null };
@@ -728,7 +820,7 @@ function cellTip(k, sx, sy) {
   const m = MUNI[muni[k]] || {}, d = DIST[o] || {};
   let h = `<b>${esc(m.name || '?')}</b><div style="color:#b9ab8c;font-size:13px">${esc(d.name || '')}</div>`;
   h += row('Terrain', relief(k)) + row('Land cover', coverMix(k)) + row('Elevation', int(elev[k]) + ' m') + row('Population', int(m.pop));
-  for (const L of LENSES) h += row(L.label, fmtLens(L, m[L.key]));
+  for (const L of LENSES) if (L.quick || L.key === S.lens) h += row(L.label, fmtLens(L, m[L.key]));
   showTip(h, sx, sy);
 }
 
@@ -825,7 +917,8 @@ $('#almanacBtn').onclick = () => window.PTX && PTX.openAlmanac ? PTX.openAlmanac
 const dock = $('#dock');
 function renderDock() {
   dock.innerHTML = `<button data-a="res" class="${(window.PTX && PTX.layers ? (PTX.layers.wonders || PTX.layers.resources) : S.res) ? 'on' : ''}" title="Wonders and resources (R)">${ICON.res}<span>Landmarks</span></button><button data-a="labels" class="${S.labels ? 'on' : ''}" title="Region names">${ICON.labels}<span>Names</span></button><button data-l="terrain" class="${S.lens === 'terrain' ? 'on' : ''}" title="Terrain (no lens)">${ICON.terrain}<span>Terrain</span></button>` +
-    LENSES.map(L => `<button data-l="${L.key}" class="${S.lens === L.key ? 'on' : ''}" title="${esc(L.label)} lens">${ICON[L.key]}<span>${esc(L.short || L.label)}</span></button>`).join('');
+    LENSES.filter(L => L.quick).map(L => `<button data-l="${L.key}" class="${S.lens === L.key ? 'on' : ''}" title="${esc(L.label)} lens">${ICON[L.key]}<span>${esc(L.short || L.label)}</span></button>`).join('') +
+    (() => { const cur = LENSES.find(L => L.key === S.lens && !L.quick); return `<button data-a="lenses" class="${cur ? 'on' : ''}" title="All lenses (L cycles)" aria-label="All lenses${cur ? ': ' + esc(cur.label) + ' on' : ''}" aria-haspopup="dialog" aria-expanded="${lensMenuOpen()}">${cur ? ICON[cur.key] || ICON.grid : ICON.grid}${cur ? `<span>${esc(cur.short || cur.label)}</span>` : ''}<svg viewBox="0 0 24 24" style="width:10px;height:10px;margin-left:-2px"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>`; })();
   if (window.PTX && PTX.dockExtra) dock.insertAdjacentHTML('afterbegin', PTX.dockExtra());
 }
 dock.addEventListener('click', e => {
@@ -834,9 +927,37 @@ dock.addEventListener('click', e => {
   if (b.dataset.a === 'res') { if (window.PTX && PTX.toggleLandmarks) PTX.toggleLandmarks(); else S.res = !S.res; renderDock(); redraw(); }
   if (b.dataset.a === 'layers' && window.PTX && PTX.toggleLayers) PTX.toggleLayers();
   if (b.dataset.a === 'labels') { S.labels = !S.labels; renderDock(); redraw(); }
+  if (b.dataset.a === 'lenses') { e.stopPropagation(); openLensMenu(!lensMenuOpen()); }
 });
+
+/* ---------- all lenses: the lens picker ---------- */
+const lensMenu = document.createElement('div'); lensMenu.id = 'lensmenu'; lensMenu.className = 'panel'; lensMenu.setAttribute('role', 'dialog'); lensMenu.setAttribute('aria-label', 'Choose a lens'); document.body.appendChild(lensMenu);
+function lensMenuOpen() { return typeof lensMenu !== 'undefined' && lensMenu.style.display === 'flex'; }
+function lensTile(key, label, icon, grad) {
+  return `<button class="lt${S.lens === key ? ' on' : ''}" data-lk="${key}" aria-pressed="${S.lens === key}"><span class="li">${icon}</span><span class="ln">${esc(label)}</span><span class="lg" style="background:${grad}"></span></button>`;
+}
+function renderLensMenu() {
+  const grad = pal => `linear-gradient(90deg,${pal.join(',')})`;
+  let h = `<div class="lh"><h3>Choose a lens</h3><button class="close" aria-label="Close">✕</button></div><div class="lb">`;
+  h += `<h4>${ICON.terrain}Base map</h4><div class="lgrid">${lensTile('terrain', 'Terrain', ICON.terrain, 'linear-gradient(90deg,#3d6b3a,#8f9a55,#c9b27a,#d8d0bd)')}</div>`;
+  for (const g of LGROUPS) {
+    const ls = LENSES.filter(L => L.group === g); if (!ls.length) continue;
+    h += `<h4>${esc(g)}</h4><div class="lgrid">${ls.map(L => lensTile(L.key, L.label, ICON[L.key] || ICON.grid, grad(PAL[L.key]))).join('')}</div>`;
+  }
+  h += `<p class="lnote">Each lens colours every municipality by one measure. Press <kbd>L</kbd> to step through them; the Almanac explains each one.</p></div>`;
+  lensMenu.innerHTML = h;
+  lensMenu.querySelector('.close').onclick = () => openLensMenu(false);
+  lensMenu.querySelectorAll('[data-lk]').forEach(b => b.onclick = () => { setLens(b.dataset.lk); openLensMenu(false); });
+}
+function openLensMenu(on) {
+  if (on) { renderLensMenu(); lensMenu.style.display = 'flex'; const b = lensMenu.querySelector('.lt.on') || lensMenu.querySelector('.lt'); b && b.focus({ preventScroll: true }); b && b.scrollIntoView({ block: 'nearest' }); }
+  else lensMenu.style.display = 'none';
+  const db = dock.querySelector('[data-a=lenses]'); db && db.setAttribute('aria-expanded', on);
+}
+addEventListener('pointerdown', e => { if (lensMenuOpen() && !lensMenu.contains(e.target) && !e.target.closest('[data-a=lenses]')) openLensMenu(false); });
+lensMenu.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); openLensMenu(false); const db = dock.querySelector('[data-a=lenses]'); db && db.focus(); } });
 function setLens(k) {
-  S.lens = k; S.filter = null; renderDock(); renderLegend(); redraw();
+  S.lens = k; S.filter = null; renderDock(); renderLegend(); redraw(); if (lensMenuOpen()) renderLensMenu();
   history.replaceState(null, '', k === 'terrain' ? location.pathname + location.search : '#' + k);
 }
 const legend = $('#legend');
@@ -849,7 +970,7 @@ function renderLegend() {
   $('#legclose').onclick = () => setLens('terrain');
   const hc = $('#hist'), hr = hc.getBoundingClientRect(); hc.width = hr.width * dpr; hc.height = hr.height * dpr;
   const g = hc.getContext('2d'), B = 40, cnt = new Array(B).fill(0);
-  for (const m of MUNI) { const v = m[L.key]; if (v == null || v <= 0) continue; const t = lensT(L, v); cnt[Math.max(0, Math.min(B - 1, Math.floor(t * B)))] += m.pop || 1; }
+  for (const m of MUNI) { const v = m[L.key]; if (v == null || !isFinite(v) || (L.scale === 'log' && v <= 0)) continue; const t = lensT(L, v); cnt[Math.max(0, Math.min(B - 1, Math.floor(t * B)))] += m.pop || 1; }
   const mx = Math.max(...cnt), bw = hc.width / B;
   const drawH = () => {
     g.clearRect(0, 0, hc.width, hc.height);
@@ -939,7 +1060,7 @@ addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
   if (e.key === '/') { e.preventDefault(); sIn.focus(); }
   else if (e.key === 'Escape') { modal.style.display = 'none'; sheet.style.display = 'none'; S.sel = null; hideTip(); redraw(); }
-  else if (e.key.toLowerCase() === 'l') { const ks = ['terrain', ...LENSES.map(l => l.key)]; setLens(ks[(ks.indexOf(S.lens) + 1) % ks.length]); }
+  else if (e.key.toLowerCase() === 'l' && !e.metaKey && !e.ctrlKey) { const ks = ['terrain', ...LENSES.map(l => l.key)]; setLens(ks[(ks.indexOf(S.lens) + (e.shiftKey ? ks.length - 1 : 1)) % ks.length]); if (lensMenuOpen()) renderLensMenu(); }
   else if (e.key.toLowerCase() === 'n' && !e.metaKey && !e.ctrlKey) setMini(!miniOn(), true);
   else if (e.key.toLowerCase() === 'r') { if (window.PTX && PTX.toggleLandmarks) PTX.toggleLandmarks(); else S.res = !S.res; renderDock(); redraw(); }
   else if (e.key === '+' || e.key === '=') zoomAt(VW / 2, VH / 2, 1.4);
@@ -1063,7 +1184,7 @@ const fromHash = () => {
 addEventListener('hashchange', fromHash);
 window.PT = { W, D, S, MUNI, DIST, CITIES, SITES, muniIdx, distData, dcode, cellsOf, owner, muni, elev, terr, T, N, cx, cy, hexPath, toScreen, toWorld, cam,
   get VW() { return VW; }, get VH() { return VH; }, redraw, flyTo, openCity, openMuni, openDistrict, setLens, HOOKS, esc, fmtN, eur, pct, int, ICON, distColor,
-  closeSheet: () => { sheet.style.display = 'none'; S.sel = null; redraw(); }, hideTip, showTip, fromHash, LENSES, renderDock, glyph, project, SUB, get bannerBoxes() { return bannerBoxes; } };
+  closeSheet: () => { sheet.style.display = 'none'; S.sel = null; redraw(); }, hideTip, showTip, fromHash, LENSES, LGROUPS, lensRange, fmtLens, PAL, openLensMenu, renderDock, glyph, project, SUB, get bannerBoxes() { return bannerBoxes; } };
 let pending = 4;
 for (const src of ['city.js', 'advisors.js', 'layers.js', 'almanac.js']) { const el = document.createElement('script'); el.src = src; el.async = false; el.onload = el.onerror = () => { if (--pending === 0) fromHash(); }; document.body.appendChild(el); }
 document.fonts && document.fonts.ready.then(redraw);

@@ -115,12 +115,12 @@ const page = {
       `<h3>Sea</h3><p>Ocean hexagons are coloured by GEBCO 2020 depth at their centre, from shallow shelf to the abyssal plain beyond 4,000 m, so the continental shelf and the Nazaré canyon show. The insets around the islands use a simpler coastal shading.</p>`;
   },
   lenses() {
-    return `<h2>Lenses</h2><p>Lenses recolour every Portuguese hexagon by one municipal measure: a hexagon takes the value of the municipality it belongs to. Colours span the 2nd to 98th percentile of municipalities, and values beyond are drawn at the end colours. The legend shows how many municipalities fall at each value; hover or drag on it to show only that range on the map. Press <kbd>L</kbd> to cycle lenses.</p>` +
-      P.LENSES.map(L => {
-        const v = MUNI.map(m => m[L.key]).filter(x => x != null && x > 0).sort((a, b) => a - b), lo = v[Math.floor(v.length * .02)], hi = v[Math.floor(v.length * .98)];
-        const f = x => L.key === 'density' ? int(x) + ' /km²' : L.key === 'income' ? '€' + int(x) : pct(x, 0);
-        return `<h3><span class="ic">${ICON[L.key] || ''}</span>${esc(L.label)}</h3><p>${esc(L.desc)}</p><p class="mut">Scale: ${esc(L.scale === 'log' ? 'logarithmic' : 'linear')}, ${esc(f(lo))} to ${esc(f(hi))} · ${esc(L.source)}</p>`;
-      }).join('') +
+    return `<h2>Lenses</h2><p>Lenses recolour every Portuguese hexagon by one municipal measure: a hexagon takes the value of the municipality it belongs to. Colours span the 2nd to 98th percentile of municipalities, and values beyond are drawn at the end colours. The legend shows how many people live at each value; drag across it to show only that range on the map.</p><p>The three most used lenses sit in the bottom bar; the <b>All lenses</b> button there opens all ${P.LENSES.length}, grouped as below. Press <kbd>L</kbd> to step through them (<kbd>Shift</kbd>+<kbd>L</kbd> goes back).</p>` +
+      P.LGROUPS.map(g => { const ls = P.LENSES.filter(L => L.group === g); return ls.length ? `<h3>${esc(g)}</h3>` + tbl(['Lens', 'What it shows', 'Colour range'], ls.map(L => {
+        const { lo, hi } = P.lensRange[L.key], n = MUNI.filter(m => m[L.key] != null).length;
+        return [`<span class="ic">${ICON[L.key] || ''}</span><b>${esc(L.label)}</b>`, `${esc(L.desc)}<div class="mut">${esc(L.source)}${n < MUNI.length ? ` · no data for ${MUNI.length - n} municipalities (grey)` : ''}</div>`,
+          `<span class="sw" style="width:64px;background:linear-gradient(90deg,${P.PAL[L.key].join(',')})"></span><br>${esc(P.fmtLens(L, lo))} to ${esc(P.fmtLens(L, hi))}<div class="mut">${L.scale === 'log' ? 'logarithmic' : L.scale === 'div' ? 'centred on zero' : 'linear'}</div>`];
+      }), [2]) : ''; }).join('') +
       `<h3>Advisor overlays</h3><p>Each advisor tints the map with its own measure while its dashboard is open, coloured by rank so skewed figures still spread across the palette (each colour band holds the same number of municipalities). Population growth uses a red-to-green scale centred on zero instead.</p>`;
   },
   layers() {
@@ -182,7 +182,7 @@ const page = {
     return `<h2>Controls</h2>` + tbl(null, [
       [`<b>Move</b>`, ''], [k('Drag'), 'Pan the map'], [k('Scroll') + ' or pinch', 'Zoom in and out'], [k('Two fingers'), 'Pinch to zoom, drag to pan (touch)'], ['Minimap', 'Click or drag to move the view; scroll on it to zoom'], [k('N'), 'Show or hide the minimap (or the map button at the top left)'],
       [`<b>Explore</b>`, ''], ['Hover a hexagon', 'Municipality, terrain, land cover and statistics'], ['Click a hexagon or banner', 'Open the municipality or city'], [k('/'), 'Search municipalities, districts and cities'],
-      [k('L'), 'Next lens'], ['Legend', 'Hover or drag the scale to show only that range'], [k('R'), 'Show or hide wonders and resources'], [k('M'), 'Map layers'],
+      [k('L') + ' ' + k('Shift L'), 'Next / previous lens'], ['All lenses', 'The button at the end of the lens bar opens every lens, grouped'], ['Legend', 'Hover or drag the scale to show only that range'], [k('R'), 'Show or hide wonders and resources'], [k('M'), 'Map layers'],
       [`<b>Panels</b>`, ''], [k('A'), 'Advisors'], [k('?'), 'This Almanac'], [k('Esc'), 'Close the Almanac, search, advisors, then the side panel']]) +
       `<p class="mut">The link in the address bar reopens the current lens, city, advisor or Almanac page.</p>`;
   },
