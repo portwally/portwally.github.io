@@ -466,6 +466,8 @@ function close(clearHash = true) {
 }
 document.getElementById('advisorsBtn').onclick = () => el.style.display === 'flex' ? close() : go(null);
 window.PTX.closeAdvisors = close;
+/* for the share image: the tint on the map now, if any */
+window.PTX.ovlInfo = () => (ovl && st.ovl && el.style.display === 'flex') ? { label: ovl.label, pal: ovl.div ? DIV : SEQ, ticks: ovl.ticks.map(v => ovl.fmt(v)), note: ovl.note, advisor: curK } : null;
 const prevRoute = window.PTX.route;
 window.PTX.route = h => {
   if (h.startsWith('advisor-')) { const k = h.slice(8); go(ADV.some(a => a.k === k) ? k : null, false); return true; }

@@ -97,6 +97,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:6px 6px;border-bottom:1px solid rgba(201,164,92,.18);text-align:left;vertical-align:top}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cvbtn{display:flex;justify-content:space-between;align-items:center;width:100%;margin:0 0 12px;padding:10px 14px;min-height:44px;border-radius:8px;border:1px solid var(--gold2);background:linear-gradient(#7a5f2c,#4a3818);color:#fff6dc;font:800 15px Cinzel,serif;letter-spacing:.06em}
+#sharemenu{position:fixed;top:58px;z-index:9;display:none;padding:6px;min-width:250px}
+#sharemenu button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:1px solid transparent;border-radius:7px;padding:9px 10px;text-align:left;color:var(--ink);font-weight:600}
+#sharemenu button:hover,#sharemenu button:focus-visible{border-color:#5a4630;background:rgba(255,255,255,.04)}
+#sharemenu svg{width:18px;height:18px;flex:none;color:var(--gold2)}
+#sharemenu small{display:block;font-weight:400;color:var(--mute);font-size:12px}
 #toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);padding:8px 14px;z-index:30;display:none}
 #loading{position:fixed;inset:0;display:grid;place-items:center;z-index:40;background:var(--bg);font:800 22px Cinzel,serif;color:var(--gold2);text-align:center}
 #loading small{display:block;font:15px "Source Sans 3";color:var(--mute);margin-top:8px}
@@ -125,12 +130,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="spacer"></div>
   <div id="searchwrap"><input id="search" type="search" placeholder="Search" autocomplete="off" aria-label="Search places"><kbd>/</kbd><div id="results" class="panel"></div></div>
   <button id="advisorsBtn" class="panel ibtn" title="Advisors: explore the data behind the map" aria-label="Advisors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2.5 10L12 3.5 21.5 10z"/></svg></button>
-  <button id="share" class="panel ibtn" title="Copy a link to this view" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+  <button id="share" class="panel ibtn" title="Share: copy a link or download an image of this view" aria-label="Share this view" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
   <button id="almanacBtn" class="panel ibtn" title="Almanac: what every number means and where it comes from (?)" aria-label="Open the Almanac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg></button>
   <button id="help" class="panel ibtn" title="Controls and help (?)" aria-label="Help">?</button>
 </div>
 
 <button id="miniBtn" class="panel ibtn" title="Show the minimap" aria-label="Show the minimap" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg></button>
+<div id="sharemenu" class="panel" role="menu" aria-label="Share this view"><button role="menuitem" data-s="link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg><span>Copy link<small>Reopens this exact view</small></span></button><button role="menuitem" data-s="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download image<small>1600×900 PNG of this view</small></span></button></div>
 <div id="mini" class="panel"><canvas id="minic" aria-label="Minimap: click or drag to jump"></canvas></div>
 <div id="legend" class="panel" aria-live="polite"></div>
 <div id="dock" class="panel" role="toolbar" aria-label="Lenses"></div>
@@ -939,11 +945,108 @@ addEventListener('keydown', e => {
   else if (e.key === '+' || e.key === '=') zoomAt(VW / 2, VH / 2, 1.4);
   else if (e.key === '-') zoomAt(VW / 2, VH / 2, 1 / 1.4);
 });
-$('#share').onclick = async () => {
-  const t = $('#toast');
-  try { await navigator.clipboard.writeText(location.href); t.textContent = 'Link copied'; } catch { t.textContent = 'Copy the address bar to share this view'; }
-  t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 1800);
+/* ---------- share: copy link, download image ---------- */
+const toast = (msg, ms = 1800) => { const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', ms); };
+const shareBtn = $('#share'), shareMenu = $('#sharemenu');
+function shareOpen(on) {
+  shareMenu.style.display = on ? 'block' : 'none'; shareBtn.setAttribute('aria-expanded', on);
+  if (on) { const r = shareBtn.getBoundingClientRect(); shareMenu.style.top = Math.round(r.bottom + 6) + 'px'; shareMenu.style.left = Math.max(10, Math.min(innerWidth - shareMenu.offsetWidth - 10, r.right - shareMenu.offsetWidth)) + 'px'; shareMenu.querySelector('button').focus(); }
+}
+shareBtn.onclick = e => { e.stopPropagation(); shareOpen(shareMenu.style.display !== 'block'); };
+addEventListener('pointerdown', e => { if (shareMenu.style.display === 'block' && !shareMenu.contains(e.target) && e.target !== shareBtn && !shareBtn.contains(e.target)) shareOpen(false); });
+shareMenu.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); shareOpen(false); shareBtn.focus(); } });
+shareMenu.querySelector('[data-s=link]').onclick = async () => {
+  shareOpen(false);
+  try { await navigator.clipboard.writeText(location.href); toast('Link copied'); } catch { toast('Copy the address bar to share this view'); }
 };
+shareMenu.querySelector('[data-s=img]').onclick = () => { shareOpen(false); downloadImage(); };
+
+function renderShareImage() {
+  const OW = 1600, OH = 900, BAND = 112;
+  const keep = { w: cv.width, h: cv.height, VW, VH, dpr, x: cam.x, y: cam.y, z: cam.z, hover: S.hover };
+  const k = Math.min(OW / VW, OH / VH);
+  VW = OW; VH = OH; dpr = 1; cv.width = OW; cv.height = OH; S.hover = -1;
+  if (!userMoved) { cam.y = W.height / 2; cam.z = Math.min(OW / (W.width * 1.04), (OH - BAND - 24) / (W.height * 1.02)); cam.x = W.width / 2; }
+  else cam.z = keep.z * k;
+  cam.y += BAND / 2 / cam.z;   // keep the view's centre above the title band
+  let out;
+  try {
+    frame();
+    out = document.createElement('canvas'); out.width = OW; out.height = OH;
+    const g = out.getContext('2d'); g.drawImage(cv, 0, 0);
+    drawShareBand(g, OW, OH, BAND);
+  } finally {
+    VW = keep.VW; VH = keep.VH; dpr = keep.dpr; cv.width = keep.w; cv.height = keep.h;
+    cam.x = keep.x; cam.y = keep.y; cam.z = keep.z; S.hover = keep.hover;
+    frame();
+  }
+  return out;
+}
+function drawShareBand(g, OW, OH, BAND) {
+  const css = getComputedStyle(document.documentElement), GOLD = css.getPropertyValue('--gold').trim() || '#c9a45c', GOLD2 = css.getPropertyValue('--gold2').trim() || '#e7cf93';
+  const y0 = OH - BAND, SANS = '"Source Sans 3", system-ui, sans-serif', SERIF = 'Cinzel, Georgia, serif';
+  const bg = g.createLinearGradient(0, y0, 0, OH); bg.addColorStop(0, 'rgba(30,23,17,.95)'); bg.addColorStop(1, 'rgba(16,12,9,.97)');
+  g.fillStyle = bg; g.fillRect(0, y0, OW, BAND);
+  g.fillStyle = GOLD; g.fillRect(0, y0, OW, 2); g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(0, y0 + 2, OW, 1);
+  // emblem
+  const ex = 62, ey = y0 + BAND / 2, er = 32;
+  const eg = g.createRadialGradient(ex, ey - er * .2, 0, ex, ey, er); eg.addColorStop(0, '#c8102e'); eg.addColorStop(.46, '#c8102e'); eg.addColorStop(.47, '#046a38'); eg.addColorStop(1, '#046a38');
+  g.beginPath(); g.arc(ex, ey, er, 0, 7); g.fillStyle = eg; g.fill(); g.lineWidth = 3; g.strokeStyle = GOLD; g.stroke();
+  g.beginPath(); g.arc(ex, ey, er * .58, 0, 7); g.fillStyle = '#ffd700'; g.fill(); g.lineWidth = 1.5; g.strokeStyle = '#7a5a00'; g.stroke();
+  const sw = er * .58, sh = er * .75; g.beginPath(); g.roundRect(ex - sw / 2, ey - sh / 2, sw, sh, sw * .4); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = '#c8102e'; g.lineWidth = 2; g.stroke();
+  g.fillStyle = '#0033a0'; const q = sw * .23; for (const [dx, dy] of [[0, -1], [-1, 0], [1, 0], [0, 1]]) g.fillRect(ex + dx * q * 1.05 - q / 2, ey + dy * q * 1.05 - q / 2, q, q);
+  // title
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  g.fillStyle = GOLD2; g.font = `800 40px ${SERIF}`; g.fillText('PORTUGAL', 112, y0 + 56);
+  g.fillStyle = '#d8ccb0'; g.font = `italic 400 18px ${SANS}`; g.fillText('Real statistics drawn as a strategy-game map', 114, y0 + 84);
+  // what the colours show
+  const mx = 560, mw = 520, ov = window.PTX && PTX.ovlInfo ? PTX.ovlInfo() : null, L = LENSES.find(l => l.key === S.lens);
+  let title = 'Terrain', desc = 'Land cover, relief, rivers, roads and landmarks', pal = null, ticks = null;
+  if (ov) { title = ov.label; desc = ov.note ? ov.note[0].toUpperCase() + ov.note.slice(1) : ''; pal = ov.pal; ticks = ov.ticks; }
+  else if (L) { const { lo, hi } = lensRange[L.key]; title = L.label; desc = L.desc; pal = PAL[L.key]; ticks = [lo, L.scale === 'log' ? Math.sqrt(lo * hi) : (lo + hi) / 2, hi].map(v => fmtLens(L, v)); }
+  g.fillStyle = GOLD2; g.font = `800 22px ${SERIF}`; g.fillText(clipText(g, title.toUpperCase(), mw), mx, y0 + 38);
+  if (pal) {
+    const bw = 300, by = y0 + 52, grd = g.createLinearGradient(mx, 0, mx + bw, 0);
+    if (Array.isArray(pal)) pal.forEach((c, i) => grd.addColorStop(i / (pal.length - 1), c)); else for (let i = 0; i <= 10; i++) grd.addColorStop(i / 10, ramp(pal, i / 10));
+    g.fillStyle = grd; g.beginPath(); g.roundRect(mx, by, bw, 12, 3); g.fill(); g.strokeStyle = 'rgba(0,0,0,.6)'; g.lineWidth = 1; g.stroke();
+    g.fillStyle = '#e2d6bb'; g.font = `600 14px ${SANS}`;
+    ticks.forEach((t, i) => { g.textAlign = ['left', 'center', 'right'][i]; g.fillText(t, mx + bw * i / 2, by + 32); });
+    g.textAlign = 'left';
+    if (desc) { g.fillStyle = '#b9ab8c'; g.font = `400 14px ${SANS}`; wrapText(g, desc, mx + bw + 20, y0 + 62, mw - bw - 20, 18, 3); }
+  } else { g.fillStyle = '#d8ccb0'; g.font = `400 16px ${SANS}`; wrapText(g, desc, mx, y0 + 66, mw, 21, 2); }
+  // sources and address
+  g.textAlign = 'right'; g.fillStyle = '#9d917a'; g.font = `400 14px ${SANS}`;
+  g.fillText('Data: INE, Copernicus CORINE, SRTM, GEBCO, OpenStreetMap', OW - 30, y0 + 52);
+  g.fillStyle = GOLD2; g.font = `800 20px ${SERIF}`; g.fillText('portwally.com/civ', OW - 30, y0 + 82);
+  g.textAlign = 'left';
+}
+function clipText(g, t, w) { if (g.measureText(t).width <= w) return t; while (t && g.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; }
+function wrapText(g, t, x, y, w, lh, max) {
+  const words = String(t).split(/\s+/); let line = '', n = 0;
+  for (let i = 0; i < words.length; i++) {
+    const test = line ? line + ' ' + words[i] : words[i];
+    if (g.measureText(test).width > w && line) { if (++n === max) { g.fillText(clipText(g, line + ' ' + words.slice(i).join(' '), w), x, y); return; } g.fillText(line, x, y); y += lh; line = words[i]; }
+    else line = test;
+  }
+  if (line) g.fillText(line, x, y);
+}
+async function downloadImage() {
+  toast('Drawing the image…', 4000);
+  try { await document.fonts.ready; } catch (e) {}
+  await new Promise(r => setTimeout(r, 30));
+  let out;
+  try { out = renderShareImage(); } catch (e) { console.error(e); toast('Could not draw the image'); return; }
+  const ov = window.PTX && PTX.ovlInfo ? PTX.ovlInfo() : null;
+  const name = 'portugal-' + (ov ? (ov.advisor || 'advisor') + '-' + ov.label : S.lens).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) + '.png';
+  out.toBlob(blob => {
+    if (!blob) { toast('Could not draw the image'); return; }
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    toast('Image saved: ' + name, 2600);
+    if (window.self !== window.top) openModal(`<h2>Share image</h2><p>If the download did not start, right-click (or long-press) the picture and save it.</p><img src="${url}" alt="Map of Portugal, 1600×900" style="width:100%;border-radius:6px;border:1px solid var(--line)">`);
+  }, 'image/png');
+}
 
 /* ---------- boot ---------- */
 function resize() {
