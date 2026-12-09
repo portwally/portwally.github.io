@@ -1,0 +1,269 @@
+/* Map layers: roads, railways, ports & airports, military, wonders, trade routes and resources. */
+(() => {
+  const PT = window.PT; if (!PT) return;
+  const { W, D, cx, cy, HOOKS, redraw, esc } = PT;
+  window.PTX = window.PTX || {};
+  const ON = { roads: true, rail: true, ports: true, military: false, wonders: true, trade: false, resources: true };
+  try { Object.assign(ON, JSON.parse(localStorage.getItem('pt-layers') || '{}')); } catch (e) {}
+  let L = null;
+  fetch('layers.json').then(r => r.json()).then(j => { L = prep(j); redraw(); }).catch(() => {});
+  let WT = null;
+  fetch('wt.json').then(r => r.json()).then(j => {
+    j.parkPath = new Path2D(); j.parkEdge = new Path2D(); j.parkCells = new Map(); j.parkLbl = [];
+    const C = W.grid.cols, Rr = W.grid.radius, VX = [], VY = [];
+    for (let i = 0; i < 6; i++) { const a = (60 * i - 90) * Math.PI / 180; VX.push(Math.cos(a) * Rr); VY.push(Math.sin(a) * Rr); }
+    const nbr = (k, d) => { const c = k % C, r = Math.floor(k / C), odd = r % 2; const t = [[odd ? c + 1 : c, r - 1], [c + 1, r], [odd ? c + 1 : c, r + 1], [odd ? c : c - 1, r + 1], [c - 1, r], [odd ? c : c - 1, r - 1]][d]; return t[0] < 0 || t[0] >= C ? -1 : t[1] * C + t[0]; };
+    for (const [id, cells] of Object.entries(j.parks)) {
+      const set = new Set(cells); let sx = 0, sy = 0;
+      for (const k of cells) {
+        PT.hexPath(j.parkPath, cx(k), cy(k), 1.01); j.parkCells.set(k, id); sx += cx(k); sy += cy(k);
+        for (let d = 0; d < 6; d++) if (!set.has(nbr(k, d))) { const a = d, b = (d + 1) % 6; j.parkEdge.moveTo(cx(k) + VX[a], cy(k) + VY[a]); j.parkEdge.lineTo(cx(k) + VX[b], cy(k) + VY[b]); }
+      }
+      const w = j.wonders.find(x => x.id === id); if (w && cells.length) j.parkLbl.push([w.name.replace(/^Parque (Natural|Nacional) d[aoe]s? ?/, '').replace(/^Parque Natural /, ''), sx / cells.length, sy / cells.length]);
+    }
+    j.maxKt = Math.max(...j.domestic.map(d => d.kt)); j.maxTot = Math.max(...j.intl.map(d => d.tot));
+    WT = j; redraw();
+  }).catch(() => {});
+
+  // chain edges into node-centred pieces so lines bend smoothly through hex centres
+  function graph(edges) {
+    const adj = new Map();
+    const add = (a, b, c) => { if (!adj.has(a)) adj.set(a, []); adj.get(a).push([b, c]); };
+    for (const [a, b, c] of edges) { add(a, b, c); add(b, a, c); }
+    const pieces = [[], [], []]; // by class
+    for (const [k, nbs] of adj) {
+      const x = cx(k), y = cy(k);
+      const mid = n => [(x + cx(n)) / 2, (y + cy(n)) / 2];
+      if (nbs.length === 2) {
+        const c = Math.min(nbs[0][1], nbs[1][1]);
+        const [p, q] = [mid(nbs[0][0]), mid(nbs[1][0])];
+        pieces[nbs[0][1] === nbs[1][1] ? c : Math.max(nbs[0][1], nbs[1][1])].push(['q', p, [x, y], q]);
+      } else for (const [n, c] of nbs) pieces[c].push(['l', [x, y], mid(n)]);
+    }
+    const paths = pieces.map(list => { const p = new Path2D(); for (const s of list) { p.moveTo(...s[1]); if (s[0] === 'q') p.quadraticCurveTo(...s[2], ...s[3]); else p.lineTo(...s[2]); } return p; });
+    return paths;
+  }
+  function prep(j) {
+    const mil = new Path2D(), milCells = j.mil.map(m => m[0]);
+    for (const k of milCells) PT.hexPath(mil, cx(k), cy(k), .96);
+    return { roads: graph(j.roads), rail: graph(j.rail), mil, milCells, milNames: j.milNames, milOf: new Map(j.mil.map(m => [m[0], j.milNames[m[1]]])), source: j.source };
+  }
+  const BR = { air: '#7cc4ff', navy: '#4f7fe0', army: '#9bbf5a', joint: '#e7cf93', nato: '#d9a3ff' };
+
+  HOOKS.under.unshift((ctx, x0, y0) => {
+    if (!L) return;
+    const z = PT.cam.z, px = 1 / z;
+    ctx.save(); ctx.translate(x0, y0); ctx.scale(z, z); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if (ON.military) {
+      ctx.fillStyle = 'rgba(150,30,25,.33)'; ctx.fill(L.mil);
+      ctx.save(); ctx.clip(L.mil); ctx.strokeStyle = 'rgba(255,190,160,.35)'; ctx.lineWidth = .9 * px; ctx.beginPath();
+      for (const k of L.milCells) { const x = cx(k), y = cy(k); for (let i = -4; i <= 4; i += 1.6) { ctx.moveTo(x + i - 4, y + 4); ctx.lineTo(x + i + 4, y - 4); } }
+      ctx.stroke(); ctx.restore();
+      ctx.strokeStyle = 'rgba(255,120,100,.8)'; ctx.lineWidth = 1.2 * px; ctx.stroke(L.mil);
+    }
+    if (ON.rail) {
+      const w = Math.max(1, Math.min(2.2, z * .4));
+      for (const c of [2, 1]) {
+        const ww = c === 1 ? w : w * .75;
+        ctx.strokeStyle = 'rgba(25,15,8,.85)'; ctx.lineWidth = ww * 2.6 * px; ctx.setLineDash([ww * .7 * px, ww * 2.2 * px]); ctx.stroke(L.rail[c]);
+        ctx.setLineDash([]); ctx.strokeStyle = c === 1 ? '#3a2a1c' : 'rgba(58,42,28,.8)'; ctx.lineWidth = ww * px; ctx.stroke(L.rail[c]);
+      }
+    }
+    if (ON.roads) {
+      const w = Math.max(1.2, Math.min(2.8, z * .45));
+      ctx.strokeStyle = 'rgba(40,25,10,.55)'; ctx.lineWidth = (w * .8 + 1.4) * px; ctx.stroke(L.roads[2]);
+      ctx.lineWidth = (w + 1.6) * px; ctx.stroke(L.roads[1]);
+      ctx.strokeStyle = '#d8c69a'; ctx.lineWidth = w * .8 * px; ctx.stroke(L.roads[2]);
+      ctx.strokeStyle = '#f3dfa2'; ctx.lineWidth = w * px; ctx.stroke(L.roads[1]);
+    }
+    ctx.restore();
+    if (ON.military) {
+      const pts = (D.points && D.points.military) || [];
+      const r = Math.max(5, Math.min(11, z * 2)); const boxes = [];
+      for (const p of pts) {
+        if (p.x == null) continue;
+        const [x, y] = PT.toScreen(p.x, p.y); if (x < -20 || y < -20 || x > PT.VW + 20 || y > PT.VH + 20) continue;
+        ctx.beginPath(); ctx.moveTo(x - r, y - r * .9); ctx.lineTo(x + r, y - r * .9); ctx.lineTo(x + r, y); ctx.quadraticCurveTo(x + r, y + r * .8, x, y + r * 1.2); ctx.quadraticCurveTo(x - r, y + r * .8, x - r, y); ctx.closePath();
+        ctx.fillStyle = '#2a1410'; ctx.fill(); ctx.strokeStyle = BR[p.branch] || '#e7cf93'; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.fillStyle = BR[p.branch] || '#e7cf93'; ctx.beginPath(); ctx.arc(x, y, r * .35, 0, 7); ctx.fill();
+        if (z > 5) {
+          ctx.font = '600 11px "Source Sans 3"'; const tw = ctx.measureText(p.name).width, bx = [x + r + 2, y - 8, x + r + 6 + tw, y + 8];
+          if (!boxes.some(q => bx[0] < q[2] && bx[2] > q[0] && bx[1] < q[3] && bx[3] > q[1])) {
+            boxes.push(bx); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.strokeText(p.name, x + r + 4, y); ctx.fillStyle = '#ffe0d8'; ctx.fillText(p.name, x + r + 4, y);
+          }
+        }
+        p._sx = x; p._sy = y; p._r = r;
+      }
+    }
+  });
+
+  /* ---------- badge sites: ports, airports, power plants, mines ---------- */
+  const PTS = D.points || {};
+  const PWG = { hydro: 'drop', 'pumped hydro': 'drop', wind: 'turbine', solar: 'sun', gas: 'flame', 'oil/gas': 'flame', oil: 'flame', coal: 'factory', biomass: 'leaf', geothermal: 'flame' };
+  const PWC = { hydro: '#3fa7d6', 'pumped hydro': '#2b6fd6', wind: '#bfe3f0', solar: '#f2c94c', gas: '#e8873a', 'oil/gas': '#c9763a', oil: '#a8653a', coal: '#6f655b', biomass: '#7fb069', geothermal: '#d65a5a' };
+  const near = (a, b, d) => Math.hypot(a.x - b.x, a.y - b.y) < d;
+  const resSites = (D.sites || []).filter(s => s.kind !== 'wonder');
+  const maxCargo = Math.max(1, ...(PTS.ports || []).map(p => p.cargo_tonnes || 0));
+  const maxPax = Math.max(1, ...(PTS.airports || []).map(p => p.passengers || 0));
+  const maxMW = Math.max(1, ...(PTS.power || []).map(p => p.capacity_mw || 0));
+  const fmt = v => v >= 1e6 ? (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'M' : v >= 1e3 ? Math.round(v / 1e3) + 'k' : String(Math.round(v));
+  function badgeItems() {
+    const out = [];
+    if (ON.ports) {
+      for (const p of PTS.ports || []) if (p.x != null) out.push({ p, kind: 'port', g: 'anchor', ring: '#7cc4ff', bg: '#10263d', t: p.cargo_tonnes ? Math.sqrt(p.cargo_tonnes / maxCargo) : 0, min: p.cargo_tonnes > 5e6 ? 0 : 1.6,
+        tip: `<b>${esc(p.name)}</b><div class="mut">Seaport</div>` + (p.cargo_tonnes ? `<div class="r"><span>Cargo ${esc(String(p.year || ''))}</span><span>${fmt(p.cargo_tonnes)} t</span></div>` : '') + (p.containers_teu ? `<div class="r"><span>Containers</span><span>${fmt(p.containers_teu)} TEU</span></div>` : '') + (!p.cargo_tonnes && p.note ? `<div class="mut">${esc(p.note)}</div>` : '') });
+      for (const p of PTS.airports || []) if (p.x != null) out.push({ p, kind: 'air', g: 'plane', ring: '#e7cf93', bg: '#2a2010', t: p.passengers ? Math.sqrt(p.passengers / maxPax) : 0, min: p.passengers > 2e6 ? 0 : 1.8,
+        tip: `<b>${esc(p.name)}${p.iata ? ' (' + esc(p.iata) + ')' : ''}</b><div class="mut">Airport</div>` + (p.passengers ? `<div class="r"><span>Passengers ${esc(String(p.year || ''))}</span><span>${fmt(p.passengers)}</span></div>` : '') });
+    }
+    if (ON.wonders && WT) {
+      const LG = { lm_cabo_roca: 'lighthouse', lm_pico: 'mountain', lm_sete_cidades: 'lake', lm_portas_rodao: 'mountain', lm_fisgas_ermelo: 'drop' };
+      const CAT = { monument: ['museum', '#e7cf93', '#3a2a10', 'Monument or museum'], university: ['univ', '#b9c7ff', '#1c2040', 'University'], park: ['tree', '#8fd07a', '#16280f', 'Natural park'], landmark: ['wave', '#9fdcf0', '#10283a', 'Natural landmark'] };
+      for (const w of WT.wonders) {
+        const [g, ring, bg, kl] = CAT[w.category] || CAT.monument;
+        const rk = w.rank || 13, big = w.category === 'park' ? w.metric > 600 : rk <= 4;
+        out.push({ p: w, kind: 'wonder', g: w.category === 'landmark' ? (LG[w.id] || (/benagil|nazar/i.test(w.id + w.name) ? 'wave' : 'mountain')) : g, ring, bg,
+          t: w.category === 'park' ? Math.sqrt((w.metric || 200) / 900) : Math.max(.15, 1 - (rk - 1) / 12), min: big ? 0 : w.category === 'landmark' ? 1.6 : 1.3,
+          tip: `<b>${esc(w.name)}</b><div class="mut">${kl}${w.rank && w.category !== 'landmark' ? ' · #' + w.rank + (w.category === 'park' ? ' by area' : w.category === 'university' ? ' by students' : ' by visitors') : ''}</div>` +
+            (w.metric != null ? `<div class="r"><span>${esc(w.metric_label === 'area_km2' ? 'Area' : w.category === 'university' ? 'Students' : w.category === 'landmark' ? 'Elevation' : 'Visitors')}${w.year && w.category !== 'landmark' && w.category !== 'park' ? ' ' + esc(String(w.year)) : ''}</span><span>${w.metric_label === 'area_km2' ? Math.round(w.metric).toLocaleString('en') + ' km²' : w.category === 'landmark' ? Math.round(w.metric).toLocaleString('en') + ' m' : fmt(w.metric)}</span></div>` : '') +
+            (w.category === 'monument' && /combined|all/i.test(w.metric_label || '') ? `<div class="mut">${esc(w.metric_label)}</div>` : '') });
+      }
+    }
+    if (ON.resources) {
+      for (const p of PTS.power || []) if (p.x != null && !resSites.some(s => near(s, p, 4))) out.push({ p, kind: 'power', g: PWG[p.type] || 'gear', ring: p.status === 'operating' ? (PWC[p.type] || '#ccc') : '#777', bg: '#1d1a14', t: p.capacity_mw ? Math.sqrt(p.capacity_mw / maxMW) : 0, min: p.capacity_mw > 400 ? 1.1 : 2.2, dim: p.status !== 'operating',
+        tip: `<b>${esc(p.name)}</b><div class="mut">${esc(p.type)} power plant${p.status !== 'operating' ? ' · ' + esc(p.status) : ''}</div>` + (p.capacity_mw ? `<div class="r"><span>Capacity</span><span>${Math.round(p.capacity_mw).toLocaleString('en')} MW</span></div>` : '') + (p.operator ? `<div class="r"><span>Operator</span><span>${esc(p.operator)}</span></div>` : '') });
+      for (const p of PTS.mines || []) if (p.x != null && !resSites.some(s => near(s, p, 4))) out.push({ p, kind: 'mine', g: 'pick', ring: '#c9a27a', bg: '#22180f', t: .4, min: 1.1,
+        tip: `<b>${esc(p.name)}</b><div class="mut">Mine · ${esc(p.mineral || '')}</div>${p.status ? `<div class="r"><span>Status</span><span>${esc(p.status)}</span></div>` : ''}` });
+    }
+    return out;
+  }
+  /* ---------- parks (wonders layer) and trade routes ---------- */
+  let tradeHits = [];
+  const fmtE = v => '€' + (v >= 1e9 ? (v / 1e9).toFixed(1) + 'B' : Math.round(v / 1e6) + 'M');
+  HOOKS.under.push((ctx, x0, y0) => {
+    tradeHits = [];
+    if (!WT) return;
+    const z = PT.cam.z;
+    if (ON.wonders) {
+      ctx.save(); ctx.translate(x0, y0); ctx.scale(z, z);
+      ctx.fillStyle = 'rgba(150,240,110,.22)'; ctx.fill(WT.parkPath);
+      ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(10,30,5,.7)'; ctx.lineWidth = 4.4 / z; ctx.stroke(WT.parkEdge);
+      ctx.setLineDash([5 / z, 3 / z]); ctx.strokeStyle = '#b8f59a'; ctx.lineWidth = 2.4 / z; ctx.stroke(WT.parkEdge); ctx.setLineDash([]);
+      ctx.restore();
+      if (z > 2.2) { ctx.font = 'italic 700 12px "Source Sans 3"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; for (const [n, x, y] of WT.parkLbl) { const [sx, sy] = PT.toScreen(x, y); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(10,25,5,.8)'; ctx.strokeText(n, sx, sy + 18); ctx.fillStyle = '#d6ffc2'; ctx.fillText(n, sx, sy + 18); } }
+    }
+    if (!ON.trade) return;
+    const boxes = [], label = (txt, x, y, col, info, force) => {
+      ctx.font = '700 12px "Source Sans 3"'; const w = ctx.measureText(txt).width + 12, h = 20;
+      const top = PT.VW < 900 ? 124 : 64, clash = (bx, by) => boxes.some(q => bx < q[0] + q[2] + 2 && bx + w + 2 > q[0] && by < q[1] + q[3] + 2 && by + h + 2 > q[1]);
+      let bx = Math.max(4, Math.min(PT.VW - w - 4, x - w / 2)), by = Math.max(top, Math.min(PT.VH - h - 70, y - h / 2));
+      if (clash(bx, by)) {
+        if (!force) return;
+        let ok = false; for (let i = 1; i < 12 && !ok; i++) for (const dy of [i * (h + 3), -i * (h + 3)]) { const ny = by + dy; if (ny >= top && ny <= PT.VH - h - 70 && !clash(bx, ny)) { by = ny; ok = true; break; } }
+      }
+      boxes.push([bx, by, w, h]);
+      ctx.fillStyle = 'rgba(24,16,8,.9)'; ctx.strokeStyle = col; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, w, h, 6) : ctx.rect(bx, by, w, h); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff3d6'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, bx + 6, by + h / 2);
+      tradeHits.push({ x: bx, y: by, w, h, info });
+    };
+    const curve = (a, b, bend) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1]; return [mx - dy * bend, my + dx * bend]; };
+    ctx.lineCap = 'round';
+    // international: from the gateway out towards the partner, widest first
+    const MC = { road: '#e8873a', sea: '#5ab0e0', air: '#e7cf93', rail: '#c9a27a' };
+    const fan = {}; const intl = WT.intl.slice().sort((a, b) => b.tot - a.tot);
+    const ends = [];
+    for (const r of intl) {
+      const n = fan[r.gw] = (fan[r.gw] || 0) + 1;
+      const ang = r.bear * Math.PI / 180, len = 95 + n * 9;
+      const g = r.g, e = [g[0] + Math.cos(ang) * len, g[1] + Math.sin(ang) * len];
+      const [sx, sy] = PT.toScreen(...g), [ex, ey] = PT.toScreen(...e), c = curve([sx, sy], [ex, ey], .12 * (n % 2 ? 1 : -1));
+      const w = 2 + 13 * Math.sqrt(r.tot / WT.maxTot);
+      ctx.strokeStyle = 'rgba(20,10,4,.55)'; ctx.lineWidth = w + 3; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(c[0], c[1], ex, ey); ctx.stroke();
+      ctx.strokeStyle = MC[r.mode] || '#e7cf93'; ctx.globalAlpha = .8; ctx.lineWidth = w; ctx.setLineDash(r.mode === 'sea' ? [w * 1.6, w * .9] : []); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      ends.push([r, ex, ey]);
+    }
+    // domestic road freight between regions
+    for (const d of WT.domestic.slice().sort((a, b) => b.kt - a.kt)) {
+      const [ax, ay] = PT.toScreen(...d.pa), [bx, by] = PT.toScreen(...d.pb), c = curve([ax, ay], [bx, by], .16);
+      const w = 1.5 + 10 * Math.sqrt(d.kt / WT.maxKt);
+      ctx.strokeStyle = 'rgba(20,10,4,.6)'; ctx.lineWidth = w + 3; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.quadraticCurveTo(c[0], c[1], bx, by); ctx.stroke();
+      ctx.strokeStyle = 'rgba(242,201,76,.85)'; ctx.lineWidth = w; ctx.stroke();
+      d._m = [(ax + 2 * c[0] + bx) / 4, (ay + 2 * c[1] + by) / 4];
+    }
+    for (const d of WT.domestic.slice().sort((a, b) => b.kt - a.kt)) if (z > 1.3) label(`${(d.kt / 1000).toFixed(1)} Mt`, d._m[0], d._m[1], '#f2c94c',
+      `<b>${esc(d.a)} ↔ ${esc(d.b)}</b><div class="mut">Road freight between regions, ${WT.year}, both directions</div><div class="r"><span>Goods moved</span><span>${(d.kt / 1000).toFixed(2)} million t</span></div>`);
+    for (const [r, ex, ey] of ends) label(`${r.name} ${fmtE(r.tot)}`, ex, ey, MC[r.mode] || '#e7cf93',
+      `<b>${esc(r.name)}</b><div class="mut">Trade in goods, ${WT.year}</div><div class="r"><span>Exports</span><span>${fmtE(r.ex)}</span></div><div class="r"><span>Imports</span><span>${fmtE(r.im)}</span></div>` +
+      `<div class="r"><span>By road / sea / air</span><span>${[r.road, r.sea, r.air].map(v => Math.round(v * 100) + '%').join(' / ')}</span></div><div class="mut">Drawn through ${esc(r.gw)}, the main way in for its main transport mode (an editorial choice, not data).</div>`, true);
+  });
+
+  let badges = [];
+  HOOKS.under.push(ctx => {
+    const z = PT.cam.z; badges = [];
+    for (const b of badgeItems()) {
+      if (z < b.min) continue;
+      let [x, y] = PT.toScreen(b.p.x, b.p.y); if (x < -20 || y < -20 || x > PT.VW + 20 || y > PT.VH + 20) continue;
+      const r = Math.max(6, Math.min(15, z * 2.2)) * (.72 + .5 * b.t);
+      // step aside from city banners, landmark circles and badges already placed, with a leader line back to the true spot
+      const x0 = x, y0 = y, d = r * 2.3, BB = PT.bannerBoxes || [];
+      const hit = (px, py) => BB.some(q => px + r > q[0] && px - r < q[0] + q[2] && py + r > q[1] && py - r < q[1] + q[3]) ||
+        badges.some(q => Math.hypot(q.x - px, q.y - py) < q.r + r + 1) || (PT.SITES || []).some(q => q._r && Math.hypot(q._sx - px, q._sy - py) < q._r + r + 1);
+      let fx = x, fy = y;
+      for (const [ox, oy] of [[0, 0], [0, d], [d, 0], [-d, 0], [d * .7, d * .7], [-d * .7, d * .7], [0, -d], [0, d * 2], [d * 2, 0], [-d * 2, 0]]) if (!hit(x + ox, y + oy)) { fx = x + ox; fy = y + oy; break; }
+      x = fx; y = fy;
+      if (x !== x0 || y !== y0) { ctx.strokeStyle = 'rgba(255,240,200,.7)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x, y); ctx.stroke(); ctx.fillStyle = b.ring; ctx.beginPath(); ctx.arc(x0, y0, 2.2, 0, 7); ctx.fill(); }
+      ctx.globalAlpha = b.dim ? .6 : 1;
+      ctx.beginPath(); if (b.kind === 'port' || b.kind === 'air') { ctx.roundRect ? ctx.roundRect(x - r, y - r, 2 * r, 2 * r, r * .35) : ctx.rect(x - r, y - r, 2 * r, 2 * r); } else ctx.arc(x, y, r, 0, 7);
+      ctx.fillStyle = b.bg; ctx.fill(); ctx.strokeStyle = b.ring; ctx.lineWidth = 1.6; ctx.stroke();
+      PT.glyph(b.g, x, y, r * .6); ctx.globalAlpha = 1;
+      badges.push({ x, y, r, b });
+    }
+  });
+
+  // hover tooltip for installations and military areas
+  const cv = document.getElementById('map');
+  cv.addEventListener('mousemove', e => {
+    const bh = badges.find(q => Math.hypot(e.clientX - q.x, e.clientY - q.y) < q.r + 2);
+    if (bh) { setTimeout(() => PT.showTip(bh.b.tip, e.clientX, e.clientY), 0); return; }
+    const th = tradeHits.find(q => e.clientX >= q.x && e.clientX <= q.x + q.w && e.clientY >= q.y && e.clientY <= q.y + q.h);
+    if (th) { setTimeout(() => PT.showTip(th.info, e.clientX, e.clientY), 0); return; }
+    if (WT && ON.wonders) { const k = PT.S.hover, id = k >= 0 && WT.parkCells.get(k); const w = id && WT.wonders.find(x => x.id === id); if (w) setTimeout(() => { const t = document.getElementById('tip'); if (t && t.style.display === 'block' && !t.innerHTML.includes('Natural park')) t.insertAdjacentHTML('beforeend', `<div class="r"><span>Protected area</span><span>${esc(w.name.replace(/^Parque (Natural|Nacional) d[aoe]s? /, ''))}</span></div>`); }, 0); }
+    if (!L || !ON.military) return;
+    const pts = (D.points && D.points.military) || [];
+    const hit = pts.find(p => p._sx != null && Math.hypot(e.clientX - p._sx, e.clientY - p._sy) < p._r + 3);
+    if (hit) { setTimeout(() => PT.showTip(`<b>${esc(hit.name)}</b><div class="mut">${esc(hit.branch === 'nato' ? 'NATO' : hit.branch === 'joint' ? 'Joint' : hit.branch === 'air' ? 'Air Force' : hit.branch === 'navy' ? 'Navy' : 'Army')} · ${esc(hit.kind || '')}</div>${hit.note ? `<div class="mut">${esc(hit.note)}</div>` : ''}`, e.clientX, e.clientY), 0); }
+  });
+
+  // dock button + popover
+  const menu = document.createElement('div'); menu.id = 'layermenu'; menu.className = 'panel'; menu.hidden = true;
+  document.body.appendChild(menu);
+  const st = document.createElement('style');
+  st.textContent = `#layermenu{position:fixed;right:10px;bottom:64px;z-index:7;padding:10px 12px;min-width:220px}
+#layermenu h4{margin:0 0 6px;font:700 12px Cinzel,serif;letter-spacing:.12em;color:var(--gold2,#e7cf93)}
+#layermenu label{display:flex;align-items:center;gap:10px;padding:6px 2px;cursor:pointer;font-weight:600}
+#layermenu label small{display:block;font-weight:400;color:#b9ab8c;font-size:11.5px}
+#layermenu input{accent-color:#c9a45c;width:16px;height:16px}
+#layermenu .sw{width:26px;height:10px;border-radius:3px;flex:none}
+#layermenu .src{margin-top:6px;font-size:11px;color:#9d917a}
+#dock .cnt{background:#c9a45c;color:#241b13;border-radius:8px;padding:0 6px;font-size:11px;font-weight:800}`;
+  document.head.appendChild(st);
+  const ITEMS = [
+    ['roads', 'Roads', 'Motorways and main trunk roads', 'linear-gradient(#f3dfa2,#f3dfa2) center/100% 4px no-repeat'],
+    ['rail', 'Railways', 'Main and branch lines', 'repeating-linear-gradient(90deg,#1a0f08 0 2px,transparent 2px 6px),linear-gradient(#3a2a1c,#3a2a1c) center/100% 3px no-repeat'],
+    ['ports', 'Ports & airports', 'Seaports by cargo, airports by passengers', 'linear-gradient(90deg,#7cc4ff 0 50%,#e7cf93 50%)'],
+    ['military', 'Military', 'Military land and the 45 bases', 'repeating-linear-gradient(45deg,rgba(150,30,25,.8) 0 3px,rgba(255,150,130,.6) 3px 5px)'],
+    ['wonders', 'Wonders', 'World Heritage, top monuments, universities, parks', 'radial-gradient(circle,#e7cf93 0 40%,#3a2a10 45%)'],
+    ['trade', 'Trade routes', 'Biggest freight flows and trading partners', 'linear-gradient(90deg,rgba(242,201,76,.2),#f2c94c)'],
+    ['resources', 'Resources', 'Wine, cork, olives, fish, mines and power plants', 'radial-gradient(circle,#9fd08a 0 40%,#1d2a1a 45%)'],
+  ];
+  function renderMenu() {
+    menu.innerHTML = `<h4>MAP LAYERS</h4>` + ITEMS.map(([k, t, s, bg]) => `<label><input type="checkbox" data-k="${k}" ${ON[k] ? 'checked' : ''}><span class="sw" style="background:${bg}"></span><span>${t}<small>${s}</small></span></label>`).join('') + `<div class="src">${esc(L ? L.source : 'OpenStreetMap contributors')}</div>`;
+  }
+  menu.addEventListener('change', e => { const k = e.target.dataset.k; if (!k) return; ON[k] = e.target.checked; try { localStorage.setItem('pt-layers', JSON.stringify(ON)); } catch (er) {} PT.renderDock && PT.renderDock(); redraw(); });
+  PTX.dockExtra = () => `<button data-a="layers" title="Map layers: roads, railways, military (M)"><svg viewBox="0 0 24 24"><path d="M12 3l10 5-10 5L2 8z" fill="currentColor"/><path d="M2 12l10 5 10-5M2 16l10 5 10-5" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Map</span><b class="cnt">${Object.values(ON).filter(Boolean).length}</b></button>`;
+  PTX.toggleLayers = force => { menu.hidden = force != null ? !force : !menu.hidden; if (!menu.hidden) renderMenu(); };
+  document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !e.target.closest('[data-a=layers]')) menu.hidden = true; });
+  document.addEventListener('keydown', e => { if (e.target.matches('input,textarea,select')) return; if (e.key.toLowerCase() === 'm' && !e.metaKey && !e.ctrlKey) PTX.toggleLayers(); if (e.key === 'Escape') menu.hidden = true; });
+  PTX.layers = ON;
+  PTX.toggleLandmarks = () => { const v = !(ON.wonders || ON.resources); ON.wonders = ON.resources = v; try { localStorage.setItem('pt-layers', JSON.stringify(ON)); } catch (er) {} if (!menu.hidden) renderMenu(); redraw(); };
+  PT.renderDock && PT.renderDock();
+})();
