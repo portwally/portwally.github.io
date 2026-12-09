@@ -297,7 +297,7 @@ function close() {
   cur = null; placed = []; el.style.display = 'none'; P.redraw();
   if (location.hash.startsWith('#city-')) history.replaceState(null, '', location.pathname + location.search);
 }
-window.PTX.openCityView = c => open(c);
+window.PTX.openCityView = c => { if (c.country === 'ES') return; open(c); };   // Spain: census detail not loaded yet
 window.PTX.closeCityView = close;
 const prevRoute = window.PTX.route;
 window.PTX.route = h => {

@@ -1,14 +1,16 @@
 /* Advisors: a council of dashboards on Portugal's real economy, linked to the map. */
 (() => {
 const P = window.PT; if (!P) return;
-const { D, MUNI, CITIES, esc, fmtN, eur, pct, int } = P;
+const { D, MUNI, esc, fmtN, eur, pct, int } = P;
+/* the dashboards cover Portugal, whose statistics are complete; Spain has only population and income so far */
+const CITIES = P.CITIES.filter(c => c.country !== 'ES');
 const NAT = D.national, H = window.PTX.cityHelpers || {};
 const sum = o => o ? Object.values(o).reduce((a, b) => a + (b || 0), 0) : 0;
 const perPerson = o => o.gold && o.pop ? o.gold / o.pop : null;
 const growth = o => o.popSeries && o.popSeries['2021'] && o.popSeries['2025'] ? o.popSeries['2025'] / o.popSeries['2021'] - 1 : null;
 const share65 = o => o.age && sum(o.age) ? o.age.a65 / sum(o.age) : null;
 const abroad = o => o.born && o.born.total ? o.born.abroad / o.born.total : null;
-const DISTS = D.districts;
+const DISTS = D.districts.filter(d => d.country !== 'ES');
 const muniOfDist = code => MUNI.map((m, i) => [m, i]).filter(([m]) => P.dcode(m.dico) === code).map(([, i]) => i);
 const muniIdxs = list => list.map(d => P.muniIdx.get(d)).filter(i => i != null);
 
@@ -208,7 +210,7 @@ function barList(items, fmt, color) {
 }
 const segs = (id, opts, on) => `<div class="seg" data-seg="${id}">${opts.map(([k, l]) => `<button data-v="${k}" class="${k === on ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>`;
 const src = s => `<div class="src">Sources: ${esc(s)}</div>`;
-const munisRank = (f, n = 10, dir = -1, filter = () => true) => MUNI.filter(m => f(m) != null && filter(m)).sort((a, b) => dir * (f(a) - f(b))).slice(0, n);
+const munisRank = (f, n = 10, dir = -1, filter = () => true) => MUNI.filter(m => m.country !== 'ES' && f(m) != null && filter(m)).sort((a, b) => dir * (f(a) - f(b))).slice(0, n);
 const ramp = (t, a = [80, 60, 140], b = [250, 210, 90]) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * Math.max(0, Math.min(1, t)))).join(',')})`;
 
 /* per-advisor UI state */
@@ -395,7 +397,7 @@ const DASH = {
       ['exports', 'Exports of goods', eur], ['elecpp', 'Electricity kWh/person', v => int(v)], ['military', 'Armed forces residents', int],
       ['sci', 'Science workers', int], ['cult', 'Culture workers', int], ['food', 'Farm workers', int], ['prod', 'Production workers', int]];
     const val = (o, k) => k === 'gdppp' ? perPerson(o) : k === 'growth' ? growth(o) : k === 'old' ? share65(o) : k === 'abroad' ? abroad(o) : k === 'elecpp' ? (o.elec && o.pop ? o.elec / o.pop : null) : k === 'military' ? (o.occ ? o.occ.o0 : null) : k === 'density' ? (o.density || (o.pop && o.area ? o.pop / o.area : null)) : o[k];
-    const lvl = st.exLevel, rows = lvl === 'munis' ? MUNI.map(m => ({ o: m, h: 'm:' + m.dico, n: m.name })) : lvl === 'dists' ? DISTS.map(d => ({ o: d, h: 'd:' + d.code, n: d.name })) : CITIES.map(c => ({ o: c, h: 'c:' + c.name, n: c.name }));
+    const lvl = st.exLevel, rows = lvl === 'munis' ? MUNI.filter(m => m.country !== 'ES').map(m => ({ o: m, h: 'm:' + m.dico, n: m.name })) : lvl === 'dists' ? DISTS.map(d => ({ o: d, h: 'd:' + d.code, n: d.name })) : CITIES.map(c => ({ o: c, h: 'c:' + c.name, n: c.name }));
     const cx = COLS.find(c => c[0] === st.exX), cy = COLS.find(c => c[0] === st.exY);
     const pts = rows.filter(r => val(r.o, st.exX) != null && val(r.o, st.exY) != null);
     const xs = pts.map(r => val(r.o, st.exX)), ys = pts.map(r => val(r.o, st.exY));

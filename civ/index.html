@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portugal as a strategy game</title>
-<meta name="claude:search" content="An interactive hex-tile map of Portugal styled like a turn-based strategy game, drawn from official statistics. Pan and zoom across districts, the Azores and Madeira with real land cover and relief, toggle map layers for roads, railways, ports and airports, military bases, wonders and parks, trade routes and resources, see advisor overlays tint the map, hover tiles, open municipalities and cities, and switch lenses for population density, income and higher education, open a city view with citizen pictograms and districts, or consult advisor dashboards, and read the Almanac explaining every number and its source. Similar to a civilization-style world map or a census atlas.">
+<title>Iberia as a strategy game</title>
+<meta name="claude:search" content="An interactive hex-tile map of Portugal and Spain styled like a turn-based strategy game, drawn from official statistics. Pan and zoom across districts and provinces, the Azores, Madeira and the Canary Islands with real land cover and relief, toggle map layers for roads, railways, ports and airports, military bases, wonders and parks, trade routes and resources, see advisor overlays tint the map, hover tiles, open municipalities and cities, and switch lenses for population density, income and higher education, open a city view with citizen pictograms and districts, or consult advisor dashboards, and read the Almanac explaining every number and its source. Similar to a civilization-style world map or a census atlas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 /*
 VOICE: a strategy-game world map, warm and gamey, but every number sourced.
-IDEA: Portugal laid out as a hex board, districts as provinces, cities as banners.
+IDEA: Portugal and Spain laid out as a hex board, districts as provinces, cities as banners.
 PICTURE: the full-screen hex map itself, with real land cover drawn inside each hex, relief shading, sea depth, rivers, roads, railways, military areas, wonders and banners.
 COLOUR and TYPE: deep Atlantic navy, gilded bronze chrome, Cinzel for names, Source Sans 3 for numbers.
 LAYOUT: top resource bar, map filling the screen, lens dock bottom right, minimap bottom left, side sheet for details.
@@ -34,6 +34,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-
 .y{display:flex;align-items:center;gap:5px;border-right:1px solid rgba(201,164,92,.18)!important;background:none;border:0;padding:6px 9px;border-radius:7px;white-space:nowrap;font-weight:700;font-size:15px}
 .y:hover{background:rgba(255,220,150,.09)}
 .y svg{width:18px;height:18px;flex:none}
+.nat{font:800 12px Cinzel,serif;letter-spacing:.06em;color:var(--gold2);padding:6px 10px;border-right:1px solid rgba(201,164,92,.35)!important}
 .spacer{flex:1 1 0}
 #searchwrap{position:relative;flex:0 1 240px}
 #searchwrap .sicon{position:absolute;left:12px;top:11px;width:18px;height:18px;color:var(--gold);pointer-events:none}
@@ -152,8 +153,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </style>
 </head>
 <body>
-<div id="loading">Portugal as a strategy game<small id="loadmsg">Loading the map…</small></div>
-<canvas id="map" aria-label="Hex map of Portugal"></canvas>
+<div id="loading">Iberia as a strategy game<small id="loadmsg">Loading the map…</small></div>
+<canvas id="map" aria-label="Hex map of Portugal and Spain"></canvas>
 
 <div id="top">
   <button id="emblem" class="panel" title="About this map" aria-label="About this map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#ffd700" stroke="#7a5a00"/><rect x="8.5" y="7.5" width="7" height="9" rx="3" fill="#fff" stroke="#c8102e"/><g fill="#0033a0"><rect x="11.2" y="9" width="1.6" height="1.6"/><rect x="9.6" y="11.3" width="1.6" height="1.6"/><rect x="12.8" y="11.3" width="1.6" height="1.6"/><rect x="11.2" y="13.6" width="1.6" height="1.6"/></g></svg></button>
@@ -254,6 +255,10 @@ const cx = k => (k % COLS) * HW + ((Math.floor(k / COLS) % 2) ? HW / 2 : 0) + HW
 const cy = k => Math.floor(k / COLS) * HH + R;
 const P = W.proj;
 const lat = k => P.lat0 - cy(k) / P.ky;
+const lon = k => P.lon0 + cx(k) / P.kx;
+/* seed for decorative randomness: the cell's index in the original Portugal-only grid, so Portugal's tiles look as before */
+const SH = W.shift || { dr: 0, dc: 0, oldCols: COLS };
+const SK = k => (Math.floor(k / COLS) - SH.dr) * SH.oldCols + (k % COLS - SH.dc);
 const project = (lon, la) => [(lon - P.lon0) * P.kx, (P.lat0 - la) * P.ky];
 
 /* municipality + district lookup */
@@ -261,9 +266,13 @@ const muniData = new Map(D.munis.map(m => [m.dico, m]));
 const MUNI = W.munis.map(m => Object.assign({}, m, muniData.get(m.dico) || {}));
 const distData = new Map(D.districts.map(d => [d.code, d]));
 const ALIAS = D.distByWorldCode || {};
-const dcode = dico => ALIAS[dico.slice(0, 2)] || dico.slice(0, 2);
+const dcode = dico => dico.startsWith('ES') ? dico.slice(0, 4) : ALIAS[dico.slice(0, 2)] || dico.slice(0, 2);
 const DIST = W.districts.map(code => distData.get(ALIAS[code] || code) || { code, name: code });
 const muniIdx = new Map(MUNI.map((m, i) => [m.dico, i]));
+/* Spanish municipalities too small for a hexagon are drawn on a neighbour's hexes */
+for (const m of MUNI) if (m.mergedInto) { const h = MUNI[muniIdx.get(m.mergedInto)]; if (h) { (h.foldedHere = h.foldedHere || []).push(m.name); m.x = h.x; m.y = h.y; } }
+/* country of each district (Portugal's codes are plain, Spain's start with ES) */
+const DCTRY = W.districts.map(c => c.startsWith('ES') ? 'ES' : 'PT');
 
 /* hash noise */
 const hsh = k => { let x = (k * 2654435761) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; x ^= x >>> 13; return (x >>> 0) / 4294967296; };
@@ -323,6 +332,10 @@ function terrainOf(k) {
   for (const c of s) { cnt[c] = (cnt[c] || 0) + 1 + (c === s[0] ? .5 : 0); if (cnt[c] > bn) { bn = cnt[c]; best = c; } }
   return best;
 }
+/* the green, small-field north (Minho to the Basque Country) and the dry, large-field south and interior */
+const isPT = k => owner[k] >= 0 && DCTRY[owner[k]] === 'PT';
+const greenNorth = k => isPT(k) || (W.inset[k] >= 0 && W.inset[k] < 2) ? lat(k) > 40.27 : W.inset[k] === 2 ? false : lat(k) > 42.35 && lon(k) < -1.6;
+const drySouth = k => isPT(k) || (W.inset[k] >= 0 && W.inset[k] < 2) ? lat(k) < 39.05 : !greenNorth(k);
 const relief = k => elev[k] > 1500 ? 'High mountains' : elev[k] > 950 ? 'Mountains' : elev[k] > 550 ? 'Hills' : elev[k] > 200 ? 'Uplands' : 'Lowlands';
 function coverMix(k) {
   const s = SUB[k]; if (!s) return '';
@@ -389,15 +402,20 @@ function ramp(pal, t) {
   const a = hex2rgb(pal[i]), b = hex2rgb(pal[i + 1]);
   return `rgb(${a.map((v, j) => Math.round(v + (b[j] - v) * f)).join(',')})`;
 }
-const lensRange = {};
+const lensRange = {}, SPLIT = new Set(['income']);
 for (const L of LENSES) {
   const vals = MUNI.map(m => m[L.key]).filter(v => v != null && isFinite(v) && (L.scale !== 'log' || v > 0)).sort((a, b) => a - b);
   let lo = vals[Math.floor(vals.length * .02)], hi = vals[Math.min(vals.length - 1, Math.floor(vals.length * .98))];
   if (L.scale === 'div') { const m = Math.max(Math.abs(lo), Math.abs(hi)) || 1; lo = -m; hi = m; }
   lensRange[L.key] = { lo, hi, vals };
+  // measures defined differently in the two countries get one colour scale per country
+  if (SPLIT.has(L.key)) {
+    lensRange[L.key].by = {};
+    for (const c of ['PT', 'ES']) { const v2 = MUNI.filter(m => (m.country || 'PT') === c).map(m => m[L.key]).filter(v => v != null && isFinite(v)).sort((a, b) => a - b); if (v2.length) lensRange[L.key].by[c] = { lo: v2[Math.floor(v2.length * .02)], hi: v2[Math.min(v2.length - 1, Math.floor(v2.length * .98))] }; }
+  }
 }
-function lensT(L, v) {
-  const { lo, hi } = lensRange[L.key];
+function lensT(L, v, ctry) {
+  const R0 = lensRange[L.key], { lo, hi } = R0.by && R0.by[ctry || 'PT'] || R0;
   if (L.scale === 'log') return v > 0 ? (Math.log(v) - Math.log(lo)) / (Math.log(hi) - Math.log(lo)) : 0;
   return (v - lo) / (hi - lo);
 }
@@ -430,7 +448,7 @@ function cellFill(k) {
   if (S.lens !== 'terrain' && o >= 0) {
     const L = LENSES.find(l => l.key === S.lens), m = MUNI[muni[k]], v = m && m[L.key];
     if (v == null) return '#3a3a3a';
-    const t = lensT(L, v);
+    const t = lensT(L, v, m.country);
     if (S.filter && (t < S.filter[0] || t > S.filter[1])) return '#2b2620';
     return ramp(PAL[L.key], t);
   }
@@ -444,7 +462,7 @@ function shade(hex, f) { const c = hex2rgb(hex); return `rgb(${c.map(v => Math.m
 let RIVG = null;
 function riverGeom() {
   if (RIVG) return RIVG;
-  const canon = n => ({ Tajo: 'Tejo', Tagus: 'Tejo', Duero: 'Douro', Mio: 'Minho', 'Miño': 'Minho' })[n] || n;
+  const canon = n => ({ Tajo: 'Tejo', Tagus: 'Tejo', Duero: 'Douro', Mio: 'Minho', 'Miño': 'Minho', Zncara: 'Záncara' })[n] || n;
   let ps = W.rivers.map(r => ({ name: canon(r.name), pts: r.pts.map(q => q.slice()) }));
   for (let merged = true; merged;) {
     merged = false;
@@ -454,7 +472,7 @@ function riverGeom() {
     }
   }
   RIVG = ps.map((r, ri) => {
-    const big = /Tejo|Douro|Guadiana|Minho/.test(r.name), P = r.pts, sm = [];
+    const big = /Tejo|Douro|Guadiana|Minho|Ebro|Guadalquivir|Júcar|Garonne|Rhône/.test(r.name), P = r.pts, sm = [];
     for (let i = 0; i < P.length - 1; i++) {
       const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
       const n = Math.max(2, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / .25));
@@ -502,7 +520,7 @@ function drawStatic(scale) {
     if (o === -1) col = lensOn ? '#3b3a36' : shade(T[terr[k]].c, .8);
     g.beginPath(); hexPath(g, x, y, 1.02);
     if (o === -2) { g.fillStyle = col; g.fill(); continue; }
-    if (!lensOn && o >= 0) { const jg = 0.93 + hsh(k + 7) * 0.12; col = shade(T[terr[k]].c, jg); }
+    if (!lensOn && o >= 0) { const jg = 0.93 + hsh(SK(k) + 7) * 0.12; col = shade(T[terr[k]].c, jg); }
     g.fillStyle = col; g.fill();
     if (!lensOn || o < 0) { // bevel
       g.save(); g.clip();
@@ -534,7 +552,7 @@ function drawStatic(scale) {
     for (let d = 0; d < 6; d++) {
       const n = nb(k, d), on = n < 0 ? -2 : owner[n];
       if (on === o) continue;
-      const [a, b] = EDGE[d], seg = on === -2 ? coast : on === -1 ? nat : (d < 3 ? dis : null);
+      const [a, b] = EDGE[d], seg = on === -2 ? coast : on === -1 ? nat : DCTRY[on] !== DCTRY[o] ? (d < 3 ? nat : null) : (d < 3 ? dis : null);
       if (!seg) continue;
       seg.moveTo(x + VX[a], y + VY[a]); seg.lineTo(x + VX[b], y + VY[b]);
     }
@@ -634,17 +652,18 @@ function drawGlyphs(g) {
     const x = cx(k), y = cy(k), sub = SUB[k], e = SEL[k];
     g.globalAlpha = o === -1 ? .4 : 1;
     // draw back-to-front: top sectors first so lower glyphs overlap them
-    for (const j of [6, 1, 5, 0, 2, 4, 3]) coverGlyph(g, sub[j], x + SOX[j] * 1.05, y + SOY[j] * 1.05, s, hsh(k * 7 + j), e[j]);
+    for (const j of [6, 1, 5, 0, 2, 4, 3]) coverGlyph(g, sub[j], x + SOX[j] * 1.05, y + SOY[j] * 1.05, s, hsh(SK(k) * 7 + j), e[j]);
   }
   g.globalAlpha = 1;
 }
 function tree(g, x, y, s, c) { g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(x + .2, y + s * 1.1, s * .9, s * .35, 0, 0, 7); g.fill(); g.fillStyle = c; g.beginPath(); g.moveTo(x, y - s * 1.4); g.lineTo(x + s, y + s); g.lineTo(x - s, y + s); g.fill(); }
 
 function ensureCache() {
-  const want = Math.min(cam.z * dpr, 8000 / W.width);
+  const capS = Math.min(8000 / W.width, Math.sqrt((navigator.maxTouchPoints > 0 ? 16e6 : 48e6) / (W.width * W.height)));
+  const want = Math.min(cam.z * dpr, capS);
   const key = S.lens + '|' + (S.filter || '');
   const sc = Math.pow(2, Math.ceil(Math.log2(Math.max(0.5, want))));
-  const s2 = Math.min(sc, 8000 / W.width);
+  const s2 = Math.min(sc, capS);
   if (!cache || key !== cacheKey || Math.abs(s2 - cacheScale) > 1e-6) { cache = drawStatic(s2); cacheScale = s2; cacheKey = key; drawMini(); }
 }
 
@@ -1025,7 +1044,7 @@ function paintTile(k, rp) {
   const W2 = 2.1, TOP = 1.8, H2 = TOP + 1.12;
   const c = document.createElement('canvas'); c.width = Math.ceil(W2 * rp); c.height = Math.ceil(H2 * rp);
   const g = c.getContext('2d'); g.setTransform(rp, 0, 0, rp, 1.05 * rp, TOP * rp);
-  const sub = SUB[k], e = SEL[k], rng = rngOf(k * 7919 + 13), { m, f } = tileLight(k);
+  const sub = SUB[k], e = SEL[k], rng = rngOf(SK(k) * 7919 + 13), { m, f } = tileLight(k);
   const maj0 = terr[k], maj = maj0 !== 'water' ? maj0 : (sub.filter(c => c !== 'water').sort((a, b) => sub.filter(c => c === b).length - sub.filter(c => c === a).length)[0] || 'wetland');
   let emax = 0, sd = 0; for (const v of e) { emax = Math.max(emax, v); sd += (v - m) ** 2; } sd = Math.sqrt(sd / 7);
   const nearest = (x, y) => { let b = 0, bd = 9; for (let j = 0; j < 7; j++) { const d = (x - U_SX[j]) ** 2 + (y - U_SY[j]) ** 2; if (d < bd) { bd = d; b = j; } } return b; };
@@ -1036,9 +1055,9 @@ function paintTile(k, rp) {
   g.save(); uHex(g, 1.012); g.clip();
   g.fillStyle = rgbMul(gcol(maj, 0), lf); g.fillRect(-1.1, -1.1, 2.2, 2.2);
   // farmland: a field grid turned to a random angle; bigger fields in the south (latifúndio), small ones in the north (minifúndio)
-  const regionN = cy(k) < 230, regionS = cy(k) > 365;
+  const regionN = greenNorth(k), regionS = drySouth(k);
   const th = rng() * Math.PI, ca = Math.cos(th), sa = Math.sin(th), cs = regionN ? .3 : regionS ? .52 : .4;
-  const jit = (i, j) => { const h = hsh(k * 131 + i * 17 + j * 31 + 7); return [(h - .5) * cs * .16, (hsh(k * 97 + i * 13 + j * 29) - .5) * cs * .16]; };
+  const jit = (i, j) => { const h = hsh(SK(k) * 131 + i * 17 + j * 31 + 7); return [(h - .5) * cs * .16, (hsh(SK(k) * 97 + i * 13 + j * 29) - .5) * cs * .16]; };
   const P = (i, j) => { const [jx, jy] = jit(i, j), u = i * cs + jx, v = j * cs + jy; return [u * ca - v * sa, u * sa + v * ca]; };
   const fields = [], fieldObjs = [];
   const span = Math.ceil(1.3 / cs);
@@ -1046,7 +1065,7 @@ function paintTile(k, rp) {
     const q = [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)];
     const mx = (q[0][0] + q[2][0]) / 2, my = (q[0][1] + q[2][1]) / 2; if (!inHex(mx, my, 1.25)) continue;
     const jj = nearest(mx, my), cls = sub[jj];
-    fields.push({ q, mx, my, jj, cls, r: hsh(k * 53 + i * 7 + j * 11 + 3) });
+    fields.push({ q, mx, my, jj, cls, r: hsh(SK(k) * 53 + i * 7 + j * 11 + 3) });
   }
   // soft patches of other cover first, then fields on top
   for (const fl of fields) {
@@ -1069,13 +1088,13 @@ function paintTile(k, rp) {
     if (!FARM.has(fl.cls)) continue;
     const [a, b, c, d] = fl.q;
     // split some cells into long strips
-    const nStrip = fl.cls === 'vineyard' || fl.cls === 'olive' ? 1 : fl.r < .3 ? 2 : fl.r < .45 ? 3 : 1, along = hsh(k * 7 + fl.mx * 1000) < .5;
+    const nStrip = fl.cls === 'vineyard' || fl.cls === 'olive' ? 1 : fl.r < .3 ? 2 : fl.r < .45 ? 3 : 1, along = hsh(SK(k) * 7 + fl.mx * 1000) < .5;
     for (let si = 0; si < nStrip; si++) {
       const t0 = si / nStrip, t1 = (si + 1) / nStrip;
       const q = along ? [L2(a, b, t0), L2(a, b, t1), L2(d, c, t1), L2(d, c, t0)] : [L2(a, d, t0), L2(b, c, t0), L2(b, c, t1), L2(a, d, t1)];
-      const rr = hsh(k * 911 + Math.round(fl.mx * 997) * 13 + Math.round(fl.my * 991) * 7 + si * 3);
+      const rr = hsh(SK(k) * 911 + Math.round(fl.mx * 997) * 13 + Math.round(fl.my * 991) * 7 + si * 3);
       const crop = cropFor(fl.cls, rr), [base, rowA] = CROPS[crop];
-      const tone = .92 + hsh(k + rr * 1e4) * .16;
+      const tone = .92 + hsh(SK(k) + rr * 1e4) * .16;
       let col = alt(fl.jj) ? mixHex(base, '#9a8f7c', .3) : base;
       g.beginPath(); g.moveTo(...q[0]); for (let t = 1; t < 4; t++) g.lineTo(...q[t]); g.closePath();
       g.fillStyle = rgbMul(col, lf * tone); g.fill();
@@ -1121,7 +1140,7 @@ function paintTile(k, rp) {
   // water bodies: lakes, reservoirs, estuaries — the hex sectors whose sample is water, as one smooth shape
   if (sub.includes('water')) {
     const wp = new Path2D();
-    for (let jj = 0; jj < 7; jj++) if (sub[jj] === 'water') { const r0 = jj ? .44 + hsh(k * 7 + jj) * .08 : .48, x0 = U_SX[jj] * 1.04, y0 = U_SY[jj] * 1.04; wp.moveTo(x0 + r0, y0); wp.ellipse(x0, y0, r0, r0 * .9, (hsh(k + jj) - .5), 0, 7); }
+    for (let jj = 0; jj < 7; jj++) if (sub[jj] === 'water') { const r0 = jj ? .44 + hsh(SK(k) * 7 + jj) * .08 : .48, x0 = U_SX[jj] * 1.04, y0 = U_SY[jj] * 1.04; wp.moveTo(x0 + r0, y0); wp.ellipse(x0, y0, r0, r0 * .9, (hsh(SK(k) + jj) - .5), 0, 7); }
     for (let jj = 1; jj < 7; jj++) { const nx = jj % 6 + 1; if (sub[jj] === 'water' && sub[nx] === 'water') { wp.moveTo(0, 0); wp.lineTo(U_SX[jj] * 1.2, U_SY[jj] * 1.2); wp.lineTo(U_SX[nx] * 1.2, U_SY[nx] * 1.2); wp.closePath(); } if (sub[jj] === 'water' && sub[0] === 'water') { wp.moveTo(U_SX[jj] * .5 + .12 * -U_SY[jj], U_SY[jj] * .5); wp.arc(U_SX[jj] * .5, U_SY[jj] * .5, .3, 0, 7); } }
     g.save(); g.lineJoin = 'round';
     g.strokeStyle = 'rgba(40,70,60,.45)'; g.lineWidth = .06; g.stroke(wp);
@@ -1217,7 +1236,7 @@ function paintTile(k, rp) {
   // a farmhouse (monte) on open farmland
   if (FARM.has(maj) && nUrban === 0 && rng() < .45) { const x = (rng() - .5) * .8, y = (rng() - .5) * .8; if (inHex(x, y, .8)) objs.push([y, () => { oHouse(g, x, y, .17, .2); oHouse(g, x + .14, y + .06, .13, .9); oTree(g, x - .14, y - .02, .14, '#4f8a36'); }]); }
   if (fj.length) {
-    const south = cy(k) > 365, north = cy(k) < 230, fstep = .085;
+    const south = drySouth(k), north = greenNorth(k), fstep = .085;
     for (let fx = -1; fx <= 1; fx += fstep) for (let fy = -1; fy <= 1; fy += fstep) {
       const x = fx + (rng() - .5) * fstep * 1.1, y = fy + (rng() - .5) * fstep * 1.1, rr = rng(), r2 = rng(), sz = .13 + rng() * .07, r3 = rng(), r4 = rng();
       if (!inHex(x, y, .92) || inBlock(x, y)) continue;
@@ -1269,7 +1288,7 @@ function borderPaths() {
     const x = cx(k), y = cy(k);
     for (let d = 0; d < 6; d++) {
       const n = nb(k, d), on = n < 0 ? -2 : owner[n]; if (on === o) continue;
-      const [a, b] = EDGE[d], seg = on === -2 ? coast : on === -1 ? nat : (d < 3 ? dis : null); if (!seg) continue;
+      const [a, b] = EDGE[d], seg = on === -2 ? coast : on === -1 ? nat : DCTRY[on] !== DCTRY[o] ? (d < 3 ? nat : null) : (d < 3 ? dis : null); if (!seg) continue;
       seg.moveTo(x + VX[a], y + VY[a]); seg.lineTo(x + VX[b], y + VY[b]);
     }
   }
@@ -1456,6 +1475,15 @@ function jobsBlock(o) {
   return `<h4>Jobs by sector (${esc(D.meta.censusYear)})</h4>${bars(e, tot)}`;
 }
 function statBlock(o) {
+  if (o.country === 'ES') {
+    const ME = D.metaES || {};
+    const st = [['Population', o.pop ? int(o.pop) : '—', ME.popYear], ['Area', o.area ? int(o.area) + ' km²' : '—', ''],
+      ['Density', o.area && o.pop ? (o.pop / o.area).toFixed(0) + ' /km²' : '—', ''], [ME.incomeShort, o.income ? '€' + int(o.income) : '—', o.incomeNote ? 'province figure, small municipalities' : ME.incomeYear]];
+    if (o.incomeMedian) st.push(['Median income per return', '€' + int(o.incomeMedian), ME.incomeYear]);
+    if (o.incomeDisp) st.push(['Disposable income per return', '€' + int(o.incomeDisp), ME.incomeYear]);
+    return `<div class="stats">${st.map(([a, b, c]) => `<div class="stat"><small>${esc(a)}</small><strong>${esc(b)}</strong> <em>${esc(c || '')}</em></div>`).join('')}</div>`
+      + `<p class="note">Spain so far: population (2021) and area from Eurostat/INE, income from the tax agency (AEAT). ${o.income ? '' : 'The Basque Country and Navarre collect their own income tax, so AEAT has no figure here. '}Census detail (jobs, education, ages) is not loaded yet.</p>`;
+  }
   const st = [
     ['Population', int(o.pop), D.meta.popYear], ['Area', int(o.area) + ' km²', ''],
     ['Density', o.area ? (o.pop / o.area).toFixed(0) + ' /km²' : '—', ''], ['GDP', eur(o.gold), o.goldNote || D.meta.gdpYear],
@@ -1467,7 +1495,7 @@ function statBlock(o) {
 function openMuni(i) {
   const m = MUNI[i]; if (!m) return; const d = distData.get(dcode(m.dico)) || {};
   S.sel = { type: 'muni', i };
-  sheetBody.innerHTML = `<h2>${esc(m.name)}</h2><div class="sub">Municipality · ${esc(d.name || '')} · ${esc(m.nuts3 || '')}</div>${statBlock(m)}${jobsBlock(m)}<p class="note">GDP is not published per municipality: this figure is the ${esc(m.nuts3 || 'NUTS III')} region's GDP shared out by population, so treat it as an estimate.</p><div class="tabs"><button id="todist">Open ${esc(d.name || 'district')}</button></div>`;
+  sheetBody.innerHTML = `<h2>${esc(m.name)}</h2><div class="sub">Municipality · ${esc(d.name || '')}${m.nuts3 ? ' · ' + esc(m.nuts3) : ''}</div>${statBlock(m)}${jobsBlock(m)}${m.country === 'ES' ? (m.foldedHere && m.foldedHere.length ? `<p class="note">Too small for a hexagon of their own, these neighbours are drawn on ${esc(m.name)}'s hexes: ${esc(m.foldedHere.join(', '))}.</p>` : '') : `<p class="note">GDP is not published per municipality: this figure is the ${esc(m.nuts3 || 'NUTS III')} region's GDP shared out by population, so treat it as an estimate.</p>`}<div class="tabs"><button id="todist">Open ${esc(d.name || 'district')}</button></div>`;
   sheet.style.display = 'block';
   $('#todist').onclick = () => openDistrict(dcode(m.dico));
   redraw();
@@ -1476,25 +1504,33 @@ function openDistrict(code) {
   const d = distData.get(code); if (!d) return;
   S.sel = { type: 'dist', code };
   const munis = MUNI.filter(m => dcode(m.dico) === code).sort((a, b) => b.pop - a.pop);
-  sheetBody.innerHTML = `<h2>${esc(d.name)}</h2><div class="sub">${esc(d.kind || 'District')} · ${munis.length} municipalities</div>${statBlock(d)}${jobsBlock(d)}<h4>Largest municipalities</h4>${bars(munis.slice(0, 8).map(m => [m.name, m.pop]), 0, distColor(code))}`;
+  sheetBody.innerHTML = `<h2>${esc(d.name)}</h2><div class="sub">${esc(d.kind || 'District')}${d.country === 'ES' ? ', Spain' : ''} · ${munis.length} municipalities</div>${statBlock(d)}${jobsBlock(d)}<h4>Largest municipalities</h4>${bars(munis.slice(0, 8).map(m => [m.name, m.pop]), 0, distColor(code))}`;
   sheet.style.display = 'block'; redraw();
 }
 function openCity(c) {
   S.sel = { type: 'city', c };
   const ms = c.munis.map(x => MUNI[muniIdx.get(x)]).filter(Boolean).sort((a, b) => b.pop - a.pop);
   sheetBody.innerHTML = `<h2>${c.capital ? '★ ' : ''}${esc(c.name)}</h2><div class="sub">${esc(c.full)}</div>${statBlock(c)}${jobsBlock(c)}${ms.length > 1 ? `<h4>Municipalities</h4>${bars(ms.map(m => [m.name, m.pop]), 0, distColor(c.district))}` : ''}${c.gdpNote ? `<p class="note">${esc(c.gdpNote)}</p>` : ''}`;
-  if (window.PTX && PTX.openCityView) { const b = document.createElement('button'); b.className = 'cvbtn'; b.innerHTML = 'Open city view <span aria-hidden="true">›</span>'; b.onclick = () => PTX.openCityView(c); sheetBody.querySelector('.sub').after(b); }
+  if (window.PTX && PTX.openCityView && c.country !== 'ES') { const b = document.createElement('button'); b.className = 'cvbtn'; b.innerHTML = 'Open city view <span aria-hidden="true">›</span>'; b.onclick = () => PTX.openCityView(c); sheetBody.querySelector('.sub').after(b); }
   sheet.style.display = 'block'; redraw();
 }
 $('#sheetclose').onclick = () => { sheet.style.display = 'none'; S.sel = null; redraw(); };
 
 /* ---------- top bar & reports ---------- */
-const nat = D.national;
+/* national totals: Portugal, Spain or Iberia (the button on the left of the bar switches) */
+const NATS = { PT: D.national, ES: D.nationalES || {}, IB: { pop: (D.national.pop || 0) + ((D.nationalES || {}).pop || 0), area: (D.national.area || 0) + ((D.nationalES || {}).area || 0) } };
+const NATNAME = { PT: 'Portugal', ES: 'Spain', IB: 'Iberia' }, NATORDER = ['IB', 'PT', 'ES'];
+S.nation = 'IB';
+let nat = NATS[S.nation];
 const YIELDS = D.yields; // [{key,label,icon,desc}]
-$('#yields').innerHTML = [
-  ['pop', 'Population', fmtN(nat.pop)], ...YIELDS.map(y => [y.key, y.label, y.key === 'gold' ? eur(nat[y.key]) : fmtN(nat[y.key])]), ['unemp', 'Unemployment rate', pct(nat.unemp)]
-].map(([k, l, v]) => `<button class="y" data-k="${k}" title="${esc(l)}: ${esc((YIELDS.find(y => y.key === k) || {}).desc || (k === 'pop' ? 'Resident population, ' + D.meta.popYear : 'Unemployed ÷ active population, Censos ' + D.meta.censusYear))}. Click for the report.">${ICON[k]}<span>${esc(v)}</span></button>`).join('');
-$('#yields').addEventListener('click', e => { const b = e.target.closest('.y'); if (b) report(b.dataset.k); });
+function renderYields() {
+  nat = NATS[S.nation];
+  const items = [['pop', 'Population', fmtN(nat.pop)], ...YIELDS.map(y => [y.key, y.label, nat[y.key] == null ? null : y.key === 'gold' ? eur(nat[y.key]) : fmtN(nat[y.key])]), ['unemp', 'Unemployment rate', nat.unemp == null ? null : pct(nat.unemp)]].filter(x => x[2] != null);
+  $('#yields').innerHTML = `<button class="y nat" data-n="1" title="Totals for ${NATNAME[S.nation]}. Click to switch between Iberia, Portugal and Spain.">${NATNAME[S.nation].toUpperCase()}</button>` + items.map(([k, l, v]) => `<button class="y" data-k="${k}" title="${esc(l)}: ${esc((YIELDS.find(y => y.key === k) || {}).desc || (k === 'pop' ? 'Resident population (Portugal: Censos 2021; Spain: 2021)' : 'Unemployed ÷ active population, Censos ' + D.meta.censusYear))}. Click for the report.">${ICON[k]}<span>${esc(v)}</span></button>`).join('')
+    + (S.nation === 'PT' ? '' : `<span class="y" style="opacity:.7;font-weight:600;font-size:13px">${S.nation === 'ES' ? 'Income per tax return €' + int(nat.income || 0) + ' (2024)' : 'Detailed yields: Portugal'}</span>`);
+}
+renderYields();
+$('#yields').addEventListener('click', e => { const b = e.target.closest('.y'); if (!b) return; if (b.dataset.n) { S.nation = NATORDER[(NATORDER.indexOf(S.nation) + 1) % 3]; renderYields(); return; } if (b.dataset.k) report(b.dataset.k); });
 const modal = $('#modal'), mbody = $('#modalbody');
 function openModal(html) { mbody.innerHTML = html; modal.style.display = 'grid'; }
 $('#modalclose').onclick = () => modal.style.display = 'none';
@@ -1502,13 +1538,14 @@ modal.addEventListener('click', e => { if (e.target === modal) modal.style.displ
 function report(k) {
   const y = YIELDS.find(v => v.key === k) || { key: k, label: k === 'pop' ? 'Population' : 'Unemployment rate', desc: '' };
   const val = o => o[k];
-  const ds = D.districts.slice().sort((a, b) => (val(b) || 0) - (val(a) || 0));
+  const inNat = o => S.nation === 'IB' || (o.country || 'PT') === S.nation;
+  const ds = D.districts.filter(inNat).filter(d => val(d) != null).sort((a, b) => (val(b) || 0) - (val(a) || 0));
   const total = k === 'unemp' ? 0 : ds.reduce((s, d) => s + (val(d) || 0), 0);
   const f = v => k === 'gold' ? eur(v) : k === 'unemp' ? pct(v) : int(v);
-  const cs = CITIES.slice().sort((a, b) => (val(b) || 0) - (val(a) || 0));
+  const cs = CITIES.filter(inNat).filter(c => val(c) != null).sort((a, b) => (val(b) || 0) - (val(a) || 0));
   openModal(`<h2>${ICON[k] ? `<span style="display:inline-block;width:26px;vertical-align:-3px">${ICON[k]}</span> ` : ''}${esc(y.label)}</h2><p>${esc(y.desc || '')}</p>
-  <h3>National total: ${esc(k === 'unemp' ? pct(nat.unemp) : f(nat[k]))}</h3>
-  <h3>By district and region</h3><table><thead><tr><th>District</th><th class="n">${esc(y.label)}</th><th class="n">${k === 'unemp' ? '' : 'Share'}</th><th class="n">${k === 'gold' ? 'Per person' : k === 'pop' || k === 'unemp' ? '' : 'Per 1,000 people'}</th></tr></thead><tbody>
+  <h3>${NATNAME[S.nation]} total: ${esc(nat[k] == null ? '—' : k === 'unemp' ? pct(nat.unemp) : f(nat[k]))}</h3>
+  <h3>By ${S.nation === 'ES' ? 'province' : S.nation === 'PT' ? 'district and region' : 'district and province'}</h3><table><thead><tr><th>${S.nation === 'ES' ? 'Province' : 'District'}</th><th class="n">${esc(y.label)}</th><th class="n">${k === 'unemp' ? '' : 'Share'}</th><th class="n">${k === 'gold' ? 'Per person' : k === 'pop' || k === 'unemp' ? '' : 'Per 1,000 people'}</th></tr></thead><tbody>
   ${ds.map(d => `<tr><td>${esc(d.name)}</td><td class="n">${esc(f(val(d)))}</td><td class="n">${total ? pct(val(d) / total) : ''}</td><td class="n">${k === 'unemp' || k === 'pop' ? '' : k === 'gold' ? '€' + int(val(d) / d.pop) : (val(d) / d.pop * 1000).toFixed(1)}</td></tr>`).join('')}</tbody></table>
   <h3>Cities on the map</h3><table><tbody>${cs.map(c => `<tr><td>${esc(c.name)}</td><td class="n">${esc(f(val(c)))}</td></tr>`).join('')}</tbody></table>`);
 }
@@ -1517,16 +1554,17 @@ function report(k) {
 function help(tab = 'about') {
   const tabs = [['about', 'About'], ['yields', 'Yields'], ['lenses', 'Lenses'], ['terrain', 'Terrain'], ['sources', 'Sources']];
   let body = '';
-  if (tab === 'about') body = `<p>Portugal drawn as the world map of a turn-based strategy game: ${int(MUNI.length)} municipalities and ${DIST.length} districts and autonomous regions laid on a board of ${int(owner.filter(o => o >= 0).length)} hexagons, each about ${(2.598 * R * R).toFixed(0)} km². The resources along the top are real national totals, the banners are real cities, and the lenses recolour the map with real municipal statistics.</p>
+  if (tab === 'about') body = `<p>Portugal and Spain drawn as the world map of a turn-based strategy game: ${int(MUNI.length)} municipalities and ${DIST.length} districts, provinces and autonomous regions laid on a board of ${int(owner.filter(o => o >= 0).length)} hexagons, each about ${(2.598 * R * R).toFixed(0)} km². The resources along the top are real national totals, the banners are real cities, and the lenses recolour the map with real municipal statistics.</p>
   <p>Drag to pan, scroll or pinch to zoom, hover a tile to inspect it, click a tile, banner or yield for its report. Keys: <b>/</b> search, <b>L</b> cycle lenses, <b>R</b> resources, <b>M</b> map layers (roads, railways, ports & airports, military, wonders, trade routes, resources), <b>A</b> advisors, <b>Esc</b> close.</p>
   <p>Open a city's banner and choose <b>Open city view</b> for its citizens, districts and economy. The pillared button in the top bar opens the <b>advisors</b>: dashboards on the economy, prosperity, people, knowledge, culture and land, plus an explorer for any two numbers.</p>
-  <p>The Azores and Madeira sit in boxes in the Atlantic: islands are enlarged and pulled closer together so they are readable, as in most maps of Portugal.</p>
+  <p>The Azores, Madeira and the Canary Islands sit in boxes in the Atlantic: islands are pulled closer together (the Azores and Madeira are also enlarged) so they are readable, as in most maps of Portugal and Spain.</p>
+  <p>Portugal comes with its full set of statistics. Spain so far has population, area, income and its cities; the other lenses show Spain in grey until its census data is added. Totals in the top bar switch between Iberia, Portugal and Spain.</p>
   <p>Inspired by <a href="https://karpathy.ai/usaciv/">usaciv</a>, the same idea for the United States. This is an independent rebuild with its own code and data.</p>`;
   if (tab === 'yields') body = `<table><tbody>${[['Population', 'Resident population, ' + D.meta.popYear], ...YIELDS.map(y => [y.label, y.desc]), ['Unemployment', 'Unemployed ÷ active population, Censos ' + D.meta.censusYear]].map(([a, b]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join('')}</tbody></table>`;
   if (tab === 'lenses') body = LENSES.map(L => `<h3>${esc(L.label)}</h3><p>${esc(L.desc)}</p><p style="color:#b9ab8c">${esc(L.source)}</p>`).join('');
   if (tab === 'terrain') body = `<p>Every hexagon is split into seven patches (a centre and six wedges), and each patch shows what really covers the ground there, from the Copernicus CORINE Land Cover 2018 map (100 m). The little trees, vines, olive groves, fields and houses are drawn from the same data.</p><p>Relief is real too: each patch takes its SRTM 90 m elevation, slopes are shaded as if lit from the north-west, high ground turns rocky above 750 m and peaks appear above 1,000 m. The sea is coloured by GEBCO depth, so the continental shelf and the Nazaré canyon show. Spain is dimmed for context.</p><table><tbody>${Object.entries(T).filter(([k]) => !['ocean', 'coast'].includes(k)).map(([, t]) => `<tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${t.c};vertical-align:-2px"></span> ${esc(t.name)}</td></tr>`).join('')}</tbody></table>`;
   if (tab === 'sources') body = `<table><tbody>${D.sources.map(s => `<tr><td><b>${esc(s.what)}</b></td><td>${esc(s.src)}${s.url ? ` — <a href="${esc(s.url)}">link</a>` : ''}</td></tr>`).join('')}</tbody></table>`;
-  openModal(`<h2>Portugal as a strategy game</h2><div class="tabs">${tabs.map(([k, l]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div>${body}`);
+  openModal(`<h2>Iberia as a strategy game</h2><div class="tabs">${tabs.map(([k, l]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div>${body}`);
   mbody.querySelectorAll('[data-t]').forEach(b => b.onclick = () => help(b.dataset.t));
 }
 $('#help').onclick = () => window.PTX && PTX.openAlmanac ? PTX.openAlmanac('controls') : help(); $('#emblem').onclick = () => window.PTX && PTX.openAlmanac ? PTX.openAlmanac('about') : help('about');
@@ -1585,12 +1623,13 @@ function renderLegend() {
   const L = LENSES.find(l => l.key === S.lens);
   if (!L) { legend.style.display = 'none'; return; }
   const { lo, hi } = lensRange[L.key];
-  legend.innerHTML = `<button class="close" id="legclose" aria-label="Turn lens off">✕</button><h3>${esc(L.label)}</h3><p>${esc(L.desc)}</p><canvas id="hist"></canvas><div class="scale"><span>${esc(fmtLens(L, lo))}</span><span>${esc(fmtLens(L, L.scale === 'log' ? Math.sqrt(lo * hi) : (lo + hi) / 2))}</span><span>${esc(fmtLens(L, hi))}</span></div><p style="margin:6px 0 0">${esc(L.source)}. Drag across the bars to show only that range.</p>`;
+  const BY = lensRange[L.key].by;
+  legend.innerHTML = `<button class="close" id="legclose" aria-label="Turn lens off">✕</button><h3>${esc(L.label)}</h3><p>${esc(L.desc)}</p>${BY && BY.PT && BY.ES ? `<p style="color:#e7cf93">The two countries measure this differently, so each is coloured on its own scale: Portugal ${esc(fmtLens(L, BY.PT.lo))}–${esc(fmtLens(L, BY.PT.hi))}, Spain ${esc(fmtLens(L, BY.ES.lo))}–${esc(fmtLens(L, BY.ES.hi))}.</p>` : ''}<canvas id="hist"></canvas>${BY ? '<div class="scale"><span>Lower</span><span></span><span>Higher</span></div>' : `<div class="scale"><span>${esc(fmtLens(L, lo))}</span><span>${esc(fmtLens(L, L.scale === 'log' ? Math.sqrt(lo * hi) : (lo + hi) / 2))}</span><span>${esc(fmtLens(L, hi))}</span></div>`}<p style="margin:6px 0 0">${esc(L.source)}. Drag across the bars to show only that range.</p>`;
   legend.style.display = 'block';
   $('#legclose').onclick = () => setLens('terrain');
   const hc = $('#hist'), hr = hc.getBoundingClientRect(); hc.width = hr.width * dpr; hc.height = hr.height * dpr;
   const g = hc.getContext('2d'), B = 40, cnt = new Array(B).fill(0);
-  for (const m of MUNI) { const v = m[L.key]; if (v == null || !isFinite(v) || (L.scale === 'log' && v <= 0)) continue; const t = lensT(L, v); cnt[Math.max(0, Math.min(B - 1, Math.floor(t * B)))] += m.pop || 1; }
+  for (const m of MUNI) { const v = m[L.key]; if (v == null || !isFinite(v) || (L.scale === 'log' && v <= 0)) continue; const t = lensT(L, v, m.country); cnt[Math.max(0, Math.min(B - 1, Math.floor(t * B)))] += m.pop || 1; }
   const mx = Math.max(...cnt), bw = hc.width / B;
   const drawH = () => {
     g.clearRect(0, 0, hc.width, hc.height);
@@ -1841,7 +1880,7 @@ async function downloadImage() {
     a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     toast('Image saved: ' + name, 2600);
-    if (window.self !== window.top) openModal(`<h2>Share image</h2><p>If the download did not start, right-click (or long-press) the picture and save it.</p><img src="${url}" alt="Map of Portugal, 1600×900" style="width:100%;border-radius:6px;border:1px solid var(--line)">`);
+    if (window.self !== window.top) openModal(`<h2>Share image</h2><p>If the download did not start, right-click (or long-press) the picture and save it.</p><img src="${url}" alt="Map of Portugal and Spain, 1600×900" style="width:100%;border-radius:6px;border:1px solid var(--line)">`);
   }, 'image/png');
 }
 
