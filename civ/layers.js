@@ -25,28 +25,42 @@
     WT = j; redraw();
   }).catch(() => {});
 
-  // chain edges into node-centred pieces so lines bend smoothly through hex centres
-  function graph(edges) {
-    const adj = new Map();
-    const add = (a, b, c) => { if (!adj.has(a)) adj.set(a, []); adj.get(a).push([b, c]); };
-    for (const [a, b, c] of edges) { add(a, b, c); add(b, a, c); }
-    const pieces = [[], [], []]; // by class
-    for (const [k, nbs] of adj) {
-      const x = cx(k), y = cy(k);
-      const mid = n => [(x + cx(n)) / 2, (y + cy(n)) / 2];
-      if (nbs.length === 2) {
-        const c = Math.min(nbs[0][1], nbs[1][1]);
-        const [p, q] = [mid(nbs[0][0]), mid(nbs[1][0])];
-        pieces[nbs[0][1] === nbs[1][1] ? c : Math.max(nbs[0][1], nbs[1][1])].push(['q', p, [x, y], q]);
-      } else for (const [n, c] of nbs) pieces[c].push(['l', [x, y], mid(n)]);
+  // roads and railways: drop the redundant side of every triangle (dense hex graphs otherwise form a grid),
+  // chain the rest into long lines per class, nudge each node off the hex centre and smooth with Chaikin
+  function graph(edges, seed) {
+    const key = (a, b) => a < b ? a * 1e6 + b : b * 1e6 + a;
+    const E = new Map(), adj = new Map();
+    const link = (a, b) => { if (!adj.has(a)) adj.set(a, new Set()); adj.get(a).add(b); };
+    for (const [a, b, c] of edges) { const k = key(a, b); if (!E.has(k) || E.get(k) > c) E.set(k, c); link(a, b); link(b, a); }
+    for (const [a, b, c] of [...edges].sort((x, y) => y[2] - x[2])) {
+      const k = key(a, b); if (!E.has(k)) continue;
+      for (const n of adj.get(a)) {
+        if (n === b) continue;
+        const c1 = E.get(key(a, n)), c2 = E.get(key(n, b));
+        if (c1 != null && c2 != null && c1 <= c && c2 <= c) { E.delete(k); adj.get(a).delete(b); adj.get(b).delete(a); break; }
+      }
     }
-    const paths = pieces.map(list => { const p = new Path2D(); for (const s of list) { p.moveTo(...s[1]); if (s[0] === 'q') p.quadraticCurveTo(...s[2], ...s[3]); else p.lineTo(...s[2]); } return p; });
+    const R = PT.W.grid.radius, h = k => { let x = ((k + seed) * 2654435761) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; x ^= x >>> 13; return (x >>> 0) / 4294967296; };
+    const P = k => [cx(k) + (h(k) - .5) * R * .55, cy(k) + (h(k + 99991) - .5) * R * .55];
+    const paths = [new Path2D(), new Path2D(), new Path2D()];
+    for (const cls of [1, 2]) {
+      const g = new Map(); for (const [k, c] of E) if (c === cls) { const a = Math.floor(k / 1e6), b = k % 1e6; if (!g.has(a)) g.set(a, []); if (!g.has(b)) g.set(b, []); g.get(a).push(b); g.get(b).push(a); }
+      const used = new Set(), chains = [];
+      const walk = (a, b) => { const ch = [a, b]; used.add(key(a, b)); let prev = a, cur = b; while (g.get(cur).length === 2) { const nx = g.get(cur)[0] === prev ? g.get(cur)[1] : g.get(cur)[0]; if (used.has(key(cur, nx))) break; used.add(key(cur, nx)); ch.push(nx); prev = cur; cur = nx; } return ch; };
+      for (const [a, nbs] of g) if (nbs.length !== 2) for (const b of nbs) if (!used.has(key(a, b))) chains.push(walk(a, b));
+      for (const [a, nbs] of g) for (const b of nbs) if (!used.has(key(a, b))) chains.push(walk(a, b)); // loops
+      for (const ch of chains) {
+        let pts = ch.map(P);
+        for (let it = 0; it < 3; it++) { const o = [pts[0]]; for (let i = 0; i < pts.length - 1; i++) { const [p, q] = [pts[i], pts[i + 1]]; o.push([p[0] * .75 + q[0] * .25, p[1] * .75 + q[1] * .25], [p[0] * .25 + q[0] * .75, p[1] * .25 + q[1] * .75]); } o.push(pts[pts.length - 1]); pts = o; }
+        const path = paths[cls]; path.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) path.lineTo(pts[i][0], pts[i][1]);
+      }
+    }
     return paths;
   }
   function prep(j) {
     const mil = new Path2D(), milCells = j.mil.map(m => m[0]);
     for (const k of milCells) PT.hexPath(mil, cx(k), cy(k), .96);
-    return { roads: graph(j.roads), rail: graph(j.rail), mil, milCells, milNames: j.milNames, milOf: new Map(j.mil.map(m => [m[0], j.milNames[m[1]]])), source: j.source };
+    return { roads: graph(j.roads, 7), rail: graph(j.rail, 31337), mil, milCells, milNames: j.milNames, milOf: new Map(j.mil.map(m => [m[0], j.milNames[m[1]]])), source: j.source };
   }
   const BR = { air: '#7cc4ff', navy: '#4f7fe0', army: '#9bbf5a', joint: '#e7cf93', nato: '#d9a3ff' };
 
@@ -61,20 +75,26 @@
       ctx.stroke(); ctx.restore();
       ctx.strokeStyle = 'rgba(255,120,100,.8)'; ctx.lineWidth = 1.2 * px; ctx.stroke(L.mil);
     }
+    const RW = PT.W.grid.radius * z; // hex radius on screen
     if (ON.rail) {
-      const w = Math.max(1, Math.min(2.2, z * .4));
       for (const c of [2, 1]) {
-        const ww = c === 1 ? w : w * .75;
+        const ww = Math.max(c === 1 ? 1 : .8, RW * (c === 1 ? .03 : .022));
+        if (RW > 60) { ctx.strokeStyle = 'rgba(40,30,15,.25)'; ctx.lineWidth = ww * 4 * px; ctx.stroke(L.rail[c]); ctx.strokeStyle = 'rgba(160,145,120,.55)'; ctx.lineWidth = ww * 3.4 * px; ctx.stroke(L.rail[c]); }
         ctx.strokeStyle = 'rgba(25,15,8,.85)'; ctx.lineWidth = ww * 2.6 * px; ctx.setLineDash([ww * .7 * px, ww * 2.2 * px]); ctx.stroke(L.rail[c]);
         ctx.setLineDash([]); ctx.strokeStyle = c === 1 ? '#3a2a1c' : 'rgba(58,42,28,.8)'; ctx.lineWidth = ww * px; ctx.stroke(L.rail[c]);
+        if (RW > 60) { ctx.strokeStyle = 'rgba(200,200,205,.55)'; ctx.lineWidth = ww * .3 * px; ctx.stroke(L.rail[c]); }
       }
     }
     if (ON.roads) {
-      const w = Math.max(1.2, Math.min(2.8, z * .45));
-      ctx.strokeStyle = 'rgba(40,25,10,.55)'; ctx.lineWidth = (w * .8 + 1.4) * px; ctx.stroke(L.roads[2]);
-      ctx.lineWidth = (w + 1.6) * px; ctx.stroke(L.roads[1]);
-      ctx.strokeStyle = '#d8c69a'; ctx.lineWidth = w * .8 * px; ctx.stroke(L.roads[2]);
-      ctx.strokeStyle = '#f3dfa2'; ctx.lineWidth = w * px; ctx.stroke(L.roads[1]);
+      const w1 = Math.max(1.6, RW * .062), w2 = Math.max(1.1, RW * .04);
+      ctx.strokeStyle = 'rgba(30,20,5,.18)'; ctx.save(); ctx.translate(Math.min(3, w1 * .15) * px, Math.min(3, w1 * .2) * px);
+      ctx.lineWidth = (w2 * 1.3 + 1) * px; ctx.stroke(L.roads[2]); ctx.lineWidth = (w1 * 1.3 + 1) * px; ctx.stroke(L.roads[1]); ctx.restore();
+      ctx.strokeStyle = 'rgba(70,50,20,.6)'; ctx.lineWidth = (w2 + Math.max(1.2, w2 * .3)) * px; ctx.stroke(L.roads[2]);
+      ctx.lineWidth = (w1 + Math.max(1.4, w1 * .3)) * px; ctx.stroke(L.roads[1]);
+      ctx.strokeStyle = '#e2cf9c'; ctx.lineWidth = w2 * px; ctx.stroke(L.roads[2]);
+      ctx.strokeStyle = '#f2e0a8'; ctx.lineWidth = w1 * px; ctx.stroke(L.roads[1]);
+      if (w1 > 5) { ctx.strokeStyle = 'rgba(255,250,230,.55)'; ctx.lineWidth = w1 * .45 * px; ctx.stroke(L.roads[1]); ctx.strokeStyle = 'rgba(255,250,235,.5)'; ctx.lineWidth = w2 * .4 * px; ctx.stroke(L.roads[2]); }
+      if (w1 > 7) { ctx.strokeStyle = 'rgba(150,120,60,.7)'; ctx.lineWidth = Math.max(1, w1 * .07) * px; ctx.setLineDash([w1 * .7 * px, w1 * .6 * px]); ctx.stroke(L.roads[1]); ctx.setLineDash([]); }
     }
     ctx.restore();
     if (ON.military) {
