@@ -1612,7 +1612,8 @@ function renderYields() {
     + (S.nation === 'PT' ? '' : `<span class="y" style="opacity:.7;font-weight:600;font-size:13px">${S.nation === 'ES' ? 'Income per tax return €' + int(nat.income || 0) + ' (2024)' : 'Detailed yields: Portugal'}</span>`);
 }
 renderYields();
-$('#yields').addEventListener('click', e => { const b = e.target.closest('.y'); if (!b) return; if (b.dataset.n) { S.nation = NATORDER[(NATORDER.indexOf(S.nation) + 1) % 3]; renderYields(); return; } if (b.dataset.k) report(b.dataset.k); });
+function setNation(n) { S.nation = n; renderYields(); if (window.PTX && PTX.onNation) PTX.onNation(); }
+$('#yields').addEventListener('click', e => { const b = e.target.closest('.y'); if (!b) return; if (b.dataset.n) { setNation(NATORDER[(NATORDER.indexOf(S.nation) + 1) % 3]); return; } if (b.dataset.k) report(b.dataset.k); });
 const modal = $('#modal'), mbody = $('#modalbody');
 function openModal(html) { mbody.innerHTML = html; modal.style.display = 'grid'; }
 $('#modalclose').onclick = () => modal.style.display = 'none';
@@ -1999,7 +2000,7 @@ const fromHash = () => {
 addEventListener('hashchange', fromHash);
 window.PT = { W, D, S, MUNI, DIST, CITIES, SITES, muniIdx, distData, dcode, cellsOf, owner, muni, elev, terr, T, N, cx, cy, hexPath, toScreen, toWorld, cam,
   get VW() { return VW; }, get VH() { return VH; }, redraw, flyTo, openCity, openMuni, openDistrict, setLens, HOOKS, esc, fmtN, eur, pct, int, ICON, distColor,
-  closeSheet: () => { sheet.style.display = 'none'; S.sel = null; redraw(); }, hideTip, showTip, fromHash, toast: (m, t) => toast(m, t), LENSES, LGROUPS, lensRange, fmtLens, PAL, openLensMenu, renderDock, glyph, project, SUB, get bannerBoxes() { return bannerBoxes; } };
+  closeSheet: () => { sheet.style.display = 'none'; S.sel = null; redraw(); }, hideTip, showTip, fromHash, toast: (m, t) => toast(m, t), LENSES, LGROUPS, lensRange, fmtLens, PAL, openLensMenu, renderDock, glyph, project, SUB, setNation, get bannerBoxes() { return bannerBoxes; } };
 let pending = 5;
 for (const src of ['city.js', 'advisors.js', 'layers.js', 'history.js', 'almanac.js']) { const el = document.createElement('script'); el.src = src; el.async = false; el.onload = el.onerror = () => { if (--pending === 0) fromHash(); }; document.body.appendChild(el); }
 document.fonts && document.fonts.ready.then(redraw);
