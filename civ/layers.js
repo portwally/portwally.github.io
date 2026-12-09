@@ -6,7 +6,70 @@
   const ON = { roads: true, rail: true, ports: true, military: false, wonders: true, trade: false, resources: true };
   try { Object.assign(ON, JSON.parse(localStorage.getItem('pt-layers') || '{}')); } catch (e) {}
   let L = null;
-  fetch('layers.json').then(r => r.json()).then(j => { L = prep(j); redraw(); }).catch(() => {});
+  fetch('layers.json').then(r => r.json()).then(j => { L = prep(j); travelGraph(j); redraw(); }).catch(() => {});
+
+  /* ---------- travel-time lens: fastest time from a chosen city to every hexagon ----------
+     Hexagons are nodes; neighbours are joined at local-road speed, and motorway, trunk-road or railway edges at their
+     own speeds. One map unit is about one kilometre. Islands without a fixed link are left out (no ferries). */
+  const SPD = { car: { base: 50, 1: 110, 2: 85 }, rail: { base: 50, 1: 120, 2: 70 } };
+  const TR = { origin: null, mode: 'car', hrs: null, g: null };
+  function travelGraph(j) {
+    const C = W.grid.cols, own = PT.owner, NN = own.length;
+    const nb = (k, d) => { const c = k % C, r = Math.floor(k / C), odd = r % 2; const t = [[odd ? c + 1 : c, r - 1], [c + 1, r], [odd ? c + 1 : c, r + 1], [odd ? c : c - 1, r + 1], [c - 1, r], [odd ? c : c - 1, r - 1]][d]; return t[0] < 0 || t[0] >= C || t[1] < 0 || t[1] * C + t[0] >= NN ? -1 : t[1] * C + t[0]; };
+    const fast = { car: new Map(), rail: new Map() }, key = (a, b) => a < b ? a * 1e6 + b : b * 1e6 + a;
+    for (const [a, b, c] of j.roads) { const k = key(a, b); if (!fast.car.has(k) || fast.car.get(k) > c) fast.car.set(k, c); }
+    for (const [a, b, c] of j.rail) { const k = key(a, b); if (!fast.rail.has(k) || fast.rail.get(k) > c) fast.rail.set(k, c); }
+    TR.g = { nb, fast, key, NN };
+    if (TR.origin == null) { const m = PT.CITIES.find(c => c.name === 'Madrid') || PT.CITIES[0]; setOrigin(m, true); }
+  }
+  function cityCell(c) {
+    const ms = new Set(c.munis.map(d => PT.muniIdx.get(d))); let best = -1, bd = 1e9;
+    for (const i of ms) for (const k of PT.cellsOf[i] || []) { const d = Math.hypot(cx(k) - c.x, cy(k) - c.y); if (d < bd) { bd = d; best = k; } }
+    return best;
+  }
+  function computeTravel() {
+    const G = TR.g; if (!G || TR.origin == null) return;
+    const own = PT.owner, S = SPD[TR.mode], F = G.fast[TR.mode], hrs = new Float64Array(G.NN).fill(Infinity);
+    // binary heap of [time, cell]
+    const hp = [], push = (t, k) => { hp.push([t, k]); let i = hp.length - 1; while (i) { const p = (i - 1) >> 1; if (hp[p][0] <= hp[i][0]) break; [hp[p], hp[i]] = [hp[i], hp[p]]; i = p; } };
+    const pop = () => { const top = hp[0], last = hp.pop(); if (hp.length) { hp[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < hp.length && hp[l][0] < hp[m][0]) m = l; if (r < hp.length && hp[r][0] < hp[m][0]) m = r; if (m === i) break; [hp[m], hp[i]] = [hp[i], hp[m]]; i = m; } } return top; };
+    hrs[TR.origin] = 0; push(0, TR.origin);
+    while (hp.length) {
+      const [t, k] = pop(); if (t > hrs[k]) continue;
+      for (let d = 0; d < 6; d++) {
+        const n = G.nb(k, d); if (n < 0 || own[n] < 0) continue;
+        const cls = F.get(G.key(k, n)), v = cls ? S[cls] : S.base, nt = t + Math.hypot(cx(n) - cx(k), cy(n) - cy(k)) / v;
+        if (nt < hrs[n]) { hrs[n] = nt; push(nt, n); }
+      }
+    }
+    TR.hrs = hrs; TL.ver = TR.origin + TR.mode;
+    let mx = 0; for (let k = 0; k < G.NN; k++) if (isFinite(hrs[k]) && hrs[k] > mx) mx = hrs[k];
+    TL.range = { lo: 0, hi: Math.max(1, Math.ceil(mx)) };
+  }
+  function setOrigin(c, show = true) {
+    TR.city = c; TR.origin = cityCell(c); computeTravel();
+    if (show && PT.S.lens === 'travel') PT.setLens('travel'); else if (PT.S.lens === 'travel') redraw();
+  }
+  const cityOpts = () => [...PT.CITIES].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${esc(c.name)}"${TR.city === c ? ' selected' : ''}>${esc(c.name)}</option>`).join('');
+  const TL = {
+    key: 'travel', label: 'Travel time', short: 'Travel', group: 'Travel', fmt: 'hrs', range: { lo: 0, hi: 10 }, ver: '',
+    desc: 'Fastest time from the chosen city to every hexagon, by car on motorways, trunk roads and local roads, or by train on the railway network with local roads to and from the stations. A rough model: no traffic, ferries or timetables.',
+    source: 'Road and rail network from OpenStreetMap; speeds: motorway 110 km/h, trunk road 85, main railway 120, other railway 70, local roads 50',
+    none: 'No road or rail link (island)',
+    cell: k => { const h = TR.hrs; return h && isFinite(h[k]) ? h[k] : null; },
+    tOf: v => Math.max(0, Math.min(1, v / TL.range.hi)),
+    subtitle: () => (TR.city ? 'from ' + TR.city.name : '') + (TR.mode === 'rail' ? ' by train' : ' by car'),
+    legendExtra: () => `<div class="trv"><label>From <select id="trvfrom">${cityOpts()}</select></label><span class="seg"><button data-m="car" class="${TR.mode === 'car' ? 'on' : ''}">Car</button><button data-m="rail" class="${TR.mode === 'rail' ? 'on' : ''}">Train</button></span></div>`,
+    legendWire: () => {
+      const sel = document.getElementById('trvfrom'); if (sel) sel.onchange = () => setOrigin(PT.CITIES.find(c => c.name === sel.value));
+      document.querySelectorAll('.trv [data-m]').forEach(b => b.onclick = () => { TR.mode = b.dataset.m; computeTravel(); PT.setLens('travel'); });
+    },
+  };
+  PT.LENSES.push(TL); PT.PAL.travel = ['#fff3b0', '#f9c74f', '#f8961e', '#e8573a', '#c23a6b', '#8f4bc9', '#5a6fd6', '#3f8fc0'];
+  window.PTX.travelFrom = c => { setOrigin(c, false); PT.setLens('travel'); };
+  const trvCss = document.createElement('style');
+  trvCss.textContent = '.trv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}.trv select{max-width:180px}.trv .seg{display:inline-flex;border:1px solid var(--line);border-radius:14px;overflow:hidden}.trv .seg button{background:#120d09;border:0;padding:5px 12px;font:700 12px "Source Sans 3";color:inherit;min-height:30px}.trv .seg button.on{background:#5a4420;color:#fff}';
+  document.head.appendChild(trvCss);
   let WT = null;
   fetch('wt.json').then(r => r.json()).then(j => {
     j.parkPath = new Path2D(); j.parkEdge = new Path2D(); j.parkCells = new Map(); j.parkLbl = [];
@@ -125,8 +188,8 @@
 
   /* ---------- badge sites: ports, airports, power plants, mines ---------- */
   const PTS = D.points || {};
-  const PWG = { hydro: 'drop', 'pumped hydro': 'drop', wind: 'turbine', solar: 'sun', gas: 'flame', 'oil/gas': 'flame', oil: 'flame', coal: 'factory', biomass: 'leaf', geothermal: 'flame' };
-  const PWC = { hydro: '#3fa7d6', 'pumped hydro': '#2b6fd6', wind: '#bfe3f0', solar: '#f2c94c', gas: '#e8873a', 'oil/gas': '#c9763a', oil: '#a8653a', coal: '#6f655b', biomass: '#7fb069', geothermal: '#d65a5a' };
+  const PWG = { hydro: 'drop', 'pumped hydro': 'drop', wind: 'turbine', solar: 'sun', gas: 'flame', 'oil/gas': 'flame', oil: 'flame', coal: 'factory', biomass: 'leaf', geothermal: 'flame', nuclear: 'atom', 'solar thermal': 'sun' };
+  const PWC = { hydro: '#3fa7d6', 'pumped hydro': '#2b6fd6', wind: '#bfe3f0', solar: '#f2c94c', gas: '#e8873a', 'oil/gas': '#c9763a', oil: '#a8653a', coal: '#6f655b', biomass: '#7fb069', geothermal: '#d65a5a', nuclear: '#c6e05a', 'solar thermal': '#f0a040' };
   const near = (a, b, d) => Math.hypot(a.x - b.x, a.y - b.y) < d;
   const resSites = (D.sites || []).filter(s => s.kind !== 'wonder');
   const maxCargo = Math.max(1, ...(PTS.ports || []).map(p => p.cargo_tonnes || 0));

@@ -73,6 +73,12 @@ body.mini-on #mini{display:block}
 #legend h3{margin:0 0 4px;font:800 17px Cinzel,serif;color:var(--gold2)}
 #legend p{margin:0 0 8px;color:var(--mute);font-size:13px}
 #legend canvas{width:100%;height:64px;display:block}
+#legend .cats{max-height:42vh;overflow:auto;display:flex;flex-direction:column;gap:2px;margin:4px 0}
+#legend .cats h5{margin:8px 0 2px;font:800 12px Cinzel,serif;color:var(--gold);letter-spacing:.06em}
+#legend .cat{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:center;text-align:left;background:none;border:1px solid transparent;border-radius:6px;padding:3px 6px;font:600 13px "Source Sans 3";color:var(--ink,#f3ead6);min-height:28px;cursor:pointer}
+#legend .cat:hover{border-color:var(--line)} #legend .cat.on{border-color:var(--gold);background:rgba(201,164,92,.12)} #legend .cat.off{opacity:.45}
+#legend .cat i{width:16px;height:16px;border-radius:4px;border:1px solid rgba(0,0,0,.5)} #legend .cat em{font-style:normal;color:var(--mute);font-size:12px}
+#legend .catd{margin:6px 0 0;color:#e2d6bb} #legend .src{margin:6px 0 0;font-size:12px;opacity:.75}
 .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:3px}
 /* tooltip */
 #tip{position:fixed;z-index:9;pointer-events:none;padding:8px 11px;font-size:14px;display:none;max-width:280px}
@@ -108,6 +114,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:6px 6px;border-bottom:1px solid rgba(201,164,92,.18);text-align:left;vertical-align:top}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cvbtn{display:flex;justify-content:space-between;align-items:center;width:100%;margin:0 0 12px;padding:10px 14px;min-height:44px;border-radius:8px;border:1px solid var(--gold2);background:linear-gradient(#7a5f2c,#4a3818);color:#fff6dc;font:800 15px Cinzel,serif;letter-spacing:.06em}
+.cvbtn.alt{background:rgba(0,0,0,.25);border-color:var(--line)}
 #lensmenu{position:fixed;right:10px;bottom:64px;z-index:8;display:none;flex-direction:column;width:min(600px,calc(100vw - 20px));max-height:calc(100vh - 150px);overflow:hidden;padding:0}
 #lensmenu .lh{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
 #lensmenu .lh h3{margin:0;font:800 17px Cinzel,serif;letter-spacing:.08em;color:var(--gold2);text-transform:uppercase}
@@ -271,8 +278,8 @@ const DIST = W.districts.map(code => distData.get(ALIAS[code] || code) || { code
 const muniIdx = new Map(MUNI.map((m, i) => [m.dico, i]));
 /* Spanish municipalities too small for a hexagon are drawn on a neighbour's hexes */
 for (const m of MUNI) if (m.mergedInto) { const h = MUNI[muniIdx.get(m.mergedInto)]; if (h) { (h.foldedHere = h.foldedHere || []).push(m.name); m.x = h.x; m.y = h.y; } }
-/* country of each district (Portugal's codes are plain, Spain's start with ES) */
-const DCTRY = W.districts.map(c => c.startsWith('ES') ? 'ES' : 'PT');
+/* country of each district: PT, ES, or AD/GI for Andorra and Gibraltar */
+const DCTRY = W.districts.map(c => (distData.get(ALIAS[c] || c) || {}).country || (c.startsWith('ES') ? 'ES' : 'PT'));
 
 /* hash noise */
 const hsh = k => { let x = (k * 2654435761) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; x ^= x >>> 13; return (x >>> 0) / 4294967296; };
@@ -361,7 +368,7 @@ const PALS = {
   fire: ['#1c0d0d', '#43140f', '#73200f', '#a5340f', '#d45a14', '#f08b2a', '#fcd277'],
   earth: ['#1c3a2a', '#3d5f34', '#7a8a45', '#b0a25a', '#c79d6b', '#d8c3a5', '#f4efe7'],
 };
-const LGROUPS = ['People', 'Prosperity', 'Knowledge & work', 'Daily life', 'Trade & energy', 'Land'];
+const LGROUPS = ['People', 'Prosperity', 'Knowledge & work', 'Daily life', 'Trade & energy', 'Land', 'Climate', 'Culture', 'Travel'];
 const cellsOfMuni = MUNI.map(() => []); for (let k = 0; k < N; k++) if (muni[k] >= 0 && owner[k] >= 0) cellsOfMuni[muni[k]].push(k);
 const share = (o, keys) => { if (!o) return null; const t = Object.values(o).reduce((a, b) => a + (b || 0), 0); return t ? keys.reduce((a, k) => a + (o[k] || 0), 0) / t : null; };
 const coverShare = (i, cls) => { let n = 0, t = 0; for (const k of cellsOfMuni[i]) for (const c of SUB[k] || []) { t++; if (cls.includes(c)) n++; } return t ? n / t : null; };
@@ -394,8 +401,47 @@ for (const L of XL) {
   if (L.f) MUNI.forEach((m, i) => { const v = L.f(m, i); m[L.key] = v == null || !isFinite(v) ? null : v; });
   delete L.f; LENSES.push(L);
 }
+/* climate: four numbers per municipality (mean of its hexagons) */
+if (D.climate) {
+  const CL = D.climate, src = CL.source;
+  [['tmean', 0, 'Mean temperature', 'Temperature', 'Annual mean air temperature, averaged over the municipality\'s hexagons (so towns in valleys are a little warmer than shown).', 'fire'],
+   ['tmaxw', 1, 'Summer heat', 'Summer heat', 'Average daily maximum temperature of the warmest month.', 'fire'],
+   ['tminc', 2, 'Winter cold', 'Winter cold', 'Average daily minimum temperature of the coldest month.', 'blues'],
+   ['rain', 3, 'Rainfall', 'Rainfall', 'Average yearly precipitation.', 'teal']].forEach(([key, i, label, short, desc, pal]) => {
+    MUNI.forEach(m => { const c = CL.munis[m.dico]; m[key] = c ? c[i] : null; });
+    LENSES.push({ key, label, short, group: 'Climate', fmt: key === 'rain' ? 'mm' : 'degC', pal, desc: desc + ' Normals ' + CL.period + '.', source: src });
+  });
+}
+/* category lenses: each hexagon gets one category (a language area, a wine region) instead of a number */
+function catLens(o) {
+  o.cat = true; o.catMap = {}; o.cats.forEach(c => o.catMap[c.id] = c); o.pal = 'cat';
+  LENSES.push(o); return o;
+}
+if (D.langs) {
+  const LC = { pt: '#5fae6e', es: '#c9a25a', gl: '#4d9be0', 'gl-ast': '#7fb7e8', ca: '#e0574f', va: '#f08a5d', eu: '#2fa58f', 'eu-mix': '#86cbb9', oc: '#c56bd6', ast: '#e3c23a', an: '#d6865a', mwl: '#9bdc5b', ext: '#b7a3e8', en: '#6f86d6' };
+  const byMuni = new Map(Object.entries(D.langs.munis));
+  catLens({ key: 'lang', label: 'Languages', short: 'Languages', group: 'Culture', desc: D.langs.desc, source: D.langs.source,
+    cats: D.langs.langs.map(l => Object.assign({ col: LC[l.id] || '#999' }, l)), cell: k => { const m = MUNI[muni[k]]; return m ? byMuni.get(m.dico) : null; } });
+  MUNI.forEach(m => m.lang = byMuni.get(m.dico) || null);
+}
+if (D.wine) {
+  const WC = ['#a3243f', '#d9a441', '#6a9f58', '#7d6bc4', '#e07a5f', '#4fa8a0', '#b0569c', '#c9c46a', '#5f8fb8', '#e08fb0', '#9c6b3f', '#7f2f6d'];
+  const cellW = new Map(); for (let i = 0; i < D.wine.cells.length; i += 2) cellW.set(D.wine.cells[i], D.wine.cells[i + 1]);
+  const wl = catLens({ key: 'wine', label: 'Wine regions', short: 'Wine', group: 'Culture', desc: D.wine.desc, source: D.wine.source,
+    cats: D.wine.regions.map(r => Object.assign({}, r)), cell: k => cellW.has(k) ? cellW.get(k) : null,
+    groupBy: cs => [['Portugal', cs.filter(c => c.country === 'PT')], ['Spain', cs.filter(c => c.country === 'ES')]] });
+  // colour regions so that neighbours never share a colour (greedy, biggest first)
+  const adj = new Map(), size = {};
+  for (const [k, id] of cellW) { size[id] = (size[id] || 0) + 1; for (let d = 0; d < 6; d++) { const n = nb(k, d), o = n >= 0 ? cellW.get(n) : undefined; if (o != null && o !== id) { if (!adj.has(id)) adj.set(id, new Set()); adj.get(id).add(o); } } }
+  for (const c of [...wl.cats].sort((a, b) => (size[b.id] || 0) - (size[a.id] || 0))) {
+    const used = new Set([...(adj.get(c.id) || [])].map(o => wl.catMap[o].col).filter(Boolean));
+    c.col = WC.find(x => !used.has(x)) || WC[c.id % WC.length];
+  }
+  // the region covering most of a municipality's hexagons, for tooltips and sheets
+  MUNI.forEach((m, i) => { const c = {}; let best = null; for (const k of cellsOfMuni[i]) { const id = cellW.get(k); if (id == null) continue; c[id] = (c[id] || 0) + 1; if (best == null || c[id] > c[best]) best = id; } m.wine = best; });
+}
 LENSES.sort((a, b) => LGROUPS.indexOf(a.group) - LGROUPS.indexOf(b.group));
-const PAL = {}; for (const L of LENSES) PAL[L.key] = PALS[L.pal] || PALS.viridis;
+const PAL = {}; for (const L of LENSES) PAL[L.key] = L.cat ? L.cats.slice(0, 8).map(c => c.col) : PALS[L.pal] || PALS.viridis;
 function hex2rgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
 function ramp(pal, t) {
   t = Math.max(0, Math.min(1, t)); const x = t * (pal.length - 1), i = Math.min(pal.length - 2, Math.floor(x)), f = x - i;
@@ -404,6 +450,7 @@ function ramp(pal, t) {
 }
 const lensRange = {}, SPLIT = new Set(['income']);
 for (const L of LENSES) {
+  if (L.cat) continue;
   const vals = MUNI.map(m => m[L.key]).filter(v => v != null && isFinite(v) && (L.scale !== 'log' || v > 0)).sort((a, b) => a - b);
   let lo = vals[Math.floor(vals.length * .02)], hi = vals[Math.min(vals.length - 1, Math.floor(vals.length * .98))];
   if (L.scale === 'div') { const m = Math.max(Math.abs(lo), Math.abs(hi)) || 1; lo = -m; hi = m; }
@@ -422,9 +469,10 @@ function lensT(L, v, ctry) {
 const LFMT = {
   dens: v => (v >= 100 ? int(v) : v.toFixed(1)) + ' /km²', euryr: v => '€' + int(v) + '/yr', eur: v => '€' + int(v), eurmo: v => '€' + int(v) + '/month',
   eurm2: v => '€' + int(v) + '/m²', eurm2r: v => '€' + v.toFixed(2) + '/m²', idx: v => v.toFixed(0), kwh: v => int(v) + ' kWh', m: v => int(v) + ' m',
+  degC: v => v.toFixed(1) + ' °C', mm: v => int(v) + ' mm', hrs: v => v < 1 ? Math.round(v * 60) + ' min' : Math.floor(v) + ' h ' + String(Math.round((v % 1) * 60)).padStart(2, '0'),
   pct: v => pct(v), sgn: v => (v > 0 ? '+' : v < 0 ? '−' : '') + (Math.abs(v) * 100).toFixed(1) + '%',
 };
-const fmtLens = (L, v) => v == null || !isFinite(v) ? '—' : (LFMT[L.fmt] || LFMT.pct)(v);
+const fmtLens = (L, v) => L.cat ? (v != null && L.catMap[v] ? L.catMap[v].name : '—') : v == null || !isFinite(v) ? '—' : (LFMT[L.fmt] || LFMT.pct)(v);
 
 /* ---------- state ---------- */
 const S = { lens: 'terrain', res: true, labels: true, hover: -1, sel: null, filter: null };
@@ -446,7 +494,10 @@ function hexPath(c, x, y, s = 1) { c.moveTo(x + VX[0] * s, y + VY[0] * s); for (
 function cellFill(k) {
   const o = owner[k];
   if (S.lens !== 'terrain' && o >= 0) {
-    const L = LENSES.find(l => l.key === S.lens), m = MUNI[muni[k]], v = m && m[L.key];
+    const L = LENSES.find(l => l.key === S.lens), m = MUNI[muni[k]];
+    if (L.cat) { const id = L.cell(k), c = id == null ? null : L.catMap[id]; if (!c) return '#3a3a3a'; if (S.filter != null && S.filter !== id) return '#2b2620'; return c.col; }
+    if (L.cell) { const v = L.cell(k); if (v == null) return '#3a3a3a'; const t = L.tOf(v); if (S.filter && (t < S.filter[0] || t > S.filter[1])) return '#2b2620'; return ramp(PAL[L.key], t); }
+    const v = m && m[L.key];
     if (v == null) return '#3a3a3a';
     const t = lensT(L, v, m.country);
     if (S.filter && (t < S.filter[0] || t > S.filter[1])) return '#2b2620';
@@ -458,25 +509,26 @@ function cellFill(k) {
 }
 function shade(hex, f) { const c = hex2rgb(hex); return `rgb(${c.map(v => Math.max(0, Math.min(255, Math.round(v * f)))).join(',')})`; }
 
-/* the Portugal–Spain border: a line on the shared hex edges plus a band of each country's colour just inside it */
+/* national borders: a line on the hex edges between countries (and with fogged France and Morocco) plus a band of each country's colour just inside it */
 let CB = null;
 function ctryBorder() {
   if (CB) return CB;
-  const line = new Path2D(), band = { PT: new Path2D(), ES: new Path2D() }, f = .24;
+  const line = new Path2D(), band = {}, f = .24;
+  for (const c in BAND) band[c] = new Path2D();
   for (let k = 0; k < N; k++) {
     const o = owner[k]; if (o < 0) continue;
     const x = cx(k), y = cy(k), me = DCTRY[o];
     for (let d = 0; d < 6; d++) {
       const n = nb(k, d), on = n < 0 ? -2 : owner[n];
-      if (on < 0 || DCTRY[on] === me) continue;
+      if (on === -2 || (on >= 0 && DCTRY[on] === me)) continue;
       const [a, b] = EDGE[d], ax = x + VX[a], ay = y + VY[a], bx = x + VX[b], by = y + VY[b];
       const P = band[me]; P.moveTo(ax, ay); P.lineTo(bx, by); P.lineTo(x + VX[b] * (1 - f), y + VY[b] * (1 - f)); P.lineTo(x + VX[a] * (1 - f), y + VY[a] * (1 - f)); P.closePath();
-      if (d < 3) { line.moveTo(ax, ay); line.lineTo(bx, by); }
+      if (d < 3 || on === -1) { line.moveTo(ax, ay); line.lineTo(bx, by); }
     }
   }
   return (CB = { line, band });
 }
-const BAND = { PT: 'rgba(40,150,80,.6)', ES: 'rgba(205,45,40,.55)' };
+const BAND = { PT: 'rgba(40,150,80,.6)', ES: 'rgba(205,45,40,.55)', AD: 'rgba(40,80,190,.6)', GI: 'rgba(150,60,175,.6)' };
 /* rivers: pieces of one river joined, smoothed (Catmull-Rom), given gentle meanders, cut into chunks that widen downstream */
 let RIVG = null;
 function riverGeom() {
@@ -571,16 +623,14 @@ function drawStatic(scale) {
     for (let d = 0; d < 6; d++) {
       const n = nb(k, d), on = n < 0 ? -2 : owner[n];
       if (on === o) continue;
-      const [a, b] = EDGE[d], seg = on === -2 ? coast : on === -1 ? nat : DCTRY[on] !== DCTRY[o] ? null : (d < 3 ? dis : null);
+      const [a, b] = EDGE[d], seg = on === -2 ? coast : on === -1 ? null : DCTRY[on] !== DCTRY[o] ? null : (d < 3 ? dis : null);
       if (!seg) continue;
       seg.moveTo(x + VX[a], y + VY[a]); seg.lineTo(x + VX[b], y + VY[b]);
     }
   }
   g.strokeStyle = 'rgba(20,12,4,.55)'; g.lineWidth = .7; g.stroke(coast);
   g.strokeStyle = 'rgba(255,236,190,.55)'; g.lineWidth = .45; g.setLineDash([1.4, 1]); g.stroke(dis); g.setLineDash([]);
-  g.strokeStyle = 'rgba(25,10,0,.6)'; g.lineWidth = 1.6; g.stroke(nat);
-  g.strokeStyle = '#e7cf93'; g.lineWidth = .7; g.stroke(nat);
-  { const C = ctryBorder(); if (!lensOn) for (const c of ['PT', 'ES']) { g.fillStyle = BAND[c]; g.fill(C.band[c]); }
+  { const C = ctryBorder(); if (!lensOn) for (const c in BAND) { g.fillStyle = BAND[c]; g.fill(C.band[c]); }
     g.strokeStyle = 'rgba(20,8,0,.8)'; g.lineWidth = 2.5; g.stroke(C.line); g.strokeStyle = '#f1d68e'; g.lineWidth = 1.15; g.stroke(C.line); }
   // inset frames
   for (const ins of W.insets) {
@@ -682,7 +732,7 @@ function tree(g, x, y, s, c) { g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g
 function ensureCache() {
   const capS = Math.min(8000 / W.width, Math.sqrt((navigator.maxTouchPoints > 0 ? 16e6 : 48e6) / (W.width * W.height)));
   const want = Math.min(cam.z * dpr, capS);
-  const key = S.lens + '|' + (S.filter || '');
+  const LL = LENSES.find(l => l.key === S.lens), key = S.lens + '|' + (S.filter ?? '') + '|' + (LL && LL.ver || '');
   const sc = Math.pow(2, Math.ceil(Math.log2(Math.max(0.5, want))));
   const s2 = Math.min(sc, capS);
   if (!cache || key !== cacheKey || Math.abs(s2 - cacheScale) > 1e-6) { cache = drawStatic(s2); cacheScale = s2; cacheKey = key; drawMini(); }
@@ -788,6 +838,7 @@ function glyph(t, x, y, u) {
   else if (t === 'sun') { O(0, 0, .45); c.lineWidth = .16; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; P([[Math.cos(a) * .62, Math.sin(a) * .62], [Math.cos(a) * .95, Math.sin(a) * .95]], false); } }
   else if (t === 'flame') { c.beginPath(); c.moveTo(0, -1); c.bezierCurveTo(.9, -.2, .75, .9, 0, .95); c.bezierCurveTo(-.75, .9, -.9, -.1, -.25, -.45); c.quadraticCurveTo(-.15, 0, 0, -1); c.fill(); c.fillStyle = '#3a2a10'; c.beginPath(); c.ellipse(0, .45, .25, .38, 0, 0, 7); c.fill(); }
   else if (t === 'factory') { P([[-1, .9], [-1, -.1], [-.4, -.45], [-.4, -.1], [.2, -.45], [.2, -.1], [1, -.45], [1, .9]]); c.fillRect(.55, -1, .3, .7); }
+  else if (t === 'atom') { c.lineWidth = .14; for (let i = 0; i < 3; i++) { c.beginPath(); c.ellipse(0, 0, .95, .36, i * Math.PI / 3, 0, 7); c.stroke(); } O(0, 0, .2); }
   else if (t === 'leaf') { c.beginPath(); c.moveTo(-.8, .8); c.quadraticCurveTo(-.8, -.8, .9, -.9); c.quadraticCurveTo(.8, .7, -.8, .8); c.fill(); }
   c.restore();
 }
@@ -1309,7 +1360,7 @@ function borderPaths() {
     const x = cx(k), y = cy(k);
     for (let d = 0; d < 6; d++) {
       const n = nb(k, d), on = n < 0 ? -2 : owner[n]; if (on === o) continue;
-      const [a, b] = EDGE[d], seg = on === -2 ? coast : on === -1 ? nat : DCTRY[on] !== DCTRY[o] ? null : (d < 3 ? dis : null); if (!seg) continue;
+      const [a, b] = EDGE[d], seg = on === -2 ? coast : on === -1 ? null : DCTRY[on] !== DCTRY[o] ? null : (d < 3 ? dis : null); if (!seg) continue;
       seg.moveTo(x + VX[a], y + VY[a]); seg.lineTo(x + VX[b], y + VY[b]);
     }
   }
@@ -1352,9 +1403,7 @@ function drawDetail(all) {
   }
   ctx.strokeStyle = 'rgba(20,12,4,.55)'; ctx.lineWidth = 2 / z; ctx.stroke(Bp.coast);
   ctx.strokeStyle = 'rgba(255,236,190,.6)'; ctx.lineWidth = 1.4 / z; ctx.setLineDash([5 / z, 4 / z]); ctx.stroke(Bp.dis); ctx.setLineDash([]);
-  ctx.strokeStyle = 'rgba(25,10,0,.6)'; ctx.lineWidth = 4 / z; ctx.stroke(Bp.nat);
-  ctx.strokeStyle = '#e7cf93'; ctx.lineWidth = 2 / z; ctx.stroke(Bp.nat);
-  { const C = ctryBorder(); for (const c of ['PT', 'ES']) { ctx.fillStyle = BAND[c]; ctx.fill(C.band[c]); }
+  { const C = ctryBorder(); for (const c in BAND) { ctx.fillStyle = BAND[c]; ctx.fill(C.band[c]); }
     ctx.strokeStyle = 'rgba(20,8,0,.75)'; ctx.lineWidth = Math.max(5 / z, R * .1); ctx.stroke(C.line); ctx.strokeStyle = '#f1d68e'; ctx.lineWidth = Math.max(2.4 / z, R * .045); ctx.stroke(C.line); }
   ctx.restore(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   return done;
@@ -1481,7 +1530,7 @@ function cellTip(k, sx, sy) {
   const m = MUNI[muni[k]] || {}, d = DIST[o] || {};
   let h = `<b>${esc(m.name || '?')}</b><div style="color:#b9ab8c;font-size:13px">${esc(d.name || '')}</div>`;
   h += row('Terrain', relief(k)) + row('Land cover', coverMix(k)) + row('Elevation', int(elev[k]) + ' m') + row('Population', int(m.pop));
-  for (const L of LENSES) if (L.quick || L.key === S.lens) h += row(L.label, fmtLens(L, m[L.key]));
+  for (const L of LENSES) if (L.quick || L.key === S.lens) h += row(L.label, L.cell && L.key === S.lens ? (L.cell(k) == null ? (L.none || '—') : fmtLens(L, L.cell(k))) : fmtLens(L, m[L.key]));
   showTip(h, sx, sy);
 }
 
@@ -1498,6 +1547,11 @@ function jobsBlock(o) {
   return `<h4>Jobs by sector (${esc(D.meta.censusYear)})</h4>${bars(e, tot)}`;
 }
 function statBlock(o) {
+  if (o.country === 'AD' || o.country === 'GI') {
+    const st = [['Population', int(o.pop), o.popYear || (o.code === 'GI' ? '2016' : '2021')], ['Area', o.area < 20 ? o.area.toFixed(1) + ' km²' : int(o.area) + ' km²', ''], ['Density', (o.pop / o.area).toFixed(0) + ' /km²', '']];
+    const m = MUNI[muniIdx.get(o.country)] || o;
+    return `<div class="stats">${st.map(([a, b, c]) => `<div class="stat"><small>${esc(a)}</small><strong>${esc(b)}</strong> <em>${esc(c || '')}</em></div>`).join('')}</div><p class="note">${esc(m.note || '')} Source: ${esc(m.source || '')}.</p>`;
+  }
   if (o.country === 'ES') {
     const ME = D.metaES || {};
     const st = [['Population', o.pop ? int(o.pop) : '—', ME.popYear], ['Area', o.area ? int(o.area) + ' km²' : '—', ''],
@@ -1518,6 +1572,10 @@ function statBlock(o) {
 function openMuni(i) {
   const m = MUNI[i]; if (!m) return; const d = distData.get(dcode(m.dico)) || {};
   S.sel = { type: 'muni', i };
+  if (m.country === 'AD' || m.country === 'GI') {
+    sheetBody.innerHTML = `<h2>${esc(m.name)}</h2><div class="sub">${esc(d.kind || 'Country')}</div>${statBlock(m)}`;
+    sheet.style.display = 'block'; redraw(); return;
+  }
   sheetBody.innerHTML = `<h2>${esc(m.name)}</h2><div class="sub">Municipality · ${esc(d.name || '')}${m.nuts3 ? ' · ' + esc(m.nuts3) : ''}</div>${statBlock(m)}${jobsBlock(m)}${m.country === 'ES' ? (m.foldedHere && m.foldedHere.length ? `<p class="note">Too small for a hexagon of their own, these neighbours are drawn on ${esc(m.name)}'s hexes: ${esc(m.foldedHere.join(', '))}.</p>` : '') : `<p class="note">GDP is not published per municipality: this figure is the ${esc(m.nuts3 || 'NUTS III')} region's GDP shared out by population, so treat it as an estimate.</p>`}<div class="tabs"><button id="todist">Open ${esc(d.name || 'district')}</button></div>`;
   sheet.style.display = 'block';
   $('#todist').onclick = () => openDistrict(dcode(m.dico));
@@ -1527,21 +1585,22 @@ function openDistrict(code) {
   const d = distData.get(code); if (!d) return;
   S.sel = { type: 'dist', code };
   const munis = MUNI.filter(m => dcode(m.dico) === code).sort((a, b) => b.pop - a.pop);
-  sheetBody.innerHTML = `<h2>${esc(d.name)}</h2><div class="sub">${esc(d.kind || 'District')}${d.country === 'ES' ? ', Spain' : ''} · ${munis.length} municipalities</div>${statBlock(d)}${jobsBlock(d)}<h4>Largest municipalities</h4>${bars(munis.slice(0, 8).map(m => [m.name, m.pop]), 0, distColor(code))}`;
+  sheetBody.innerHTML = `<h2>${esc(d.name)}</h2><div class="sub">${esc(d.kind || 'District')}${d.country === 'ES' ? ', Spain' : ''}${d.country === 'AD' || d.country === 'GI' ? '' : ' · ' + munis.length + ' municipalities'}</div>${statBlock(d)}${jobsBlock(d)}<h4>Largest municipalities</h4>${bars(munis.slice(0, 8).map(m => [m.name, m.pop]), 0, distColor(code))}`;
   sheet.style.display = 'block'; redraw();
 }
 function openCity(c) {
   S.sel = { type: 'city', c };
   const ms = c.munis.map(x => MUNI[muniIdx.get(x)]).filter(Boolean).sort((a, b) => b.pop - a.pop);
   sheetBody.innerHTML = `<h2>${c.capital ? '★ ' : ''}${esc(c.name)}</h2><div class="sub">${esc(c.full)}</div>${statBlock(c)}${jobsBlock(c)}${ms.length > 1 ? `<h4>Municipalities</h4>${bars(ms.map(m => [m.name, m.pop]), 0, distColor(c.district))}` : ''}${c.gdpNote ? `<p class="note">${esc(c.gdpNote)}</p>` : ''}`;
-  if (window.PTX && PTX.openCityView && c.country !== 'ES') { const b = document.createElement('button'); b.className = 'cvbtn'; b.innerHTML = 'Open city view <span aria-hidden="true">›</span>'; b.onclick = () => PTX.openCityView(c); sheetBody.querySelector('.sub').after(b); }
+  if (window.PTX && PTX.travelFrom) { const b = document.createElement('button'); b.className = 'cvbtn alt'; b.innerHTML = 'Travel times from here <span aria-hidden="true">›</span>'; b.onclick = () => PTX.travelFrom(c); sheetBody.querySelector('.sub').after(b); }
+  if (window.PTX && PTX.openCityView) { const b = document.createElement('button'); b.className = 'cvbtn'; b.innerHTML = 'Open city view <span aria-hidden="true">›</span>'; b.onclick = () => PTX.openCityView(c); sheetBody.querySelector('.sub').after(b); }
   sheet.style.display = 'block'; redraw();
 }
 $('#sheetclose').onclick = () => { sheet.style.display = 'none'; S.sel = null; redraw(); };
 
 /* ---------- top bar & reports ---------- */
 /* national totals: Portugal, Spain or Iberia (the button on the left of the bar switches) */
-const NATS = { PT: D.national, ES: D.nationalES || {}, IB: { pop: (D.national.pop || 0) + ((D.nationalES || {}).pop || 0), area: (D.national.area || 0) + ((D.nationalES || {}).area || 0) } };
+const NATS = { PT: D.national, ES: D.nationalES || {}, IB: { pop: (D.national.pop || 0) + ((D.nationalES || {}).pop || 0) + ['AD', 'GI'].reduce((a, c) => a + ((distData.get(c) || {}).pop || 0), 0), area: (D.national.area || 0) + ((D.nationalES || {}).area || 0) + ['AD', 'GI'].reduce((a, c) => a + ((distData.get(c) || {}).area || 0), 0) } };
 const NATNAME = { PT: 'Portugal', ES: 'Spain', IB: 'Iberia' }, NATORDER = ['IB', 'PT', 'ES'];
 S.nation = 'IB';
 let nat = NATS[S.nation];
@@ -1642,17 +1701,34 @@ function setLens(k) {
   history.replaceState(null, '', k === 'terrain' ? location.pathname + location.search : '#' + k);
 }
 const legend = $('#legend');
+/* legend of a category lens: one swatch per category, with how many hexagons it covers; click one to show it alone */
+function catLegend(L) {
+  const n = {}; let tot = 0; for (let k = 0; k < N; k++) if (owner[k] >= 0) { const id = L.cell(k); if (id != null) { n[id] = (n[id] || 0) + 1; tot++; } }
+  const cats = L.cats.filter(c => n[c.id]);
+  const grouped = L.groupBy ? L.groupBy(cats) : [['', cats]];
+  legend.innerHTML = `<button class="close" id="legclose" aria-label="Turn lens off">✕</button><h3>${esc(L.label)}</h3><p>${esc(L.desc)}</p>${L.legendExtra ? L.legendExtra() : ''}
+    <div class="cats">${grouped.map(([g, cs]) => (g ? `<h5>${esc(g)}</h5>` : '') + cs.map(c => `<button class="cat${S.filter === c.id ? ' on' : ''}${S.filter != null && S.filter !== c.id ? ' off' : ''}" data-c="${esc(String(c.id))}" title="${esc(c.desc || c.note || c.name)}"><i style="background:${c.col}"></i><span>${esc(c.name)}</span><em>${n[c.id]}</em></button>`).join('')).join('')}</div>
+    ${S.filter != null && L.catMap[S.filter] && (L.catMap[S.filter].desc || L.catMap[S.filter].note) ? `<p class="catd">${esc(L.catMap[S.filter].desc || L.catMap[S.filter].note)}</p>` : ''}
+    <p class="src">${esc(L.source || '')}</p>`;
+  legend.style.display = 'block';
+  $('#legclose').onclick = () => setLens('terrain');
+  legend.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const id = L.cats.find(c => String(c.id) === b.dataset.c).id; S.filter = S.filter === id ? null : id; catLegend(L); redraw(); });
+  if (L.legendWire) L.legendWire();
+}
 function renderLegend() {
   const L = LENSES.find(l => l.key === S.lens);
   if (!L) { legend.style.display = 'none'; return; }
-  const { lo, hi } = lensRange[L.key];
-  const BY = lensRange[L.key].by;
-  legend.innerHTML = `<button class="close" id="legclose" aria-label="Turn lens off">✕</button><h3>${esc(L.label)}</h3><p>${esc(L.desc)}</p>${BY && BY.PT && BY.ES ? `<p style="color:#e7cf93">The two countries measure this differently, so each is coloured on its own scale: Portugal ${esc(fmtLens(L, BY.PT.lo))}–${esc(fmtLens(L, BY.PT.hi))}, Spain ${esc(fmtLens(L, BY.ES.lo))}–${esc(fmtLens(L, BY.ES.hi))}.</p>` : ''}<canvas id="hist"></canvas>${BY ? '<div class="scale"><span>Lower</span><span></span><span>Higher</span></div>' : `<div class="scale"><span>${esc(fmtLens(L, lo))}</span><span>${esc(fmtLens(L, L.scale === 'log' ? Math.sqrt(lo * hi) : (lo + hi) / 2))}</span><span>${esc(fmtLens(L, hi))}</span></div>`}<p style="margin:6px 0 0">${esc(L.source)}. Drag across the bars to show only that range.</p>`;
+  if (L.cat) return catLegend(L);
+  const { lo, hi } = L.cell ? L.range : lensRange[L.key];
+  const BY = (lensRange[L.key] || {}).by;
+  legend.innerHTML = `<button class="close" id="legclose" aria-label="Turn lens off">✕</button><h3>${esc(L.label)}</h3><p>${esc(L.desc)}</p>${L.legendExtra ? L.legendExtra() : ''}${BY && BY.PT && BY.ES ? `<p style="color:#e7cf93">The two countries measure this differently, so each is coloured on its own scale: Portugal ${esc(fmtLens(L, BY.PT.lo))}–${esc(fmtLens(L, BY.PT.hi))}, Spain ${esc(fmtLens(L, BY.ES.lo))}–${esc(fmtLens(L, BY.ES.hi))}.</p>` : ''}<canvas id="hist"></canvas>${BY ? '<div class="scale"><span>Lower</span><span></span><span>Higher</span></div>' : `<div class="scale"><span>${esc(fmtLens(L, lo))}</span><span>${esc(fmtLens(L, L.scale === 'log' ? Math.sqrt(lo * hi) : (lo + hi) / 2))}</span><span>${esc(fmtLens(L, hi))}</span></div>`}<p style="margin:6px 0 0">${esc(L.source)}. Drag across the bars to show only that range.</p>`;
   legend.style.display = 'block';
   $('#legclose').onclick = () => setLens('terrain');
+  if (L.legendWire) L.legendWire();
   const hc = $('#hist'), hr = hc.getBoundingClientRect(); hc.width = hr.width * dpr; hc.height = hr.height * dpr;
   const g = hc.getContext('2d'), B = 40, cnt = new Array(B).fill(0);
-  for (const m of MUNI) { const v = m[L.key]; if (v == null || !isFinite(v) || (L.scale === 'log' && v <= 0)) continue; const t = lensT(L, v, m.country); cnt[Math.max(0, Math.min(B - 1, Math.floor(t * B)))] += m.pop || 1; }
+  if (L.cell) { for (let k = 0; k < N; k++) if (owner[k] >= 0) { const v = L.cell(k); if (v != null) cnt[Math.max(0, Math.min(B - 1, Math.floor(L.tOf(v) * B)))]++; } }
+  else for (const m of MUNI) { const v = m[L.key]; if (v == null || !isFinite(v) || (L.scale === 'log' && v <= 0)) continue; const t = lensT(L, v, m.country); cnt[Math.max(0, Math.min(B - 1, Math.floor(t * B)))] += m.pop || 1; }
   const mx = Math.max(...cnt), bw = hc.width / B;
   const drawH = () => {
     g.clearRect(0, 0, hc.width, hc.height);
@@ -1862,7 +1938,8 @@ function drawShareBand(g, OW, OH, BAND) {
   const mx = 560, mw = 520, ov = window.PTX && PTX.ovlInfo ? PTX.ovlInfo() : null, L = LENSES.find(l => l.key === S.lens);
   let title = 'Terrain', desc = 'Land cover, relief, rivers, roads and landmarks', pal = null, ticks = null;
   if (ov) { title = ov.label; desc = ov.note ? ov.note[0].toUpperCase() + ov.note.slice(1) : ''; pal = ov.pal; ticks = ov.ticks; }
-  else if (L) { const { lo, hi } = lensRange[L.key]; title = L.label; desc = L.desc; pal = PAL[L.key]; ticks = [lo, L.scale === 'log' ? Math.sqrt(lo * hi) : (lo + hi) / 2, hi].map(v => fmtLens(L, v)); }
+  else if (L && L.cat) { title = L.label; desc = L.desc; pal = null; }
+  else if (L) { const { lo, hi } = L.cell ? L.range : lensRange[L.key]; title = L.label + (L.subtitle ? ' · ' + L.subtitle() : ''); desc = L.desc; pal = PAL[L.key]; ticks = [lo, L.scale === 'log' ? Math.sqrt(lo * hi) : (lo + hi) / 2, hi].map(v => fmtLens(L, v)); }
   g.fillStyle = GOLD2; g.font = `800 22px ${SERIF}`; g.fillText(clipText(g, title.toUpperCase(), mw), mx, y0 + 38);
   if (pal) {
     const bw = 300, by = y0 + 52, grd = g.createLinearGradient(mx, 0, mx + bw, 0);
@@ -1923,8 +2000,8 @@ addEventListener('hashchange', fromHash);
 window.PT = { W, D, S, MUNI, DIST, CITIES, SITES, muniIdx, distData, dcode, cellsOf, owner, muni, elev, terr, T, N, cx, cy, hexPath, toScreen, toWorld, cam,
   get VW() { return VW; }, get VH() { return VH; }, redraw, flyTo, openCity, openMuni, openDistrict, setLens, HOOKS, esc, fmtN, eur, pct, int, ICON, distColor,
   closeSheet: () => { sheet.style.display = 'none'; S.sel = null; redraw(); }, hideTip, showTip, fromHash, toast: (m, t) => toast(m, t), LENSES, LGROUPS, lensRange, fmtLens, PAL, openLensMenu, renderDock, glyph, project, SUB, get bannerBoxes() { return bannerBoxes; } };
-let pending = 4;
-for (const src of ['city.js', 'advisors.js', 'layers.js', 'almanac.js']) { const el = document.createElement('script'); el.src = src; el.async = false; el.onload = el.onerror = () => { if (--pending === 0) fromHash(); }; document.body.appendChild(el); }
+let pending = 5;
+for (const src of ['city.js', 'advisors.js', 'layers.js', 'history.js', 'almanac.js']) { const el = document.createElement('script'); el.src = src; el.async = false; el.onload = el.onerror = () => { if (--pending === 0) fromHash(); }; document.body.appendChild(el); }
 document.fonts && document.fonts.ready.then(redraw);
 redraw();
 }

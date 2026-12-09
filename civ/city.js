@@ -189,10 +189,63 @@ function vsNat(v, n, f, higherGood = true) {
   const up = v > n * 1.001, dn = v < n * .999;
   return `<span class="${up === higherGood ? 'up' : dn ? 'dn' : ''}">${up ? '▲' : dn ? '▼' : '='}</span> PT ${esc(f(n))}`;
 }
+/* ---------- Spain: population, income, land and climate (census detail not loaded yet) ---------- */
+const NATES = D.nationalES || {};
+const anchorOf = c => MUNI[P.muniIdx.get(c.anchor || c.munis[0])] || {};
+const density = x => x.pop && x.area ? x.pop / x.area : null;
+const LCAT = [['Built-up', ['urban', 'industrial'], '#b8b2a6'], ['Farmland', ['arable', 'rice', 'vineyard', 'orchard', 'olive', 'pasture', 'mosaic', 'montado'], '#d9c36a'],
+  ['Forest', ['broadleaf', 'conifer', 'mixedforest'], '#5f9a4e'], ['Scrub and open land', null, '#9a8a62']];
+function landMix(c) {
+  const cnt = LCAT.map(() => 0); let t = 0;
+  for (const d of c.munis) for (const k of P.cellsOf[P.muniIdx.get(d)] || []) for (const cl of P.SUB[k] || []) { t++; const i = LCAT.findIndex(x => x[1] && x[1].includes(cl)); cnt[i < 0 ? 3 : i]++; }
+  return t ? LCAT.map((x, i) => [x[0], cnt[i] / t, x[2]]) : null;
+}
+const lensName = (key, v) => { const L = P.LENSES.find(l => l.key === key); return L && v != null ? P.fmtLens(L, v) : '—'; };
+function climateRows(m) {
+  return [['Mean temperature', m.tmean, v => v.toFixed(1) + ' °C'], ['Summer days (warmest month max)', m.tmaxw, v => v.toFixed(1) + ' °C'], ['Winter nights (coldest month min)', m.tminc, v => v.toFixed(1) + ' °C'], ['Rainfall', m.rain, v => int(v) + ' mm/yr']]
+    .filter(r => r[1] != null).map(r => `<tr><td>${esc(r[0])}</td><td class="n">${esc(r[2](r[1]))}</td></tr>`).join('');
+}
+function rankIn(c, f, pool) { const v = f(c); if (v == null) return '—'; return '#' + (1 + pool.filter(x => (f(x) ?? -Infinity) > v).length); }
+function bodyES(c) {
+  const m = anchorOf(c);
+  if (tab === 'overview') {
+    const rows = [['Population', int(c.pop), int(NATES.pop), '2021'], ['Area', int(c.area) + ' km²', int(NATES.area) + ' km²', ''],
+      ['Density', density(c) ? int(density(c)) + ' /km²' : '—', int(NATES.pop / NATES.area) + ' /km²', ''],
+      ['Gross income per tax return', c.income ? '€' + int(c.income) : '—', NATES.income ? '€' + int(NATES.income) : '—', '2024'],
+      ['Median income per return', m.incomeMedian ? '€' + int(m.incomeMedian) : '—', '', '2024'], ['Disposable income per return', m.incomeDisp ? '€' + int(m.incomeDisp) : '—', '', '2024']];
+    let h = `<table><thead><tr><th></th><th class="n">${esc(c.name)}</th><th class="n">Spain</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r[0])}${r[3] ? ` <small style="color:var(--mute)">${esc(r[3])}</small>` : ''}</td><td class="n">${esc(r[1])}</td><td class="n">${esc(r[2])}</td></tr>`).join('')}</tbody></table>`;
+    h += `<h5>Culture</h5><table><tbody><tr><td>Regional language</td><td class="n">${esc(lensName('lang', m.lang))}</td></tr><tr><td>Wine region</td><td class="n">${esc(lensName('wine', m.wine))}</td></tr></tbody></table>`;
+    h += `<p class="cap" style="margin-top:12px">Population and area: Eurostat GISCO LAU 2021 (INE). Income: Spanish tax agency (AEAT), IRPF returns 2024. Census detail for Spain (ages, education, jobs, commuting) is not loaded yet, so this view has no districts or citizens tab.</p>`;
+    return h;
+  }
+  if (tab === 'land') {
+    const lm = landMix(c);
+    let h = lm ? `<h5>Land cover <small>share of the city's hexagons, CORINE 2018</small></h5>` + lm.map(([l, v, col]) => `<div class="bar"><span>${esc(l)}</span><span><i style="width:${(100 * v).toFixed(1)}%;background:${col}"></i></span><span>${pct(v, 0)}</span></div>`).join('') : '';
+    const cr = climateRows(m);
+    if (cr) h += `<h5>Climate <small>normals 1981–2010</small></h5><table><tbody>${cr}</tbody></table>`;
+    return h;
+  }
+  return '';
+}
+
 function render() {
   const c = cur; if (!c) return;
+  if (c.country === 'ES') {
+    const ES = CITIES.filter(x => x.country === 'ES'), tabs = [['overview', 'Overview'], ['land', 'Land & climate'], ['compare', 'Compare']];
+    el.innerHTML = `<div class="hd"><button class="close" id="cvclose" aria-label="Close city view">✕</button>
+      <div class="kick">City view · Spain</div>
+      <div class="nm"><span class="pill" style="background:${P.distColor(c.district)}">${esc(fmtN(c.pop))}</span><b>${c.capital ? '★ ' : ''}${esc(c.name)}</b></div>
+      <div class="full">${esc(c.full)}${P.distData.get(c.district) ? ', ' + esc(P.distData.get(c.district).name) : ''}</div>
+      <div class="ranks">${[['Population', x => x.pop], ['Income', x => x.income], ['Density', density], ['Area', x => x.area]].map(([l, f]) => `<div class="rk" title="Rank among the ${ES.length} Spanish cities on the map"><strong>${rankIn(c, f, ES)}</strong><small>${l}</small></div>`).join('')}</div></div>
+      <div class="tbs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-t="${k}" class="${k === tab ? 'on' : ''}" aria-selected="${k === tab}">${l.toUpperCase()}</button>`).join('')}</div>
+      <div class="bd">${tab === 'compare' ? body(c) : bodyES(c)}</div>`;
+    el.querySelector('#cvclose').onclick = close;
+    el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; render(); });
+    const sel = el.querySelector('#cmpsel'); if (sel) sel.onchange = () => { cmpWith = sel.value; render(); };
+    return;
+  }
   const sp = specialty(c);
-  const tabs = [['citizens', 'Citizens'], ['districts', 'Districts'], ['economy', 'Economy'], ['compare', 'Compare']];
+  const tabs = [['citizens', 'Citizens'], ['districts', 'Districts'], ['economy', 'Economy'], ['land', 'Land & climate'], ['compare', 'Compare']];
   el.innerHTML = `<div class="hd"><button class="close" id="cvclose" aria-label="Close city view">✕</button>
     <div class="kick">City view · ${esc(c.kind === 'metro' ? 'Metropolitan area' : 'Municipality')}</div>
     <div class="nm"><span class="pill" style="background:${P.distColor(c.district)}">${esc(fmtN(c.pop))}</span><b>${c.capital ? '★ ' : ''}${esc(c.name)}</b></div>
@@ -213,6 +266,7 @@ function render() {
 }
 function body(c) {
   const L = D.labels || {};
+  if (tab === 'land') return bodyES(c);
   if (tab === 'citizens') {
     const a65 = c.age ? (c.age.a65 || 0) / sum(c.age) : null, n65 = NAT.age ? NAT.age.a65 / sum(NAT.age) : null;
     const ab = c.born && c.born.total ? c.born.abroad / c.born.total : null, nab = NAT.born ? NAT.born.abroad / NAT.born.total : null;
@@ -255,11 +309,24 @@ function body(c) {
   }
   if (tab === 'compare') {
     const others = CITIES.filter(x => x !== c);
-    const o = CITIES.find(x => x.name === cmpWith) || others[0];
+    const o = CITIES.find(x => x.name === cmpWith) || others.find(x => x.country === c.country) || others[0];
+    const opts = [['Portugal', others.filter(x => (x.country || 'PT') === 'PT')], ['Spain', others.filter(x => x.country === 'ES')]].map(([g, xs]) => `<optgroup label="${g}">${[...xs].sort((a, b) => a.name.localeCompare(b.name)).map(x => `<option ${x === o ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
+    const mixed = c.country === 'ES' || o.country === 'ES';
+    const am = anchorOf(c), bm = anchorOf(o), cl = (k) => x => (x === c ? am : bm)[k];
+    const rowsX = [['Population', x => x.pop, int], ['Area', x => x.area, v => int(v) + ' km²'], ['Density', density, v => int(v) + ' /km²'],
+      ['Income ' + (mixed ? '(PT per taxpayer, ES per tax return)' : 'per taxpayer'), x => x.income, v => '€' + int(v)],
+      ['Mean temperature', cl('tmean'), v => v.toFixed(1) + ' °C'], ['Summer heat', cl('tmaxw'), v => v.toFixed(1) + ' °C'], ['Winter cold', cl('tminc'), v => v.toFixed(1) + ' °C'], ['Rainfall', cl('rain'), v => int(v) + ' mm']];
+    const txt = [['Regional language', x => lensName('lang', (x === c ? am : bm).lang)], ['Wine region', x => lensName('wine', (x === c ? am : bm).wine)]];
+    if (mixed) return `<label class="cap" for="cmpsel">Compare ${esc(c.name)} with</label><select id="cmpsel">${opts}</select>
+      <table class="cmp" style="margin-top:10px"><thead><tr><th></th><th class="n">${esc(c.name)}</th><th class="n">${esc(o.name)}</th></tr></thead><tbody>${rowsX.map(([l, f, fm]) => {
+        const a = f(c), b = f(o), mx = Math.max(Math.abs(a || 0), Math.abs(b || 0)) || 1;
+        return `<tr><td>${esc(l)}</td><td class="n">${a == null ? '—' : esc(fm(a))}<div class="bb" style="width:${100 * Math.abs(a || 0) / mx}%"></div></td><td class="n">${b == null ? '—' : esc(fm(b))}<div class="bb b2" style="width:${100 * Math.abs(b || 0) / mx}%"></div></td></tr>`;
+      }).join('')}${txt.map(([l, f]) => `<tr><td>${esc(l)}</td><td class="n">${esc(f(c))}</td><td class="n">${esc(f(o))}</td></tr>`).join('')}</tbody></table>
+      <p class="cap" style="margin-top:8px">Spain has no census detail on this map yet, so a comparison with a Spanish city covers population, income, climate and culture. Income is measured differently in the two countries.</p>`;
     const rows = [['Population', x => x.pop, int], ['GDP (estimate)', x => x.gold, eur], ['GDP per person', perPerson, v => '€' + int(v)], ['Growth 2021–25', growth, v => (v >= 0 ? '+' : '') + pct(v)],
       ['Unemployment', x => x.unemp, v => pct(v)], ['Have a degree', x => x.degrees, v => pct(v, 0)], ['Income per taxpayer', x => x.income, v => '€' + int(v)],
-      ['House €/m²', x => x.house, v => '€' + int(v)], ['Aged 65+', x => x.age ? x.age.a65 / sum(x.age) : null, v => pct(v, 0)], ['Science workers', x => x.sci, int], ['Culture workers', x => x.cult, int]];
-    return `<label class="cap" for="cmpsel">Compare ${esc(c.name)} with</label><select id="cmpsel">${others.map(x => `<option ${x === o ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
+      ['House €/m²', x => x.house, v => '€' + int(v)], ['Aged 65+', x => x.age ? x.age.a65 / sum(x.age) : null, v => pct(v, 0)], ['Science workers', x => x.sci, int], ['Culture workers', x => x.cult, int], ['Mean temperature', cl('tmean'), v => v.toFixed(1) + ' °C'], ['Rainfall', cl('rain'), v => int(v) + ' mm']];
+    return `<label class="cap" for="cmpsel">Compare ${esc(c.name)} with</label><select id="cmpsel">${opts}</select>
       <table class="cmp" style="margin-top:10px"><thead><tr><th></th><th class="n">${esc(c.name)}</th><th class="n">${esc(o.name)}</th></tr></thead><tbody>${rows.map(([l, f, fm]) => {
         const a = f(c), b = f(o), mx = Math.max(Math.abs(a || 0), Math.abs(b || 0)) || 1;
         return `<tr><td>${esc(l)}</td><td class="n">${a == null ? '—' : esc(fm(a))}<div class="bb" style="width:${100 * Math.abs(a || 0) / mx}%"></div></td><td class="n">${b == null ? '—' : esc(fm(b))}<div class="bb b2" style="width:${100 * Math.abs(b || 0) / mx}%"></div></td></tr>`;
@@ -283,7 +350,9 @@ function trend(c) {
 }
 
 function open(c, push = true) {
-  cur = c; cmpWith = null; placeDistricts(c);
+  cur = c; cmpWith = null; if (c.jobs) placeDistricts(c); else placed = [];
+  if (c.country === 'ES' && !['overview', 'land', 'compare'].includes(tab)) tab = 'overview';
+  if (c.country !== 'ES' && tab === 'overview') tab = 'citizens';
   P.closeSheet(); P.hideTip();
   el.style.display = 'flex'; render();
   const narrow = P.VW < 760;
@@ -297,7 +366,7 @@ function close() {
   cur = null; placed = []; el.style.display = 'none'; P.redraw();
   if (location.hash.startsWith('#city-')) history.replaceState(null, '', location.pathname + location.search);
 }
-window.PTX.openCityView = c => { if (c.country === 'ES') return; open(c); };   // Spain: census detail not loaded yet
+window.PTX.openCityView = c => open(c);
 window.PTX.closeCityView = close;
 const prevRoute = window.PTX.route;
 window.PTX.route = h => {
