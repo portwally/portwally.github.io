@@ -27,10 +27,15 @@
 
   // roads and railways: drop the redundant side of every triangle (dense hex graphs otherwise form a grid),
   // chain the rest into long lines per class, nudge each node off the hex centre and smooth with Chaikin
+  const COLS0 = PT.W.grid.cols;
   function graph(edges, seed) {
     const key = (a, b) => a < b ? a * 1e6 + b : b * 1e6 + a;
     const E = new Map(), adj = new Map();
     const link = (a, b) => { if (!adj.has(a)) adj.set(a, new Set()); adj.get(a).add(b); };
+    // never draw a road or railway onto a sea hexagon
+    const own = PT.owner, sea = k => own[k] === -2;
+    const coast = k => { const c = k % COLS0, r = Math.floor(k / COLS0), odd = r % 2; for (const [dc, dr] of (odd ? [[1, -1], [1, 0], [1, 1], [0, 1], [-1, 0], [0, -1]] : [[0, -1], [1, 0], [0, 1], [-1, 1], [-1, 0], [-1, -1]])) { const nc = c + dc, nr = r + dr; if (nc >= 0 && nr >= 0 && nc < COLS0 && nr * COLS0 < own.length && sea(nr * COLS0 + nc)) return true; } return false; };
+    edges = edges.filter(([a, b]) => !sea(a) && !sea(b));
     for (const [a, b, c] of edges) { const k = key(a, b); if (!E.has(k) || E.get(k) > c) E.set(k, c); link(a, b); link(b, a); }
     for (const [a, b, c] of [...edges].sort((x, y) => y[2] - x[2])) {
       const k = key(a, b); if (!E.has(k)) continue;
@@ -41,7 +46,8 @@
       }
     }
     const R = PT.W.grid.radius, h = k => { let x = ((k + seed) * 2654435761) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; x ^= x >>> 13; return (x >>> 0) / 4294967296; };
-    const P = k => [cx(k) + (h(k) - .5) * R * .55, cy(k) + (h(k + 99991) - .5) * R * .55];
+    // a small wiggle so lines look hand-drawn; none on coastal hexagons, so smoothing never swings a line out to sea
+    const P = k => coast(k) ? [cx(k), cy(k)] : [cx(k) + (h(k) - .5) * R * .55, cy(k) + (h(k + 99991) - .5) * R * .55];
     const paths = [new Path2D(), new Path2D(), new Path2D()];
     for (const cls of [1, 2]) {
       const g = new Map(); for (const [k, c] of E) if (c === cls) { const a = Math.floor(k / 1e6), b = k % 1e6; if (!g.has(a)) g.set(a, []); if (!g.has(b)) g.set(b, []); g.get(a).push(b); g.get(b).push(a); }
