@@ -458,6 +458,25 @@ function cellFill(k) {
 }
 function shade(hex, f) { const c = hex2rgb(hex); return `rgb(${c.map(v => Math.max(0, Math.min(255, Math.round(v * f)))).join(',')})`; }
 
+/* the Portugal–Spain border: a line on the shared hex edges plus a band of each country's colour just inside it */
+let CB = null;
+function ctryBorder() {
+  if (CB) return CB;
+  const line = new Path2D(), band = { PT: new Path2D(), ES: new Path2D() }, f = .24;
+  for (let k = 0; k < N; k++) {
+    const o = owner[k]; if (o < 0) continue;
+    const x = cx(k), y = cy(k), me = DCTRY[o];
+    for (let d = 0; d < 6; d++) {
+      const n = nb(k, d), on = n < 0 ? -2 : owner[n];
+      if (on < 0 || DCTRY[on] === me) continue;
+      const [a, b] = EDGE[d], ax = x + VX[a], ay = y + VY[a], bx = x + VX[b], by = y + VY[b];
+      const P = band[me]; P.moveTo(ax, ay); P.lineTo(bx, by); P.lineTo(x + VX[b] * (1 - f), y + VY[b] * (1 - f)); P.lineTo(x + VX[a] * (1 - f), y + VY[a] * (1 - f)); P.closePath();
+      if (d < 3) { line.moveTo(ax, ay); line.lineTo(bx, by); }
+    }
+  }
+  return (CB = { line, band });
+}
+const BAND = { PT: 'rgba(40,150,80,.6)', ES: 'rgba(205,45,40,.55)' };
 /* rivers: pieces of one river joined, smoothed (Catmull-Rom), given gentle meanders, cut into chunks that widen downstream */
 let RIVG = null;
 function riverGeom() {
@@ -552,7 +571,7 @@ function drawStatic(scale) {
     for (let d = 0; d < 6; d++) {
       const n = nb(k, d), on = n < 0 ? -2 : owner[n];
       if (on === o) continue;
-      const [a, b] = EDGE[d], seg = on === -2 ? coast : on === -1 ? nat : DCTRY[on] !== DCTRY[o] ? (d < 3 ? nat : null) : (d < 3 ? dis : null);
+      const [a, b] = EDGE[d], seg = on === -2 ? coast : on === -1 ? nat : DCTRY[on] !== DCTRY[o] ? null : (d < 3 ? dis : null);
       if (!seg) continue;
       seg.moveTo(x + VX[a], y + VY[a]); seg.lineTo(x + VX[b], y + VY[b]);
     }
@@ -561,6 +580,8 @@ function drawStatic(scale) {
   g.strokeStyle = 'rgba(255,236,190,.55)'; g.lineWidth = .45; g.setLineDash([1.4, 1]); g.stroke(dis); g.setLineDash([]);
   g.strokeStyle = 'rgba(25,10,0,.6)'; g.lineWidth = 1.6; g.stroke(nat);
   g.strokeStyle = '#e7cf93'; g.lineWidth = .7; g.stroke(nat);
+  { const C = ctryBorder(); if (!lensOn) for (const c of ['PT', 'ES']) { g.fillStyle = BAND[c]; g.fill(C.band[c]); }
+    g.strokeStyle = 'rgba(20,8,0,.8)'; g.lineWidth = 2.5; g.stroke(C.line); g.strokeStyle = '#f1d68e'; g.lineWidth = 1.15; g.stroke(C.line); }
   // inset frames
   for (const ins of W.insets) {
     const [x0, y0, x1, y1] = ins.box;
@@ -1288,7 +1309,7 @@ function borderPaths() {
     const x = cx(k), y = cy(k);
     for (let d = 0; d < 6; d++) {
       const n = nb(k, d), on = n < 0 ? -2 : owner[n]; if (on === o) continue;
-      const [a, b] = EDGE[d], seg = on === -2 ? coast : on === -1 ? nat : DCTRY[on] !== DCTRY[o] ? (d < 3 ? nat : null) : (d < 3 ? dis : null); if (!seg) continue;
+      const [a, b] = EDGE[d], seg = on === -2 ? coast : on === -1 ? nat : DCTRY[on] !== DCTRY[o] ? null : (d < 3 ? dis : null); if (!seg) continue;
       seg.moveTo(x + VX[a], y + VY[a]); seg.lineTo(x + VX[b], y + VY[b]);
     }
   }
@@ -1333,6 +1354,8 @@ function drawDetail(all) {
   ctx.strokeStyle = 'rgba(255,236,190,.6)'; ctx.lineWidth = 1.4 / z; ctx.setLineDash([5 / z, 4 / z]); ctx.stroke(Bp.dis); ctx.setLineDash([]);
   ctx.strokeStyle = 'rgba(25,10,0,.6)'; ctx.lineWidth = 4 / z; ctx.stroke(Bp.nat);
   ctx.strokeStyle = '#e7cf93'; ctx.lineWidth = 2 / z; ctx.stroke(Bp.nat);
+  { const C = ctryBorder(); for (const c of ['PT', 'ES']) { ctx.fillStyle = BAND[c]; ctx.fill(C.band[c]); }
+    ctx.strokeStyle = 'rgba(20,8,0,.75)'; ctx.lineWidth = Math.max(5 / z, R * .1); ctx.stroke(C.line); ctx.strokeStyle = '#f1d68e'; ctx.lineWidth = Math.max(2.4 / z, R * .045); ctx.stroke(C.line); }
   ctx.restore(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   return done;
 }
