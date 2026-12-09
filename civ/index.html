@@ -440,6 +440,50 @@ function cellFill(k) {
 }
 function shade(hex, f) { const c = hex2rgb(hex); return `rgb(${c.map(v => Math.max(0, Math.min(255, Math.round(v * f)))).join(',')})`; }
 
+/* rivers: pieces of one river joined, smoothed (Catmull-Rom), given gentle meanders, cut into chunks that widen downstream */
+let RIVG = null;
+function riverGeom() {
+  if (RIVG) return RIVG;
+  const canon = n => ({ Tajo: 'Tejo', Tagus: 'Tejo', Duero: 'Douro', Mio: 'Minho', 'Miño': 'Minho' })[n] || n;
+  let ps = W.rivers.map(r => ({ name: canon(r.name), pts: r.pts.map(q => q.slice()) }));
+  for (let merged = true; merged;) {
+    merged = false;
+    outer: for (const a of ps) for (const b of ps) if (a !== b && a.name === b.name) {
+      const e = a.pts[a.pts.length - 1], st = b.pts[0];
+      if (Math.hypot(e[0] - st[0], e[1] - st[1]) < 1.5) { a.pts = a.pts.concat(b.pts.slice(1)); ps = ps.filter(x => x !== b); merged = true; break outer; }
+    }
+  }
+  RIVG = ps.map((r, ri) => {
+    const big = /Tejo|Douro|Guadiana|Minho/.test(r.name), P = r.pts, sm = [];
+    for (let i = 0; i < P.length - 1; i++) {
+      const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
+      const n = Math.max(2, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / .25));
+      for (let q = 0; q < n; q++) {
+        const t = q / n, t2 = t * t, t3 = t2 * t, f = d => .5 * (2 * p1[d] + (-p0[d] + p2[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * t2 + (-p0[d] + 3 * p1[d] - 3 * p2[d] + p3[d]) * t3);
+        sm.push([f(0), f(1)]);
+      }
+    }
+    sm.push(P[P.length - 1].slice());
+    const cum = [0]; for (let i = 1; i < sm.length; i++) cum.push(cum[i - 1] + Math.hypot(sm[i][0] - sm[i - 1][0], sm[i][1] - sm[i - 1][1]));
+    const tot = cum[cum.length - 1] || 1, A = R * (big ? .05 : .08), ph = hsh(ri * 31 + 5) * 6.28;
+    const pts = sm.map((p, i) => {
+      if (i === 0 || i === sm.length - 1) return p;
+      const a = sm[i - 1], b = sm[i + 1], tx = b[0] - a[0], ty = b[1] - a[1], l = Math.hypot(tx, ty) || 1;
+      const env = Math.min(1, cum[i] / (2 * R), (tot - cum[i]) / (2 * R));
+      const o = A * env * (Math.sin(cum[i] / (R * 1.05) + ph) * .7 + Math.sin(cum[i] / (R * .41) + ph * 2.3) * .3);
+      return [p[0] - ty / l * o, p[1] + tx / l * o];
+    });
+    const chunks = [], NC = Math.max(4, Math.min(24, Math.round(tot / (R * 1.5))));
+    for (let c = 0; c < NC; c++) {
+      const i0 = Math.floor(c * (pts.length - 1) / NC), i1 = Math.floor((c + 1) * (pts.length - 1) / NC), path = new Path2D();
+      path.moveTo(pts[i0][0], pts[i0][1]); for (let i = i0 + 1; i <= i1; i++) path.lineTo(pts[i][0], pts[i][1]);
+      chunks.push({ p: path, t: (c + .5) / NC });
+    }
+    const all = new Path2D(); pts.forEach((q, i) => i ? all.lineTo(q[0], q[1]) : all.moveTo(q[0], q[1]));
+    return { name: r.name, big, chunks, all, taper: t => big ? .7 + .3 * t : .4 + .6 * t };
+  });
+  return RIVG;
+}
 function drawStatic(scale) {
   const w = Math.ceil(W.width * scale), h = Math.ceil(W.height * scale);
   const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -478,10 +522,9 @@ function drawStatic(scale) {
   for (let k = 0; k < N; k++) if (owner[k] === -1) { g.beginPath(); hexPath(g, cx(k), cy(k), 1.03); g.fillStyle = `rgba(10,22,38,${Math.min(.82, .18 + fogD[k] * .055)})`; g.fill(); }
   // rivers
   g.lineCap = 'round'; g.lineJoin = 'round';
-  for (const rv of W.rivers) {
-    const big = /Tejo|Tagus|Douro|Duero|Guadiana|Minho|Miño/.test(rv.name);
-    g.strokeStyle = lensOn ? 'rgba(150,200,255,.55)' : '#3d86c6'; g.lineWidth = big ? 1.1 : .7;
-    g.beginPath(); rv.pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
+  for (const rv of riverGeom()) {
+    g.strokeStyle = lensOn ? 'rgba(150,200,255,.55)' : '#3d86c6';
+    for (const ch of rv.chunks) { g.lineWidth = (rv.big ? 1.2 : .85) * (.3 + .7 * rv.taper(ch.t)); g.stroke(ch.p); }
   }
   // borders: district (dashed), national (solid)
   const nat = new Path2D(), dis = new Path2D(), coast = new Path2D();
@@ -926,7 +969,7 @@ function paintTile(k, rp) {
   const c = document.createElement('canvas'); c.width = Math.ceil(W2 * rp); c.height = Math.ceil(H2 * rp);
   const g = c.getContext('2d'); g.setTransform(rp, 0, 0, rp, 1.05 * rp, TOP * rp);
   const sub = SUB[k], e = SEL[k], rng = rngOf(k * 7919 + 13), { m, f } = tileLight(k);
-  const maj = terr[k];
+  const maj0 = terr[k], maj = maj0 !== 'water' ? maj0 : (sub.filter(c => c !== 'water').sort((a, b) => sub.filter(c => c === b).length - sub.filter(c => c === a).length)[0] || 'wetland');
   let emax = 0, sd = 0; for (const v of e) { emax = Math.max(emax, v); sd += (v - m) ** 2; } sd = Math.sqrt(sd / 7);
   const nearest = (x, y) => { let b = 0, bd = 9; for (let j = 0; j < 7; j++) { const d = (x - U_SX[j]) ** 2 + (y - U_SY[j]) ** 2; if (d < bd) { bd = d; b = j; } } return b; };
   const alt = j => e[j] > 1350 ? 2 : e[j] > 750 ? 1 : 0;
@@ -947,7 +990,7 @@ function paintTile(k, rp) {
   }
   // soft patches of other cover first, then fields on top
   for (const fl of fields) {
-    if (FARM.has(fl.cls) || fl.cls === maj) continue;
+    if (FARM.has(fl.cls) || fl.cls === maj || fl.cls === 'water') continue;
     g.fillStyle = rgbMul(gcol(fl.cls, fl.jj), lf);
     g.beginPath(); g.ellipse(fl.mx, fl.my, cs * .72, cs * .62, th, 0, 7); g.fill();
   }
@@ -967,8 +1010,20 @@ function paintTile(k, rp) {
     }
     g.restore();
   }
-  // water bodies: lakes and reservoirs
-  for (const fl of fields) if (fl.cls === 'water') { g.fillStyle = '#5a93bf'; g.strokeStyle = 'rgba(30,60,90,.35)'; g.lineWidth = .018; g.beginPath(); g.ellipse(fl.mx, fl.my, cs * .58, cs * .45, th, 0, 7); g.fill(); g.stroke(); g.strokeStyle = 'rgba(220,240,255,.5)'; g.lineWidth = .012; g.beginPath(); g.arc(fl.mx - .05, fl.my, .07, Math.PI * 1.1, Math.PI * 1.9); g.arc(fl.mx + .07, fl.my + .05, .06, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
+  // water bodies: lakes, reservoirs, estuaries — the hex sectors whose sample is water, as one smooth shape
+  if (sub.includes('water')) {
+    const wp = new Path2D();
+    for (let jj = 0; jj < 7; jj++) if (sub[jj] === 'water') { const r0 = jj ? .44 + hsh(k * 7 + jj) * .08 : .48, x0 = U_SX[jj] * 1.04, y0 = U_SY[jj] * 1.04; wp.moveTo(x0 + r0, y0); wp.ellipse(x0, y0, r0, r0 * .9, (hsh(k + jj) - .5), 0, 7); }
+    for (let jj = 1; jj < 7; jj++) { const nx = jj % 6 + 1; if (sub[jj] === 'water' && sub[nx] === 'water') { wp.moveTo(0, 0); wp.lineTo(U_SX[jj] * 1.2, U_SY[jj] * 1.2); wp.lineTo(U_SX[nx] * 1.2, U_SY[nx] * 1.2); wp.closePath(); } if (sub[jj] === 'water' && sub[0] === 'water') { wp.moveTo(U_SX[jj] * .5 + .12 * -U_SY[jj], U_SY[jj] * .5); wp.arc(U_SX[jj] * .5, U_SY[jj] * .5, .3, 0, 7); } }
+    g.save(); g.lineJoin = 'round';
+    g.strokeStyle = 'rgba(40,70,60,.45)'; g.lineWidth = .06; g.stroke(wp);
+    g.fillStyle = '#4c8fc4'; g.strokeStyle = '#4c8fc4'; g.lineWidth = .03; g.fill(wp); g.stroke(wp);
+    g.clip(wp);
+    const wg = g.createLinearGradient(-.8, -1, .6, 1); wg.addColorStop(0, 'rgba(140,200,240,.35)'); wg.addColorStop(1, 'rgba(20,50,90,.25)'); g.fillStyle = wg; g.fillRect(-1.1, -1.1, 2.2, 2.2);
+    g.strokeStyle = 'rgba(225,242,255,.45)'; g.lineWidth = .014;
+    for (let q = 0; q < 7; q++) { const x = (rng() - .5) * 1.5, y = (rng() - .5) * 1.6; g.beginPath(); g.arc(x, y, .06, Math.PI * 1.15, Math.PI * 1.85); g.arc(x + .12, y, .06, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }
+    g.restore();
+  }
   // beaches: dune ripples
   for (const fl of fields) if (fl.cls === 'beach') { g.strokeStyle = 'rgba(180,150,95,.5)'; g.lineWidth = .014; g.beginPath(); for (let t = -1; t <= 1; t++) g.arc(fl.mx + t * .1, fl.my + t * .06, .08, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }
   // light: slope shading plus a soft bevel
@@ -1071,7 +1126,7 @@ function borderPaths() {
       seg.moveTo(x + VX[a], y + VY[a]); seg.lineTo(x + VX[b], y + VY[b]);
     }
   }
-  const riv = W.rivers.map(rv => { const p = new Path2D(); rv.pts.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); return { p, big: /Tejo|Tagus|Douro|Duero|Guadiana|Minho|Miño/.test(rv.name) }; });
+  const riv = riverGeom();
   return (BORD = { nat, dis, coast, riv });
 }
 /* draws the detail layer; returns false when some tiles are still to come */
@@ -1096,11 +1151,17 @@ function drawDetail(all) {
   // rivers and borders back on top of the tiles
   const Bp = borderPaths(), z = cam.z, [x0, y0] = toScreen(0, 0);
   ctx.setTransform(dpr * z, 0, 0, dpr * z, dpr * x0, dpr * y0); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  for (const rv of Bp.riv) {
-    const w = rv.big ? Math.max(1.6, Math.min(8, .3 * z)) : Math.max(1, Math.min(4.5, .18 * z));
-    ctx.strokeStyle = 'rgba(25,55,85,.55)'; ctx.lineWidth = (w + 1.4) / z; ctx.stroke(rv.p);
-    ctx.strokeStyle = '#4b93d0'; ctx.lineWidth = w / z; ctx.stroke(rv.p);
-    ctx.strokeStyle = 'rgba(210,235,255,.45)'; ctx.lineWidth = w * .3 / z; ctx.stroke(rv.p);
+  const RW = R * z, wOf = (rv, t) => Math.max((rv.big ? 2.6 : 1.5) * (.75 + .25 * rv.taper(t)), RW * (rv.big ? .12 : .055) * rv.taper(t));
+  const pass = (fn) => { for (const rv of Bp.riv) for (const ch of rv.chunks) { const w = wOf(rv, ch.t); if (fn(w) !== false) ctx.stroke(ch.p); } };
+  pass(w => { ctx.strokeStyle = 'rgba(40,62,50,.5)'; ctx.lineWidth = (w + Math.max(1.5, w * .4)) / z; });
+  pass(w => { ctx.strokeStyle = '#3f86c2'; ctx.lineWidth = w / z; });
+  pass(w => { if (w < 3) return false; ctx.strokeStyle = '#58a0d6'; ctx.lineWidth = w * .55 / z; });
+  if (RW > 50) {
+    ctx.save(); ctx.translate(-.6 / z, -.9 / z);
+    pass(w => { if (w < 4) return false; ctx.strokeStyle = 'rgba(225,242,255,.45)'; ctx.lineWidth = w * .12 / z; });
+    ctx.restore();
+    pass(w => { if (w < 6) return false; ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = Math.max(1, w * .07) / z; ctx.setLineDash([w * .5 / z, w * 2.6 / z]); });
+    ctx.setLineDash([]);
   }
   ctx.strokeStyle = 'rgba(20,12,4,.55)'; ctx.lineWidth = 2 / z; ctx.stroke(Bp.coast);
   ctx.strokeStyle = 'rgba(255,236,190,.6)'; ctx.lineWidth = 1.4 / z; ctx.setLineDash([5 / z, 4 / z]); ctx.stroke(Bp.dis); ctx.setLineDash([]);
