@@ -36,13 +36,23 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-
 .y svg{width:18px;height:18px;flex:none}
 .spacer{flex:1 1 0}
 #searchwrap{position:relative;flex:0 1 240px}
-#search{width:100%;height:40px;padding:0 34px 0 12px;font-size:16px;color:var(--ink);background:#120d09;border:1px solid var(--line);border-radius:20px}
+#searchwrap .sicon{position:absolute;left:12px;top:11px;width:18px;height:18px;color:var(--gold);pointer-events:none}
+#search{width:100%;height:40px;padding:0 34px 0 36px;font-size:16px;color:var(--ink);background:#120d09;border:1px solid var(--line);border-radius:20px}
 #search::placeholder{color:#8f8066}
+#search:not(:placeholder-shown)~kbd{display:none}
 #searchwrap kbd{position:absolute;right:10px;top:10px;font:12px/18px "Source Sans 3";color:#8f8066;border:1px solid #4a3c2b;border-radius:4px;padding:0 5px}
-#results{position:absolute;top:46px;left:0;right:0;max-height:50vh;overflow:auto;display:none;padding:4px}
-#results button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;padding:9px 10px;border-radius:6px;min-height:40px}
-#results button.on,#results button:hover{background:rgba(255,220,150,.1)}
-#results small{color:var(--mute)}
+#results{position:absolute;top:46px;left:0;width:max(100%,380px);max-width:calc(100vw - 20px);max-height:min(62vh,520px);overflow:auto;display:none;padding:5px}
+#results .sr{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:7px;cursor:pointer;min-height:46px}
+#results .sr.on{background:rgba(255,220,150,.11);box-shadow:inset 0 0 0 1px rgba(201,164,92,.35)}
+#results .si{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:#120d09;border:1px solid #5a4630;color:var(--gold2)}
+#results .si svg{width:15px;height:15px}
+#results .st{flex:1;min-width:0}
+#results .sn{display:block;font:600 16px/1.15 Cinzel,serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#results .ss{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#results .sm{flex:none;font-weight:700;color:#d8ccb0;font-size:14px;font-variant-numeric:tabular-nums}
+#results mark{background:none;color:var(--gold2);text-decoration:underline;text-decoration-color:rgba(231,207,147,.5);text-underline-offset:2px}
+#results .sh{padding:6px 9px 3px;font:800 11px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+#results .sx{padding:10px;color:var(--mute)}
 .ibtn{width:42px;height:42px;flex:none;display:grid;place-items:center;padding:0}
 .ibtn svg{width:20px;height:20px}
 /* dock */
@@ -130,6 +140,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
  #yields{order:3;flex:1 1 100%}
  #searchwrap{flex:1 1 120px}
  #searchwrap kbd{display:none}
+ #results{position:fixed;left:10px;right:10px;top:58px;width:auto;max-height:60vh;z-index:9}
  #sheet{top:auto;bottom:66px;left:10px;right:10px;width:auto;max-height:55vh}
  #legend{bottom:66px;left:10px;width:auto}
  #dock button span{display:none}
@@ -148,7 +159,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <button id="emblem" class="panel" title="About this map" aria-label="About this map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#ffd700" stroke="#7a5a00"/><rect x="8.5" y="7.5" width="7" height="9" rx="3" fill="#fff" stroke="#c8102e"/><g fill="#0033a0"><rect x="11.2" y="9" width="1.6" height="1.6"/><rect x="9.6" y="11.3" width="1.6" height="1.6"/><rect x="12.8" y="11.3" width="1.6" height="1.6"/><rect x="11.2" y="13.6" width="1.6" height="1.6"/></g></svg></button>
   <div id="yields" class="panel" role="toolbar" aria-label="National yields"></div>
   <div class="spacer"></div>
-  <div id="searchwrap"><input id="search" type="search" placeholder="Search" autocomplete="off" aria-label="Search places"><kbd>/</kbd><div id="results" class="panel"></div></div>
+  <div id="searchwrap" role="search"><svg class="sicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results" aria-label="Search cities, municipalities, districts and places (/ or Ctrl K)"><kbd>/</kbd><div id="results" class="panel" role="listbox" aria-label="Search results"></div></div>
   <button id="advisorsBtn" class="panel ibtn" title="Advisors: explore the data behind the map" aria-label="Advisors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2.5 10L12 3.5 21.5 10z"/></svg></button>
   <button id="share" class="panel ibtn" title="Share: copy a link or download an image of this view" aria-label="Share this view" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
   <button id="almanacBtn" class="panel ibtn" title="Almanac: what every number means and where it comes from (?)" aria-label="Open the Almanac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg></button>
@@ -985,23 +996,79 @@ function renderLegend() {
 
 /* ---------- search ---------- */
 const sIn = $('#search'), sRes = $('#results');
+const SI = {
+  city: ICON.density, muni: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>',
+  dist: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/></svg>',
+  wonder: ICON.res, port: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0014 0M8 10h8"/></svg>',
+  air: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 00-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>',
+  power: ICON.elecPc, mine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20L14 10M14 4c3 0 6 3 6 6M9 5c4-2 9 1 10 5"/></svg>',
+  mil: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/></svg>',
+  univ: ICON.degrees, park: ICON.forest, landmark: ICON.elevM, monument: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 21h18v-2H3zM5 18h2v-7H5zm4 0h2v-7H9zm4 0h2v-7h-2zm4 0h2v-7h-2zM2 10h20L12 3z"/></svg>',
+};
+const SALIAS = { Lisboa: 'Lisbon', Porto: 'Oporto', 'Região Autónoma dos Açores': 'Azores', 'Açores': 'Azores', Braga: 'Braga', 'Setúbal': 'Setubal' };
+const pickLayer = k => { if (k && window.PTX && PTX.setLayer) PTX.setLayer(k, true); };
+function pointTip(x, y, html) { setTimeout(() => { const [sx, sy] = toScreen(x, y); showTip(html, sx, sy); }, 700); }
 const INDEX = [
-  ...CITIES.map(c => ({ name: c.name, sub: c.kind === 'metro' ? 'Metropolitan area' : 'City', go: () => { flyTo(c.x, c.y, 4); openCity(c); } })),
-  ...D.districts.map(d => ({ name: d.name, sub: d.kind || 'District', go: () => { const i = W.districts.indexOf(d.code), dc = distCells[i]; if (dc && dc.n) flyTo(dc.x / dc.n, dc.y / dc.n, 2.4); else { const m = MUNI.filter(x => dcode(x.dico) === d.code).sort((a, b) => b.pop - a.pop)[0]; if (m) flyTo(m.x, m.y, 2.4); } openDistrict(d.code); } })),
-  ...MUNI.map((m, i) => ({ name: m.name, sub: 'Municipality · ' + ((distData.get(dcode(m.dico)) || {}).name || ''), go: () => { flyTo(m.x, m.y, 5); openMuni(i); } })),
-  ...SITES.map(s => ({ name: s.name, sub: s.kind === 'wonder' ? 'Wonder' : 'Resource', go: () => { flyTo(s.x, s.y, 6); siteTip(s); } })),
+  ...CITIES.map(c => ({ kind: 'city', icon: SI.city, name: c.name, sub: c.full || (c.kind === 'metro' ? 'Metropolitan area' : 'City'), meta: fmtN(c.pop), pop: c.pop, rank: 0, go: () => { flyTo(c.x, c.y, 4); openCity(c); } })),
+  ...D.districts.map(d => ({ kind: 'dist', icon: SI.dist, name: d.name, sub: d.kind || 'District', meta: fmtN(d.pop), pop: d.pop, rank: 1, go: () => { const i = W.districts.indexOf(d.code), dc = distCells[i]; if (dc && dc.n) flyTo(dc.x / dc.n, dc.y / dc.n, 2.4); else { const m = MUNI.filter(x => dcode(x.dico) === d.code).sort((a, b) => b.pop - a.pop)[0]; if (m) flyTo(m.x, m.y, 2.4); } openDistrict(d.code); } })),
+  ...MUNI.map((m, i) => ({ kind: 'muni', icon: SI.muni, name: m.name, sub: 'Municipality · ' + ((distData.get(dcode(m.dico)) || {}).name || ''), meta: fmtN(m.pop), pop: m.pop, rank: 2, go: () => { flyTo(m.x, m.y, 5); openMuni(i); } })),
+  ...SITES.map(s => ({ kind: 'site', icon: s.kind === 'wonder' ? SI.wonder : ICON.res, name: s.name, sub: s.kind === 'wonder' ? 'World Heritage' : 'Resource', rank: 3, go: () => { pickLayer(s.kind === 'wonder' ? 'wonders' : 'resources'); flyTo(s.x, s.y, 6); setTimeout(() => siteTip(s), 700); } })),
 ];
-const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-let hits = [], hi = 0;
-function renderHits() { sRes.innerHTML = hits.map((h, i) => `<button data-i="${i}" class="${i === hi ? 'on' : ''}"><span>${esc(h.name)}</span><small>${esc(h.sub)}</small></button>`).join('') || '<div style="padding:8px;color:#b9ab8c">No match</div>'; sRes.style.display = 'block'; }
-sIn.addEventListener('input', () => { const q = norm(sIn.value.trim()); if (!q) { sRes.style.display = 'none'; return; } hits = INDEX.filter(h => norm(h.name).includes(q)).sort((a, b) => norm(a.name).indexOf(q) - norm(b.name).indexOf(q)).slice(0, 12); hi = 0; renderHits(); });
+const P_ = D.points || {}, cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+const ptItem = (p, kind, sub, meta, layer, tipExtra) => ({ kind, icon: SI[kind], name: p.name, alt: p.iata || '', sub, meta, rank: 4, go: () => { pickLayer(layer); flyTo(p.x, p.y, 7); pointTip(p.x, p.y, `<b>${esc(p.name)}</b><div style="color:#b9ab8c;font-size:13px">${esc(sub)}</div>${tipExtra || ''}`); } });
+for (const p of P_.ports || []) if (p.x != null) INDEX.push(ptItem(p, 'port', 'Seaport', p.cargo_tonnes ? fmtN(p.cargo_tonnes) + ' t' : '', 'ports', p.cargo_tonnes ? row('Cargo ' + (p.year || ''), fmtN(p.cargo_tonnes) + ' t') : ''));
+for (const p of P_.airports || []) if (p.x != null) INDEX.push(ptItem(p, 'air', 'Airport' + (p.iata ? ' · ' + p.iata : ''), p.passengers ? fmtN(p.passengers) + ' pax' : '', 'ports', p.passengers ? row('Passengers ' + (p.year || ''), int(p.passengers)) : ''));
+for (const p of P_.power || []) if (p.x != null) INDEX.push(ptItem(p, 'power', cap(p.type) + ' power plant' + (p.status !== 'operating' ? ' (closed)' : ''), p.capacity_mw ? int(p.capacity_mw) + ' MW' : '', 'resources', p.capacity_mw ? row('Capacity', int(p.capacity_mw) + ' MW') : ''));
+for (const p of P_.mines || []) if (p.x != null) INDEX.push(ptItem(p, 'mine', 'Mine · ' + (p.mineral || ''), '', 'resources', row('Status', p.status || '')));
+for (const p of P_.military || []) if (p.x != null) INDEX.push(ptItem(p, 'mil', cap(p.kind || 'Military installation'), '', 'military'));
+fetch('wt.json').then(r => r.json()).then(j => {
+  const CAT = { monument: ['monument', 'Monument', v => fmtN(v) + ' visits'], university: ['univ', 'University', v => fmtN(v) + ' students'], park: ['park', 'Natural park', v => int(v) + ' km²'], landmark: ['landmark', 'Natural landmark', v => int(v) + ' m'] };
+  for (const w of j.wonders || []) { const c = CAT[w.category]; if (!c || w.x == null || INDEX.some(h => h.name === w.name)) continue;
+    INDEX.push({ kind: c[0], icon: SI[c[0]], name: w.name, sub: c[1], meta: w.metric != null ? c[2](w.metric) : '', rank: 3, go: () => { pickLayer('wonders'); flyTo(w.x, w.y, w.category === 'park' ? 4 : 7); pointTip(w.x, w.y, `<b>${esc(w.name)}</b><div style="color:#b9ab8c;font-size:13px">${esc(c[1])}</div>${w.metric != null ? row(c[1] === 'Natural park' ? 'Area' : c[1] === 'Natural landmark' ? 'Elevation' : cap((w.metric_label || '').split(' (')[0]), c[2](w.metric)) : ''}`); } }); }
+}).catch(() => {});
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+for (const h of INDEX) { h.alt = (h.alt || '') + ' ' + (SALIAS[h.name] || ''); }
+function score(h, q, toks) {
+  const n = norm(h.name), a = norm(h.alt);
+  if (!toks.every(t => n.includes(t) || a.includes(t))) return -1;
+  const lvl = t => t === q ? 0 : t.startsWith(q) ? 1 : (' ' + t).includes(' ' + q) || t.includes('-' + q) || t.includes('(' + q) ? 2 : t.includes(q) ? 3 : 9;
+  const s = Math.min(lvl(n), ...a.split(/\s{2,}|^\s+/).filter(Boolean).map(x => lvl(x.trim())));
+  return s * 10 + h.rank;
+}
+function mark(name, q) {
+  const n = norm(name), i = q ? n.indexOf(q) : -1;
+  return i < 0 ? esc(name) : esc(name.slice(0, i)) + '<mark>' + esc(name.slice(i, i + q.length)) + '</mark>' + esc(name.slice(i + q.length));
+}
+let hits = [], hi = 0, lastQ = '';
+function renderHits(head) {
+  const q = lastQ;
+  sRes.innerHTML = (head ? `<div class="sh">${esc(head)}</div>` : '') + (hits.map((h, i) => `<div class="sr${i === hi ? ' on' : ''}" role="option" id="sr-${i}" aria-selected="${i === hi}" data-i="${i}"><span class="si">${h.icon || ''}</span><span class="st"><span class="sn">${mark(h.name, q)}</span><span class="ss">${esc(h.sub)}</span></span>${h.meta ? `<span class="sm">${esc(h.meta)}</span>` : ''}</div>`).join('') || `<div class="sx">No place called “${esc(sIn.value.trim())}”</div>`);
+  sRes.style.display = 'block'; sIn.setAttribute('aria-expanded', 'true');
+  sIn.setAttribute('aria-activedescendant', hits.length ? 'sr-' + hi : '');
+  const el = $('#sr-' + hi); el && el.scrollIntoView({ block: 'nearest' });
+}
+function closeResults() { sRes.style.display = 'none'; sIn.setAttribute('aria-expanded', 'false'); sIn.removeAttribute('aria-activedescendant'); }
+function runSearch() {
+  const raw = sIn.value.trim(); lastQ = norm(raw);
+  if (!lastQ) { hits = INDEX.filter(h => h.kind === 'city').sort((a, b) => b.pop - a.pop).slice(0, 8); hi = 0; lastQ = ''; renderHits('Largest cities'); return; }
+  const toks = lastQ.split(/\s+/).filter(Boolean);
+  hits = INDEX.map(h => [h, score(h, lastQ, toks)]).filter(x => x[1] >= 0).sort((a, b) => a[1] - b[1] || (b[0].pop || 0) - (a[0].pop || 0) || a[0].name.length - b[0].name.length).slice(0, 10).map(x => x[0]);
+  hi = 0; renderHits();
+}
+function choose(i) { const h = hits[i]; if (!h) return; closeResults(); sIn.value = ''; sIn.blur(); h.go(); }
+sIn.addEventListener('input', runSearch);
+sIn.addEventListener('focus', runSearch);
 sIn.addEventListener('keydown', e => {
-  if (e.key === 'ArrowDown') { hi = Math.min(hits.length - 1, hi + 1); renderHits(); e.preventDefault(); }
-  if (e.key === 'ArrowUp') { hi = Math.max(0, hi - 1); renderHits(); e.preventDefault(); }
-  if (e.key === 'Enter' && hits[hi]) { hits[hi].go(); sRes.style.display = 'none'; sIn.blur(); }
-  if (e.key === 'Escape') { sRes.style.display = 'none'; sIn.blur(); }
+  if (e.key === 'ArrowDown') { hi = Math.min(hits.length - 1, hi + 1); renderHits(lastQ ? '' : 'Largest cities'); e.preventDefault(); }
+  else if (e.key === 'ArrowUp') { hi = Math.max(0, hi - 1); renderHits(lastQ ? '' : 'Largest cities'); e.preventDefault(); }
+  else if (e.key === 'Enter') { e.preventDefault(); choose(hi); }
+  else if (e.key === 'Escape') { e.stopPropagation(); if (sIn.value) { sIn.value = ''; runSearch(); } else { closeResults(); sIn.blur(); } }
 });
-sRes.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { hits[+b.dataset.i].go(); sRes.style.display = 'none'; } });
+sRes.addEventListener('pointerdown', e => e.preventDefault());   // keep focus in the box
+sRes.addEventListener('pointermove', e => { const r = e.target.closest('.sr'); if (r && +r.dataset.i !== hi) { hi = +r.dataset.i; sRes.querySelectorAll('.sr').forEach(x => { const on = +x.dataset.i === hi; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); }); sIn.setAttribute('aria-activedescendant', 'sr-' + hi); } });
+sRes.addEventListener('click', e => { const r = e.target.closest('.sr'); if (r) choose(+r.dataset.i); });
+sIn.addEventListener('blur', () => setTimeout(closeResults, 120));
+addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); sIn.focus(); sIn.select(); } });
 function siteTip(s) { const [x, y] = toScreen(s.x, s.y); showTip(`<b>${esc(s.name)}</b><div style="color:#b9ab8c;font-size:13px">${esc(s.kind === 'wonder' ? 'Wonder · UNESCO World Heritage' : 'Resource')}</div><div style="margin-top:4px">${esc(s.desc)}</div>`, x, y); }
 
 /* ---------- camera animation ---------- */

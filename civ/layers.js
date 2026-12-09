@@ -264,6 +264,7 @@
   document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !e.target.closest('[data-a=layers]')) menu.hidden = true; });
   document.addEventListener('keydown', e => { if (e.target.matches('input,textarea,select')) return; if (e.key.toLowerCase() === 'm' && !e.metaKey && !e.ctrlKey) PTX.toggleLayers(); if (e.key === 'Escape') menu.hidden = true; });
   PTX.layers = ON;
+  PTX.setLayer = (k, v) => { if (ON[k] === v) return; ON[k] = v; try { localStorage.setItem('pt-layers', JSON.stringify(ON)); } catch (er) {} if (!menu.hidden) renderMenu(); PT.renderDock && PT.renderDock(); redraw(); };
   PTX.toggleLandmarks = () => { const v = !(ON.wonders || ON.resources); ON.wonders = ON.resources = v; try { localStorage.setItem('pt-layers', JSON.stringify(ON)); } catch (er) {} if (!menu.hidden) renderMenu(); redraw(); };
   PT.renderDock && PT.renderDock();
 })();
