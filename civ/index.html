@@ -716,7 +716,7 @@ const distColor = code => DCOL[Math.max(0, D.districts.findIndex(d => d.code ===
    Used once hexes are big on screen. Every tile is drawn from the hex's own 7 CORINE samples and
    SRTM elevations (fields, trees, houses, hills and peaks sit where the samples say), cached per
    hex and resolution, and drawn over the static layer; rivers and borders are then redrawn on top. */
-const DT = { cache: new Map(), bytes: 0, max: 160e6, B: [24, 48, 96, 160], pend: 0 };
+const DT = { cache: new Map(), bytes: 0, max: 200e6, B: [24, 48, 96, 160, 256], pend: 0 };
 const U_SX = [0], U_SY = [0];
 for (let i = 0; i < 6; i++) { const a = (60 * i - 60) * Math.PI / 180; U_SX.push(Math.cos(a) * .577); U_SY.push(Math.sin(a) * .577); }
 const FARM = new Set(['arable', 'rice', 'vineyard', 'orchard', 'olive', 'pasture', 'mosaic']);
@@ -819,6 +819,107 @@ function oPeak(g, x, y, w, h, snow, rng, tint) {
   if (snow) { g.fillStyle = '#f6f3ec'; g.beginPath(); g.moveTo(ax, ay); g.lineTo(ax - w * .3, ay + h * .3); g.lineTo(ax - w * .12, ay + h * .26); g.lineTo(ax, ay + h * .36); g.lineTo(ax + w * .12, ay + h * .27); g.lineTo(ax + w * .26, ay + h * .3); g.closePath(); g.fill(); }
 }
 
+/* --- towns and cities: raised isometric blocks of streets, buildings taller towards each city's centre --- */
+let URB = null;
+function urbInfo() {
+  if (URB) return URB;
+  const I = new Float32Array(N), anchor = new Map();
+  CITIES.forEach(c => {
+    const pf = Math.max(0, Math.min(1, (Math.log10(c.pop) - 4) / 2.5)), spread = 1.1 + Math.sqrt(c.pop) / 700;
+    let best = -1, bd = 1e9;
+    for (const d of c.munis) {
+      const i = muniIdx.get(d); if (i == null) continue;
+      for (const k of cellsOf[i]) {
+        const dist = Math.hypot(cx(k) - c.x, cy(k) - c.y) / HW, v = pf * Math.exp(-dist / spread);
+        if (v > I[k]) I[k] = v;
+        if (SUB[k] && SUB[k].includes('urban') && dist < bd) { bd = dist; best = k; }
+      }
+    }
+    if (best >= 0) anchor.set(best, c);
+  });
+  return (URB = { I, anchor });
+}
+function poly(g, pts) { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); g.closePath(); g.fill(); }
+const up = (p, h) => [p[0], p[1] - h];
+const lerp2 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+/* box on a lot q = [n, e, s, w] (iso rhombus), height H; light comes from the upper left */
+function isoBox(g, q, H, wall, roof, bands, lf) {
+  const [n, e, s, w] = q;
+  g.fillStyle = 'rgba(30,25,15,.28)'; poly(g, [s, e, [e[0] + H * .55, e[1] + H * .1], [s[0] + H * .55, s[1] + H * .1]]);
+  g.fillStyle = rgbMul(wall, .98 * lf); poly(g, [w, s, up(s, H), up(w, H)]);
+  g.fillStyle = rgbMul(wall, .74 * lf); poly(g, [s, e, up(e, H), up(s, H)]);
+  if (bands) {
+    g.strokeStyle = bands; g.lineWidth = .006; g.beginPath();
+    const step = .028;
+    for (let h = step * .8; h < H - step * .4; h += step) { const A = up(w, h), B = up(s, h), C = up(e, h); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.lineTo(C[0], C[1]); }
+    g.stroke();
+  }
+  g.fillStyle = rgbMul(roof, lf); poly(g, [up(n, H), up(e, H), up(s, H), up(w, H)]);
+  g.strokeStyle = 'rgba(40,32,24,.35)'; g.lineWidth = .005; g.beginPath(); g.moveTo(...up(w, H)); g.lineTo(...up(s, H)); g.lineTo(...up(e, H)); g.moveTo(...up(s, H)); g.lineTo(...s); g.stroke();
+}
+function isoHouse(g, q, H, wall, roofc, lf) {
+  const [n, e, s, w] = q, r = Math.min(H * .9, Math.hypot(e[0] - w[0], e[1] - w[1]) * .28);
+  isoBox(g, q, H, wall, wall, null, lf);
+  const R1 = up(lerp2(n, e, .5), H + r), R2 = up(lerp2(w, s, .5), H + r);
+  g.fillStyle = rgbMul(roofc, .8 * lf); poly(g, [R2, up(w, H), up(n, H), R1]);
+  g.fillStyle = rgbMul(roofc, 1.02 * lf); poly(g, [R2, up(s, H), up(e, H), R1]);
+  g.fillStyle = rgbMul(wall, 1.05 * lf); poly(g, [up(w, H), up(s, H), R2]);
+}
+const WALLS = ['#f4efe4', '#f1ead9', '#efe3c4', '#ecd9b0', '#e8c98f', '#f0d2c2', '#dfe4e6'];
+const ROOFS = ['#c6643a', '#b9552f', '#cf7444', '#a94b2c'];
+const TOWERS = [['#9fb9cc', '#d7e3ea'], ['#b8c4cc', '#e2e6e8'], ['#d9cfbd', '#ece5d6'], ['#8ea8bb', '#c9d6df']];
+/* a block centred at (ox, oy): half-width hw, n x n lots, intensity I (0 village .. 1 city centre) */
+function townBlock(g, ox, oy, hw, n, I, opt, rng, objs, lf) {
+  const hh = hw * .56, Nn = [ox, oy - hh], E = [ox + hw, oy], S = [ox, oy + hh], Wp = [ox - hw, oy];
+  const P = (s, t) => [Nn[0] + s * (E[0] - Nn[0]) + t * (Wp[0] - Nn[0]), Nn[1] + s * (E[1] - Nn[1]) + t * (Wp[1] - Nn[1])];
+  const th = opt.thick ? hw * .06 : hw * .025;
+  g.fillStyle = rgbMul('#7d766b', lf); poly(g, [Wp, S, E, [E[0], E[1] + th], [S[0], S[1] + th], [Wp[0], Wp[1] + th]]);
+  g.fillStyle = rgbMul('#9f998d', lf); poly(g, [Nn, E, S, Wp]);
+  // centre lines on the main streets
+  g.strokeStyle = 'rgba(245,235,200,.35)'; g.lineWidth = hw * .006; g.setLineDash([hw * .02, hw * .02]); g.beginPath();
+  for (let i = 1; i < n; i++) { const a = P(i / n, 0), b = P(i / n, 1), c = P(0, i / n), d = P(1, i / n); g.moveTo(...a); g.lineTo(...b); g.moveTo(...c); g.lineTo(...d); }
+  g.stroke(); g.setLineDash([]);
+  const gap = opt.gap || .16;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const a = (i + gap / 2) / n, b = (i + 1 - gap / 2) / n, c = (j + gap / 2) / n, d = (j + 1 - gap / 2) / n;
+    const lot = [P(a, c), P(b, c), P(b, d), P(a, d)], sc = (i + .5) / n, tc = (j + .5) / n, ctr = P(sc, tc);
+    const cen = Math.max(0, 1 - Math.hypot(sc - .5, tc - .5) * 1.9), r = rng(), r2 = rng(), r3 = rng();
+    const mid = opt.anchor && i === n >> 1 && j === n >> 1;
+    g.fillStyle = rgbMul(mid ? '#e6dcc5' : '#cfc7b6', lf); poly(g, lot);
+    const sub4 = (m) => { const out = []; for (let u = 0; u < m; u++) for (let v = 0; v < m; v++) { const f = .1 / m; out.push([P(a + (b - a) * (u / m + f), c + (d - c) * (v / m + f)), P(a + (b - a) * ((u + 1) / m - f), c + (d - c) * (v / m + f)), P(a + (b - a) * ((u + 1) / m - f), c + (d - c) * ((v + 1) / m - f)), P(a + (b - a) * (u / m + f), c + (d - c) * ((v + 1) / m - f))]); } return out; };
+    const sz = hw / n;
+    if (mid) { // the old centre: a square with a church
+      objs.push([ctr[1], () => {
+        const q = sub4(2);
+        oTree(g, q[0][2][0], q[0][2][1] + sz * .05, sz * .35, '#4f8a36');
+        isoBox(g, q[3], sz * .55, '#f6f2ea', '#e9e1d0', null, lf);
+        const tq = sub4(3)[6], th2 = sz * 1.25; isoBox(g, tq, th2, '#f6f2ea', '#efe8da', null, lf);
+        const tp = up(lerp2(tq[0], tq[2], .5), th2); g.fillStyle = rgbMul('#b9552f', lf); poly(g, [up(tq[3], th2), up(tq[2], th2), up(tq[1], th2), [tp[0], tp[1] - sz * .45]]);
+      }]);
+      continue;
+    }
+    if (r < .06 + (1 - I) * .08 && !opt.village) { // a park
+      g.fillStyle = rgbMul('#8fbf5e', lf); poly(g, lot);
+      for (const q of sub4(2)) if (rng() < .8) { const p = lerp2(q[0], q[2], .5); objs.push([p[1], () => oTree(g, p[0], p[1], sz * .32, rng() < .5 ? '#3f7a2f' : '#4b8a36')]); }
+      continue;
+    }
+    const H = sz * (.35 + I * (.6 + 6.5 * cen * Math.pow(r2, 1.6)) + r3 * .25);
+    if (opt.village || H < sz * .62) { // houses with tiled roofs
+      for (const q of sub4(2)) if (rng() < .92) { const wall = WALLS[Math.floor(rng() * WALLS.length)], rf = ROOFS[Math.floor(rng() * ROOFS.length)], hh2 = sz * (.2 + rng() * .1); objs.push([lerp2(q[0], q[2], .5)[1], () => isoHouse(g, q, hh2, wall, rf, lf)]); }
+      continue;
+    }
+    if (H < sz * 1.6) { // apartment blocks, some with tiled roofs
+      const wall = WALLS[Math.floor(r3 * WALLS.length)], q = sub4(1)[0];
+      objs.push([ctr[1], () => r < .35 ? isoHouse(g, q, H, wall, ROOFS[Math.floor(r2 * 4)], lf) : isoBox(g, q, H, wall, '#d6d0c4', 'rgba(70,60,50,.3)', lf)]);
+      continue;
+    }
+    const [wc, rc] = TOWERS[Math.floor(r3 * TOWERS.length)], q = sub4(1)[0];
+    objs.push([ctr[1], () => {
+      isoBox(g, q, H, wc, rc, 'rgba(255,255,255,.35)', lf);
+      if (H > sz * 2.4) { const t2 = [lerp2(q[0], q[2], .18), lerp2(q[1], q[3], .18), lerp2(q[2], q[0], .18), lerp2(q[3], q[1], .18)].map(p => up(p, H)); isoBox(g, [t2[0], t2[1], t2[2], t2[3]], sz * .18, '#8b97a0', '#b9c2c8', null, lf); }
+    }]);
+  }
+}
 /* --- one tile --- */
 function paintTile(k, rp) {
   const W2 = 2.1, TOP = 1.8, H2 = TOP + 1.12;
@@ -877,7 +978,16 @@ function paintTile(k, rp) {
 
   // objects, sorted back to front
   const objs = [];
-  const mountain = m > 900 || emax > 1250, hilly = !mountain && (m > 420 || sd > 70);
+  const dens = (MUNI[muni[k]] || {}).density || 0;
+  const nUrban = sub.filter(s => s === 'urban').length;
+  const U = urbInfo(), Ik = Math.max(U.I[k], Math.max(0, Math.min(1, (Math.log10(Math.max(1, dens)) - 2) / 1.6)) * .45);
+  const anchorCity = U.anchor.get(k);
+  const cityMode = nUrban >= 4 || (nUrban >= 3 && Ik > .2) || (anchorCity && nUrban >= 2);
+  const BHW = .8, BOY = .03;
+  if (cityMode) townBlock(g, 0, BOY, BHW, Ik > .6 ? 5 : 4, Ik, { thick: true, anchor: !!anchorCity }, rng, objs, lf);
+  else for (let j = 0; j < 7; j++) if (sub[j] === 'urban') townBlock(g, U_SX[j] * .92, U_SY[j] * .92 + .04, .27, 2, Ik * .4, { village: true, anchor: !!anchorCity && j === 0, gap: .22 }, rng, objs, lf);
+  const inBlock = (x, y) => cityMode && Math.abs(x) / BHW + Math.abs(y - BOY) / (BHW * .56) <= 1.12;
+  const mountain = !cityMode && (m > 900 || emax > 1250), hilly = !mountain && !cityMode && (m > 420 || sd > 70);
   if (mountain) {
     const n = 2 + (rng() < .5 ? 1 : 0), snow = emax > 1500;
     for (let i = 0; i < n; i++) {
@@ -889,8 +999,6 @@ function paintTile(k, rp) {
     const n = 1 + Math.floor(rng() * 2.5);
     for (let i = 0; i < n; i++) { const px = (rng() - .5) * 1, py = (rng() - .3) * 1, w = .3 + rng() * .22, col = gcol(sub[nearest(px, py)], nearest(px, py)); if (inHex(px, py, .8)) objs.push([py - .2, () => oMound(g, px, py, w, w * (.38 + Math.min(.3, (m - 300) / 1500)), col, lf)]); }
   }
-  const dens = (MUNI[muni[k]] || {}).density || 0;
-  const nUrban = sub.filter(s => s === 'urban').length;
   const SP = { broadleaf: [.19, 1], conifer: [.17, 1], mixedforest: [.18, 1], transwood: [.25, .9], montado: [.33, .85], olive: [.15, .95], orchard: [.14, .95], heath: [.24, .75], scrub: [.22, .85], grass: [.3, .55], pasture: [.36, .35], mosaic: [.42, .4], arable: [.7, .25], urban: [.15, .95], industrial: [.3, .9], rock: [.26, .7], sparse: [.36, .5], burnt: [.2, .8], wetland: [.17, .8], rice: [.9, .1], vineyard: [.9, .08] };
   const step = .1;
   for (let gx = -1; gx <= 1; gx += step) for (let gy = -1; gy <= 1; gy += step) {
@@ -898,6 +1006,8 @@ function paintTile(k, rp) {
     if (!inHex(x, y, .9)) { rng(); continue; }
     const jj = nearest(x, y), cls = sub[jj], sp = SP[cls], r = rng();
     if (!sp || r > (step / sp[0]) ** 2 * sp[1]) continue;
+    if (inBlock(x, y)) continue;
+    if (cls === 'urban') { if (cityMode || rng() < .5) { const hw2 = .055 + rng() * .02, q = [[x, y - hw2 * .56], [x + hw2, y], [x, y + hw2 * .56], [x - hw2, y]], wall = WALLS[Math.floor(rng() * WALLS.length)], rf = ROOFS[Math.floor(rng() * 4)]; objs.push([y, () => isoHouse(g, q, hw2 * .6, wall, rf, lf)]); } continue; }
     if (mountain && rng() < .55) continue;
     const s = .16 + rng() * .05, hi = e[jj] > 1400, rr = rng();
     let fn = null;
