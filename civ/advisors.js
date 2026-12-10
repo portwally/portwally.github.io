@@ -3,7 +3,7 @@
 const P = window.PT; if (!P) return;
 const { D, MUNI, esc, fmtN, eur, pct, int } = P;
 /* scope: PT, ES or IB (all), shared with the top bar's country button (P.S.nation).
-   Portugal's statistics are complete; Spain has population, income, points, land, climate and culture so far. */
+   Both countries have their 2021 census; GDP, earnings, housing, trade, electricity and the military are Portugal only. */
 const NAME = { PT: 'Portugal', ES: 'Spain', IB: 'Iberia' };
 const sc = () => P.S.nation || 'IB';
 const ctry = o => o.country || 'PT';
@@ -21,7 +21,7 @@ const PC = () => CITIES.filter(c => ctry(c) === 'PT'), PD = () => DISTS.filter(d
 const distWord = () => sc() === 'PT' ? 'district' : sc() === 'ES' ? 'province' : 'district or province';
 const distHead = () => sc() === 'PT' ? 'district' : sc() === 'ES' ? 'province' : 'district and province';
 /* Portugal-only sections: a note in Spain, a badge in Iberia */
-const nope = what => `<div class="nope"><b>${esc(what)}:</b> only on the map for Portugal so far. Spain's census detail, GDP and similar statistics are not loaded yet. Switch to Portugal or All above to see them.</div>`;
+const nope = what => `<div class="nope"><b>${esc(what)}:</b> only on the map for Portugal. Spain's GDP, trade and similar statistics are not on this map. Switch to Portugal or All above to see them.</div>`;
 const ptOnly = html => sc() === 'ES' ? '' : sc() === 'IB' ? html.replace('</h3>', ' <span class="po">Portugal only</span></h3>') : html;
 /* a district/province value: its own figure, else the population-weighted mean of its municipalities */
 function dval(d, f) {
@@ -331,11 +331,19 @@ const DASH = {
     if (sc() === 'ES') {
       circles = null; ovl = mkOvl('gross income per tax return (2024)', m => m.income, v => '€' + int(v));
       const cs = CITIES.slice().sort((a, b) => (b.income || 0) - (a.income || 0));
-      return nope('GDP by region, jobs by sector and city specialisations') +
-        kpis([['Income per tax return', '€' + int(NATES.income), '2024, Spain'], ['Population', fmtN(NATES.pop), '2021'], ['Cities on the map', String(CITIES.length), '']]) +
-        `<h3>Cities by income</h3><p class="cap">Mean gross income per IRPF tax return, 2024. Until GDP is loaded this is the best measure of wealth here; the map is tinted by it.</p>` +
+      const jobs = Object.entries(NATES.jobs || {}).sort((a, b) => b[1] - a[1]), J = D.jobLabels, tot = sum(NATES.jobs);
+      const dsel = (H.districtsOf ? H.districtsOf(NATES) : []).filter(d => d.v > 0);
+      const spec = CITIES.filter(c => c.jobs).map(c => ({ c, d: (H.districtsOf(c).find(x => x.k === st.econSector) || {}) })).sort((a, b) => (b.d.lq || 0) - (a.d.lq || 0));
+      return nope('GDP by region and by city') +
+        kpis([['Income per tax return', '€' + int(NATES.income), '2024, Spain'], ['Employed', fmtN(NATES.employed), 'Censo 2021'], ['Top sector', jobs.length ? J[jobs[0][0]] : '—', jobs.length ? pct(jobs[0][1] / tot) + ' of jobs' : '']]) +
+        `<h3>Cities by income</h3><p class="cap">Mean gross income per IRPF tax return, 2024. Without GDP this is the best measure of wealth here; the map is tinted by it.</p>` +
         barList(cs.map(c => ({ l: c.name, v: c.income, h: 'c:' + c.name })), v => v ? '€' + int(v) : '—') +
-        src('Agencia Tributaria (AEAT), IRPF statistics by municipality, 2024; population: INE via Eurostat GISCO LAU 2021.');
+        `<h3>Where people work</h3><p class="cap">Employed residents by sector, Censo de Población 2021.</p>` +
+        barList(jobs.map(([k, v]) => ({ l: J[k] || k, v })), v => pct(v / tot)) +
+        `<h3>Who specialises in what</h3><p class="cap">Location quotient: a city's share of employed residents in a sector ÷ Spain's share. ×2 = twice as concentrated.</p>` +
+        `<select data-sel="econSector" aria-label="Sector">${dsel.map(d => `<option value="${d.k}" ${d.k === st.econSector ? 'selected' : ''}>${esc(d.name)} (${esc(d.desc)})</option>`).join('')}</select>` +
+        barList(spec.slice(0, 12).map(x => ({ l: x.c.name, v: x.d.lq || 0, h: 'c:' + x.c.name })), v => '×' + v.toFixed(2)) +
+        src('Agencia Tributaria (AEAT), IRPF statistics by municipality, 2024; INE, Censo de Población 2021 (employed by CNAE section, 69962 and 69992).');
     }
     const CS = PC(), N0 = NATPT;
     const jobs = Object.entries(N0.jobs).sort((a, b) => b[1] - a[1]), J = D.jobLabels, tot = sum(N0.jobs);
@@ -349,7 +357,7 @@ const DASH = {
       const pp = CS.map(perPerson), lo = Math.min(...pp), hi = Math.max(...pp), mx = Math.max(...CS.map(c => c.gold));
       circles = CS.map(c => ({ id: c.name, x: c.x, y: c.y, r: 4 + 30 * Math.sqrt(c.gold / mx), fill: ramp((perPerson(c) - lo) / (hi - lo)) }));
     } else circles = null;
-    return (sc() === 'IB' ? `<div class="nope">GDP and jobs are only on the map for Portugal so far, so this dashboard shows Portugal. For Spain, switch to Spain above: it ranks cities by income instead.</div>` : '') +
+    return (sc() === 'IB' ? `<div class="nope">GDP is only on the map for Portugal, so this dashboard shows Portugal. For Spain, switch to Spain above: it ranks cities by income and shows Spain's jobs.</div>` : '') +
       kpis([['GDP ' + D.meta.gdpYear, eur(N0.gold), 'current prices'], ['Per person', '€' + int(perPerson(N0)), 'GDP ÷ census residents'], ['Top sector', J[jobs[0][0]], pct(jobs[0][1] / tot) + ' of jobs']]) +
       `<h3>GDP by region</h3><p class="cap">The 26 NUTS III regions (2024 map) are the smallest units Portugal publishes GDP for. Hover a region to light it up; click to fly there.</p>` +
       barList(nuts.map(n => ({ l: n.name, v: n.gdp, h: 'n:' + n.code })), eur) +
@@ -374,8 +382,10 @@ const DASH = {
         unemp: ['Unemployment', m => m.unemp, v => pct(v), 'INE Censos 2021, unemployed ÷ active'] },
       ES: { income: ['Income per tax return', m => m.income, v => '€' + int(v), 'Agencia Tributaria (AEAT), mean gross income per IRPF return, 2024'],
         median: ['Median income', m => m.incomeMedian, v => '€' + int(v), 'AEAT, median gross income per IRPF return, 2024'],
-        disp: ['Disposable income', m => m.incomeDisp, v => '€' + int(v), 'AEAT, mean disposable income per IRPF return, 2024'] },
-      IB: { income: ['Income (PT per taxpayer, ES per tax return)', m => m.income, v => '€' + int(v), 'Portugal: INE 0012748, income per IRS taxpayer, 2024; Spain: AEAT, income per IRPF return, 2024. The two are measured differently, so compare with care'] },
+        disp: ['Disposable income', m => m.incomeDisp, v => '€' + int(v), 'AEAT, mean disposable income per IRPF return, 2024'],
+        unemp: ['Unemployment', m => m.unemp, v => pct(v), 'INE, Censo de Población 2021, unemployed ÷ active (16+)'] },
+      IB: { income: ['Income (PT per taxpayer, ES per tax return)', m => m.income, v => '€' + int(v), 'Portugal: INE 0012748, income per IRS taxpayer, 2024; Spain: AEAT, income per IRPF return, 2024. The two are measured differently, so compare with care'],
+        unemp: ['Unemployment', m => m.unemp, v => pct(v), 'Censuses 2021: INE Portugal (Censos) and INE Spain (Censo de Población), unemployed ÷ active'] },
     }[sc()];
     if (!OPTS[st.prosp]) st.prosp = 'income';
     const [lab, f, fm, s] = OPTS[st.prosp];
@@ -384,45 +394,49 @@ const DASH = {
     const top = munisRank(f, 10, -1), bot = munisRank(f, 10, 1);
     const ds = DISTS.map(d => ({ d, v: dval(d, f) })).filter(x => x.v != null).sort((a, b) => b.v - a.v);
     const head = sc() === 'PT' ? kpis([['Income per taxpayer', '€' + int(NATPT.income), '2024, Portugal'], ['House prices', NATPT.house ? '€' + int(NATPT.house) + '/m²' : '—', D.meta.houseYear || ''], ['Unemployment', pct(NATPT.unemp), 'Censos 2021']])
-      : sc() === 'ES' ? kpis([['Income per tax return', '€' + int(NATES.income), '2024, Spain'], ['Highest', top[0] ? fm(f(top[0])) : '—', top[0] ? top[0].name : ''], ['Lowest', bot[0] ? fm(f(bot[0])) : '—', bot[0] ? bot[0].name : '']])
+      : sc() === 'ES' ? kpis([['Income per tax return', '€' + int(NATES.income), '2024, Spain'], ['Unemployment', pct(NATES.unemp), 'Censo 2021'], ['Highest', top[0] ? fm(f(top[0])) : '—', top[0] ? top[0].name : '']])
       : kpis([['Portugal', '€' + int(NATPT.income), 'income per taxpayer, 2024'], ['Spain', '€' + int(NATES.income), 'income per tax return, 2024'], ['House prices', NATPT.house ? '€' + int(NATPT.house) + '/m²' : '—', 'Portugal only']]);
     return head +
       `<h3>Rank the municipalities</h3>` + segs('prosp', Object.entries(OPTS).map(([k, v]) => [k, v[0]]), st.prosp) +
-      `<p class="cap">The map is tinted by the measure you pick here.${sc() === 'ES' ? ' House prices, rents, earnings and unemployment are on the map for Portugal only so far.' : sc() === 'IB' ? ' Earnings, purchasing power, house prices, rents and unemployment are on the map for Portugal only: switch to Portugal above to rank by them.' : ''}</p>` +
+      `<p class="cap">The map is tinted by the measure you pick here.${sc() === 'ES' ? ' House prices, rents and earnings are on the map for Portugal only.' : sc() === 'IB' ? ' Earnings, purchasing power, house prices and rents are on the map for Portugal only: switch to Portugal above to rank by them.' : ''}</p>` +
       `<div class="row2"><div><div class="sect">Highest</div>${barList(top.map(m => ({ l: m.name, v: f(m), h: 'm:' + m.dico })), fm)}</div><div><div class="sect">Lowest</div>${barList(bot.map(m => ({ l: m.name, v: f(m), h: 'm:' + m.dico, c: '#8a7d68' })), fm)}</div></div>` +
       `<h3>By ${distHead()}</h3>` + barList(ds.map(({ d, v }) => ({ l: d.name, v, h: 'd:' + d.code })), fm) +
       `<p class="cap">${distWord()[0].toUpperCase() + distWord().slice(1)} figures are population-weighted averages of municipal values where no official figure exists.</p>` + src(s + '.');
   },
   people() {
-    const OPTS = sc() === 'PT' ? { growth: ['Growth 2021–25', growth, v => (v >= 0 ? '+' : '') + pct(v)], old: ['Aged 65+', share65, v => pct(v, 0)], abroad: [D.meta.bornLabel ? D.meta.bornLabel[0].toUpperCase() + D.meta.bornLabel.slice(1) : 'Born abroad', abroad, v => pct(v, 0)], density: ['Density', m => m.density, v => int(v) + '/km²'] }
-      : { density: ['Density', m => m.density || (m.pop && m.area ? m.pop / m.area : null), v => int(v) + '/km²'], pop: ['Population', m => m.pop, int] };
+    const OPTS = { growth: ['Growth 2021–25', growth, v => (v >= 0 ? '+' : '') + pct(v)], old: ['Aged 65+', share65, v => pct(v, 0)], abroad: [D.meta.bornLabel ? D.meta.bornLabel[0].toUpperCase() + D.meta.bornLabel.slice(1) : 'Born abroad', abroad, v => pct(v, 0)], density: ['Density', m => m.density || (m.pop && m.area ? m.pop / m.area : null), v => int(v) + '/km²'] };
     if (!OPTS[st.people]) st.people = 'density';
     const [lab, f, fm] = OPTS[st.people];
     circles = null;
     ovl = mkOvl(lab.toLowerCase(), f, fm, { div: st.people === 'growth', note: st.people === 'growth' ? 'red shrank, green grew' : undefined });
-    const g = growth(NATPT);
+    const g = growth(NATPT), gE = growth(NATES);
+    const ageN = sc() === 'PT' ? NATPT.age : sc() === 'ES' ? NATES.age : Object.fromEntries(Object.keys(NATPT.age || {}).map(k => [k, (NATPT.age[k] || 0) + ((NATES.age || {})[k] || 0)]));
     return (sc() === 'PT' ? kpis([['Population', fmtN(NATPT.pop), 'Censos 2021'], ['Growth 2021–25', g == null ? '—' : (g >= 0 ? '+' : '') + pct(g), 'INE annual estimates'], ['Aged 65+', pct(share65(NATPT), 0), 'Censos 2021']])
+      : sc() === 'ES' ? kpis([['Population', fmtN(NATES.pop), '2021'], ['Growth 2021–25', gE == null ? '—' : (gE >= 0 ? '+' : '') + pct(gE), 'INE padrón, 1 January'], ['Aged 65+', pct(share65(NATES), 0), 'Censo 2021']])
       : kpis([['Population', fmtN(NAT.pop), sc() === 'ES' ? '2021' : '2021 (Andorra 2021, Gibraltar 2016)'], ['Area', int(NAT.area) + ' km²', ''], ['Density', int(NAT.pop / NAT.area) + ' /km²', '']])) +
       `<h3>Population by ${distHead()}</h3>` + barList(DISTS.slice().sort((a, b) => b.pop - a.pop).map(d => ({ l: d.name, v: d.pop, h: 'd:' + d.code })), int) +
       `<h3>Rank the municipalities</h3>` + segs('people', Object.entries(OPTS).map(([k, v]) => [k, v[0]]), st.people) +
-      `<p class="cap">The map is tinted by the measure you pick here.${sc() !== 'PT' ? ' Growth, age and place of birth are on the map for Portugal only so far.' : ''}</p>` +
+      `<p class="cap">The map is tinted by the measure you pick here.</p>` +
       `<div class="row2"><div><div class="sect">Highest</div>${barList(munisRank(f, 10, -1).map(m => ({ l: m.name, v: f(m), h: 'm:' + m.dico })), fm)}</div><div><div class="sect">Lowest</div>${barList(munisRank(f, 10, 1).map(m => ({ l: m.name, v: f(m), h: 'm:' + m.dico, c: '#8a7d68' })), fm)}</div></div>` +
-      ptOnly(`<h3>Generations</h3><p class="cap">Residents by age, Censos 2021.</p>` + barList((D.labels.age || []).map(([k, l]) => ({ l, v: NATPT.age[k] / sum(NATPT.age) })), v => pct(v, 0))) +
-      (sc() === 'PT' ? `<p class="cap">Growth uses INE's annual population estimates (31 December), which come from administrative records since 2021 and run higher than the census count used elsewhere; compare years within that series only.</p>` : '') +
-      src([sc() !== 'ES' ? 'INE Censos 2021 (0012355 population by age, place of birth); INE annual estimates 0012918' : '', sc() !== 'PT' ? 'Spain: INE population via Eurostat GISCO LAU 2021' : ''].filter(Boolean).join('; ') + '.');
+      `<h3>Generations</h3><p class="cap">Residents by age, census 2021.</p>` + barList((D.labels.age || []).map(([k, l]) => ({ l, v: ageN[k] / sum(ageN) })), v => pct(v, 0)) +
+      (sc() !== 'ES' ? `<p class="cap">Portugal's growth uses INE's annual population estimates (31 December), which come from administrative records since 2021 and run higher than the census count used elsewhere; compare years within that series only.</p>` : '') +
+      (sc() !== 'PT' ? `<p class="cap">Spain's growth uses INE's official municipal register (padrón) figures for 1 January.</p>` : '') +
+      src([sc() !== 'ES' ? 'INE Censos 2021 (0012355 population by age, place of birth); INE annual estimates 0012918' : '', sc() !== 'PT' ? 'Spain: INE population via Eurostat GISCO LAU 2021; INE Censo de Población 2021 (68536 age, place of birth); INE padrón 29005' : ''].filter(Boolean).join('; ') + '.');
   },
   knowledge() {
-    if (sc() === 'ES') { circles = null; ovl = null; return nope('Degrees, universities and the science and tech workforce'); }
     const sciShare = o => o.sci && sum(o.jobs) ? o.sci / sum(o.jobs) : null;
-    ovl = mkOvl('residents 21+ with a degree (2021)', m => m.degrees, v => pct(v, 0));
-    return (sc() === 'IB' ? `<div class="nope">Education and workforce figures are only on the map for Portugal so far, so this dashboard shows Portugal.</div>` : '') +
-      kpis([['Have a degree', pct(NATPT.degrees, 0), 'residents 21+, 2021'], ['Science & tech workers', fmtN(NATPT.sci), 'ICT + professional (J + M)'], ['Share of jobs', pct(sciShare(NATPT)), 'Censos 2021']]) +
-      `<h3>Degrees by district</h3>` + barList(PD().sort((a, b) => b.degrees - a.degrees).map(d => ({ l: d.name, v: d.degrees, h: 'd:' + d.code })), v => pct(v, 0)) +
+    const age = sc() === 'PT' ? '21+' : sc() === 'ES' ? '25+' : 'PT 21+, ES 25+';
+    ovl = mkOvl(`residents ${age} with a degree (2021)`, m => m.degrees, v => pct(v, 0));
+    const N0 = sc() === 'ES' ? NATES : NATPT;
+    return (sc() === 'IB' ? kpis([['Degrees, Portugal', pct(NATPT.degrees, 0), 'residents 21+, 2021'], ['Degrees, Spain', pct(NATES.degrees, 0), 'residents 25+, 2021'], ['Science & tech workers', fmtN((NATPT.sci || 0) + (NATES.sci || 0)), 'ICT + professional (J + M)']])
+      : kpis([['Have a degree', pct(N0.degrees, 0), `residents ${age}, 2021`], ['Science & tech workers', fmtN(N0.sci), 'ICT + professional (J + M)'], ['Share of jobs', pct(sciShare(N0)), 'census 2021']])) +
+      `<h3>Degrees by ${distHead()}</h3>` + barList(DISTS.filter(d => d.degrees != null).sort((a, b) => b.degrees - a.degrees).map(d => ({ l: d.name, v: d.degrees, h: 'd:' + d.code })), v => pct(v, 0)) +
       `<h3>Most educated municipalities</h3>` + barList(munisRank(m => m.degrees, 12).map(m => ({ l: m.name, v: m.degrees, h: 'm:' + m.dico })), v => pct(v, 0)) +
+      (sc() === 'IB' ? `<p class="cap">Portugal counts residents aged 21+, Spain those aged 25+ (INE Spain's municipal age bands do not split at 21), so Spain's shares are a little higher than a 21+ count would give.</p>` : '') +
       `<h3>Science & tech hubs</h3><p class="cap">Share of employed residents in information & communication and professional, scientific & technical services.</p>` +
-      barList(PC().sort((a, b) => sciShare(b) - sciShare(a)).map(c => ({ l: c.name, v: sciShare(c), h: 'c:' + c.name })), v => pct(v)) +
+      barList(CITIES.filter(c => sciShare(c) != null).sort((a, b) => sciShare(b) - sciShare(a)).map(c => ({ l: c.name, v: sciShare(c), h: 'c:' + c.name })), v => pct(v)) +
       `<button class="cvbtn" data-lens="degrees" style="margin-top:14px">Show the degrees lens <span>›</span></button>` +
-      src('INE Censos 2021: 0012316 (higher education, 21+), 0012344 (employed by CAE section).');
+      src([sc() !== 'ES' ? 'INE Censos 2021: 0012316 (higher education, 21+), 0012344 (employed by CAE section)' : '', sc() !== 'PT' ? 'INE Censo de Población 2021: 66600, 66620, 66623 (education), 69962, 69992 (employed by CNAE section)' : ''].filter(Boolean).join('; ') + '.');
   },
   culture() {
     WON = (D.sites || []).filter(s => s.kind === 'wonder' && inSc(s));
@@ -432,18 +446,18 @@ const DASH = {
     const LG = D.langs || {}, lname = new Map((LG.langs || []).map(l => [l.id, l.name])), lpop = {};
     for (const m of MUNI) if (inSc(m)) { const id = (LG.munis || {})[m.dico]; if (id) lpop[id] = (lpop[id] || 0) + (m.pop || 0); }
     const wines = ((D.wine || {}).regions || []).filter(r => sc() === 'IB' || r.country === sc());
-    return (sc() === 'PT' ? kpis([['Wonders', String(WON.length), 'World Heritage sites on the map'], ['Culture workers', fmtN(NATPT.cult), 'arts & recreation (R)'], ['Hospitality jobs', fmtN(NATPT.jobs.I), 'hotels & restaurants (I)']])
+    return (sc() !== 'IB' ? kpis([['Wonders', String(WON.length), 'World Heritage sites on the map'], ['Culture workers', fmtN(NAT.cult), 'arts & recreation (R)'], ['Hospitality jobs', fmtN(NAT.jobs.I), 'hotels & restaurants (I)']])
       : kpis([['Wonders', String(WON.length), 'World Heritage sites on the map'], ['Languages', String(Object.keys(lpop).length), 'traditional, by municipality'], ['Wine regions', String(wines.length), 'protected designations']])) +
       `<h3>Wonders of ${NAME[sc()]}</h3><p class="cap">Click a wonder to fly to it.</p>` +
       WON.map((s, i) => `<div class="bl" data-site="${i}" style="grid-template-columns:minmax(0,1fr) auto;cursor:pointer"><span class="lb"><b style="font-family:Cinzel,serif;color:var(--gold2)">${esc(s.name)}</b></span><span style="color:var(--mute);font-size:13px">${esc(((s.desc || '').match(/\d{4}/) || [''])[0])}</span></div>`).join('') +
       (Object.keys(lpop).length > 1 ? `<h3>Languages</h3><p class="cap">Residents by the traditional language of their municipality (bilingual areas count once, under the regional language).</p>` +
         barList(Object.entries(lpop).sort((a, b) => b[1] - a[1]).map(([id, v]) => ({ l: lname.get(id) || id, v })), fmtN, '#c79be8') +
         `<button class="cvbtn" data-lens="lang" style="margin-top:10px">Show the languages lens <span>›</span></button>` : '') +
-      ptOnly(`<h3>Tourist economies</h3><p class="cap">Share of employed residents in hotels & restaurants.</p>` +
-        barList(munisRank(tour, 12).map(m => ({ l: m.name, v: tour(m), h: 'm:' + m.dico })), v => pct(v))) +
-      ptOnly(`<h3>Arts & recreation workers by city</h3>` + barList(PC().sort((a, b) => b.cult - a.cult).slice(0, 12).map(c => ({ l: c.name, v: c.cult, h: 'c:' + c.name })), int)) +
+      `<h3>Tourist economies</h3><p class="cap">Share of employed residents in hotels & restaurants${sc() !== 'PT' ? ' (Spain: municipalities of 500+ residents, the smallest INE publishes by sector)' : ''}.</p>` +
+        barList(munisRank(tour, 12).map(m => ({ l: m.name, v: tour(m), h: 'm:' + m.dico })), v => pct(v)) +
+      `<h3>Arts & recreation workers by city</h3>` + barList(CITIES.filter(c => c.cult != null).sort((a, b) => b.cult - a.cult).slice(0, 12).map(c => ({ l: c.name, v: c.cult, h: 'c:' + c.name })), int) +
       `<button class="cvbtn" data-lens="wine" style="margin-top:14px">Show the wine regions lens <span>›</span></button>` +
-      src('UNESCO World Heritage List' + (sc() !== 'ES' ? '; INE Censos 2021 employed population by CAE section (0012344)' : '') + '; regional language laws (see the languages lens).');
+      src('UNESCO World Heritage List' + (sc() !== 'ES' ? '; INE Censos 2021 employed population by CAE section (0012344)' : '') + (sc() !== 'PT' ? '; INE Censo de Población 2021 employed by CNAE section (69962, 69992)' : '') + '; regional language laws (see the languages lens).');
   },
   land() {
     const cells = []; for (let k = 0; k < P.N; k++) if (P.owner[k] >= 0 && inSc(MUNI[P.muni[k]] || {})) cells.push(k);
@@ -517,7 +531,7 @@ const DASH = {
         const f = k => { const c = COLS.find(x => x[0] === k), v = val(rw.o, k); return v == null ? '—' : c[2](v); };
         return `<tr data-h="${esc(rw.h)}"><td>${i + 1}</td><td>${esc(rw.n)}</td><td class="n">${esc(f(st.exSort))}</td><td class="n">${esc(f(st.exX))}</td><td class="n">${esc(f(st.exY))}</td></tr>`; }).join('')}</tbody></table></div>
       ${rows.length > shown ? `<p class="cap">Showing the first ${shown} of ${int(rows.length)}; change the sort to see others.</p>` : ''}` +
-      src((sc() !== 'ES' ? 'All INE indicators listed under Help → Sources' : '') + (sc() === 'IB' ? '; ' : '') + (sc() !== 'PT' ? 'Spain: INE population via GISCO LAU 2021, AEAT IRPF 2024' : '') + '; climate: CHELSA 1981–2010.');
+      src((sc() !== 'ES' ? 'All INE indicators listed under Help → Sources' : '') + (sc() === 'IB' ? '; ' : '') + (sc() !== 'PT' ? 'Spain: INE population via GISCO LAU 2021, INE Censo de Población 2021 and padrón, AEAT IRPF 2024' : '') + '; climate: CHELSA 1981–2010.');
   },
 };
 
@@ -527,7 +541,7 @@ function council() {
   circles = null; ovl = null;
   const groups = [...new Set(ADV.map(a => a.g))];
   return `<div class="kick">Your council</div><h2>Advisors</h2><p class="lead">Each advisor opens a dashboard on one part of ${sc() === 'IB' ? 'Iberia' : NAME[sc()]}'s real economy. Hover anything to see it on the map, hover the map to find it in the charts, and click to drill in.</p>` +
-    (sc() !== 'PT' ? `<p class="cap">Spain has population, income, ports, airports, power plants, land, climate, languages and wine regions so far; GDP, jobs, education and housing are Portugal only. Advisors say so where it matters.</p>` : '') +
+    (sc() !== 'PT' ? `<p class="cap">Both countries have their 2021 census (ages, birthplace, education, work and jobs). GDP, earnings, housing, trade, electricity and the military are Portugal only; advisors say so where it matters.</p>` : '') +
     groups.map(g => `<div class="sect">${esc(g)}</div>` + ADV.filter(a => a.g === g).map(a => `<button class="card" data-adv="${a.k}"><span class="em">${EMB[a.k]}</span><span><small>${esc(a.t.toUpperCase())}</small><b>${esc(a.n)}</b><span>${esc(a.d)}</span></span></button>`).join('')).join('') +
     `<p class="cap" style="margin-top:14px">Portugal: public data from INE (Statistics Portugal): Censos 2021, regional accounts, population estimates, trade, electricity, tax, earnings and housing statistics; plus port, airport, grid and defence sources, UNESCO and SRTM. Spain: INE via Eurostat GISCO, the tax agency (AEAT), Aena, Puertos del Estado, OpenStreetMap and regional language laws. Each dashboard lists its sources at the bottom.</p>`;
 }
