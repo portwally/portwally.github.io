@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Burn clock · Pedrógão Grande, 17 June 2017</title>
-    <script type="module" crossorigin src="./assets/index-CfaySS-X.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DWAnzNjw.css">
+    <script type="module" crossorigin src="./assets/index-CMarNAUo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BcBGOvo2.css">
   </head>
   <body>
     <div id="map" aria-label="Map" data-pt-label="Mapa"></div>
@@ -26,14 +26,15 @@
     </nav>
 
     <nav class="views" aria-label="View" data-pt-label="Vista">
-      <button data-view="fire" class="on" data-pt="Fogo">Fire</button>
-      <button data-view="swipe" data-pt="Antes / depois">Before / after</button>
-      <button data-view="severity" data-pt="Severidade">Severity</button>
-      <button data-view="count" data-pt="As vítimas">The count</button>
+      <button data-view="fire" class="on" aria-pressed="true" data-pt="Fogo">Fire</button>
+      <button data-view="swipe" aria-pressed="false" data-pt="Antes / depois">Before / after</button>
+      <button data-view="severity" aria-pressed="false" data-pt="Severidade">Severity</button>
+      <button data-view="count" aria-pressed="false" data-pt="As vítimas">The count</button>
     </nav>
 
     <div id="caption" aria-live="polite"></div>
     <aside id="legend" hidden></aside>
+    <figure id="smoke-inset" hidden></figure>
     <section id="count" hidden role="dialog" aria-modal="true" aria-label="The count" data-pt-label="As vítimas"></section>
 
     <footer id="clock">
