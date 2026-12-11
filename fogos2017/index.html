@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Burn clock · Pedrógão Grande, 17 June 2017</title>
+    <script type="module" crossorigin src="./assets/index-tcGKvcG0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BU4fqwTs.css">
+  </head>
+  <body>
+    <div id="map" aria-label="Map" data-pt-label="Mapa"></div>
+    <div id="map-after" hidden aria-hidden="true"></div>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div id="swipe" hidden role="slider" tabindex="0" aria-label="Before / after" data-pt-label="Antes / depois" aria-valuemin="0" aria-valuemax="100">
+      <span class="lab lab-before"></span><span class="grip"></span><span class="lab lab-after"></span>
+    </div>
+
+    <header id="title">
+      <h1 data-pt="Relógio do fogo">Burn clock</h1>
+      <p data-pt="Pedrógão Grande e Góis · 17 de junho de 2017">Pedrógão Grande and Góis · 17 June 2017</p>
+    </header>
+
+    <nav class="langs" aria-label="Language" data-pt-label="Idioma">
+      <button data-lang="en" lang="en">EN</button>
+      <button data-lang="pt" lang="pt">PT</button>
+    </nav>
+
+    <nav class="views" aria-label="View" data-pt-label="Vista">
+      <button data-view="fire" class="on" data-pt="Fogo">Fire</button>
+      <button data-view="swipe" data-pt="Antes / depois">Before / after</button>
+      <button data-view="severity" data-pt="Severidade">Severity</button>
+      <button data-view="count" data-pt="As vítimas">The count</button>
+    </nav>
+
+    <div id="caption" aria-live="polite"></div>
+    <aside id="legend" hidden></aside>
+    <section id="count" hidden aria-label="The count" data-pt-label="As vítimas"></section>
+
+    <footer id="clock">
+      <div class="readout">
+        <button id="play" aria-label="Play" data-pt-label="Reproduzir">▶</button>
+        <div>
+          <div id="time" class="time"></div>
+          <div id="tz" class="tz"></div>
+          <div id="weather" class="weather"></div>
+        </div>
+      </div>
+      <figure class="dial"><canvas id="dial" aria-hidden="true"></canvas><figcaption id="dial-label"></figcaption></figure>
+      <div id="track" role="slider" tabindex="0" aria-label="Time" data-pt-label="Hora">
+        <canvas id="burn"></canvas>
+      </div>
+    </footer>
+
+  </body>
+</html>

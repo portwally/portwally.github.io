@@ -1,0 +1,93 @@
+{
+ "coordinates": [
+  [
+   -8.393037803432435,
+   40.19878735908418
+  ],
+  [
+   -7.93099376527822,
+   40.19878735908418
+  ],
+  [
+   -7.93099376527822,
+   39.745020048228604
+  ],
+  [
+   -8.393037803432435,
+   39.745020048228604
+  ]
+ ],
+ "before": {
+  "date": "2017-06-14",
+  "scene": "S2A_29TNE_20170614_0_L2A"
+ },
+ "after": {
+  "date": "2017-08-08",
+  "scene": "S2B_29TNE_20170808_0_L2A"
+ },
+ "dnbr": {
+  "before": "2017-06-14",
+  "after": "2017-07-29",
+  "scene": "S2B_29TNE_20170729_0_L2A"
+ },
+ "dnbr_classes": [
+  {
+   "from": 0.1,
+   "key": "low",
+   "en": "Low",
+   "pt": "Baixa",
+   "rgba": [
+    246,
+    214,
+    150,
+    170
+   ]
+  },
+  {
+   "from": 0.27,
+   "key": "modlow",
+   "en": "Moderate-low",
+   "pt": "Moderada-baixa",
+   "rgba": [
+    236,
+    150,
+    80,
+    190
+   ]
+  },
+  {
+   "from": 0.44,
+   "key": "modhigh",
+   "en": "Moderate-high",
+   "pt": "Moderada-alta",
+   "rgba": [
+    196,
+    72,
+    40,
+    210
+   ]
+  },
+  {
+   "from": 0.66,
+   "key": "high",
+   "en": "High",
+   "pt": "Alta",
+   "rgba": [
+    100,
+    18,
+    30,
+    230
+   ]
+  }
+ ],
+ "areas_ha": {
+  "unburned_or_regrowth": 613,
+  "low": 3532,
+  "modlow": 8385,
+  "modhigh": 15957,
+  "high": 16774,
+  "no_data": 8
+ },
+ "credit": "Contains modified Copernicus Sentinel data 2017 (Sentinel-2 L2A via Element84 Earth Search)",
+ "method": "dNBR = NBR(14 Jun) - NBR(29 Jul), NBR from B8A and B12 at 20 m; classes after Key & Benson (2006); only inside the PT-FireSprd burn area"
+}
