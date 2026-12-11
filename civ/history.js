@@ -6,26 +6,26 @@ const P = window.PT; if (!P) return;
 const { MUNI, W, esc } = P;
 
 const POL = {
-  andalus: ['Al-Andalus', '#2f8f6a', 'Muslim-ruled Iberia: the Caliphate of Córdoba until 1031, then taifa kingdoms, Almoravids and Almohads.'],
-  caliph: ['Caliphate of Córdoba', '#2f8f6a', 'The Umayyad caliphate at its height under Almanzor, ruling most of the peninsula.'],
-  granada: ['Emirate of Granada', '#4fb38a', 'The last Muslim state in Iberia (1238–1492), under the Nasrid dynasty.'],
-  leon: ['Kingdom of León', '#7d5fc4', 'Christian kingdom of the north-west; the County of Portugal was part of it until the 12th century.'],
-  castcounty: ['County of Castile', '#c9563f', 'Frontier county of the Kingdom of León, independent in practice; a kingdom from 1065.'],
-  castile: ['Kingdom of Castile', '#c9563f', 'Castile; united for good with León in 1230 as the Crown of Castile.'],
-  ccastile: ['Crown of Castile', '#c9563f', 'León and Castile united (1230), with Andalusia, Murcia and, from 1492, Granada and the Canary Islands.'],
-  navarre: ['Kingdom of Navarre', '#d6a23a', 'Kingdom of Pamplona, later Navarre; its southern part was annexed by Castile in 1512.'],
-  aragoncounty: ['County of Aragon', '#e0c04a', 'Small Pyrenean county, a kingdom from 1035.'],
-  catalan: ['Catalan counties', '#e8875a', 'The County of Barcelona and its neighbours, the old Frankish March.'],
-  aragon: ['Crown of Aragon', '#e8875a', 'Aragon and the County of Barcelona joined in 1137; later Valencia, Majorca and lands across the Mediterranean.'],
-  portugal: ['Kingdom of Portugal', '#3f9ad6', 'Independent kingdom since 1139–1143 (Treaty of Zamora); its European borders have barely moved since 1297.'],
-  union: ['Portugal (Iberian Union)', '#3f9ad6', 'From 1580 to 1640 Portugal shared its king with Spain but kept its own laws, currency and empire.'],
-  spain: ['Spain', '#c9563f', 'The Crowns of Castile and Aragon, merged into one kingdom by the Nueva Planta decrees (1707–1716).'],
-  frontier: ['Frontier lands', '#8a7d62', 'Sparsely settled frontier between the Christian north and al-Andalus, raided by both sides.'],
-  britain: ['Great Britain', '#9a5fb0', 'Gibraltar since 1704 (Treaty of Utrecht, 1713); Menorca 1708–1782 and again 1798–1802.'],
-  uk: ['United Kingdom (Gibraltar)', '#9a5fb0', 'British Overseas Territory since 1713; Spain claims sovereignty.'],
-  andorra: ['Andorra', '#2b5fb8', 'Co-principality since the Pareatges of 1278, shared by the Bishop of Urgell and the Count of Foix (now the French president).'],
-  guanche: ['Guanche chiefdoms', '#a08a5a', 'The native peoples of the Canary Islands, conquered by Castile between 1402 and 1496.'],
-  empty: ['Uninhabited', '#55606a', 'The Azores and Madeira were uninhabited until Portuguese settlement in the 1420s–1430s.'],
+  andalus: ['Al-Andalus', '#2f8f6a', tr('Muslim-ruled Iberia: the Caliphate of Córdoba until 1031, then taifa kingdoms, Almoravids and Almohads.', 'A Península sob domínio muçulmano: o Califado de Córdova até 1031, depois os reinos de taifas, os Almorávidas e os Almóadas.')],
+  caliph: [tr('Caliphate of Córdoba', 'Califado de Córdova'), '#2f8f6a', tr('The Umayyad caliphate at its height under Almanzor, ruling most of the peninsula.', 'O califado omíada no seu auge, sob Almançor, dominando a maior parte da Península.')],
+  granada: [tr('Emirate of Granada', 'Emirado de Granada'), '#4fb38a', tr('The last Muslim state in Iberia (1238–1492), under the Nasrid dynasty.', 'O último estado muçulmano da Península (1238–1492), sob a dinastia nacérida.')],
+  leon: [tr('Kingdom of León', 'Reino de Leão'), '#7d5fc4', tr('Christian kingdom of the north-west; the County of Portugal was part of it until the 12th century.', 'Reino cristão do noroeste; o Condado Portucalense fez parte dele até ao século XII.')],
+  castcounty: [tr('County of Castile', 'Condado de Castela'), '#c9563f', tr('Frontier county of the Kingdom of León, independent in practice; a kingdom from 1065.', 'Condado de fronteira do Reino de Leão, independente na prática; reino a partir de 1065.')],
+  castile: [tr('Kingdom of Castile', 'Reino de Castela'), '#c9563f', tr('Castile; united for good with León in 1230 as the Crown of Castile.', 'Castela; unida definitivamente a Leão em 1230 como Coroa de Castela.')],
+  ccastile: [tr('Crown of Castile', 'Coroa de Castela'), '#c9563f', tr('León and Castile united (1230), with Andalusia, Murcia and, from 1492, Granada and the Canary Islands.', 'Leão e Castela unidos (1230), com a Andaluzia, Múrcia e, a partir de 1492, Granada e as Canárias.')],
+  navarre: [tr('Kingdom of Navarre', 'Reino de Navarra'), '#d6a23a', tr('Kingdom of Pamplona, later Navarre; its southern part was annexed by Castile in 1512.', 'Reino de Pamplona, mais tarde Navarra; a parte sul foi anexada por Castela em 1512.')],
+  aragoncounty: [tr('County of Aragon', 'Condado de Aragão'), '#e0c04a', tr('Small Pyrenean county, a kingdom from 1035.', 'Pequeno condado pirenaico, reino a partir de 1035.')],
+  catalan: [tr('Catalan counties', 'Condados catalães'), '#e8875a', tr('The County of Barcelona and its neighbours, the old Frankish March.', 'O Condado de Barcelona e os seus vizinhos, a antiga Marca franca.')],
+  aragon: [tr('Crown of Aragon', 'Coroa de Aragão'), '#e8875a', tr('Aragon and the County of Barcelona joined in 1137; later Valencia, Majorca and lands across the Mediterranean.', 'Aragão e o Condado de Barcelona uniram-se em 1137; mais tarde Valência, Maiorca e terras por todo o Mediterrâneo.')],
+  portugal: [tr('Kingdom of Portugal', 'Reino de Portugal'), '#3f9ad6', tr('Independent kingdom since 1139–1143 (Treaty of Zamora); its European borders have barely moved since 1297.', 'Reino independente desde 1139–1143 (Tratado de Zamora); as suas fronteiras europeias quase não mudaram desde 1297.')],
+  union: [tr('Portugal (Iberian Union)', 'Portugal (União Ibérica)'), '#3f9ad6', tr('From 1580 to 1640 Portugal shared its king with Spain but kept its own laws, currency and empire.', 'De 1580 a 1640 Portugal partilhou o rei com Espanha, mas manteve as suas leis, moeda e império.')],
+  spain: [tr('Spain', 'Espanha'), '#c9563f', tr('The Crowns of Castile and Aragon, merged into one kingdom by the Nueva Planta decrees (1707–1716).', 'As Coroas de Castela e Aragão, fundidas num só reino pelos decretos de Nueva Planta (1707–1716).')],
+  frontier: [tr('Frontier lands', 'Terras de fronteira'), '#8a7d62', tr('Sparsely settled frontier between the Christian north and al-Andalus, raided by both sides.', 'Fronteira pouco povoada entre o norte cristão e o al-Andalus, alvo de incursões de ambos os lados.')],
+  britain: [tr('Great Britain', 'Grã-Bretanha'), '#9a5fb0', tr('Gibraltar since 1704 (Treaty of Utrecht, 1713); Menorca 1708–1782 and again 1798–1802.', 'Gibraltar desde 1704 (Tratado de Utreque, 1713); Menorca em 1708–1782 e de novo em 1798–1802.')],
+  uk: [tr('United Kingdom (Gibraltar)', 'Reino Unido (Gibraltar)'), '#9a5fb0', tr('British Overseas Territory since 1713; Spain claims sovereignty.', 'Território Britânico Ultramarino desde 1713; Espanha reivindica a soberania.')],
+  andorra: ['Andorra', '#2b5fb8', tr('Co-principality since the Pareatges of 1278, shared by the Bishop of Urgell and the Count of Foix (now the French president).', 'Coprincipado desde os Pareatges de 1278, partilhado pelo Bispo de Urgel e pelo Conde de Foix (hoje o Presidente francês).')],
+  guanche: [tr('Guanche chiefdoms', 'Chefaturas guanches'), '#a08a5a', tr('The native peoples of the Canary Islands, conquered by Castile between 1402 and 1496.', 'Os povos nativos das Canárias, conquistados por Castela entre 1402 e 1496.')],
+  empty: [tr('Uninhabited', 'Desabitado'), '#55606a', tr('The Azores and Madeira were uninhabited until Portuguese settlement in the 1420s–1430s.', 'Os Açores e a Madeira estavam desabitados até ao povoamento português nas décadas de 1420–1430.')],
 };
 const YEARS = [1000, 1150, 1300, 1492, 1600, 1750, 2025];
 
@@ -93,21 +93,21 @@ function table(y) {
 }
 const cats = Object.entries(POL).map(([id, [name, col, desc]]) => ({ id, name, col, desc }));
 const L = {
-  key: 'history', label: 'Kingdoms through time', short: 'History', group: 'History', cat: true, cats, catMap: {}, ver: String(year),
-  desc: 'Who ruled each part of Iberia at a few key dates. Approximate: drawn by province (district in Portugal), with a latitude line where a frontier crossed a province, so medieval frontiers look straighter and steadier than they were.',
-  source: 'Simplified from standard historical atlases of the Reconquista, the Iberian Union (1580–1640) and the Treaty of Utrecht (1713)',
+  key: 'history', label: tr('Kingdoms through time', 'Reinos ao longo do tempo'), short: tr('History', 'História'), group: 'History', cat: true, cats, catMap: {}, ver: String(year),
+  desc: tr('Who ruled each part of Iberia at a few key dates. Approximate: drawn by province (district in Portugal), with a latitude line where a frontier crossed a province, so medieval frontiers look straighter and steadier than they were.', 'Quem governava cada parte da Península em algumas datas-chave. Aproximado: desenhado por província (distrito em Portugal), com uma linha de latitude onde uma fronteira atravessava uma província, por isso as fronteiras medievais parecem mais retas e estáveis do que foram.'),
+  source: tr('Simplified from standard historical atlases of the Reconquista, the Iberian Union (1580–1640) and the Treaty of Utrecht (1713)', 'Simplificado a partir de atlas históricos de referência sobre a Reconquista, a União Ibérica (1580–1640) e o Tratado de Utreque (1713)'),
   cell: k => { const i = P.muni[k]; return i >= 0 ? table(year)[i] : null; },
-  legendExtra: () => `<div class="hyrs">${YEARS.map(v => `<button data-y="${v}" class="${v === year ? 'on' : ''}">${v === 2025 ? 'Today' : v}</button>`).join('')}</div><p class="hnote">${esc(NOTE[year])}</p>`,
+  legendExtra: () => `<div class="hyrs">${YEARS.map(v => `<button data-y="${v}" class="${v === year ? 'on' : ''}">${v === 2025 ? tr('Today', 'Hoje') : v}</button>`).join('')}</div><p class="hnote">${esc(NOTE[year])}</p>`,
   legendWire: () => document.querySelectorAll('.hyrs [data-y]').forEach(b => b.onclick = () => { year = +b.dataset.y; L.ver = String(year); P.S.filter = null; P.setLens('history'); }),
 };
 const NOTE = {
-  1000: 'Almanzor\'s Caliphate of Córdoba at its height; the Christian kingdoms hold the north coast and the Duero valley.',
-  1150: 'Portugal recognised as a kingdom (1143) and Lisbon taken (1147); Aragon and Barcelona joined (1137).',
-  1300: 'Only the Emirate of Granada is left of al-Andalus; Portugal has reached its present borders (Treaty of Alcañices, 1297).',
-  1492: 'Granada falls to the Catholic Monarchs; Castile and Aragon share rulers but stay separate crowns. Navarre is still independent.',
-  1600: 'The Iberian Union: Philip II of Spain also king of Portugal (1580–1640). Navarre has been part of Castile since 1515.',
-  1750: 'One Kingdom of Spain after the Nueva Planta decrees; Gibraltar and Menorca British; Olivenza still Portuguese (until 1801).',
-  2025: 'Portugal, Spain, Andorra and Gibraltar (UK) today.',
+  1000: tr('Almanzor\'s Caliphate of Córdoba at its height; the Christian kingdoms hold the north coast and the Duero valley.', 'O Califado de Córdova de Almançor no seu auge; os reinos cristãos dominam a costa norte e o vale do Douro.'),
+  1150: tr('Portugal recognised as a kingdom (1143) and Lisbon taken (1147); Aragon and Barcelona joined (1137).', 'Portugal reconhecido como reino (1143) e Lisboa conquistada (1147); Aragão e Barcelona unidos (1137).'),
+  1300: tr('Only the Emirate of Granada is left of al-Andalus; Portugal has reached its present borders (Treaty of Alcañices, 1297).', 'Do al-Andalus resta apenas o Emirado de Granada; Portugal atingiu as fronteiras atuais (Tratado de Alcanizes, 1297).'),
+  1492: tr('Granada falls to the Catholic Monarchs; Castile and Aragon share rulers but stay separate crowns. Navarre is still independent.', 'Granada cai perante os Reis Católicos; Castela e Aragão partilham os monarcas, mas continuam coroas separadas. Navarra ainda é independente.'),
+  1600: tr('The Iberian Union: Philip II of Spain also king of Portugal (1580–1640). Navarre has been part of Castile since 1515.', 'A União Ibérica: Filipe II de Espanha é também rei de Portugal (1580–1640). Navarra faz parte de Castela desde 1515.'),
+  1750: tr('One Kingdom of Spain after the Nueva Planta decrees; Gibraltar and Menorca British; Olivenza still Portuguese (until 1801).', 'Um só Reino de Espanha após os decretos de Nueva Planta; Gibraltar e Menorca britânicos; Olivença ainda portuguesa (até 1801).'),
+  2025: tr('Portugal, Spain, Andorra and Gibraltar (UK) today.', 'Portugal, Espanha, Andorra e Gibraltar (Reino Unido) hoje.'),
 };
 for (const c of cats) L.catMap[c.id] = c;
 P.LENSES.push(L); P.PAL.history = ['#2f8f6a', '#7d5fc4', '#c9563f', '#d6a23a', '#e8875a', '#3f9ad6'];

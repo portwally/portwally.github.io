@@ -6,7 +6,7 @@
   const ON = { roads: true, rail: true, ports: true, military: false, wonders: true, trade: false, resources: true };
   try { Object.assign(ON, JSON.parse(localStorage.getItem('pt-layers') || '{}')); } catch (e) {}
   let L = null;
-  fetch('layers.json').then(r => r.json()).then(j => { L = prep(j); travelGraph(j); redraw(); }).catch(() => {});
+  fetch('layers.json').then(r => r.json()).then(j => { if (window.trData) trData(j); L = prep(j); travelGraph(j); redraw(); }).catch(() => {});
 
   /* ---------- travel-time lens: fastest time from a chosen city to every hexagon ----------
      Hexagons are nodes; neighbours are joined at local-road speed, and motorway, trunk-road or railway edges at their
@@ -52,14 +52,14 @@
   }
   const cityOpts = () => [...PT.CITIES].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${esc(c.name)}"${TR.city === c ? ' selected' : ''}>${esc(c.name)}</option>`).join('');
   const TL = {
-    key: 'travel', label: 'Travel time', short: 'Travel', group: 'Travel', fmt: 'hrs', range: { lo: 0, hi: 10 }, ver: '',
-    desc: 'Fastest time from the chosen city to every hexagon, by car on motorways, trunk roads and local roads, or by train on the railway network with local roads to and from the stations. A rough model: no traffic, ferries or timetables.',
-    source: 'Road and rail network from OpenStreetMap; speeds: motorway 110 km/h, trunk road 85, main railway 120, other railway 70, local roads 50',
-    none: 'No road or rail link (island)',
+    key: 'travel', label: tr('Travel time', 'Tempo de viagem'), short: tr('Travel', 'Viagem'), group: 'Travel', fmt: 'hrs', range: { lo: 0, hi: 10 }, ver: '',
+    desc: tr('Fastest time from the chosen city to every hexagon, by car on motorways, trunk roads and local roads, or by train on the railway network with local roads to and from the stations. A rough model: no traffic, ferries or timetables.', 'Tempo mais rápido da cidade escolhida até cada hexágono, de carro por autoestradas, estradas principais e estradas locais, ou de comboio pela rede ferroviária, com estradas locais de e para as estações. Um modelo aproximado: sem trânsito, ferries nem horários.'),
+    source: tr('Road and rail network from OpenStreetMap; speeds: motorway 110 km/h, trunk road 85, main railway 120, other railway 70, local roads 50', 'Rede rodoviária e ferroviária do OpenStreetMap; velocidades: autoestrada 110 km/h, estrada principal 85, linha ferroviária principal 120, outras linhas 70, estradas locais 50'),
+    none: tr('No road or rail link (island)', 'Sem ligação rodoviária ou ferroviária (ilha)'),
     cell: k => { const h = TR.hrs; return h && isFinite(h[k]) ? h[k] : null; },
     tOf: v => Math.max(0, Math.min(1, v / TL.range.hi)),
-    subtitle: () => (TR.city ? 'from ' + TR.city.name : '') + (TR.mode === 'rail' ? ' by train' : ' by car'),
-    legendExtra: () => `<div class="trv"><label>From <select id="trvfrom">${cityOpts()}</select></label><span class="seg"><button data-m="car" class="${TR.mode === 'car' ? 'on' : ''}">Car</button><button data-m="rail" class="${TR.mode === 'rail' ? 'on' : ''}">Train</button></span></div>`,
+    subtitle: () => (TR.city ? tr('from ', 'a partir de ') + TR.city.name : '') + (TR.mode === 'rail' ? tr(' by train', ' de comboio') : tr(' by car', ' de carro')),
+    legendExtra: () => `<div class="trv"><label>${tr('From', 'A partir de')} <select id="trvfrom">${cityOpts()}</select></label><span class="seg"><button data-m="car" class="${TR.mode === 'car' ? 'on' : ''}">${tr('Car', 'Carro')}</button><button data-m="rail" class="${TR.mode === 'rail' ? 'on' : ''}">${tr('Train', 'Comboio')}</button></span></div>`,
     legendWire: () => {
       const sel = document.getElementById('trvfrom'); if (sel) sel.onchange = () => setOrigin(PT.CITIES.find(c => c.name === sel.value));
       document.querySelectorAll('.trv [data-m]').forEach(b => b.onclick = () => { TR.mode = b.dataset.m; computeTravel(); PT.setLens('travel'); });
@@ -72,6 +72,7 @@
   document.head.appendChild(trvCss);
   let WT = null;
   fetch('wt.json').then(r => r.json()).then(j => {
+    if (window.trData) trData(j);
     j.parkPath = new Path2D(); j.parkEdge = new Path2D(); j.parkCells = new Map(); j.parkLbl = [];
     const C = W.grid.cols, Rr = W.grid.radius, VX = [], VY = [];
     for (let i = 0; i < 6; i++) { const a = (60 * i - 90) * Math.PI / 180; VX.push(Math.cos(a) * Rr); VY.push(Math.sin(a) * Rr); }
@@ -195,39 +196,43 @@
   const maxCargo = Math.max(1, ...(PTS.ports || []).map(p => p.cargo_tonnes || 0));
   const maxPax = Math.max(1, ...(PTS.airports || []).map(p => p.passengers || 0));
   const maxMW = Math.max(1, ...(PTS.power || []).map(p => p.capacity_mw || 0));
-  const fmt = v => v >= 1e6 ? (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'M' : v >= 1e3 ? Math.round(v / 1e3) + 'k' : String(Math.round(v));
+  const fmt = v => v >= 1e6 ? fx(v / 1e6, v >= 1e7 ? 0 : 1) + tr('M', ' M') : v >= 1e3 ? Math.round(v / 1e3) + tr('k', ' mil') : String(Math.round(v));
+  const PTYPE = { hydro: 'hídrica', 'pumped hydro': 'hídrica com bombagem', wind: 'eólica', solar: 'solar', gas: 'a gás natural', 'oil/gas': 'a fuelóleo/gás', oil: 'a fuelóleo', coal: 'a carvão', biomass: 'a biomassa', geothermal: 'geotérmica', nuclear: 'nuclear', 'solar thermal': 'solar térmica' };
+  const PSTAT = { operating: 'em funcionamento', closed: 'encerrada', construction: 'em construção', 'under construction': 'em construção', planned: 'planeada', decommissioned: 'desativada', disused: 'desativada', abandoned: 'abandonada', active: 'ativa', inactive: 'inativa', project: 'em projeto' };
+  const MKIND = { 'air base': 'base aérea', 'naval base': 'base naval', 'training area': 'campo de treino', base: 'base', barracks: 'quartel', 'firing range': 'carreira de tiro', airfield: 'aeródromo', headquarters: 'quartel-general', school: 'escola', depot: 'depósito', range: 'carreira de tiro', 'army base': 'base do exército', port: 'porto', radar: 'radar', academy: 'academia', hq: 'quartel-general', regiment: 'regimento' };
+  const enumPT = (M, v) => IS_PT && v != null && M[String(v).toLowerCase()] ? M[String(v).toLowerCase()] : v;
   function badgeItems() {
     const out = [];
     if (ON.ports) {
       for (const p of PTS.ports || []) if (p.x != null) out.push({ p, kind: 'port', g: 'anchor', ring: '#7cc4ff', bg: '#10263d', t: p.cargo_tonnes ? Math.sqrt(p.cargo_tonnes / maxCargo) : 0, min: p.cargo_tonnes > 5e6 ? 0 : 1.6,
-        tip: `<b>${esc(p.name)}</b><div class="mut">Seaport</div>` + (p.cargo_tonnes ? `<div class="r"><span>Cargo ${esc(String(p.year || ''))}</span><span>${fmt(p.cargo_tonnes)} t</span></div>` : '') + (p.containers_teu ? `<div class="r"><span>Containers</span><span>${fmt(p.containers_teu)} TEU</span></div>` : '') + (!p.cargo_tonnes && p.note ? `<div class="mut">${esc(p.note)}</div>` : '') });
+        tip: `<b>${esc(p.name)}</b><div class="mut">${tr('Seaport', 'Porto marítimo')}</div>` + (p.cargo_tonnes ? `<div class="r"><span>${tr('Cargo', 'Carga')} ${esc(String(p.year || ''))}</span><span>${fmt(p.cargo_tonnes)} t</span></div>` : '') + (p.containers_teu ? `<div class="r"><span>${tr('Containers', 'Contentores')}</span><span>${fmt(p.containers_teu)} TEU</span></div>` : '') + (!p.cargo_tonnes && p.note ? `<div class="mut">${esc(p.note)}</div>` : '') });
       for (const p of PTS.airports || []) if (p.x != null) out.push({ p, kind: 'air', g: 'plane', ring: '#e7cf93', bg: '#2a2010', t: p.passengers ? Math.sqrt(p.passengers / maxPax) : 0, min: p.passengers > 2e6 ? 0 : 1.8,
-        tip: `<b>${esc(p.name)}${p.iata ? ' (' + esc(p.iata) + ')' : ''}</b><div class="mut">Airport</div>` + (p.passengers ? `<div class="r"><span>Passengers ${esc(String(p.year || ''))}</span><span>${fmt(p.passengers)}</span></div>` : '') });
+        tip: `<b>${esc(p.name)}${p.iata ? ' (' + esc(p.iata) + ')' : ''}</b><div class="mut">${tr('Airport', 'Aeroporto')}</div>` + (p.passengers ? `<div class="r"><span>${tr('Passengers', 'Passageiros')} ${esc(String(p.year || ''))}</span><span>${fmt(p.passengers)}</span></div>` : '') });
     }
     if (ON.wonders && WT) {
       const LG = { lm_cabo_roca: 'lighthouse', lm_pico: 'mountain', lm_sete_cidades: 'lake', lm_portas_rodao: 'mountain', lm_fisgas_ermelo: 'drop' };
-      const CAT = { monument: ['museum', '#e7cf93', '#3a2a10', 'Monument or museum'], university: ['univ', '#b9c7ff', '#1c2040', 'University'], park: ['tree', '#8fd07a', '#16280f', 'Natural park'], landmark: ['wave', '#9fdcf0', '#10283a', 'Natural landmark'] };
+      const CAT = { monument: ['museum', '#e7cf93', '#3a2a10', tr('Monument or museum', 'Monumento ou museu')], university: ['univ', '#b9c7ff', '#1c2040', tr('University', 'Universidade')], park: ['tree', '#8fd07a', '#16280f', tr('Natural park', 'Parque natural')], landmark: ['wave', '#9fdcf0', '#10283a', tr('Natural landmark', 'Monumento natural')] };
       for (const w of WT.wonders) {
         const [g, ring, bg, kl] = CAT[w.category] || CAT.monument;
         const rk = w.rank || 13, big = w.category === 'park' ? w.metric > 600 : rk <= 4;
         out.push({ p: w, kind: 'wonder', g: w.category === 'landmark' ? (LG[w.id] || (/benagil|nazar/i.test(w.id + w.name) ? 'wave' : 'mountain')) : g, ring, bg,
           t: w.category === 'park' ? Math.sqrt((w.metric || 200) / 900) : Math.max(.15, 1 - (rk - 1) / 12), min: big ? 0 : w.category === 'landmark' ? 1.6 : 1.3,
-          tip: `<b>${esc(w.name)}</b><div class="mut">${kl}${w.rank && w.category !== 'landmark' ? ' · #' + w.rank + (w.category === 'park' ? ' by area' : w.category === 'university' ? ' by students' : ' by visitors') : ''}</div>` +
-            (w.metric != null ? `<div class="r"><span>${esc(w.metric_label === 'area_km2' ? 'Area' : w.category === 'university' ? 'Students' : w.category === 'landmark' ? 'Elevation' : 'Visitors')}${w.year && w.category !== 'landmark' && w.category !== 'park' ? ' ' + esc(String(w.year)) : ''}</span><span>${w.metric_label === 'area_km2' ? Math.round(w.metric).toLocaleString('en') + ' km²' : w.category === 'landmark' ? Math.round(w.metric).toLocaleString('en') + ' m' : fmt(w.metric)}</span></div>` : '') +
-            (w.category === 'monument' && /combined|all/i.test(w.metric_label || '') ? `<div class="mut">${esc(w.metric_label)}</div>` : '') });
+          tip: `<b>${esc(w.name)}</b><div class="mut">${kl}${w.rank && w.category !== 'landmark' ? ' · #' + w.rank + (w.category === 'park' ? tr(' by area', ' por área') : w.category === 'university' ? tr(' by students', ' por estudantes') : tr(' by visitors', ' por visitantes')) : ''}</div>` +
+            (w.metric != null ? `<div class="r"><span>${esc(w.metric_label === 'area_km2' ? tr('Area', 'Área') : w.category === 'university' ? tr('Students', 'Estudantes') : w.category === 'landmark' ? tr('Elevation', 'Altitude') : tr('Visitors', 'Visitantes'))}${w.year && w.category !== 'landmark' && w.category !== 'park' ? ' ' + esc(String(w.year)) : ''}</span><span>${w.metric_label === 'area_km2' ? Math.round(w.metric).toLocaleString(LOC) + ' km²' : w.category === 'landmark' ? Math.round(w.metric).toLocaleString(LOC) + ' m' : fmt(w.metric)}</span></div>` : '') +
+            (w.category === 'monument' && /combined|all/i.test(w.metric_label || '') ? `<div class="mut">${esc(IS_PT && w.metric_label === 'visits (all Parques de Sintra monuments combined)' ? 'visitas (todos os monumentos dos Parques de Sintra em conjunto)' : w.metric_label)}</div>` : '') });
       }
     }
     if (ON.resources) {
       for (const p of PTS.power || []) if (p.x != null && !resSites.some(s => near(s, p, 4))) out.push({ p, kind: 'power', g: PWG[p.type] || 'gear', ring: p.status === 'operating' ? (PWC[p.type] || '#ccc') : '#777', bg: '#1d1a14', t: p.capacity_mw ? Math.sqrt(p.capacity_mw / maxMW) : 0, min: p.capacity_mw > 400 ? 1.1 : 2.2, dim: p.status !== 'operating',
-        tip: `<b>${esc(p.name)}</b><div class="mut">${esc(p.type)} power plant${p.status !== 'operating' ? ' · ' + esc(p.status) : ''}</div>` + (p.capacity_mw ? `<div class="r"><span>Capacity</span><span>${Math.round(p.capacity_mw).toLocaleString('en')} MW</span></div>` : '') + (p.operator ? `<div class="r"><span>Operator</span><span>${esc(p.operator)}</span></div>` : '') });
+        tip: `<b>${esc(p.name)}</b><div class="mut">${IS_PT ? 'Central ' + esc(enumPT(PTYPE, p.type)) : esc(p.type) + ' power plant'}${p.status !== 'operating' ? ' · ' + esc(enumPT(PSTAT, p.status)) : ''}</div>` + (p.capacity_mw ? `<div class="r"><span>${tr('Capacity', 'Potência')}</span><span>${Math.round(p.capacity_mw).toLocaleString(LOC)} MW</span></div>` : '') + (p.operator ? `<div class="r"><span>${tr('Operator', 'Operador')}</span><span>${esc(p.operator)}</span></div>` : '') });
       for (const p of PTS.mines || []) if (p.x != null && !resSites.some(s => near(s, p, 4))) out.push({ p, kind: 'mine', g: 'pick', ring: '#c9a27a', bg: '#22180f', t: .4, min: 1.1,
-        tip: `<b>${esc(p.name)}</b><div class="mut">Mine · ${esc(p.mineral || '')}</div>${p.status ? `<div class="r"><span>Status</span><span>${esc(p.status)}</span></div>` : ''}` });
+        tip: `<b>${esc(p.name)}</b><div class="mut">${tr('Mine', 'Mina')} · ${esc(IS_PT ? String(p.mineral || '').replace(/\(not verified\)/, '(não verificado)').replace(/^tungsten/, 'tungsténio').replace(/^copper/, 'cobre').replace(/^lithium/, 'lítio').replace(/^gold/, 'ouro').replace(/^marble/, 'mármore').replace(/^zinc/, 'zinco').replace(/^tin/, 'estanho').replace(/^salt/, 'sal').replace(/^granite/, 'granito').replace(/^uranium/, 'urânio').replace(/^iron/, 'ferro').replace(/lead/g, 'chumbo').replace(/copper/g, 'cobre').replace(/zinc/g, 'zinco') : p.mineral || '')}</div>${p.status ? `<div class="r"><span>${tr('Status', 'Estado')}</span><span>${esc(enumPT(PSTAT, p.status))}</span></div>` : ''}` });
     }
     return out;
   }
   /* ---------- parks (wonders layer) and trade routes ---------- */
   let tradeHits = [];
-  const fmtE = v => '€' + (v >= 1e9 ? (v / 1e9).toFixed(1) + 'B' : Math.round(v / 1e6) + 'M');
+  const fmtE = v => IS_PT ? (v >= 1e9 ? fx(v / 1e9, 1) + ' mM€' : Math.round(v / 1e6) + ' M€') : '€' + (v >= 1e9 ? (v / 1e9).toFixed(1) + 'B' : Math.round(v / 1e6) + 'M');
   HOOKS.under.push((ctx, x0, y0) => {
     tradeHits = [];
     if (!WT) return;
@@ -278,11 +283,11 @@
       ctx.strokeStyle = 'rgba(242,201,76,.85)'; ctx.lineWidth = w; ctx.stroke();
       d._m = [(ax + 2 * c[0] + bx) / 4, (ay + 2 * c[1] + by) / 4];
     }
-    for (const d of WT.domestic.slice().sort((a, b) => b.kt - a.kt)) if (z > 1.3) label(`${(d.kt / 1000).toFixed(1)} Mt`, d._m[0], d._m[1], '#f2c94c',
-      `<b>${esc(d.a)} ↔ ${esc(d.b)}</b><div class="mut">Road freight between regions, ${WT.year}, both directions</div><div class="r"><span>Goods moved</span><span>${(d.kt / 1000).toFixed(2)} million t</span></div>`);
+    for (const d of WT.domestic.slice().sort((a, b) => b.kt - a.kt)) if (z > 1.3) label(`${fx(d.kt / 1000, 1)} Mt`, d._m[0], d._m[1], '#f2c94c',
+      `<b>${esc(d.a)} ↔ ${esc(d.b)}</b><div class="mut">${tr('Road freight between regions', 'Transporte rodoviário de mercadorias entre regiões')}, ${WT.year}, ${tr('both directions', 'ambos os sentidos')}</div><div class="r"><span>${tr('Goods moved', 'Mercadorias transportadas')}</span><span>${fx(d.kt / 1000, 2)} ${tr('million t', 'milhões de t')}</span></div>`);
     for (const [r, ex, ey] of ends) label(`${r.name} ${fmtE(r.tot)}`, ex, ey, MC[r.mode] || '#e7cf93',
-      `<b>${esc(r.name)}</b><div class="mut">Trade in goods, ${WT.year}</div><div class="r"><span>Exports</span><span>${fmtE(r.ex)}</span></div><div class="r"><span>Imports</span><span>${fmtE(r.im)}</span></div>` +
-      `<div class="r"><span>By road / sea / air</span><span>${[r.road, r.sea, r.air].map(v => Math.round(v * 100) + '%').join(' / ')}</span></div><div class="mut">Drawn through ${esc(r.gw)}, the main way in for its main transport mode (an editorial choice, not data).</div>`, true);
+      `<b>${esc(r.name)}</b><div class="mut">${tr('Trade in goods', 'Comércio de bens')}, ${WT.year}</div><div class="r"><span>${tr('Exports', 'Exportações')}</span><span>${fmtE(r.ex)}</span></div><div class="r"><span>${tr('Imports', 'Importações')}</span><span>${fmtE(r.im)}</span></div>` +
+      `<div class="r"><span>${tr('By road / sea / air', 'Rodovia / mar / ar')}</span><span>${[r.road, r.sea, r.air].map(v => Math.round(v * 100) + '%').join(' / ')}</span></div><div class="mut">${IS_PT ? `Desenhado através de ${esc(r.gw)}, a principal porta de entrada para o seu principal modo de transporte (uma escolha editorial, não um dado).` : `Drawn through ${esc(r.gw)}, the main way in for its main transport mode (an editorial choice, not data).`}</div>`, true);
   });
 
   let badges = [];
@@ -315,11 +320,11 @@
     if (bh) { setTimeout(() => PT.showTip(bh.b.tip, e.clientX, e.clientY), 0); return; }
     const th = tradeHits.find(q => e.clientX >= q.x && e.clientX <= q.x + q.w && e.clientY >= q.y && e.clientY <= q.y + q.h);
     if (th) { setTimeout(() => PT.showTip(th.info, e.clientX, e.clientY), 0); return; }
-    if (WT && ON.wonders) { const k = PT.S.hover, id = k >= 0 && WT.parkCells.get(k); const w = id && WT.wonders.find(x => x.id === id); if (w) setTimeout(() => { const t = document.getElementById('tip'); if (t && t.style.display === 'block' && !t.innerHTML.includes('Natural park')) t.insertAdjacentHTML('beforeend', `<div class="r"><span>Protected area</span><span>${esc(w.name.replace(/^Parque (Natural|Nacional) d[aoe]s? /, ''))}</span></div>`); }, 0); }
+    if (WT && ON.wonders) { const k = PT.S.hover, id = k >= 0 && WT.parkCells.get(k); const w = id && WT.wonders.find(x => x.id === id); if (w) setTimeout(() => { const t = document.getElementById('tip'); if (t && t.style.display === 'block' && !t.innerHTML.includes(tr('Natural park', 'Parque natural'))) t.insertAdjacentHTML('beforeend', `<div class="r"><span>${tr('Protected area', 'Área protegida')}</span><span>${esc(w.name.replace(/^Parque (Natural|Nacional) d[aoe]s? /, ''))}</span></div>`); }, 0); }
     if (!L || !ON.military) return;
     const pts = (D.points && D.points.military) || [];
     const hit = pts.find(p => p._sx != null && Math.hypot(e.clientX - p._sx, e.clientY - p._sy) < p._r + 3);
-    if (hit) { setTimeout(() => PT.showTip(`<b>${esc(hit.name)}</b><div class="mut">${esc(hit.branch === 'nato' ? 'NATO' : hit.branch === 'joint' ? 'Joint' : hit.branch === 'air' ? 'Air Force' : hit.branch === 'navy' ? 'Navy' : 'Army')} · ${esc(hit.kind || '')}</div>${hit.note ? `<div class="mut">${esc(hit.note)}</div>` : ''}`, e.clientX, e.clientY), 0); }
+    if (hit) { setTimeout(() => PT.showTip(`<b>${esc(hit.name)}</b><div class="mut">${esc(hit.branch === 'nato' ? tr('NATO', 'NATO') : hit.branch === 'joint' ? tr('Joint', 'Conjunto') : hit.branch === 'air' ? tr('Air Force', 'Força Aérea') : hit.branch === 'navy' ? tr('Navy', 'Marinha') : tr('Army', 'Exército'))} · ${esc(enumPT(MKIND, hit.kind || ''))}</div>${hit.note ? `<div class="mut">${esc(hit.note)}</div>` : ''}`, e.clientX, e.clientY), 0); }
   });
 
   // dock button + popover
@@ -336,25 +341,25 @@
 #dock .cnt{background:#c9a45c;color:#241b13;border-radius:8px;padding:0 6px;font-size:11px;font-weight:800}`;
   document.head.appendChild(st);
   const ITEMS = [
-    ['roads', 'Roads', 'Motorways and main trunk roads', 'linear-gradient(#f3dfa2,#f3dfa2) center/100% 4px no-repeat'],
-    ['rail', 'Railways', 'Main and branch lines', 'repeating-linear-gradient(90deg,#1a0f08 0 2px,transparent 2px 6px),linear-gradient(#3a2a1c,#3a2a1c) center/100% 3px no-repeat'],
-    ['ports', 'Ports & airports', 'Seaports by cargo, airports by passengers', 'linear-gradient(90deg,#7cc4ff 0 50%,#e7cf93 50%)'],
-    ['military', 'Military', 'Military land and the 45 bases', 'repeating-linear-gradient(45deg,rgba(150,30,25,.8) 0 3px,rgba(255,150,130,.6) 3px 5px)'],
-    ['wonders', 'Wonders', 'World Heritage, top monuments, universities, parks', 'radial-gradient(circle,#e7cf93 0 40%,#3a2a10 45%)'],
-    ['trade', 'Trade routes', 'Biggest freight flows and trading partners', 'linear-gradient(90deg,rgba(242,201,76,.2),#f2c94c)'],
-    ['resources', 'Resources', 'Wine, cork, olives, fish, mines and power plants', 'radial-gradient(circle,#9fd08a 0 40%,#1d2a1a 45%)'],
+    ['roads', tr('Roads', 'Estradas'), tr('Motorways and main trunk roads', 'Autoestradas e estradas principais'), 'linear-gradient(#f3dfa2,#f3dfa2) center/100% 4px no-repeat'],
+    ['rail', tr('Railways', 'Ferrovias'), tr('Main and branch lines', 'Linhas principais e ramais'), 'repeating-linear-gradient(90deg,#1a0f08 0 2px,transparent 2px 6px),linear-gradient(#3a2a1c,#3a2a1c) center/100% 3px no-repeat'],
+    ['ports', tr('Ports & airports', 'Portos e aeroportos'), tr('Seaports by cargo, airports by passengers', 'Portos marítimos por carga, aeroportos por passageiros'), 'linear-gradient(90deg,#7cc4ff 0 50%,#e7cf93 50%)'],
+    ['military', tr('Military', 'Defesa'), tr('Military land and the 45 bases', 'Terrenos militares e as 45 bases'), 'repeating-linear-gradient(45deg,rgba(150,30,25,.8) 0 3px,rgba(255,150,130,.6) 3px 5px)'],
+    ['wonders', tr('Wonders', 'Maravilhas'), tr('World Heritage, top monuments, universities, parks', 'Património Mundial, principais monumentos, universidades, parques'), 'radial-gradient(circle,#e7cf93 0 40%,#3a2a10 45%)'],
+    ['trade', tr('Trade routes', 'Rotas comerciais'), tr('Biggest freight flows and trading partners', 'Maiores fluxos de mercadorias e parceiros comerciais'), 'linear-gradient(90deg,rgba(242,201,76,.2),#f2c94c)'],
+    ['resources', tr('Resources', 'Recursos naturais'), tr('Wine, cork, olives, fish, mines and power plants', 'Vinho, cortiça, azeitona, pesca, minas e centrais elétricas'), 'radial-gradient(circle,#9fd08a 0 40%,#1d2a1a 45%)'],
   ];
   function renderMenu() {
-    menu.innerHTML = `<h4>MAP LAYERS</h4>` + ITEMS.map(([k, t, s, bg]) => `<label><input type="checkbox" data-k="${k}" ${ON[k] ? 'checked' : ''}><span class="sw" style="background:${bg}"></span><span>${t}<small>${s}</small></span></label>`).join('') + `<div class="src">${esc(L ? L.source : 'OpenStreetMap contributors')}</div>`;
+    menu.innerHTML = `<h4>${tr('MAP LAYERS', 'CAMADAS DO MAPA')}</h4>` + ITEMS.map(([k, t, s, bg]) => `<label><input type="checkbox" data-k="${k}" ${ON[k] ? 'checked' : ''}><span class="sw" style="background:${bg}"></span><span>${t}<small>${s}</small></span></label>`).join('') + `<div class="src">${esc(L ? L.source : tr('OpenStreetMap contributors', 'Contribuidores do OpenStreetMap'))}</div>`;
   }
   menu.addEventListener('change', e => { const k = e.target.dataset.k; if (!k) return; ON[k] = e.target.checked; try { localStorage.setItem('pt-layers', JSON.stringify(ON)); } catch (er) {} PT.renderDock && PT.renderDock(); redraw(); });
-  PTX.dockExtra = () => `<button data-a="layers" title="Map layers: roads, railways, military (M)"><svg viewBox="0 0 24 24"><path d="M12 3l10 5-10 5L2 8z" fill="currentColor"/><path d="M2 12l10 5 10-5M2 16l10 5 10-5" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Map</span><b class="cnt">${Object.values(ON).filter(Boolean).length}</b></button>`;
+  PTX.dockExtra = () => `<button data-a="layers" title="${tr('Map layers: roads, railways, military (M)', 'Camadas do mapa: estradas, ferrovias, defesa (M)')}"><svg viewBox="0 0 24 24"><path d="M12 3l10 5-10 5L2 8z" fill="currentColor"/><path d="M2 12l10 5 10-5M2 16l10 5 10-5" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>${tr('Map', 'Mapa')}</span><b class="cnt">${Object.values(ON).filter(Boolean).length}</b></button>`;
   PTX.toggleLayers = force => { menu.hidden = force != null ? !force : !menu.hidden; if (!menu.hidden) renderMenu(); };
   document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !e.target.closest('[data-a=layers]')) menu.hidden = true; });
   document.addEventListener('keydown', e => { if (e.target.matches('input,textarea,select')) return; if (e.key.toLowerCase() === 'm' && !e.metaKey && !e.ctrlKey) PTX.toggleLayers(); if (e.key === 'Escape') menu.hidden = true; });
   PTX.layers = ON;
   PTX.setLayer = (k, v) => { if (ON[k] === v) return; ON[k] = v; try { localStorage.setItem('pt-layers', JSON.stringify(ON)); } catch (er) {} if (!menu.hidden) renderMenu(); PT.renderDock && PT.renderDock(); redraw(); };
   PTX.toggleLandmarks = () => { const v = !(ON.wonders || ON.resources); ON.wonders = ON.resources = v; try { localStorage.setItem('pt-layers', JSON.stringify(ON)); } catch (er) {} if (!menu.hidden) renderMenu(); redraw(); };
-  PTX.toggleResources = () => { PTX.setLayer('resources', !ON.resources); (PT.toast || (() => {}))(ON.resources ? 'Resources shown' : 'Resources hidden'); };
+  PTX.toggleResources = () => { PTX.setLayer('resources', !ON.resources); (PT.toast || (() => {}))(ON.resources ? tr('Resources shown', 'Recursos naturais visíveis') : tr('Resources hidden', 'Recursos naturais ocultos')); };
   PT.renderDock && PT.renderDock();
 })();

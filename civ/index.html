@@ -55,6 +55,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-
 #results .sh{padding:6px 9px 3px;font:800 11px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 #results .sx{padding:10px;color:var(--mute)}
 .ibtn{width:42px;height:42px;flex:none;display:grid;place-items:center;padding:0}
+#langBtn{font:800 13px "Source Sans 3",sans-serif;letter-spacing:.06em}
 .ibtn svg{width:20px;height:20px}
 /* dock */
 #dock{position:fixed;right:10px;bottom:10px;display:flex;gap:4px;padding:5px;z-index:5;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 20px)}
@@ -172,6 +173,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <button id="share" class="panel ibtn" title="Share: copy a link or download an image of this view" aria-label="Share this view" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
   <button id="almanacBtn" class="panel ibtn" title="Almanac: what every number means and where it comes from (?)" aria-label="Open the Almanac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg></button>
   <button id="help" class="panel ibtn" title="Controls and help (?)" aria-label="Help">?</button>
+  <button id="langBtn" class="panel ibtn" title="Mudar para português" aria-label="Português">PT</button>
 </div>
 
 <button id="miniBtn" class="panel ibtn" title="Show the minimap" aria-label="Show the minimap" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg></button>
@@ -185,22 +187,70 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div id="toast" class="panel"></div>
 
 <script>
+/* ---------- language: ?lang= beats the saved choice, which beats the browser's languages ---------- */
+window.LANG = (() => {
+  let q = null; try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  if (q === 'pt' || q === 'en') { try { localStorage.setItem('civ-lang', q); } catch (e) {} return q; }
+  try { const s = localStorage.getItem('civ-lang'); if (s === 'pt' || s === 'en') return s; } catch (e) {}
+  const first = (navigator.languages || [navigator.language || '']).find(l => /^(pt|en)\b/i.test(l || ''));
+  return first && /^pt/i.test(first) ? 'pt' : 'en';
+})();
+window.IS_PT = LANG === 'pt';
+/* tr(english, portuguese): pick the text for the current language; English is the fallback */
+window.tr = (en, pt) => (IS_PT && pt != null ? pt : en);
+window.LOC = IS_PT ? 'pt-PT' : 'en-GB';
+/* fx(v, d): v.toFixed(d) with the decimal separator of the current language */
+window.fx = (v, d = 0) => { const s = Number(v).toFixed(d); return IS_PT ? s.replace('.', ',') : s; };
+window.setLang = l => { const u = new URL(location.href); u.searchParams.set('lang', l); try { localStorage.setItem('civ-lang', l); } catch (e) {} location.replace(u.toString()); };
+/* data strings: pt.json maps English text in the data files to Portuguese; trData walks an object in place */
+window.PT_DATA = null;
+window.trData = o => {
+  const M = PT_DATA; if (!M || !o) return o;
+  const walk = x => {
+    if (Array.isArray(x)) { for (let i = 0; i < x.length; i++) { const v = x[i]; if (typeof v === 'string') { if (M[v] != null) x[i] = M[v]; } else if (v && typeof v === 'object') walk(v); } }
+    else for (const k in x) { const v = x[k]; if (typeof v === 'string') { if (M[v] != null) x[k] = M[v]; } else if (v && typeof v === 'object') walk(v); }
+  };
+  walk(o); return o;
+};
+document.documentElement.lang = IS_PT ? 'pt-PT' : 'en';
+/* static page text in Portuguese: [selector, attribute or 'text', Portuguese] */
+if (IS_PT) {
+  document.title = 'Península Ibérica – Dados em Gráficos';
+  const set = (sel, at, v) => { const el = document.querySelector(sel); if (!el) return; if (at === 'text') el.textContent = v; else el.setAttribute(at, v); };
+  const ld = document.getElementById('loading'); if (ld) ld.firstChild.textContent = 'Península Ibérica – Dados em Gráficos';
+  [['#loadmsg', 'text', 'A carregar o mapa…'], ['#map', 'aria-label', 'Mapa hexagonal de Portugal e Espanha'],
+   ['#emblem', 'title', 'Sobre este mapa'], ['#emblem', 'aria-label', 'Sobre este mapa'], ['#yields', 'aria-label', 'Recursos nacionais'],
+   ['#search', 'placeholder', 'Pesquisar'], ['#search', 'aria-label', 'Pesquisar cidades, municípios, distritos e lugares (/ ou Ctrl K)'], ['#results', 'aria-label', 'Resultados da pesquisa'],
+   ['#advisorsBtn', 'title', 'Conselheiros: explore os dados por trás do mapa'], ['#advisorsBtn', 'aria-label', 'Conselheiros'],
+   ['#share', 'title', 'Partilhar: copiar uma ligação ou transferir uma imagem desta vista'], ['#share', 'aria-label', 'Partilhar esta vista'],
+   ['#almanacBtn', 'title', 'Almanaque: o que significa cada número e de onde vem (?)'], ['#almanacBtn', 'aria-label', 'Abrir o Almanaque'],
+   ['#help', 'title', 'Controlos e ajuda (?)'], ['#help', 'aria-label', 'Ajuda'],
+   ['#sharemenu', 'aria-label', 'Partilhar esta vista'], ['#minic', 'aria-label', 'Minimapa: clique ou arraste para saltar'],
+   ['#dock', 'aria-label', 'Lentes'], ['#sheetclose', 'aria-label', 'Fechar'], ['#modalclose', 'aria-label', 'Fechar']].forEach(([q, at, v]) => set(q, at, v));
+  const sm = document.querySelectorAll('#sharemenu button span');
+  if (sm[0]) sm[0].innerHTML = 'Copiar ligação<small>Reabre exatamente esta vista</small>';
+  if (sm[1]) sm[1].innerHTML = 'Transferir imagem<small>PNG de 1600×900 desta vista</small>';
+}
 {
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtN = (v, d = 1) => {
   if (v == null || isNaN(v)) return '—';
   const a = Math.abs(v);
-  if (a >= 1e12) return (v / 1e12).toFixed(d) + 'T';
-  if (a >= 1e9) return (v / 1e9).toFixed(d) + 'B';
-  if (a >= 1e6) return (v / 1e6).toFixed(a >= 1e7 ? 1 : 2) + 'M';
-  if (a >= 1e4) return Math.round(v / 1e3) + 'k';
-  if (a >= 1e3) return (v / 1e3).toFixed(1) + 'k';
+  if (a >= 1e12) return fx(v / 1e12, d) + (IS_PT ? ' bi' : 'T');
+  if (a >= 1e9) return fx(v / 1e9, d) + (IS_PT ? ' mil M' : 'B');
+  if (a >= 1e6) return fx(v / 1e6, a >= 1e7 ? 1 : 2) + (IS_PT ? ' M' : 'M');
+  if (a >= 1e4) return Math.round(v / 1e3) + (IS_PT ? ' mil' : 'k');
+  if (a >= 1e3) return fx(v / 1e3, 1) + (IS_PT ? ' mil' : 'k');
   return String(Math.round(v));
 };
-const eur = v => v == null ? '—' : '€' + fmtN(v);
-const pct = (v, d = 1) => v == null ? '—' : (v * 100).toFixed(d) + '%';
-const int = v => v == null ? '—' : Math.round(v).toLocaleString('en-GB');
+const eur = v => v == null ? '—' : IS_PT ? fmtN(v) + ' €' : '€' + fmtN(v);
+const pct = (v, d = 1) => v == null ? '—' : fx(v * 100, d) + '%';
+const int = v => v == null ? '—' : Math.round(v).toLocaleString(LOC);
+const eurI = v => IS_PT ? int(v) + ' €' : '€' + int(v);
+/* raw enum-like words from the data (plant types, military kinds, region kinds), translated at display time */
+const ENUM_PT = { biomass: 'biomassa', coal: 'carvão', gas: 'gás', geothermal: 'geotérmica', hydro: 'hídrica', nuclear: 'nuclear', oil: 'petróleo', 'oil/gas': 'petróleo/gás', 'pumped hydro': 'hídrica com bombagem', solar: 'solar', 'solar thermal': 'solar térmica', wind: 'eólica', closed: 'encerrada', operating: 'em funcionamento', HQ: 'quartel-general', academy: 'academia', 'air base': 'base aérea', 'naval base': 'base naval', regiment: 'regimento', 'training area': 'campo de instrução', 'copper, lead, zinc': 'cobre, chumbo, zinco', lithium: 'lítio', marble: 'mármore', 'tungsten (not verified)': 'volfrâmio (não verificado)', 'zinc, lead': 'zinco, chumbo', active: 'ativa', project: 'projeto', Province: 'Província', 'Autonomous region': 'Região autónoma', District: 'Distrito', Principality: 'Principado', 'British Overseas Territory': 'Território Britânico Ultramarino' };
+const ptE = v => IS_PT && v != null && ENUM_PT[v] != null ? ENUM_PT[v] : v;
 
 /* ---------- icons ---------- */
 const ICON = {
@@ -247,12 +297,12 @@ async function getJSON(name) {
   const r = await fetch(name);
   if (!r.ok) throw new Error(name + ': HTTP ' + r.status);
   const reader = r.body.getReader(); const parts = []; let got = 0;
-  for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; loadmsg.textContent = `Loading ${name} — ${(got / 1024).toFixed(0)} KB`; }
+  for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; loadmsg.textContent = `${tr('Loading', 'A carregar')} ${name} — ${(got / 1024).toFixed(0)} KB`; }
   const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
   return JSON.parse(new TextDecoder().decode(buf));
 }
 
-Promise.all([getJSON('world.json'), getJSON('data.json'), getJSON('terrain.json').catch(() => null)]).then(([W, D, TR]) => start(W, D, TR)).catch(e => { loadmsg.textContent = 'Could not load the map data: ' + e.message; });
+Promise.all([getJSON('world.json'), getJSON('data.json'), getJSON('terrain.json').catch(() => null), IS_PT ? getJSON('pt.json').catch(() => null) : null]).then(([W, D, TR, PD]) => { PT_DATA = PD; trData(W); trData(D); trData(TR); start(W, D, TR); }).catch(e => { loadmsg.textContent = tr('Could not load the map data: ', 'Não foi possível carregar os dados do mapa: ') + e.message; });
 
 function start(W, D, TR) {
 $('#loading').remove();
@@ -332,6 +382,7 @@ const T = {
   rock: { c: '#9e988e', name: 'Bare rock' }, sparse: { c: '#bbad88', name: 'Sparse vegetation' }, burnt: { c: '#6b5b4d', name: 'Burnt land' },
   wetland: { c: '#79a395', name: 'Marshes & salt pans' }, water: { c: '#3f84bf', name: 'Lakes & reservoirs' },
 };
+if (IS_PT) { const TPT = { ocean: 'Oceano', coast: 'Águas costeiras', urban: 'Vilas e cidades', industrial: 'Indústria, portos e aeroportos', arable: 'Terra agrícola', rice: 'Arrozais', vineyard: 'Vinhas', orchard: 'Pomares', olive: 'Olivais', pasture: 'Pastagens', mosaic: 'Agricultura mista', montado: 'Montado (sobreiro e azinheira)', broadleaf: 'Floresta de folhosas (carvalho, eucalipto)', conifer: 'Pinhal', mixedforest: 'Floresta mista', grass: 'Prados naturais', heath: 'Charneca', scrub: 'Matos', transwood: 'Floresta jovem e matos', beach: 'Praias e dunas', rock: 'Rocha nua', sparse: 'Vegetação esparsa', burnt: 'Áreas ardidas', wetland: 'Sapais e salinas', water: 'Lagos e albufeiras' }; for (const k in TPT) if (T[k]) T[k].name = TPT[k]; }
 function terrainOf(k) {
   if (owner[k] === -2) return coastal[k] ? 'coast' : 'ocean';
   const s = SUB[k]; if (!s) return 'mosaic';
@@ -343,7 +394,7 @@ function terrainOf(k) {
 const isPT = k => owner[k] >= 0 && DCTRY[owner[k]] === 'PT';
 const greenNorth = k => isPT(k) || (W.inset[k] >= 0 && W.inset[k] < 2) ? lat(k) > 40.27 : W.inset[k] === 2 ? false : lat(k) > 42.35 && lon(k) < -1.6;
 const drySouth = k => isPT(k) || (W.inset[k] >= 0 && W.inset[k] < 2) ? lat(k) < 39.05 : !greenNorth(k);
-const relief = k => elev[k] > 1500 ? 'High mountains' : elev[k] > 950 ? 'Mountains' : elev[k] > 550 ? 'Hills' : elev[k] > 200 ? 'Uplands' : 'Lowlands';
+const relief = k => elev[k] > 1500 ? tr('High mountains', 'Alta montanha') : elev[k] > 950 ? tr('Mountains', 'Montanha') : elev[k] > 550 ? tr('Hills', 'Colinas') : elev[k] > 200 ? tr('Uplands', 'Planaltos') : tr('Lowlands', 'Planícies');
 function coverMix(k) {
   const s = SUB[k]; if (!s) return '';
   const cnt = {}; for (const c of s) cnt[c] = (cnt[c] || 0) + 1;
@@ -396,10 +447,44 @@ const XL = [
   { key: 'builtup', label: 'Built-up', group: 'Land', scale: 'log', fmt: 'pct', pal: 'steel', f: (m, i) => coverShare(i, ['urban', 'industrial']), desc: 'Share of the land covered by towns, industry, roads, ports and airports.', source: 'Copernicus CORINE Land Cover 2018, 7 samples per hexagon' },
   { key: 'elevM', label: 'Elevation', group: 'Land', fmt: 'm', pal: 'earth', f: (m, i) => { const c = cellsOfMuni[i]; return c.length ? c.reduce((a, k) => a + elev[k], 0) / c.length : null; }, desc: 'Mean elevation of the municipality\'s hexagons.', source: 'SRTM 90 m' },
 ];
-const LENSES = D.lenses.map(L => Object.assign({}, L, { quick: true, group: { density: 'People', income: 'Prosperity', degrees: 'Knowledge & work' }[L.key], fmt: { density: 'dens', income: 'euryr', degrees: 'pct' }[L.key], pal: { density: 'magma', income: 'viridis', degrees: 'blues' }[L.key] }));
+/* Portuguese text for the lenses built here (labels, short names, descriptions) */
+const XL_PT = {
+  growth: ['Crescimento da população', 'Crescimento', 'Variação da população residente entre 2021 e 2025. Vermelho: a perder população; verde: a crescer; a escala está centrada no zero. Portugal: estimativas anuais do INE (31 de dezembro); Espanha: padrón municipal oficial (1 de janeiro).'],
+  old65: ['Com 65 ou mais anos', '65+ anos', 'Percentagem de residentes com 65 ou mais anos.'],
+  bornAbroad: ['Nascidos no estrangeiro', null, 'Percentagem de residentes nascidos noutro país: em Portugal, fora de Portugal (incluindo portugueses nascidos nas antigas colónias e em famílias emigrantes); em Espanha, fora de Espanha.'],
+  earnings: ['Ganho mensal', 'Ganho', 'Ganho médio mensal bruto dos trabalhadores por conta de outrem, por município do local de trabalho.'],
+  ipc: ['Poder de compra', null, 'Poder de compra per capita, em índice (Portugal = 100).'],
+  unemp: ['Desemprego', null, 'Desempregados em percentagem da população ativa. Espanha: residentes com 16+ anos, segundo a sua própria declaração de condição perante o trabalho; sem dados para municípios com menos de 50 habitantes.'],
+  house: ['Preço das casas', null, 'Valor mediano por m² das habitações familiares vendidas.'],
+  rent: ['Rendas', null, 'Renda mediana por m² dos novos contratos de arrendamento. Não publicada para municípios com poucos contratos novos (a cinzento).'],
+  sciJobs: ['Empregos em ciência e tecnologia', 'Ciência', 'Percentagem de residentes empregados em informação e comunicação ou em atividades de consultoria, científicas e técnicas (CAE J + M). Espanha: municípios com 500+ habitantes (os mais pequenos só são publicados em quatro grandes setores).'],
+  farmJobs: ['Empregos na agricultura e pesca', 'Agricultura', 'Percentagem de residentes empregados na agricultura, floresta e pesca (CAE A). Espanha: sem dados para municípios com menos de 50 habitantes.'],
+  indJobs: ['Empregos na indústria', 'Indústria', 'Percentagem de residentes empregados nas indústrias extrativas e transformadoras, energia, água e construção (CAE B–F). Espanha: sem dados para municípios com menos de 50 habitantes.'],
+  hotelJobs: ['Empregos no turismo', 'Turismo', 'Percentagem de residentes empregados no alojamento e restauração (CAE I). Espanha: municípios com 500+ habitantes.'],
+  car: ['De carro para o trabalho', 'De carro', 'Percentagem de residentes que se deslocam (trabalhadores e estudantes) principalmente de carro. Só Portugal: os Censos de 2021 de Espanha não registam o meio de transporte para o trabalho.'],
+  transit: ['Transportes públicos', 'Transportes', 'Percentagem de residentes que se deslocam principalmente de autocarro, metro ou comboio. Só Portugal.'],
+  walk: ['A pé para o trabalho', 'A pé', 'Percentagem de residentes que se deslocam principalmente a pé. Só Portugal.'],
+  exportsPc: ['Exportações por habitante', 'Exportações', 'Bens exportados por empresas com sede no município, por habitante. As sedes concentram as exportações, por isso Lisboa conta empresas cujas fábricas estão noutros locais.'],
+  elecPc: ['Eletricidade por habitante', 'Eletricidade', 'Eletricidade consumida no município (casas, comércio e indústria) por habitante.'],
+  forest: ['Floresta', null, 'Percentagem do território coberta por floresta: folhosas (sobretudo eucalipto e carvalho), resinosas e mista.'],
+  farmland: ['Terra agrícola', null, 'Percentagem do território cultivada: culturas arvenses, vinha, pomares, olival, pastagens, agricultura mista e montado.'],
+  builtup: ['Área construída', null, 'Percentagem do território coberta por cidades, indústria, estradas, portos e aeroportos.'],
+  elevM: ['Altitude', null, 'Altitude média dos hexágonos do município.'],
+  tmean: ['Temperatura média', 'Temperatura', 'Temperatura média anual do ar, calculada sobre os hexágonos do município (as vilas nos vales são um pouco mais quentes do que o indicado).'],
+  tmaxw: ['Calor de verão', null, 'Média das temperaturas máximas diárias do mês mais quente.'],
+  tminc: ['Frio de inverno', null, 'Média das temperaturas mínimas diárias do mês mais frio.'],
+  rain: ['Precipitação', null, 'Precipitação média anual.'],
+  lang: ['Línguas', 'Línguas'], wine: ['Regiões vinícolas', 'Vinho'],
+};
+const ptSrc = s => IS_PT && typeof s === 'string' ? s.replace(/Spain:/g, 'Espanha:').replace(/ samples per hexagon/g, ' amostras por hexágono').replace(/, income year /g, ', rendimentos de ') : s;
+const lensPT = L => { const t = IS_PT && XL_PT[L.key]; if (t) { L.label = t[0]; if (t[1]) L.short = t[1]; else if (L.short) L.short = t[0]; if (t[2]) L.desc = t[2] + (L.descTail || ''); } if (IS_PT) L.source = ptSrc(L.source); return L; };
+/* lens groups stay English internally (other files compare them); this is the displayed name */
+const GROUP_PT = { People: 'Pessoas', Prosperity: 'Prosperidade', 'Knowledge & work': 'Conhecimento e trabalho', 'Daily life': 'Quotidiano', 'Trade & energy': 'Comércio e energia', Land: 'Território', Climate: 'Clima', Culture: 'Cultura', Travel: 'Viagem', History: 'História' };
+const groupName = g => IS_PT ? GROUP_PT[g] || g : g;
+const LENSES = D.lenses.map(L => lensPT(Object.assign({}, L, { quick: true, group: { density: 'People', income: 'Prosperity', degrees: 'Knowledge & work' }[L.key], fmt: { density: 'dens', income: 'euryr', degrees: 'pct' }[L.key], pal: { density: 'magma', income: 'viridis', degrees: 'blues' }[L.key] })));
 for (const L of XL) {
   if (L.f) MUNI.forEach((m, i) => { const v = L.f(m, i); m[L.key] = v == null || !isFinite(v) ? null : v; });
-  delete L.f; LENSES.push(L);
+  delete L.f; LENSES.push(lensPT(L));
 }
 /* climate: four numbers per municipality (mean of its hexagons) */
 if (D.climate) {
@@ -409,13 +494,13 @@ if (D.climate) {
    ['tminc', 2, 'Winter cold', 'Winter cold', 'Average daily minimum temperature of the coldest month.', 'blues'],
    ['rain', 3, 'Rainfall', 'Rainfall', 'Average yearly precipitation.', 'teal']].forEach(([key, i, label, short, desc, pal]) => {
     MUNI.forEach(m => { const c = CL.munis[m.dico]; m[key] = c ? c[i] : null; });
-    LENSES.push({ key, label, short, group: 'Climate', fmt: key === 'rain' ? 'mm' : 'degC', pal, desc: desc + ' Normals ' + CL.period + '.', source: src });
+    LENSES.push(lensPT({ key, label, short, group: 'Climate', fmt: key === 'rain' ? 'mm' : 'degC', pal, desc: desc + ' Normals ' + CL.period + '.', descTail: tr('', ' Normais ' + CL.period + '.'), source: src }));
   });
 }
 /* category lenses: each hexagon gets one category (a language area, a wine region) instead of a number */
 function catLens(o) {
   o.cat = true; o.catMap = {}; o.cats.forEach(c => o.catMap[c.id] = c); o.pal = 'cat';
-  LENSES.push(o); return o;
+  LENSES.push(lensPT(o)); return o;
 }
 if (D.langs) {
   const LC = { pt: '#5fae6e', es: '#c9a25a', gl: '#4d9be0', 'gl-ast': '#7fb7e8', ca: '#e0574f', va: '#f08a5d', eu: '#2fa58f', 'eu-mix': '#86cbb9', oc: '#c56bd6', ast: '#e3c23a', an: '#d6865a', mwl: '#9bdc5b', ext: '#b7a3e8', en: '#6f86d6' };
@@ -429,7 +514,7 @@ if (D.wine) {
   const cellW = new Map(); for (let i = 0; i < D.wine.cells.length; i += 2) cellW.set(D.wine.cells[i], D.wine.cells[i + 1]);
   const wl = catLens({ key: 'wine', label: 'Wine regions', short: 'Wine', group: 'Culture', desc: D.wine.desc, source: D.wine.source,
     cats: D.wine.regions.map(r => Object.assign({}, r)), cell: k => cellW.has(k) ? cellW.get(k) : null,
-    groupBy: cs => [['Portugal', cs.filter(c => c.country === 'PT')], ['Spain', cs.filter(c => c.country === 'ES')]] });
+    groupBy: cs => [['Portugal', cs.filter(c => c.country === 'PT')], [tr('Spain', 'Espanha'), cs.filter(c => c.country === 'ES')]] });
   // colour regions so that neighbours never share a colour (greedy, biggest first)
   const adj = new Map(), size = {};
   for (const [k, id] of cellW) { size[id] = (size[id] || 0) + 1; for (let d = 0; d < 6; d++) { const n = nb(k, d), o = n >= 0 ? cellW.get(n) : undefined; if (o != null && o !== id) { if (!adj.has(id)) adj.set(id, new Set()); adj.get(id).add(o); } } }
@@ -467,10 +552,10 @@ function lensT(L, v, ctry) {
   return (v - lo) / (hi - lo);
 }
 const LFMT = {
-  dens: v => (v >= 100 ? int(v) : v.toFixed(1)) + ' /km²', euryr: v => '€' + int(v) + '/yr', eur: v => '€' + int(v), eurmo: v => '€' + int(v) + '/month',
-  eurm2: v => '€' + int(v) + '/m²', eurm2r: v => '€' + v.toFixed(2) + '/m²', idx: v => v.toFixed(0), kwh: v => int(v) + ' kWh', m: v => int(v) + ' m',
-  degC: v => v.toFixed(1) + ' °C', mm: v => int(v) + ' mm', hrs: v => v < 1 ? Math.round(v * 60) + ' min' : Math.floor(v) + ' h ' + String(Math.round((v % 1) * 60)).padStart(2, '0'),
-  pct: v => pct(v), sgn: v => (v > 0 ? '+' : v < 0 ? '−' : '') + (Math.abs(v) * 100).toFixed(1) + '%',
+  dens: v => (v >= 100 ? int(v) : fx(v, 1)) + ' /km²', euryr: v => IS_PT ? int(v) + ' €/ano' : '€' + int(v) + '/yr', eur: v => IS_PT ? int(v) + ' €' : '€' + int(v), eurmo: v => IS_PT ? int(v) + ' €/mês' : '€' + int(v) + '/month',
+  eurm2: v => IS_PT ? int(v) + ' €/m²' : '€' + int(v) + '/m²', eurm2r: v => IS_PT ? fx(v, 2) + ' €/m²' : '€' + v.toFixed(2) + '/m²', idx: v => v.toFixed(0), kwh: v => int(v) + ' kWh', m: v => int(v) + ' m',
+  degC: v => fx(v, 1) + ' °C', mm: v => int(v) + ' mm', hrs: v => v < 1 ? Math.round(v * 60) + ' min' : Math.floor(v) + ' h ' + String(Math.round((v % 1) * 60)).padStart(2, '0'),
+  pct: v => pct(v), sgn: v => (v > 0 ? '+' : v < 0 ? '−' : '') + fx(Math.abs(v) * 100, 1) + '%',
 };
 const fmtLens = (L, v) => L.cat ? (v != null && L.catMap[v] ? L.catMap[v].name : '—') : v == null || !isFinite(v) ? '—' : (LFMT[L.fmt] || LFMT.pct)(v);
 
@@ -764,9 +849,9 @@ function drawLabels() {
     });
     ctx.letterSpacing = '0px';
     ctx.font = `800 ${Math.max(12, Math.min(26, z * 6))}px Cinzel, serif`; ctx.fillStyle = 'rgba(230,220,200,.35)';
-    const [sx, sy] = toScreen(...project(-6.55, 40.9)); ctx.fillText('ESPANHA', sx, sy);
-    const [ox, oy] = toScreen(...project(-11.0, 39.3)); ctx.fillStyle = 'rgba(170,210,255,.3)'; ctx.font = `italic 600 ${Math.max(12, Math.min(30, z * 7))}px Cinzel, serif`; ctx.fillText('Oceano Atlântico', ox, oy);
-    for (const ins of W.insets) { const [x, y] = toScreen(ins.box[0] + 6, ins.box[1] + 8); ctx.textAlign = 'left'; ctx.font = `800 ${Math.max(11, Math.min(22, z * 5))}px Cinzel, serif`; ctx.fillStyle = 'rgba(231,207,147,.8)'; ctx.fillText(ins.name.toUpperCase() + '  (not to scale)', x, y); ctx.textAlign = 'center'; }
+    const [sx, sy] = toScreen(...project(-6.55, 40.9)); ctx.fillText(tr('SPAIN', 'ESPANHA'), sx, sy);
+    const [ox, oy] = toScreen(...project(-11.0, 39.3)); ctx.fillStyle = 'rgba(170,210,255,.3)'; ctx.font = `italic 600 ${Math.max(12, Math.min(30, z * 7))}px Cinzel, serif`; ctx.fillText(tr('Atlantic Ocean', 'Oceano Atlântico'), ox, oy);
+    for (const ins of W.insets) { const [x, y] = toScreen(ins.box[0] + 6, ins.box[1] + 8); ctx.textAlign = 'left'; ctx.font = `800 ${Math.max(11, Math.min(22, z * 5))}px Cinzel, serif`; ctx.fillStyle = 'rgba(231,207,147,.8)'; ctx.fillText(ins.name.toUpperCase() + tr('  (not to scale)', '  (fora de escala)'), x, y); ctx.textAlign = 'center'; }
     if (z > 2.2) { ctx.font = `600 ${Math.max(10, Math.min(16, z * 3))}px "Source Sans 3"`; ctx.fillStyle = 'rgba(255,250,235,.75)'; for (const is of W.islands) { const [x, y] = toScreen(is.x, is.y + 9); ctx.fillText(is.name, x, y); } }
   }
   // wonders & resources
@@ -1487,7 +1572,7 @@ const miniBtn = $('#miniBtn');
 function miniOn() { return document.body.classList.contains('mini-on'); }
 function setMini(on, save) {
   document.body.classList.toggle('mini-on', on);
-  const t = on ? 'Hide the minimap' : 'Show the minimap';
+  const t = on ? tr('Hide the minimap', 'Esconder o minimapa') : tr('Show the minimap', 'Mostrar o minimapa');
   miniBtn.title = t + ' (N)'; miniBtn.setAttribute('aria-label', t); miniBtn.setAttribute('aria-pressed', on); miniBtn.classList.toggle('on', on);
   if (save) try { localStorage.setItem('pt-mini', on ? '1' : '0'); } catch (e) {}
   if (on) { drawMini(); drawMiniView(); }
@@ -1526,10 +1611,10 @@ const row = (a, b) => `<div class="r"><span>${esc(a)}</span><span>${esc(b)}</spa
 function cellTip(k, sx, sy) {
   const o = owner[k];
   if (o === -2) return hideTip();
-  if (o === -1) return showTip(`<b>Spain</b>${row('Terrain', relief(k))}${row('Land cover', coverMix(k))}${row('Elevation', int(elev[k]) + ' m')}`, sx, sy);
+  if (o === -1) return showTip(`<b>${tr('Spain', 'Espanha')}</b>${row(tr('Terrain', 'Relevo'), relief(k))}${row(tr('Land cover', 'Ocupação do solo'), coverMix(k))}${row(tr('Elevation', 'Altitude'), int(elev[k]) + ' m')}`, sx, sy);
   const m = MUNI[muni[k]] || {}, d = DIST[o] || {};
   let h = `<b>${esc(m.name || '?')}</b><div style="color:#b9ab8c;font-size:13px">${esc(d.name || '')}</div>`;
-  h += row('Terrain', relief(k)) + row('Land cover', coverMix(k)) + row('Elevation', int(elev[k]) + ' m') + row('Population', int(m.pop));
+  h += row(tr('Terrain', 'Relevo'), relief(k)) + row(tr('Land cover', 'Ocupação do solo'), coverMix(k)) + row(tr('Elevation', 'Altitude'), int(elev[k]) + ' m') + row(tr('Population', 'População'), int(m.pop));
   for (const L of LENSES) if (L.quick || L.key === S.lens) h += row(L.label, L.cell && L.key === S.lens ? (L.cell(k) == null ? (L.none || '—') : fmtLens(L, L.cell(k))) : fmtLens(L, m[L.key]));
   showTip(h, sx, sy);
 }
@@ -1544,31 +1629,31 @@ function jobsBlock(o) {
   if (!o.jobs) return '';
   const J = D.jobLabels, e = Object.entries(o.jobs).filter(([k, v]) => v != null).map(([k, v]) => [J[k] || k, v]).sort((a, b) => b[1] - a[1]);
   const tot = o.employed || e.reduce((s, x) => s + x[1], 0);
-  return `<h4>Jobs by sector (${esc(D.meta.censusYear)})</h4>${bars(e, tot)}`;
+  return `<h4>${tr('Jobs by sector', 'Emprego por setor')} (${esc(D.meta.censusYear)})</h4>${bars(e, tot)}`;
 }
 function statBlock(o) {
   if (o.country === 'AD' || o.country === 'GI') {
-    const st = [['Population', int(o.pop), o.popYear || (o.code === 'GI' ? '2016' : '2021')], ['Area', o.area < 20 ? o.area.toFixed(1) + ' km²' : int(o.area) + ' km²', ''], ['Density', (o.pop / o.area).toFixed(0) + ' /km²', '']];
+    const st = [[tr('Population', 'População'), int(o.pop), o.popYear || (o.code === 'GI' ? '2016' : '2021')], [tr('Area', 'Área'), o.area < 20 ? fx(o.area, 1) + ' km²' : int(o.area) + ' km²', ''], [tr('Density', 'Densidade'), (o.pop / o.area).toFixed(0) + ' /km²', '']];
     const m = MUNI[muniIdx.get(o.country)] || o;
-    return `<div class="stats">${st.map(([a, b, c]) => `<div class="stat"><small>${esc(a)}</small><strong>${esc(b)}</strong> <em>${esc(c || '')}</em></div>`).join('')}</div><p class="note">${esc(m.note || '')} Source: ${esc(m.source || '')}.</p>`;
+    return `<div class="stats">${st.map(([a, b, c]) => `<div class="stat"><small>${esc(a)}</small><strong>${esc(b)}</strong> <em>${esc(c || '')}</em></div>`).join('')}</div><p class="note">${esc(m.note || '')} ${tr('Source', 'Fonte')}: ${esc(m.source || '')}.</p>`;
   }
   if (o.country === 'ES') {
     const ME = D.metaES || {};
-    const st = [['Population', o.pop ? int(o.pop) : '—', ME.popYear], ['Area', o.area ? int(o.area) + ' km²' : '—', ''],
-      ['Density', o.area && o.pop ? (o.pop / o.area).toFixed(0) + ' /km²' : '—', ''], [ME.incomeShort, o.income ? '€' + int(o.income) : '—', o.incomeNote ? 'province figure, small municipalities' : ME.incomeYear]];
-    if (o.incomeMedian) st.push(['Median income per return', '€' + int(o.incomeMedian), ME.incomeYear]);
-    if (o.incomeDisp) st.push(['Disposable income per return', '€' + int(o.incomeDisp), ME.incomeYear]);
-    st.push(['Unemployment', o.unemp != null ? pct(o.unemp) : '—', ME.censusYear], ['Higher education', o.degrees != null ? pct(o.degrees, 0) : '—', ME.degreesNote],
-      ['Employed', o.employed != null ? int(o.employed) : '—', ME.censusYear]);
+    const st = [[tr('Population', 'População'), o.pop ? int(o.pop) : '—', ME.popYear], [tr('Area', 'Área'), o.area ? int(o.area) + ' km²' : '—', ''],
+      [tr('Density', 'Densidade'), o.area && o.pop ? (o.pop / o.area).toFixed(0) + ' /km²' : '—', ''], [ME.incomeShort, o.income ? eurI(o.income) : '—', o.incomeNote ? tr('province figure, small municipalities', 'valor da província, municípios pequenos') : ME.incomeYear]];
+    if (o.incomeMedian) st.push([tr('Median income per return', 'Rendimento mediano por declaração'), eurI(o.incomeMedian), ME.incomeYear]);
+    if (o.incomeDisp) st.push([tr('Disposable income per return', 'Rendimento disponível por declaração'), eurI(o.incomeDisp), ME.incomeYear]);
+    st.push([tr('Unemployment', 'Desemprego'), o.unemp != null ? pct(o.unemp) : '—', ME.censusYear], [tr('Higher education', 'Ensino superior'), o.degrees != null ? pct(o.degrees, 0) : '—', ME.degreesNote],
+      [tr('Employed', 'Empregados'), o.employed != null ? int(o.employed) : '—', ME.censusYear]);
     const small = o.dico && o.pop != null && o.pop < 500 && !o.jobs;
     return `<div class="stats">${st.map(([a, b, c]) => `<div class="stat"><small>${esc(a)}</small><strong>${esc(b)}</strong> <em>${esc(c || '')}</em></div>`).join('')}</div>`
-      + `<p class="note">Population (2021) and area from Eurostat/INE, census 2021 from INE, income from the tax agency (AEAT). ${o.income ? '' : 'The Basque Country and Navarre collect their own income tax, so AEAT has no figure here. '}${small ? esc(ME.censusNote || '') : ''}</p>`;
+      + `<p class="note">${tr('Population (2021) and area from Eurostat/INE, census 2021 from INE, income from the tax agency (AEAT).', 'População (2021) e área do Eurostat/INE, Censos 2021 do INE, rendimento da agência tributária (AEAT).')} ${o.income ? '' : tr('The Basque Country and Navarre collect their own income tax, so AEAT has no figure here. ', 'O País Basco e Navarra cobram o seu próprio imposto sobre o rendimento, por isso a AEAT não tem valor aqui. ')}${small ? esc(ME.censusNote || '') : ''}</p>`;
   }
   const st = [
-    ['Population', int(o.pop), D.meta.popYear], ['Area', int(o.area) + ' km²', ''],
-    ['Density', o.area ? (o.pop / o.area).toFixed(0) + ' /km²' : '—', ''], ['GDP', eur(o.gold), o.goldNote || D.meta.gdpYear],
-    ['Unemployment', pct(o.unemp), D.meta.censusYear], ['Higher education', pct(o.degrees, 0), D.meta.degreesNote],
-    [D.meta.incomeShort, o.income ? '€' + int(o.income) : '—', D.meta.incomeYear], ['Employed', int(o.employed), D.meta.censusYear],
+    [tr('Population', 'População'), int(o.pop), D.meta.popYear], [tr('Area', 'Área'), int(o.area) + ' km²', ''],
+    [tr('Density', 'Densidade'), o.area ? (o.pop / o.area).toFixed(0) + ' /km²' : '—', ''], [tr('GDP', 'PIB'), eur(o.gold), o.goldNote || D.meta.gdpYear],
+    [tr('Unemployment', 'Desemprego'), pct(o.unemp), D.meta.censusYear], [tr('Higher education', 'Ensino superior'), pct(o.degrees, 0), D.meta.degreesNote],
+    [D.meta.incomeShort, o.income ? eurI(o.income) : '—', D.meta.incomeYear], [tr('Employed', 'Empregados'), int(o.employed), D.meta.censusYear],
   ];
   return `<div class="stats">${st.map(([a, b, c]) => `<div class="stat"><small>${esc(a)}</small><strong>${esc(b)}</strong> <em>${esc(c || '')}</em></div>`).join('')}</div>`;
 }
@@ -1576,10 +1661,10 @@ function openMuni(i) {
   const m = MUNI[i]; if (!m) return; const d = distData.get(dcode(m.dico)) || {};
   S.sel = { type: 'muni', i };
   if (m.country === 'AD' || m.country === 'GI') {
-    sheetBody.innerHTML = `<h2>${esc(m.name)}</h2><div class="sub">${esc(d.kind || 'Country')}</div>${statBlock(m)}`;
+    sheetBody.innerHTML = `<h2>${esc(m.name)}</h2><div class="sub">${esc(ptE(d.kind) || tr('Country', 'País'))}</div>${statBlock(m)}`;
     sheet.style.display = 'block'; redraw(); return;
   }
-  sheetBody.innerHTML = `<h2>${esc(m.name)}</h2><div class="sub">Municipality · ${esc(d.name || '')}${m.nuts3 ? ' · ' + esc(m.nuts3) : ''}</div>${statBlock(m)}${jobsBlock(m)}${m.country === 'ES' ? (m.foldedHere && m.foldedHere.length ? `<p class="note">Too small for a hexagon of their own, these neighbours are drawn on ${esc(m.name)}'s hexes: ${esc(m.foldedHere.join(', '))}.</p>` : '') : `<p class="note">GDP is not published per municipality: this figure is the ${esc(m.nuts3 || 'NUTS III')} region's GDP shared out by population, so treat it as an estimate.</p>`}<div class="tabs"><button id="todist">Open ${esc(d.name || 'district')}</button></div>`;
+  sheetBody.innerHTML = `<h2>${esc(m.name)}</h2><div class="sub">${tr('Municipality', 'Município')} · ${esc(d.name || '')}${m.nuts3 ? ' · ' + esc(m.nuts3) : ''}</div>${statBlock(m)}${jobsBlock(m)}${m.country === 'ES' ? (m.foldedHere && m.foldedHere.length ? `<p class="note">${tr(`Too small for a hexagon of their own, these neighbours are drawn on ${esc(m.name)}'s hexes:`, `Demasiado pequenos para terem hexágono próprio, estes vizinhos estão desenhados nos hexágonos de ${esc(m.name)}:`)} ${esc(m.foldedHere.join(', '))}.</p>` : '') : `<p class="note">${tr(`GDP is not published per municipality: this figure is the ${esc(m.nuts3 || 'NUTS III')} region's GDP shared out by population, so treat it as an estimate.`, `O PIB não é publicado por município: este valor é o PIB da região ${esc(m.nuts3 || 'NUTS III')} repartido pela população, por isso é uma estimativa.`)}</p>`}<div class="tabs"><button id="todist">${tr('Open', 'Abrir')} ${esc(d.name || tr('district', 'distrito'))}</button></div>`;
   sheet.style.display = 'block';
   $('#todist').onclick = () => openDistrict(dcode(m.dico));
   redraw();
@@ -1588,15 +1673,15 @@ function openDistrict(code) {
   const d = distData.get(code); if (!d) return;
   S.sel = { type: 'dist', code };
   const munis = MUNI.filter(m => dcode(m.dico) === code).sort((a, b) => b.pop - a.pop);
-  sheetBody.innerHTML = `<h2>${esc(d.name)}</h2><div class="sub">${esc(d.kind || 'District')}${d.country === 'ES' ? ', Spain' : ''}${d.country === 'AD' || d.country === 'GI' ? '' : ' · ' + munis.length + ' municipalities'}</div>${statBlock(d)}${jobsBlock(d)}<h4>Largest municipalities</h4>${bars(munis.slice(0, 8).map(m => [m.name, m.pop]), 0, distColor(code))}`;
+  sheetBody.innerHTML = `<h2>${esc(d.name)}</h2><div class="sub">${esc(ptE(d.kind) || tr('District', 'Distrito'))}${d.country === 'ES' ? tr(', Spain', ', Espanha') : ''}${d.country === 'AD' || d.country === 'GI' ? '' : ' · ' + munis.length + tr(' municipalities', ' municípios')}</div>${statBlock(d)}${jobsBlock(d)}<h4>${tr('Largest municipalities', 'Maiores municípios')}</h4>${bars(munis.slice(0, 8).map(m => [m.name, m.pop]), 0, distColor(code))}`;
   sheet.style.display = 'block'; redraw();
 }
 function openCity(c) {
   S.sel = { type: 'city', c };
   const ms = c.munis.map(x => MUNI[muniIdx.get(x)]).filter(Boolean).sort((a, b) => b.pop - a.pop);
-  sheetBody.innerHTML = `<h2>${c.capital ? '★ ' : ''}${esc(c.name)}</h2><div class="sub">${esc(c.full)}</div>${statBlock(c)}${jobsBlock(c)}${ms.length > 1 ? `<h4>Municipalities</h4>${bars(ms.map(m => [m.name, m.pop]), 0, distColor(c.district))}` : ''}${c.gdpNote ? `<p class="note">${esc(c.gdpNote)}</p>` : ''}`;
-  if (window.PTX && PTX.travelFrom) { const b = document.createElement('button'); b.className = 'cvbtn alt'; b.innerHTML = 'Travel times from here <span aria-hidden="true">›</span>'; b.onclick = () => PTX.travelFrom(c); sheetBody.querySelector('.sub').after(b); }
-  if (window.PTX && PTX.openCityView) { const b = document.createElement('button'); b.className = 'cvbtn'; b.innerHTML = 'Open city view <span aria-hidden="true">›</span>'; b.onclick = () => PTX.openCityView(c); sheetBody.querySelector('.sub').after(b); }
+  sheetBody.innerHTML = `<h2>${c.capital ? '★ ' : ''}${esc(c.name)}</h2><div class="sub">${esc(c.full)}</div>${statBlock(c)}${jobsBlock(c)}${ms.length > 1 ? `<h4>${tr('Municipalities', 'Municípios')}</h4>${bars(ms.map(m => [m.name, m.pop]), 0, distColor(c.district))}` : ''}${c.gdpNote ? `<p class="note">${esc(c.gdpNote)}</p>` : ''}`;
+  if (window.PTX && PTX.travelFrom) { const b = document.createElement('button'); b.className = 'cvbtn alt'; b.innerHTML = tr('Travel times from here', 'Tempos de viagem a partir daqui') + ' <span aria-hidden="true">›</span>'; b.onclick = () => PTX.travelFrom(c); sheetBody.querySelector('.sub').after(b); }
+  if (window.PTX && PTX.openCityView) { const b = document.createElement('button'); b.className = 'cvbtn'; b.innerHTML = tr('Open city view', 'Abrir vista da cidade') + ' <span aria-hidden="true">›</span>'; b.onclick = () => PTX.openCityView(c); sheetBody.querySelector('.sub').after(b); }
   sheet.style.display = 'block'; redraw();
 }
 $('#sheetclose').onclick = () => { sheet.style.display = 'none'; S.sel = null; redraw(); };
@@ -1604,15 +1689,15 @@ $('#sheetclose').onclick = () => { sheet.style.display = 'none'; S.sel = null; r
 /* ---------- top bar & reports ---------- */
 /* national totals: Portugal, Spain or Iberia (the button on the left of the bar switches) */
 const NATS = { PT: D.national, ES: D.nationalES || {}, IB: { pop: (D.national.pop || 0) + ((D.nationalES || {}).pop || 0) + ['AD', 'GI'].reduce((a, c) => a + ((distData.get(c) || {}).pop || 0), 0), area: (D.national.area || 0) + ((D.nationalES || {}).area || 0) + ['AD', 'GI'].reduce((a, c) => a + ((distData.get(c) || {}).area || 0), 0) } };
-const NATNAME = { PT: 'Portugal', ES: 'Spain', IB: 'Iberia' }, NATORDER = ['IB', 'PT', 'ES'];
+const NATNAME = { PT: 'Portugal', ES: tr('Spain', 'Espanha'), IB: tr('Iberia', 'Península') }, NATORDER = ['IB', 'PT', 'ES'];
 S.nation = 'IB';
 let nat = NATS[S.nation];
 const YIELDS = D.yields; // [{key,label,icon,desc}]
 function renderYields() {
   nat = NATS[S.nation];
-  const items = [['pop', 'Population', fmtN(nat.pop)], ...YIELDS.map(y => [y.key, y.label, nat[y.key] == null ? null : y.key === 'gold' ? eur(nat[y.key]) : fmtN(nat[y.key])]), ['unemp', 'Unemployment rate', nat.unemp == null ? null : pct(nat.unemp)]].filter(x => x[2] != null);
-  $('#yields').innerHTML = `<button class="y nat" data-n="1" title="Totals for ${NATNAME[S.nation]}. Click to switch between Iberia, Portugal and Spain.">${NATNAME[S.nation].toUpperCase()}</button>` + items.map(([k, l, v]) => `<button class="y" data-k="${k}" title="${esc(l)}: ${esc((YIELDS.find(y => y.key === k) || {}).desc || (k === 'pop' ? 'Resident population (Portugal: Censos 2021; Spain: 2021)' : 'Unemployed ÷ active population, Censos ' + D.meta.censusYear))}. Click for the report.">${ICON[k]}<span>${esc(v)}</span></button>`).join('')
-    + (S.nation === 'PT' ? '' : `<span class="y" style="opacity:.7;font-weight:600;font-size:13px">${S.nation === 'ES' ? 'Income per tax return €' + int(nat.income || 0) + ' (2024)' : 'Detailed yields: Portugal'}</span>`);
+  const items = [['pop', tr('Population', 'População'), fmtN(nat.pop)], ...YIELDS.map(y => [y.key, y.label, nat[y.key] == null ? null : y.key === 'gold' ? eur(nat[y.key]) : fmtN(nat[y.key])]), ['unemp', tr('Unemployment rate', 'Taxa de desemprego'), nat.unemp == null ? null : pct(nat.unemp)]].filter(x => x[2] != null);
+  $('#yields').innerHTML = `<button class="y nat" data-n="1" title="${tr(`Totals for ${NATNAME[S.nation]}. Click to switch between Iberia, Portugal and Spain.`, `Totais: ${NATNAME[S.nation]}. Clique para alternar entre Península, Portugal e Espanha.`)}">${NATNAME[S.nation].toUpperCase()}</button>` + items.map(([k, l, v]) => `<button class="y" data-k="${k}" title="${esc(l)}: ${esc((YIELDS.find(y => y.key === k) || {}).desc || (k === 'pop' ? tr('Resident population (Portugal: Censos 2021; Spain: 2021)', 'População residente (Portugal: Censos 2021; Espanha: 2021)') : tr('Unemployed ÷ active population, Censos ', 'Desempregados ÷ população ativa, Censos ') + D.meta.censusYear))}${tr('. Click for the report.', '. Clique para ver o relatório.')}">${ICON[k]}<span>${esc(v)}</span></button>`).join('')
+    + (S.nation === 'PT' ? '' : `<span class="y" style="opacity:.7;font-weight:600;font-size:13px">${S.nation === 'ES' ? tr('Income per tax return ', 'Rendimento por declaração ') + eurI(nat.income || 0) + ' (2024)' : tr('Detailed yields: Portugal', 'Recursos detalhados: Portugal')}</span>`);
 }
 renderYields();
 function setNation(n) { S.nation = n; renderYields(); if (window.PTX && PTX.onNation) PTX.onNation(); }
@@ -1622,37 +1707,43 @@ function openModal(html) { mbody.innerHTML = html; modal.style.display = 'grid';
 $('#modalclose').onclick = () => modal.style.display = 'none';
 modal.addEventListener('click', e => { if (e.target === modal) modal.style.display = 'none'; });
 function report(k) {
-  const y = YIELDS.find(v => v.key === k) || { key: k, label: k === 'pop' ? 'Population' : 'Unemployment rate', desc: '' };
+  const y = YIELDS.find(v => v.key === k) || { key: k, label: k === 'pop' ? tr('Population', 'População') : tr('Unemployment rate', 'Taxa de desemprego'), desc: '' };
   const val = o => o[k];
   const inNat = o => S.nation === 'IB' || (o.country || 'PT') === S.nation;
   const ds = D.districts.filter(inNat).filter(d => val(d) != null).sort((a, b) => (val(b) || 0) - (val(a) || 0));
   const total = k === 'unemp' ? 0 : ds.reduce((s, d) => s + (val(d) || 0), 0);
   const f = v => k === 'gold' ? eur(v) : k === 'unemp' ? pct(v) : int(v);
   const cs = CITIES.filter(inNat).filter(c => val(c) != null).sort((a, b) => (val(b) || 0) - (val(a) || 0));
-  openModal(`<h2>${ICON[k] ? `<span style="display:inline-block;width:26px;vertical-align:-3px">${ICON[k]}</span> ` : ''}${esc(y.label)}</h2><p>${esc(y.desc || '')}${S.nation !== 'PT' && k !== 'gold' && k !== 'pop' ? ' Spain: INE, Censo de Población 2021 (employed by CNAE section, unemployed ÷ active).' : ''}</p>
-  <h3>${NATNAME[S.nation]} total: ${esc(nat[k] == null ? '—' : k === 'unemp' ? pct(nat.unemp) : f(nat[k]))}</h3>
-  <h3>By ${S.nation === 'ES' ? 'province' : S.nation === 'PT' ? 'district and region' : 'district and province'}</h3><table><thead><tr><th>${S.nation === 'ES' ? 'Province' : 'District'}</th><th class="n">${esc(y.label)}</th><th class="n">${k === 'unemp' ? '' : 'Share'}</th><th class="n">${k === 'gold' ? 'Per person' : k === 'pop' || k === 'unemp' ? '' : 'Per 1,000 people'}</th></tr></thead><tbody>
-  ${ds.map(d => `<tr><td>${esc(d.name)}</td><td class="n">${esc(f(val(d)))}</td><td class="n">${total ? pct(val(d) / total) : ''}</td><td class="n">${k === 'unemp' || k === 'pop' ? '' : k === 'gold' ? '€' + int(val(d) / d.pop) : (val(d) / d.pop * 1000).toFixed(1)}</td></tr>`).join('')}</tbody></table>
-  <h3>Cities on the map</h3><table><tbody>${cs.map(c => `<tr><td>${esc(c.name)}</td><td class="n">${esc(f(val(c)))}</td></tr>`).join('')}</tbody></table>`);
+  openModal(`<h2>${ICON[k] ? `<span style="display:inline-block;width:26px;vertical-align:-3px">${ICON[k]}</span> ` : ''}${esc(y.label)}</h2><p>${esc(y.desc || '')}${S.nation !== 'PT' && k !== 'gold' && k !== 'pop' ? tr(' Spain: INE, Censo de Población 2021 (employed by CNAE section, unemployed ÷ active).', ' Espanha: INE, Censo de Población 2021 (empregados por secção CNAE, desempregados ÷ ativos).') : ''}</p>
+  <h3>${tr(`${NATNAME[S.nation]} total`, `Total ${S.nation === 'IB' ? 'da Península' : S.nation === 'ES' ? 'de Espanha' : 'de Portugal'}`)}: ${esc(nat[k] == null ? '—' : k === 'unemp' ? pct(nat.unemp) : f(nat[k]))}</h3>
+  <h3>${tr('By', 'Por')} ${S.nation === 'ES' ? tr('province', 'província') : S.nation === 'PT' ? tr('district and region', 'distrito e região') : tr('district and province', 'distrito e província')}</h3><table><thead><tr><th>${S.nation === 'ES' ? tr('Province', 'Província') : tr('District', 'Distrito')}</th><th class="n">${esc(y.label)}</th><th class="n">${k === 'unemp' ? '' : tr('Share', 'Peso')}</th><th class="n">${k === 'gold' ? tr('Per person', 'Por pessoa') : k === 'pop' || k === 'unemp' ? '' : tr('Per 1,000 people', 'Por 1000 pessoas')}</th></tr></thead><tbody>
+  ${ds.map(d => `<tr><td>${esc(d.name)}</td><td class="n">${esc(f(val(d)))}</td><td class="n">${total ? pct(val(d) / total) : ''}</td><td class="n">${k === 'unemp' || k === 'pop' ? '' : k === 'gold' ? eurI(val(d) / d.pop) : fx(val(d) / d.pop * 1000, 1)}</td></tr>`).join('')}</tbody></table>
+  <h3>${tr('Cities on the map', 'Cidades no mapa')}</h3><table><tbody>${cs.map(c => `<tr><td>${esc(c.name)}</td><td class="n">${esc(f(val(c)))}</td></tr>`).join('')}</tbody></table>`);
 }
 
 /* ---------- help ---------- */
 function help(tab = 'about') {
-  const tabs = [['about', 'About'], ['yields', 'Yields'], ['lenses', 'Lenses'], ['terrain', 'Terrain'], ['sources', 'Sources']];
+  const tabs = [['about', tr('About', 'Sobre')], ['yields', tr('Yields', 'Recursos')], ['lenses', tr('Lenses', 'Lentes')], ['terrain', tr('Terrain', 'Relevo')], ['sources', tr('Sources', 'Fontes')]];
   let body = '';
-  if (tab === 'about') body = `<p>Portugal and Spain drawn as the world map of a turn-based strategy game: ${int(MUNI.length)} municipalities and ${DIST.length} districts, provinces and autonomous regions laid on a board of ${int(owner.filter(o => o >= 0).length)} hexagons, each about ${(2.598 * R * R).toFixed(0)} km². The resources along the top are real national totals, the banners are real cities, and the lenses recolour the map with real municipal statistics.</p>
+  if (tab === 'about') body = IS_PT ? `<p>Portugal e Espanha desenhados como o mapa-múndi de um jogo de estratégia por turnos: ${int(MUNI.length)} municípios e ${DIST.length} distritos, províncias e regiões autónomas num tabuleiro de ${int(owner.filter(o => o >= 0).length)} hexágonos, cada um com cerca de ${(2.598 * R * R).toFixed(0)} km². Os recursos no topo são totais nacionais reais, as bandeiras são cidades reais e as lentes recolorem o mapa com estatísticas municipais reais.</p>
+  <p>Arraste para mover, use a roda ou os dedos para fazer zoom, passe o rato sobre um hexágono para o inspecionar e clique num hexágono, bandeira ou recurso para ver o relatório. Teclas: <b>/</b> pesquisar, <b>L</b> mudar de lente, <b>R</b> recursos, <b>M</b> camadas do mapa (estradas, ferrovias, portos e aeroportos, defesa, maravilhas, rotas comerciais, recursos), <b>A</b> conselheiros, <b>Esc</b> fechar.</p>
+  <p>Abra a bandeira de uma cidade e escolha <b>Abrir vista da cidade</b> para ver os seus habitantes, bairros e economia. O botão com colunas na barra de topo abre os <b>conselheiros</b>: painéis sobre economia, prosperidade, pessoas, conhecimento, cultura e território, e um explorador para cruzar quaisquer dois números.</p>
+  <p>Os Açores, a Madeira e as Canárias estão em caixas no Atlântico: as ilhas foram aproximadas (e os Açores e a Madeira ampliados) para ficarem legíveis, como na maioria dos mapas de Portugal e Espanha.</p>
+  <p>Os dois países têm os Censos de 2021: idades, naturalidade, escolaridade, trabalho e emprego por setor, além da população desde 2021 e do rendimento. PIB, ganhos, preço das casas, rendas, comércio, eletricidade e deslocações só existem para Portugal, por isso essas lentes mostram Espanha a cinzento. Os totais na barra de topo alternam entre Península, Portugal e Espanha.</p>
+  <p>Inspirado em <a href="https://karpathy.ai/usaciv/">usaciv</a>, a mesma ideia para os Estados Unidos. Esta é uma reconstrução independente, com código e dados próprios.</p>` : `<p>Portugal and Spain drawn as the world map of a turn-based strategy game: ${int(MUNI.length)} municipalities and ${DIST.length} districts, provinces and autonomous regions laid on a board of ${int(owner.filter(o => o >= 0).length)} hexagons, each about ${(2.598 * R * R).toFixed(0)} km². The resources along the top are real national totals, the banners are real cities, and the lenses recolour the map with real municipal statistics.</p>
   <p>Drag to pan, scroll or pinch to zoom, hover a tile to inspect it, click a tile, banner or yield for its report. Keys: <b>/</b> search, <b>L</b> cycle lenses, <b>R</b> resources, <b>M</b> map layers (roads, railways, ports & airports, military, wonders, trade routes, resources), <b>A</b> advisors, <b>Esc</b> close.</p>
   <p>Open a city's banner and choose <b>Open city view</b> for its citizens, districts and economy. The pillared button in the top bar opens the <b>advisors</b>: dashboards on the economy, prosperity, people, knowledge, culture and land, plus an explorer for any two numbers.</p>
   <p>The Azores, Madeira and the Canary Islands sit in boxes in the Atlantic: islands are pulled closer together (the Azores and Madeira are also enlarged) so they are readable, as in most maps of Portugal and Spain.</p>
   <p>Both countries come with their 2021 census: ages, place of birth, education, work and jobs by sector, plus population since 2021 and income. GDP, earnings, house prices, rents, trade, electricity and commuting are on the map for Portugal only, so those lenses show Spain in grey. Totals in the top bar switch between Iberia, Portugal and Spain.</p>
   <p>Inspired by <a href="https://karpathy.ai/usaciv/">usaciv</a>, the same idea for the United States. This is an independent rebuild with its own code and data.</p>`;
-  if (tab === 'yields') body = `<table><tbody>${[['Population', 'Resident population, ' + D.meta.popYear], ...YIELDS.map(y => [y.label, y.desc]), ['Unemployment', 'Unemployed ÷ active population, Censos ' + D.meta.censusYear]].map(([a, b]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join('')}</tbody></table>`;
+  if (tab === 'yields') body = `<table><tbody>${[[tr('Population', 'População'), tr('Resident population, ', 'População residente, ') + D.meta.popYear], ...YIELDS.map(y => [y.label, y.desc]), [tr('Unemployment', 'Desemprego'), tr('Unemployed ÷ active population, Censos ', 'Desempregados ÷ população ativa, Censos ') + D.meta.censusYear]].map(([a, b]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join('')}</tbody></table>`;
   if (tab === 'lenses') body = LENSES.map(L => `<h3>${esc(L.label)}</h3><p>${esc(L.desc)}</p><p style="color:#b9ab8c">${esc(L.source)}</p>`).join('');
-  if (tab === 'terrain') body = `<p>Every hexagon is split into seven patches (a centre and six wedges), and each patch shows what really covers the ground there, from the Copernicus CORINE Land Cover 2018 map (100 m). The little trees, vines, olive groves, fields and houses are drawn from the same data.</p><p>Relief is real too: each patch takes its SRTM 90 m elevation, slopes are shaded as if lit from the north-west, high ground turns rocky above 750 m and peaks appear above 1,000 m. The sea is coloured by GEBCO depth, so the continental shelf and the Nazaré canyon show. Spain is dimmed for context.</p><table><tbody>${Object.entries(T).filter(([k]) => !['ocean', 'coast'].includes(k)).map(([, t]) => `<tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${t.c};vertical-align:-2px"></span> ${esc(t.name)}</td></tr>`).join('')}</tbody></table>`;
-  if (tab === 'sources') body = `<table><tbody>${D.sources.map(s => `<tr><td><b>${esc(s.what)}</b></td><td>${esc(s.src)}${s.url ? ` — <a href="${esc(s.url)}">link</a>` : ''}</td></tr>`).join('')}</tbody></table>`;
-  openModal(`<h2>Península Ibérica - Data in Graphics</h2><div class="tabs">${tabs.map(([k, l]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div>${body}`);
+  if (tab === 'terrain') body = `${tr(`<p>Every hexagon is split into seven patches (a centre and six wedges), and each patch shows what really covers the ground there, from the Copernicus CORINE Land Cover 2018 map (100 m). The little trees, vines, olive groves, fields and houses are drawn from the same data.</p><p>Relief is real too: each patch takes its SRTM 90 m elevation, slopes are shaded as if lit from the north-west, high ground turns rocky above 750 m and peaks appear above 1,000 m. The sea is coloured by GEBCO depth, so the continental shelf and the Nazaré canyon show. Spain is dimmed for context.</p>`, `<p>Cada hexágono está dividido em sete partes (um centro e seis setores) e cada parte mostra o que cobre realmente o solo nesse local, segundo o mapa Copernicus CORINE Land Cover 2018 (100 m). As pequenas árvores, vinhas, olivais, campos e casas são desenhados a partir dos mesmos dados.</p><p>O relevo também é real: cada parte tem a sua altitude SRTM de 90 m, as encostas são sombreadas como se iluminadas de noroeste, o terreno alto fica rochoso acima dos 750 m e surgem picos acima dos 1000 m. O mar é colorido pela profundidade GEBCO, por isso a plataforma continental e o canhão da Nazaré são visíveis.</p>`)}<table><tbody>${Object.entries(T).filter(([k]) => !['ocean', 'coast'].includes(k)).map(([, t]) => `<tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${t.c};vertical-align:-2px"></span> ${esc(t.name)}</td></tr>`).join('')}</tbody></table>`;
+  if (tab === 'sources') body = `<table><tbody>${D.sources.map(s => `<tr><td><b>${esc(s.what)}</b></td><td>${esc(s.src)}${s.url ? ` — <a href="${esc(s.url)}">${tr('link', 'ligação')}</a>` : ''}</td></tr>`).join('')}</tbody></table>`;
+  openModal(`<h2>${tr('Península Ibérica - Data in Graphics', 'Península Ibérica – Dados em Gráficos')}</h2><div class="tabs">${tabs.map(([k, l]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div>${body}`);
   mbody.querySelectorAll('[data-t]').forEach(b => b.onclick = () => help(b.dataset.t));
 }
+{ const lb = $('#langBtn'); lb.textContent = IS_PT ? 'EN' : 'PT'; lb.title = IS_PT ? 'Switch to English' : 'Mudar para português'; lb.setAttribute('aria-label', IS_PT ? 'English' : 'Português'); lb.onclick = () => setLang(IS_PT ? 'en' : 'pt'); }
 $('#help').onclick = () => window.PTX && PTX.openAlmanac ? PTX.openAlmanac('controls') : help(); $('#emblem').onclick = () => window.PTX && PTX.openAlmanac ? PTX.openAlmanac('about') : help('about');
 $('#almanacBtn').onclick = () => window.PTX && PTX.openAlmanac ? PTX.openAlmanac('about') : help('about');
 
@@ -1660,9 +1751,9 @@ $('#almanacBtn').onclick = () => window.PTX && PTX.openAlmanac ? PTX.openAlmanac
 const dock = $('#dock');
 function renderDock() {
   const resOn = window.PTX && PTX.layers ? !!PTX.layers.resources : S.res;
-  dock.innerHTML = `<button data-a="res" class="${resOn ? 'on' : ''}" aria-pressed="${resOn}" title="Resources on tiles (R)" aria-label="Resources on tiles (R)">${ICON.gem}<span>Resources</span></button><button data-a="labels" class="${S.labels ? 'on' : ''}" title="Region names">${ICON.labels}<span>Names</span></button><button data-l="terrain" class="${S.lens === 'terrain' ? 'on' : ''}" title="Terrain (no lens)">${ICON.terrain}<span>Terrain</span></button>` +
-    LENSES.filter(L => L.quick).map(L => `<button data-l="${L.key}" class="${S.lens === L.key ? 'on' : ''}" title="${esc(L.label)} lens">${ICON[L.key]}<span>${esc(L.short || L.label)}</span></button>`).join('') +
-    (() => { const cur = LENSES.find(L => L.key === S.lens && !L.quick); return `<button data-a="lenses" class="${cur ? 'on' : ''}" title="All lenses (L cycles)" aria-label="All lenses${cur ? ': ' + esc(cur.label) + ' on' : ''}" aria-haspopup="dialog" aria-expanded="${lensMenuOpen()}">${cur ? ICON[cur.key] || ICON.grid : ICON.grid}${cur ? `<span>${esc(cur.short || cur.label)}</span>` : ''}<svg viewBox="0 0 24 24" style="width:10px;height:10px;margin-left:-2px"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>`; })();
+  dock.innerHTML = `<button data-a="res" class="${resOn ? 'on' : ''}" aria-pressed="${resOn}" title="${tr('Resources on tiles (R)', 'Recursos nos hexágonos (R)')}" aria-label="${tr('Resources on tiles (R)', 'Recursos nos hexágonos (R)')}">${ICON.gem}<span>${tr('Resources', 'Recursos')}</span></button><button data-a="labels" class="${S.labels ? 'on' : ''}" title="${tr('Region names', 'Nomes das regiões')}">${ICON.labels}<span>${tr('Names', 'Nomes')}</span></button><button data-l="terrain" class="${S.lens === 'terrain' ? 'on' : ''}" title="${tr('Terrain (no lens)', 'Relevo (sem lente)')}">${ICON.terrain}<span>${tr('Terrain', 'Relevo')}</span></button>` +
+    LENSES.filter(L => L.quick).map(L => `<button data-l="${L.key}" class="${S.lens === L.key ? 'on' : ''}" title="${tr(`${esc(L.label)} lens`, `Lente: ${esc(L.label)}`)}">${ICON[L.key]}<span>${esc(L.short || L.label)}</span></button>`).join('') +
+    (() => { const cur = LENSES.find(L => L.key === S.lens && !L.quick); return `<button data-a="lenses" class="${cur ? 'on' : ''}" title="${tr('All lenses (L cycles)', 'Todas as lentes (L alterna)')}" aria-label="${tr('All lenses', 'Todas as lentes')}${cur ? ': ' + esc(cur.label) + tr(' on', ' ativa') : ''}" aria-haspopup="dialog" aria-expanded="${lensMenuOpen()}">${cur ? ICON[cur.key] || ICON.grid : ICON.grid}${cur ? `<span>${esc(cur.short || cur.label)}</span>` : ''}<svg viewBox="0 0 24 24" style="width:10px;height:10px;margin-left:-2px"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>`; })();
   if (window.PTX && PTX.dockExtra) dock.insertAdjacentHTML('afterbegin', PTX.dockExtra());
 }
 dock.addEventListener('click', e => {
@@ -1675,20 +1766,20 @@ dock.addEventListener('click', e => {
 });
 
 /* ---------- all lenses: the lens picker ---------- */
-const lensMenu = document.createElement('div'); lensMenu.id = 'lensmenu'; lensMenu.className = 'panel'; lensMenu.setAttribute('role', 'dialog'); lensMenu.setAttribute('aria-label', 'Choose a lens'); document.body.appendChild(lensMenu);
+const lensMenu = document.createElement('div'); lensMenu.id = 'lensmenu'; lensMenu.className = 'panel'; lensMenu.setAttribute('role', 'dialog'); lensMenu.setAttribute('aria-label', tr('Choose a lens', 'Escolha uma lente')); document.body.appendChild(lensMenu);
 function lensMenuOpen() { return typeof lensMenu !== 'undefined' && lensMenu.style.display === 'flex'; }
 function lensTile(key, label, icon, grad) {
   return `<button class="lt${S.lens === key ? ' on' : ''}" data-lk="${key}" aria-pressed="${S.lens === key}"><span class="li">${icon}</span><span class="ln">${esc(label)}</span><span class="lg" style="background:${grad}"></span></button>`;
 }
 function renderLensMenu() {
   const grad = pal => `linear-gradient(90deg,${pal.join(',')})`;
-  let h = `<div class="lh"><h3>Choose a lens</h3><button class="close" aria-label="Close">✕</button></div><div class="lb">`;
-  h += `<h4>${ICON.terrain}Base map</h4><div class="lgrid">${lensTile('terrain', 'Terrain', ICON.terrain, 'linear-gradient(90deg,#3d6b3a,#8f9a55,#c9b27a,#d8d0bd)')}</div>`;
+  let h = `<div class="lh"><h3>${tr('Choose a lens', 'Escolha uma lente')}</h3><button class="close" aria-label="${tr('Close', 'Fechar')}">✕</button></div><div class="lb">`;
+  h += `<h4>${ICON.terrain}${tr('Base map', 'Mapa base')}</h4><div class="lgrid">${lensTile('terrain', tr('Terrain', 'Relevo'), ICON.terrain, 'linear-gradient(90deg,#3d6b3a,#8f9a55,#c9b27a,#d8d0bd)')}</div>`;
   for (const g of LGROUPS) {
     const ls = LENSES.filter(L => L.group === g); if (!ls.length) continue;
-    h += `<h4>${esc(g)}</h4><div class="lgrid">${ls.map(L => lensTile(L.key, L.label, ICON[L.key] || ICON.grid, grad(PAL[L.key]))).join('')}</div>`;
+    h += `<h4>${esc(groupName(g))}</h4><div class="lgrid">${ls.map(L => lensTile(L.key, L.label, ICON[L.key] || ICON.grid, grad(PAL[L.key]))).join('')}</div>`;
   }
-  h += `<p class="lnote">Each lens colours every municipality by one measure. Press <kbd>L</kbd> to step through them; the Almanac explains each one.</p></div>`;
+  h += `<p class="lnote">${tr('Each lens colours every municipality by one measure. Press <kbd>L</kbd> to step through them; the Almanac explains each one.', 'Cada lente colore todos os municípios segundo uma medida. Carregue em <kbd>L</kbd> para as percorrer; o Almanaque explica cada uma.')}</p></div>`;
   lensMenu.innerHTML = h;
   lensMenu.querySelector('.close').onclick = () => openLensMenu(false);
   lensMenu.querySelectorAll('[data-lk]').forEach(b => b.onclick = () => { setLens(b.dataset.lk); openLensMenu(false); });
@@ -1710,7 +1801,7 @@ function catLegend(L) {
   const n = {}; let tot = 0; for (let k = 0; k < N; k++) if (owner[k] >= 0) { const id = L.cell(k); if (id != null) { n[id] = (n[id] || 0) + 1; tot++; } }
   const cats = L.cats.filter(c => n[c.id]);
   const grouped = L.groupBy ? L.groupBy(cats) : [['', cats]];
-  legend.innerHTML = `<button class="close" id="legclose" aria-label="Turn lens off">✕</button><h3>${esc(L.label)}</h3><p>${esc(L.desc)}</p>${L.legendExtra ? L.legendExtra() : ''}
+  legend.innerHTML = `<button class="close" id="legclose" aria-label="${tr('Turn lens off', 'Desligar a lente')}">✕</button><h3>${esc(L.label)}</h3><p>${esc(L.desc)}</p>${L.legendExtra ? L.legendExtra() : ''}
     <div class="cats">${grouped.map(([g, cs]) => (g ? `<h5>${esc(g)}</h5>` : '') + cs.map(c => `<button class="cat${S.filter === c.id ? ' on' : ''}${S.filter != null && S.filter !== c.id ? ' off' : ''}" data-c="${esc(String(c.id))}" title="${esc(c.desc || c.note || c.name)}"><i style="background:${c.col}"></i><span>${esc(c.name)}</span><em>${n[c.id]}</em></button>`).join('')).join('')}</div>
     ${S.filter != null && L.catMap[S.filter] && (L.catMap[S.filter].desc || L.catMap[S.filter].note) ? `<p class="catd">${esc(L.catMap[S.filter].desc || L.catMap[S.filter].note)}</p>` : ''}
     <p class="src">${esc(L.source || '')}</p>`;
@@ -1725,7 +1816,7 @@ function renderLegend() {
   if (L.cat) return catLegend(L);
   const { lo, hi } = L.cell ? L.range : lensRange[L.key];
   const BY = (lensRange[L.key] || {}).by;
-  legend.innerHTML = `<button class="close" id="legclose" aria-label="Turn lens off">✕</button><h3>${esc(L.label)}</h3><p>${esc(L.desc)}</p>${L.legendExtra ? L.legendExtra() : ''}${BY && BY.PT && BY.ES ? `<p style="color:#e7cf93">The two countries measure this differently, so each is coloured on its own scale: Portugal ${esc(fmtLens(L, BY.PT.lo))}–${esc(fmtLens(L, BY.PT.hi))}, Spain ${esc(fmtLens(L, BY.ES.lo))}–${esc(fmtLens(L, BY.ES.hi))}.</p>` : ''}<canvas id="hist"></canvas>${BY ? '<div class="scale"><span>Lower</span><span></span><span>Higher</span></div>' : `<div class="scale"><span>${esc(fmtLens(L, lo))}</span><span>${esc(fmtLens(L, L.scale === 'log' ? Math.sqrt(lo * hi) : (lo + hi) / 2))}</span><span>${esc(fmtLens(L, hi))}</span></div>`}<p style="margin:6px 0 0">${esc(L.source)}. Drag across the bars to show only that range.</p>`;
+  legend.innerHTML = `<button class="close" id="legclose" aria-label="${tr('Turn lens off', 'Desligar a lente')}">✕</button><h3>${esc(L.label)}</h3><p>${esc(L.desc)}</p>${L.legendExtra ? L.legendExtra() : ''}${BY && BY.PT && BY.ES ? `<p style="color:#e7cf93">${tr('The two countries measure this differently, so each is coloured on its own scale: Portugal', 'Os dois países medem isto de forma diferente, por isso cada um tem a sua escala: Portugal')} ${esc(fmtLens(L, BY.PT.lo))}–${esc(fmtLens(L, BY.PT.hi))}, ${tr('Spain', 'Espanha')} ${esc(fmtLens(L, BY.ES.lo))}–${esc(fmtLens(L, BY.ES.hi))}.</p>` : ''}<canvas id="hist"></canvas>${BY ? `<div class="scale"><span>${tr('Lower', 'Mais baixo')}</span><span></span><span>${tr('Higher', 'Mais alto')}</span></div>` : `<div class="scale"><span>${esc(fmtLens(L, lo))}</span><span>${esc(fmtLens(L, L.scale === 'log' ? Math.sqrt(lo * hi) : (lo + hi) / 2))}</span><span>${esc(fmtLens(L, hi))}</span></div>`}<p style="margin:6px 0 0">${esc(L.source)}. ${tr('Drag across the bars to show only that range.', 'Arraste sobre as barras para mostrar só esse intervalo.')}</p>`;
   legend.style.display = 'block';
   $('#legclose').onclick = () => setLens('terrain');
   if (L.legendWire) L.legendWire();
@@ -1760,22 +1851,22 @@ const SALIAS = { Lisboa: 'Lisbon', Porto: 'Oporto', 'Região Autónoma dos Açor
 const pickLayer = k => { if (k && window.PTX && PTX.setLayer) PTX.setLayer(k, true); };
 function pointTip(x, y, html) { setTimeout(() => { const [sx, sy] = toScreen(x, y); showTip(html, sx, sy); }, 700); }
 const INDEX = [
-  ...CITIES.map(c => ({ kind: 'city', icon: SI.city, name: c.name, sub: c.full || (c.kind === 'metro' ? 'Metropolitan area' : 'City'), meta: fmtN(c.pop), pop: c.pop, rank: 0, go: () => { flyTo(c.x, c.y, 4); openCity(c); } })),
-  ...D.districts.map(d => ({ kind: 'dist', icon: SI.dist, name: d.name, sub: d.kind || 'District', meta: fmtN(d.pop), pop: d.pop, rank: 1, go: () => { const i = W.districts.indexOf(d.code), dc = distCells[i]; if (dc && dc.n) flyTo(dc.x / dc.n, dc.y / dc.n, 2.4); else { const m = MUNI.filter(x => dcode(x.dico) === d.code).sort((a, b) => b.pop - a.pop)[0]; if (m) flyTo(m.x, m.y, 2.4); } openDistrict(d.code); } })),
-  ...MUNI.map((m, i) => ({ kind: 'muni', icon: SI.muni, name: m.name, sub: 'Municipality · ' + ((distData.get(dcode(m.dico)) || {}).name || ''), meta: fmtN(m.pop), pop: m.pop, rank: 2, go: () => { flyTo(m.x, m.y, 5); openMuni(i); } })),
-  ...SITES.map(s => ({ kind: 'site', icon: s.kind === 'wonder' ? SI.wonder : ICON.res, name: s.name, sub: s.kind === 'wonder' ? 'World Heritage' : 'Resource', rank: 3, go: () => { pickLayer(s.kind === 'wonder' ? 'wonders' : 'resources'); flyTo(s.x, s.y, 6); setTimeout(() => siteTip(s), 700); } })),
+  ...CITIES.map(c => ({ kind: 'city', icon: SI.city, name: c.name, sub: c.full || (c.kind === 'metro' ? tr('Metropolitan area', 'Área metropolitana') : tr('City', 'Cidade')), meta: fmtN(c.pop), pop: c.pop, rank: 0, go: () => { flyTo(c.x, c.y, 4); openCity(c); } })),
+  ...D.districts.map(d => ({ kind: 'dist', icon: SI.dist, name: d.name, sub: ptE(d.kind) || tr('District', 'Distrito'), meta: fmtN(d.pop), pop: d.pop, rank: 1, go: () => { const i = W.districts.indexOf(d.code), dc = distCells[i]; if (dc && dc.n) flyTo(dc.x / dc.n, dc.y / dc.n, 2.4); else { const m = MUNI.filter(x => dcode(x.dico) === d.code).sort((a, b) => b.pop - a.pop)[0]; if (m) flyTo(m.x, m.y, 2.4); } openDistrict(d.code); } })),
+  ...MUNI.map((m, i) => ({ kind: 'muni', icon: SI.muni, name: m.name, sub: tr('Municipality · ', 'Município · ') + ((distData.get(dcode(m.dico)) || {}).name || ''), meta: fmtN(m.pop), pop: m.pop, rank: 2, go: () => { flyTo(m.x, m.y, 5); openMuni(i); } })),
+  ...SITES.map(s => ({ kind: 'site', icon: s.kind === 'wonder' ? SI.wonder : ICON.res, name: s.name, sub: s.kind === 'wonder' ? tr('World Heritage', 'Património Mundial') : tr('Resource', 'Recurso'), rank: 3, go: () => { pickLayer(s.kind === 'wonder' ? 'wonders' : 'resources'); flyTo(s.x, s.y, 6); setTimeout(() => siteTip(s), 700); } })),
 ];
 const P_ = D.points || {}, cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
 const ptItem = (p, kind, sub, meta, layer, tipExtra) => ({ kind, icon: SI[kind], name: p.name, alt: p.iata || '', sub, meta, rank: 4, go: () => { pickLayer(layer); flyTo(p.x, p.y, 7); pointTip(p.x, p.y, `<b>${esc(p.name)}</b><div style="color:#b9ab8c;font-size:13px">${esc(sub)}</div>${tipExtra || ''}`); } });
-for (const p of P_.ports || []) if (p.x != null) INDEX.push(ptItem(p, 'port', 'Seaport', p.cargo_tonnes ? fmtN(p.cargo_tonnes) + ' t' : '', 'ports', p.cargo_tonnes ? row('Cargo ' + (p.year || ''), fmtN(p.cargo_tonnes) + ' t') : ''));
-for (const p of P_.airports || []) if (p.x != null) INDEX.push(ptItem(p, 'air', 'Airport' + (p.iata ? ' · ' + p.iata : ''), p.passengers ? fmtN(p.passengers) + ' pax' : '', 'ports', p.passengers ? row('Passengers ' + (p.year || ''), int(p.passengers)) : ''));
-for (const p of P_.power || []) if (p.x != null) INDEX.push(ptItem(p, 'power', cap(p.type) + ' power plant' + (p.status !== 'operating' ? ' (closed)' : ''), p.capacity_mw ? int(p.capacity_mw) + ' MW' : '', 'resources', p.capacity_mw ? row('Capacity', int(p.capacity_mw) + ' MW') : ''));
-for (const p of P_.mines || []) if (p.x != null) INDEX.push(ptItem(p, 'mine', 'Mine · ' + (p.mineral || ''), '', 'resources', row('Status', p.status || '')));
-for (const p of P_.military || []) if (p.x != null) INDEX.push(ptItem(p, 'mil', cap(p.kind || 'Military installation'), '', 'military'));
+for (const p of P_.ports || []) if (p.x != null) INDEX.push(ptItem(p, 'port', tr('Seaport', 'Porto marítimo'), p.cargo_tonnes ? fmtN(p.cargo_tonnes) + ' t' : '', 'ports', p.cargo_tonnes ? row(tr('Cargo ', 'Carga ') + (p.year || ''), fmtN(p.cargo_tonnes) + ' t') : ''));
+for (const p of P_.airports || []) if (p.x != null) INDEX.push(ptItem(p, 'air', tr('Airport', 'Aeroporto') + (p.iata ? ' · ' + p.iata : ''), p.passengers ? fmtN(p.passengers) + tr(' pax', ' passageiros') : '', 'ports', p.passengers ? row(tr('Passengers ', 'Passageiros ') + (p.year || ''), int(p.passengers)) : ''));
+for (const p of P_.power || []) if (p.x != null) INDEX.push(ptItem(p, 'power', tr(cap(p.type) + ' power plant', 'Central ' + ptE(p.type)) + (p.status !== 'operating' ? tr(' (closed)', ' (encerrada)') : ''), p.capacity_mw ? int(p.capacity_mw) + ' MW' : '', 'resources', p.capacity_mw ? row(tr('Capacity', 'Potência'), int(p.capacity_mw) + ' MW') : ''));
+for (const p of P_.mines || []) if (p.x != null) INDEX.push(ptItem(p, 'mine', tr('Mine · ', 'Mina · ') + (ptE(p.mineral) || ''), '', 'resources', row(tr('Status', 'Estado'), ptE(p.status) || '')));
+for (const p of P_.military || []) if (p.x != null) INDEX.push(ptItem(p, 'mil', cap(ptE(p.kind) || tr('Military installation', 'Instalação militar')), '', 'military'));
 fetch('wt.json').then(r => r.json()).then(j => {
-  const CAT = { monument: ['monument', 'Monument', v => fmtN(v) + ' visits'], university: ['univ', 'University', v => fmtN(v) + ' students'], park: ['park', 'Natural park', v => int(v) + ' km²'], landmark: ['landmark', 'Natural landmark', v => int(v) + ' m'] };
+  const CAT = { monument: ['monument', tr('Monument', 'Monumento'), v => fmtN(v) + tr(' visits', ' visitas')], university: ['univ', tr('University', 'Universidade'), v => fmtN(v) + tr(' students', ' estudantes')], park: ['park', tr('Natural park', 'Parque natural'), v => int(v) + ' km²'], landmark: ['landmark', tr('Natural landmark', 'Marco natural'), v => int(v) + ' m'] };
   for (const w of j.wonders || []) { const c = CAT[w.category]; if (!c || w.x == null || INDEX.some(h => h.name === w.name)) continue;
-    INDEX.push({ kind: c[0], icon: SI[c[0]], name: w.name, sub: c[1], meta: w.metric != null ? c[2](w.metric) : '', rank: 3, go: () => { pickLayer('wonders'); flyTo(w.x, w.y, w.category === 'park' ? 4 : 7); pointTip(w.x, w.y, `<b>${esc(w.name)}</b><div style="color:#b9ab8c;font-size:13px">${esc(c[1])}</div>${w.metric != null ? row(c[1] === 'Natural park' ? 'Area' : c[1] === 'Natural landmark' ? 'Elevation' : cap((w.metric_label || '').split(' (')[0]), c[2](w.metric)) : ''}`); } }); }
+    INDEX.push({ kind: c[0], icon: SI[c[0]], name: w.name, sub: c[1], meta: w.metric != null ? c[2](w.metric) : '', rank: 3, go: () => { pickLayer('wonders'); flyTo(w.x, w.y, w.category === 'park' ? 4 : 7); pointTip(w.x, w.y, `<b>${esc(w.name)}</b><div style="color:#b9ab8c;font-size:13px">${esc(c[1])}</div>${w.metric != null ? row(w.category === 'park' ? tr('Area', 'Área') : w.category === 'landmark' ? tr('Elevation', 'Altitude') : w.category === 'university' ? tr('Students', 'Estudantes') : tr(cap((w.metric_label || '').split(' (')[0]), 'Visitantes por ano'), c[2](w.metric)) : ''}`); } }); }
 }).catch(() => {});
 const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 for (const h of INDEX) { h.alt = (h.alt || '') + ' ' + (SALIAS[h.name] || ''); }
@@ -1793,7 +1884,7 @@ function mark(name, q) {
 let hits = [], hi = 0, lastQ = '';
 function renderHits(head) {
   const q = lastQ;
-  sRes.innerHTML = (head ? `<div class="sh">${esc(head)}</div>` : '') + (hits.map((h, i) => `<div class="sr${i === hi ? ' on' : ''}" role="option" id="sr-${i}" aria-selected="${i === hi}" data-i="${i}"><span class="si">${h.icon || ''}</span><span class="st"><span class="sn">${mark(h.name, q)}</span><span class="ss">${esc(h.sub)}</span></span>${h.meta ? `<span class="sm">${esc(h.meta)}</span>` : ''}</div>`).join('') || `<div class="sx">No place called “${esc(sIn.value.trim())}”</div>`);
+  sRes.innerHTML = (head ? `<div class="sh">${esc(head)}</div>` : '') + (hits.map((h, i) => `<div class="sr${i === hi ? ' on' : ''}" role="option" id="sr-${i}" aria-selected="${i === hi}" data-i="${i}"><span class="si">${h.icon || ''}</span><span class="st"><span class="sn">${mark(h.name, q)}</span><span class="ss">${esc(h.sub)}</span></span>${h.meta ? `<span class="sm">${esc(h.meta)}</span>` : ''}</div>`).join('') || `<div class="sx">${tr('No place called', 'Nenhum lugar chamado')} “${esc(sIn.value.trim())}”</div>`);
   sRes.style.display = 'block'; sIn.setAttribute('aria-expanded', 'true');
   sIn.setAttribute('aria-activedescendant', hits.length ? 'sr-' + hi : '');
   const el = $('#sr-' + hi); el && el.scrollIntoView({ block: 'nearest' });
@@ -1801,7 +1892,7 @@ function renderHits(head) {
 function closeResults() { sRes.style.display = 'none'; sIn.setAttribute('aria-expanded', 'false'); sIn.removeAttribute('aria-activedescendant'); }
 function runSearch() {
   const raw = sIn.value.trim(); lastQ = norm(raw);
-  if (!lastQ) { hits = INDEX.filter(h => h.kind === 'city').sort((a, b) => b.pop - a.pop).slice(0, 8); hi = 0; lastQ = ''; renderHits('Largest cities'); return; }
+  if (!lastQ) { hits = INDEX.filter(h => h.kind === 'city').sort((a, b) => b.pop - a.pop).slice(0, 8); hi = 0; lastQ = ''; renderHits(tr('Largest cities', 'Maiores cidades')); return; }
   const toks = lastQ.split(/\s+/).filter(Boolean);
   hits = INDEX.map(h => [h, score(h, lastQ, toks)]).filter(x => x[1] >= 0).sort((a, b) => a[1] - b[1] || (b[0].pop || 0) - (a[0].pop || 0) || a[0].name.length - b[0].name.length).slice(0, 10).map(x => x[0]);
   hi = 0; renderHits();
@@ -1810,8 +1901,8 @@ function choose(i) { const h = hits[i]; if (!h) return; closeResults(); sIn.valu
 sIn.addEventListener('input', runSearch);
 sIn.addEventListener('focus', runSearch);
 sIn.addEventListener('keydown', e => {
-  if (e.key === 'ArrowDown') { hi = Math.min(hits.length - 1, hi + 1); renderHits(lastQ ? '' : 'Largest cities'); e.preventDefault(); }
-  else if (e.key === 'ArrowUp') { hi = Math.max(0, hi - 1); renderHits(lastQ ? '' : 'Largest cities'); e.preventDefault(); }
+  if (e.key === 'ArrowDown') { hi = Math.min(hits.length - 1, hi + 1); renderHits(lastQ ? '' : tr('Largest cities', 'Maiores cidades')); e.preventDefault(); }
+  else if (e.key === 'ArrowUp') { hi = Math.max(0, hi - 1); renderHits(lastQ ? '' : tr('Largest cities', 'Maiores cidades')); e.preventDefault(); }
   else if (e.key === 'Enter') { e.preventDefault(); choose(hi); }
   else if (e.key === 'Escape') { e.stopPropagation(); if (sIn.value) { sIn.value = ''; runSearch(); } else { closeResults(); sIn.blur(); } }
 });
@@ -1820,7 +1911,7 @@ sRes.addEventListener('pointermove', e => { const r = e.target.closest('.sr'); i
 sRes.addEventListener('click', e => { const r = e.target.closest('.sr'); if (r) choose(+r.dataset.i); });
 sIn.addEventListener('blur', () => setTimeout(closeResults, 120));
 addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); sIn.focus(); sIn.select(); } });
-function siteTip(s) { const [x, y] = toScreen(s.x, s.y); showTip(`<b>${esc(s.name)}</b><div style="color:#b9ab8c;font-size:13px">${esc(s.kind === 'wonder' ? 'Wonder · UNESCO World Heritage' : 'Resource')}</div><div style="margin-top:4px">${esc(s.desc)}</div>`, x, y); }
+function siteTip(s) { const [x, y] = toScreen(s.x, s.y); showTip(`<b>${esc(s.name)}</b><div style="color:#b9ab8c;font-size:13px">${esc(s.kind === 'wonder' ? tr('Wonder · UNESCO World Heritage', 'Maravilha · Património Mundial da UNESCO') : tr('Resource', 'Recurso'))}</div><div style="margin-top:4px">${esc(s.desc)}</div>`, x, y); }
 
 /* ---------- camera animation ---------- */
 let anim = null;
@@ -1843,7 +1934,7 @@ cv.addEventListener('pointermove', e => {
   if (drag) { userMoved = true; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) { moved = true; cv.classList.add('drag'); } cam.x = drag.cx - dx / cam.z; cam.y = drag.cy - dy / cam.z; hideTip(); redraw(); return; }
   if (e.pointerType !== 'mouse') return;
   const site = siteAt(e.clientX, e.clientY); if (site) { S.hover = -1; siteTip(site); redraw(); return; }
-  const c = bannerAt(e.clientX, e.clientY); if (c) { S.hover = -1; showTip(`<b>${esc(c.name)}</b><div style="color:#b9ab8c;font-size:13px">${esc(c.full)}</div>${row('Population', int(c.pop))}${row('GDP', eur(c.gold))}${row('Unemployment', pct(c.unemp))}`, e.clientX, e.clientY); redraw(); return; }
+  const c = bannerAt(e.clientX, e.clientY); if (c) { S.hover = -1; showTip(`<b>${esc(c.name)}</b><div style="color:#b9ab8c;font-size:13px">${esc(c.full)}</div>${row(tr('Population', 'População'), int(c.pop))}${row(tr('GDP', 'PIB'), eur(c.gold))}${row(tr('Unemployment', 'Desemprego'), pct(c.unemp))}`, e.clientX, e.clientY); redraw(); return; }
   const k = cellAt(...toWorld(e.clientX, e.clientY));
   if (k !== S.hover) { S.hover = k; redraw(); }
   if (k >= 0) cellTip(k, e.clientX, e.clientY);
@@ -1896,7 +1987,7 @@ addEventListener('pointerdown', e => { if (shareMenu.style.display === 'block' &
 shareMenu.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); shareOpen(false); shareBtn.focus(); } });
 shareMenu.querySelector('[data-s=link]').onclick = async () => {
   shareOpen(false);
-  try { await navigator.clipboard.writeText(location.href); toast('Link copied'); } catch { toast('Copy the address bar to share this view'); }
+  try { await navigator.clipboard.writeText(location.href); toast(tr('Link copied', 'Ligação copiada')); } catch { toast(tr('Copy the address bar to share this view', 'Copie o endereço da barra para partilhar esta vista')); }
 };
 shareMenu.querySelector('[data-s=img]').onclick = () => { shareOpen(false); downloadImage(); };
 
@@ -1936,11 +2027,11 @@ function drawShareBand(g, OW, OH, BAND) {
   g.fillStyle = '#0033a0'; const q = sw * .23; for (const [dx, dy] of [[0, -1], [-1, 0], [1, 0], [0, 1]]) g.fillRect(ex + dx * q * 1.05 - q / 2, ey + dy * q * 1.05 - q / 2, q, q);
   // title
   g.textBaseline = 'alphabetic'; g.textAlign = 'left';
-  g.fillStyle = GOLD2; g.font = `800 40px ${SERIF}`; g.fillText('PORTUGAL', 112, y0 + 56);
-  g.fillStyle = '#d8ccb0'; g.font = `italic 400 18px ${SANS}`; g.fillText('Real statistics drawn as a strategy-game map', 114, y0 + 84);
+  g.fillStyle = GOLD2; g.font = `800 40px ${SERIF}`; g.fillText('PENÍNSULA IBÉRICA', 112, y0 + 56);
+  g.fillStyle = '#d8ccb0'; g.font = `italic 400 18px ${SANS}`; g.fillText(tr('Real statistics drawn as a hex map', 'Estatísticas reais num mapa hexagonal'), 114, y0 + 84);
   // what the colours show
   const mx = 560, mw = 520, ov = window.PTX && PTX.ovlInfo ? PTX.ovlInfo() : null, L = LENSES.find(l => l.key === S.lens);
-  let title = 'Terrain', desc = 'Land cover, relief, rivers, roads and landmarks', pal = null, ticks = null;
+  let title = tr('Terrain', 'Relevo'), desc = tr('Land cover, relief, rivers, roads and landmarks', 'Ocupação do solo, relevo, rios, estradas e marcos'), pal = null, ticks = null;
   if (ov) { title = ov.label; desc = ov.note ? ov.note[0].toUpperCase() + ov.note.slice(1) : ''; pal = ov.pal; ticks = ov.ticks; }
   else if (L && L.cat) { title = L.label; desc = L.desc; pal = null; }
   else if (L) { const { lo, hi } = L.cell ? L.range : lensRange[L.key]; title = L.label + (L.subtitle ? ' · ' + L.subtitle() : ''); desc = L.desc; pal = PAL[L.key]; ticks = [lo, L.scale === 'log' ? Math.sqrt(lo * hi) : (lo + hi) / 2, hi].map(v => fmtLens(L, v)); }
@@ -1956,7 +2047,7 @@ function drawShareBand(g, OW, OH, BAND) {
   } else { g.fillStyle = '#d8ccb0'; g.font = `400 16px ${SANS}`; wrapText(g, desc, mx, y0 + 66, mw, 21, 2); }
   // sources and address
   g.textAlign = 'right'; g.fillStyle = '#9d917a'; g.font = `400 14px ${SANS}`;
-  g.fillText('Data: INE, Copernicus CORINE, SRTM, GEBCO, OpenStreetMap', OW - 30, y0 + 52);
+  g.fillText(tr('Data', 'Dados') + ': INE, Copernicus CORINE, SRTM, GEBCO, OpenStreetMap', OW - 30, y0 + 52);
   g.fillStyle = GOLD2; g.font = `800 20px ${SERIF}`; g.fillText('portwally.com/civ', OW - 30, y0 + 82);
   g.textAlign = 'left';
 }
@@ -1971,20 +2062,20 @@ function wrapText(g, t, x, y, w, lh, max) {
   if (line) g.fillText(line, x, y);
 }
 async function downloadImage() {
-  toast('Drawing the image…', 4000);
+  toast(tr('Drawing the image…', 'A desenhar a imagem…'), 4000);
   try { await document.fonts.ready; } catch (e) {}
   await new Promise(r => setTimeout(r, 30));
   let out;
-  try { out = renderShareImage(); } catch (e) { console.error(e); toast('Could not draw the image'); return; }
+  try { out = renderShareImage(); } catch (e) { console.error(e); toast(tr('Could not draw the image', 'Não foi possível desenhar a imagem')); return; }
   const ov = window.PTX && PTX.ovlInfo ? PTX.ovlInfo() : null;
   const name = 'portugal-' + (ov ? (ov.advisor || 'advisor') + '-' + ov.label : S.lens).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) + '.png';
   out.toBlob(blob => {
-    if (!blob) { toast('Could not draw the image'); return; }
+    if (!blob) { toast(tr('Could not draw the image', 'Não foi possível desenhar a imagem')); return; }
     const url = URL.createObjectURL(blob), a = document.createElement('a');
     a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
-    toast('Image saved: ' + name, 2600);
-    if (window.self !== window.top) openModal(`<h2>Share image</h2><p>If the download did not start, right-click (or long-press) the picture and save it.</p><img src="${url}" alt="Map of Portugal and Spain, 1600×900" style="width:100%;border-radius:6px;border:1px solid var(--line)">`);
+    toast(tr('Image saved: ', 'Imagem guardada: ') + name, 2600);
+    if (window.self !== window.top) openModal(`<h2>${tr('Share image', 'Imagem para partilhar')}</h2><p>${tr('If the download did not start, right-click (or long-press) the picture and save it.', 'Se a transferência não começou, clique com o botão direito (ou mantenha premida) a imagem e guarde-a.')}</p><img src="${url}" alt="${tr('Map of Portugal and Spain', 'Mapa de Portugal e Espanha')}, 1600×900" style="width:100%;border-radius:6px;border:1px solid var(--line)">`);
   }, 'image/png');
 }
 
@@ -2003,7 +2094,7 @@ const fromHash = () => {
 addEventListener('hashchange', fromHash);
 window.PT = { W, D, S, MUNI, DIST, CITIES, SITES, muniIdx, distData, dcode, cellsOf, owner, muni, elev, terr, T, N, cx, cy, hexPath, toScreen, toWorld, cam,
   get VW() { return VW; }, get VH() { return VH; }, redraw, flyTo, openCity, openMuni, openDistrict, setLens, HOOKS, esc, fmtN, eur, pct, int, ICON, distColor,
-  closeSheet: () => { sheet.style.display = 'none'; S.sel = null; redraw(); }, hideTip, showTip, fromHash, toast: (m, t) => toast(m, t), LENSES, LGROUPS, lensRange, fmtLens, PAL, openLensMenu, renderDock, glyph, project, SUB, setNation, get bannerBoxes() { return bannerBoxes; } };
+  closeSheet: () => { sheet.style.display = 'none'; S.sel = null; redraw(); }, hideTip, showTip, fromHash, toast: (m, t) => toast(m, t), LENSES, LGROUPS, groupName, lensRange, fmtLens, PAL, openLensMenu, renderDock, glyph, project, SUB, setNation, get bannerBoxes() { return bannerBoxes; } };
 let pending = 5;
 for (const src of ['city.js', 'advisors.js', 'layers.js', 'history.js', 'almanac.js']) { const el = document.createElement('script'); el.src = src; el.async = false; el.onload = el.onerror = () => { if (--pending === 0) fromHash(); }; document.body.appendChild(el); }
 document.fonts && document.fonts.ready.then(redraw);

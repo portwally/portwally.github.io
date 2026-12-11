@@ -54,7 +54,7 @@ css.textContent = `
 document.head.appendChild(css);
 
 const el = document.createElement('div'); el.id = 'cv'; el.className = 'panel';
-el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'City view');
+el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', tr('City view', 'Vista da cidade'));
 document.body.appendChild(el);
 
 /* ---------- helpers ---------- */
@@ -79,31 +79,31 @@ function pictoRow(title, sub, labels, obj, natObj, n = 20, natName = 'Portugal')
   if (!obj || !sum(obj)) return '';
   const parts = labels.map(([k, l]) => ({ k, l, v: obj[k] || 0 }));
   const tot = sum(obj), ntot = sum(natObj), fig = figures(parts, n);
-  return `<h5>${esc(title)} <small>${esc(sub)} · each figure ≈ ${esc(fmtN(tot / n))}</small></h5><div class="picto">${parts.map((p, i) => {
+  return `<h5>${esc(title)} <small>${esc(sub)} · ${tr('each figure', 'cada figura')} ≈ ${esc(fmtN(tot / n))}</small></h5><div class="picto">${parts.map((p, i) => {
     if (!fig[i] && p.v / tot < .005) return '';
     const sh = p.v / tot, ns = natObj ? (natObj[p.k] || 0) / ntot : null, r = ns ? sh / ns : 1;
-    const mark = r >= 1.5 ? '<b class="up" title="At least 1.5× the national share">▲</b>' : r <= .67 && ns > .01 ? '<b class="dn" title="At most 0.67× the national share">▼</b>' : '';
+    const mark = r >= 1.5 ? `<b class="up" title="${tr('At least 1.5× the national share', 'Pelo menos 1,5× a quota nacional')}">▲</b>` : r <= .67 && ns > .01 ? `<b class="dn" title="${tr('At most 0.67× the national share', 'No máximo 0,67× a quota nacional')}">▼</b>` : '';
     return `<div class="pg" title="${esc(p.l)}: ${int(p.v)} (${pct(sh)}; ${esc(natName)} ${ns == null ? '—' : pct(ns)})"><div class="figs">${PERSON(PCOL[i % PCOL.length]).repeat(fig[i]) || '<svg viewBox="0 0 10 16"></svg>'}</div><span>${esc(p.l)}<br><b>${pct(sh, 0)}</b> ${mark}</span></div>`;
   }).join('')}</div>`;
 }
 
 /* ---------- districts (specialisations) ---------- */
 const DISTRICTS = [
-  { k: 'farm', name: 'Farmland', jobs: ['A'], icon: 'grain', desc: 'Agriculture, forestry and fishing' },
-  { k: 'mine', name: 'Quarry', jobs: ['B'], icon: 'pick', desc: 'Mining and quarrying' },
-  { k: 'ind', name: 'Industrial zone', jobs: ['C'], icon: 'gear', desc: 'Manufacturing' },
-  { k: 'power', name: 'Waterworks & power', jobs: ['D', 'E'], icon: 'drop', desc: 'Energy, water and waste' },
-  { k: 'build', name: 'Builders’ yard', jobs: ['F'], icon: 'stone', desc: 'Construction' },
-  { k: 'market', name: 'Market', jobs: ['G'], icon: 'coin', desc: 'Retail and wholesale' },
-  { k: 'harbour', name: 'Harbour & depot', jobs: ['H'], icon: 'anchor', desc: 'Transport and storage' },
-  { k: 'inn', name: 'Hospitality quarter', jobs: ['I'], icon: 'bed', desc: 'Hotels and restaurants' },
-  { k: 'campus', name: 'Campus', jobs: ['J', 'M'], icon: 'flask', desc: 'Information, professional and scientific services' },
-  { k: 'bank', name: 'Counting house', jobs: ['K', 'L'], icon: 'coin', desc: 'Finance, insurance and real estate' },
-  { k: 'admin', name: 'Service bureau', jobs: ['N', 'S'], icon: 'gear', desc: 'Administrative and other services' },
-  { k: 'gov', name: 'Civic centre', jobs: ['O', 'U'], icon: 'temple', desc: 'Public administration' },
-  { k: 'school', name: 'Schools', jobs: ['P'], icon: 'book', desc: 'Education' },
-  { k: 'hosp', name: 'Hospital', jobs: ['Q'], icon: 'cross', desc: 'Health and social care' },
-  { k: 'theatre', name: 'Theatre square', jobs: ['R'], icon: 'mask', desc: 'Arts, entertainment and recreation' },
+  { k: 'farm', name: tr('Farmland', 'Terras de cultivo'), jobs: ['A'], icon: 'grain', desc: tr('Agriculture, forestry and fishing', 'Agricultura, floresta e pesca') },
+  { k: 'mine', name: tr('Quarry', 'Pedreira'), jobs: ['B'], icon: 'pick', desc: tr('Mining and quarrying', 'Indústrias extrativas') },
+  { k: 'ind', name: tr('Industrial zone', 'Zona industrial'), jobs: ['C'], icon: 'gear', desc: tr('Manufacturing', 'Indústria transformadora') },
+  { k: 'power', name: tr('Waterworks & power', 'Águas e energia'), jobs: ['D', 'E'], icon: 'drop', desc: tr('Energy, water and waste', 'Energia, água e resíduos') },
+  { k: 'build', name: tr('Builders’ yard', 'Estaleiro'), jobs: ['F'], icon: 'stone', desc: tr('Construction', 'Construção') },
+  { k: 'market', name: tr('Market', 'Mercado'), jobs: ['G'], icon: 'coin', desc: tr('Retail and wholesale', 'Comércio a retalho e por grosso') },
+  { k: 'harbour', name: tr('Harbour & depot', 'Porto e armazéns'), jobs: ['H'], icon: 'anchor', desc: tr('Transport and storage', 'Transportes e armazenagem') },
+  { k: 'inn', name: tr('Hospitality quarter', 'Bairro hoteleiro'), jobs: ['I'], icon: 'bed', desc: tr('Hotels and restaurants', 'Alojamento e restauração') },
+  { k: 'campus', name: tr('Campus', 'Campus'), jobs: ['J', 'M'], icon: 'flask', desc: tr('Information, professional and scientific services', 'Serviços de informação, profissionais e científicos') },
+  { k: 'bank', name: tr('Counting house', 'Casa de câmbio'), jobs: ['K', 'L'], icon: 'coin', desc: tr('Finance, insurance and real estate', 'Finanças, seguros e imobiliário') },
+  { k: 'admin', name: tr('Service bureau', 'Gabinete de serviços'), jobs: ['N', 'S'], icon: 'gear', desc: tr('Administrative and other services', 'Serviços administrativos e outros') },
+  { k: 'gov', name: tr('Civic centre', 'Centro cívico'), jobs: ['O', 'U'], icon: 'temple', desc: tr('Public administration', 'Administração pública') },
+  { k: 'school', name: tr('Schools', 'Escolas'), jobs: ['P'], icon: 'book', desc: tr('Education', 'Educação') },
+  { k: 'hosp', name: tr('Hospital', 'Hospital'), jobs: ['Q'], icon: 'cross', desc: tr('Health and social care', 'Saúde e apoio social') },
+  { k: 'theatre', name: tr('Theatre square', 'Praça do teatro'), jobs: ['R'], icon: 'mask', desc: tr('Arts, entertainment and recreation', 'Artes, espetáculos e recreação') },
 ];
 const SVGI = {
   grain: '<path d="M12 22V4M12 8l-4-3M12 8l4-3M12 13l-4-3M12 13l4-3M12 18l-4-3M12 18l4-3" stroke="#e7cf93" stroke-width="2" fill="none"/>',
@@ -120,7 +120,7 @@ const SVGI = {
   cross: '<path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z" fill="#f08a8a"/>',
   mask: '<path d="M4 4h16v7c0 5-3.6 9-8 9s-8-4-8-9z" fill="#b58cff"/><path d="M8.5 14.5c2 2 5 2 7 0" stroke="#2a1840" stroke-width="1.6" fill="none"/>',
 };
-const natOf = o => o.country === 'ES' ? (D.nationalES || {}) : NAT, natName = o => o.country === 'ES' ? 'Spain' : 'Portugal';
+const natOf = o => o.country === 'ES' ? (D.nationalES || {}) : NAT, natName = o => o.country === 'ES' ? tr('Spain', 'Espanha') : 'Portugal';
 function districtsOf(o) {
   const tot = sum(o.jobs) || 1, NATJOBS = natOf(o).jobs || {}, NATEMP = sum(NATJOBS);
   return DISTRICTS.map(d => {
@@ -130,8 +130,9 @@ function districtsOf(o) {
 }
 function specialty(o) {
   const ds = districtsOf(o).filter(d => d.share > .02).sort((a, b) => b.lq - a.lq);
-  if (!ds.length || ds[0].lq < 1.3) return { name: 'Diversified', icon: 'coin' };
-  const names = { farm: 'Agrarian', mine: 'Mining', ind: 'Industrial', power: 'Utility', build: 'Builder', market: 'Trading', harbour: 'Logistics', inn: 'Tourist', campus: 'Knowledge', bank: 'Financial', admin: 'Services', gov: 'Administrative', school: 'Scholarly', hosp: 'Healing', theatre: 'Cultural' };
+  if (!ds.length || ds[0].lq < 1.3) return { name: tr('Diversified', 'Cidade diversificada'), icon: 'coin' };
+  const names = IS_PT ? { farm: 'Cidade agrária', mine: 'Cidade mineira', ind: 'Cidade industrial', power: 'Cidade de utilidades', build: 'Cidade construtora', market: 'Cidade comercial', harbour: 'Cidade logística', inn: 'Cidade turística', campus: 'Cidade do conhecimento', bank: 'Cidade financeira', admin: 'Cidade de serviços', gov: 'Cidade administrativa', school: 'Cidade académica', hosp: 'Cidade da saúde', theatre: 'Cidade cultural' }
+    : { farm: 'Agrarian', mine: 'Mining', ind: 'Industrial', power: 'Utility', build: 'Builder', market: 'Trading', harbour: 'Logistics', inn: 'Tourist', campus: 'Knowledge', bank: 'Financial', admin: 'Services', gov: 'Administrative', school: 'Scholarly', hosp: 'Healing', theatre: 'Cultural' };
   return { name: names[ds[0].k], icon: ds[0].icon };
 }
 
@@ -190,10 +191,11 @@ function vsNat(v, n, f, higherGood = true, who = 'PT') {
 }
 /* ---------- land, climate and culture (both countries) ---------- */
 const NATES = D.nationalES || {};
+const EU = v => IS_PT ? int(v) + ' €' : '\u20ac' + int(v), EU2 = v => IS_PT ? fx(v, 2) + ' €' : '€' + v.toFixed(2);
 const anchorOf = c => MUNI[P.muniIdx.get(c.anchor || c.munis[0])] || {};
 const density = x => x.pop && x.area ? x.pop / x.area : null;
-const LCAT = [['Built-up', ['urban', 'industrial'], '#b8b2a6'], ['Farmland', ['arable', 'rice', 'vineyard', 'orchard', 'olive', 'pasture', 'mosaic', 'montado'], '#d9c36a'],
-  ['Forest', ['broadleaf', 'conifer', 'mixedforest'], '#5f9a4e'], ['Scrub and open land', null, '#9a8a62']];
+const LCAT = [[tr('Built-up', 'Área construída'), ['urban', 'industrial'], '#b8b2a6'], [tr('Farmland', 'Terreno agrícola'), ['arable', 'rice', 'vineyard', 'orchard', 'olive', 'pasture', 'mosaic', 'montado'], '#d9c36a'],
+  [tr('Forest', 'Floresta'), ['broadleaf', 'conifer', 'mixedforest'], '#5f9a4e'], [tr('Scrub and open land', 'Mato e espaços abertos'), null, '#9a8a62']];
 function landMix(c) {
   const cnt = LCAT.map(() => 0); let t = 0;
   for (const d of c.munis) for (const k of P.cellsOf[P.muniIdx.get(d)] || []) for (const cl of P.SUB[k] || []) { t++; const i = LCAT.findIndex(x => x[1] && x[1].includes(cl)); cnt[i < 0 ? 3 : i]++; }
@@ -201,32 +203,32 @@ function landMix(c) {
 }
 const lensName = (key, v) => { const L = P.LENSES.find(l => l.key === key); return L && v != null ? P.fmtLens(L, v) : '—'; };
 function climateRows(m) {
-  return [['Mean temperature', m.tmean, v => v.toFixed(1) + ' °C'], ['Summer days (warmest month max)', m.tmaxw, v => v.toFixed(1) + ' °C'], ['Winter nights (coldest month min)', m.tminc, v => v.toFixed(1) + ' °C'], ['Rainfall', m.rain, v => int(v) + ' mm/yr']]
+  return [[tr('Mean temperature', 'Temperatura média'), m.tmean, v => fx(v, 1) + ' °C'], [tr('Summer days (warmest month max)', 'Dias de verão (máx. do mês mais quente)'), m.tmaxw, v => fx(v, 1) + ' °C'], [tr('Winter nights (coldest month min)', 'Noites de inverno (mín. do mês mais frio)'), m.tminc, v => fx(v, 1) + ' °C'], [tr('Rainfall', 'Precipitação'), m.rain, v => int(v) + tr(' mm/yr', ' mm/ano')]]
     .filter(r => r[1] != null).map(r => `<tr><td>${esc(r[0])}</td><td class="n">${esc(r[2](r[1]))}</td></tr>`).join('');
 }
-function rankIn(c, f, pool) { const v = f(c); if (v == null) return '—'; return '#' + (1 + pool.filter(x => (f(x) ?? -Infinity) > v).length); }
+function rankIn(c, f, pool) { const v = f(c); if (v == null) return '—'; const n = 1 + pool.filter(x => (f(x) ?? -Infinity) > v).length; return IS_PT ? n + '.º' : '#' + n; }
 function bodyLand(c) {
   const m = anchorOf(c), lm = landMix(c);
-  let h = lm ? `<h5>Land cover <small>share of the city's hexagons, CORINE 2018</small></h5>` + lm.map(([l, v, col]) => `<div class="bar"><span>${esc(l)}</span><span><i style="width:${(100 * v).toFixed(1)}%;background:${col}"></i></span><span>${pct(v, 0)}</span></div>`).join('') : '';
+  let h = lm ? `<h5>${tr('Land cover', 'Ocupação do solo')} <small>${tr('share of the city\'s hexagons, CORINE 2018', 'percentagem dos hexágonos da cidade, CORINE 2018')}</small></h5>` + lm.map(([l, v, col]) => `<div class="bar"><span>${esc(l)}</span><span><i style="width:${(100 * v).toFixed(1)}%;background:${col}"></i></span><span>${pct(v, 0)}</span></div>`).join('') : '';
   const cr = climateRows(m);
-  if (cr) h += `<h5>Climate <small>normals 1981–2010</small></h5><table><tbody>${cr}</tbody></table>`;
-  h += `<h5>Culture</h5><table><tbody><tr><td>Regional language</td><td class="n">${esc(lensName('lang', m.lang))}</td></tr><tr><td>Wine region</td><td class="n">${esc(lensName('wine', m.wine))}</td></tr></tbody></table>`;
+  if (cr) h += `<h5>${tr('Climate', 'Clima')} <small>${tr('normals 1981–2010', 'normais 1981–2010')}</small></h5><table><tbody>${cr}</tbody></table>`;
+  h += `<h5>${tr('Culture', 'Cultura')}</h5><table><tbody><tr><td>${tr('Regional language', 'Língua regional')}</td><td class="n">${esc(lensName('lang', m.lang))}</td></tr><tr><td>${tr('Wine region', 'Região vinícola')}</td><td class="n">${esc(lensName('wine', m.wine))}</td></tr></tbody></table>`;
   return h;
 }
 
 function render() {
   const c = cur; if (!c) return;
   const sp = specialty(c);
-  const tabs = [['citizens', 'Citizens'], ['districts', 'Districts'], ['economy', 'Economy'], ['land', 'Land & climate'], ['compare', 'Compare']];
+  const tabs = [['citizens', tr('Citizens', 'Cidadãos')], ['districts', tr('Districts', 'Bairros')], ['economy', tr('Economy', 'Economia')], ['land', tr('Land & climate', 'Território e clima')], ['compare', tr('Compare', 'Comparar')]];
   const ES = c.country === 'ES', pool = ES ? CITIES.filter(x => x.country === 'ES') : CITIES.filter(x => x.country !== 'ES');
-  const rk = ES ? [['Population', x => x.pop], ['Income', x => x.income], ['Growth', growth], ['Degrees', x => x.degrees]]
-    : [['Population', x => x.pop], ['GDP', x => x.gold], ['GDP / person', perPerson], ['Growth', growth]];
-  el.innerHTML = `<div class="hd"><button class="close" id="cvclose" aria-label="Close city view">✕</button>
-    <div class="kick">City view · ${esc(c.kind === 'metro' ? 'Metropolitan area' : 'Municipality')} · ${natName(c)}</div>
+  const rk = ES ? [[tr('Population', 'População'), x => x.pop], [tr('Income', 'Rendimento'), x => x.income], [tr('Growth', 'Crescimento'), growth], [tr('Degrees', 'Licenciados'), x => x.degrees]]
+    : [[tr('Population', 'População'), x => x.pop], [tr('GDP', 'PIB'), x => x.gold], [tr('GDP / person', 'PIB / pessoa'), perPerson], [tr('Growth', 'Crescimento'), growth]];
+  el.innerHTML = `<div class="hd"><button class="close" id="cvclose" aria-label="${tr('Close city view', 'Fechar vista da cidade')}">✕</button>
+    <div class="kick">${tr('City view', 'Vista da cidade')} · ${esc(c.kind === 'metro' ? tr('Metropolitan area', 'Área metropolitana') : tr('Municipality', 'Município'))} · ${natName(c)}</div>
     <div class="nm"><span class="pill" style="background:${P.distColor(c.district)}">${esc(fmtN(c.pop))}</span><b>${c.capital ? '★ ' : ''}${esc(c.name)}</b></div>
     <div class="full">${esc(c.full)}${ES && P.distData.get(c.district) ? ', ' + esc(P.distData.get(c.district).name) : ''}</div>
     <span class="tag"><svg viewBox="0 0 24 24" width="16" height="16">${SVGI[sp.icon]}</svg>${esc(sp.name.toUpperCase())}</span>
-    <div class="ranks">${rk.map(([l, f]) => `<div class="rk" title="Rank among the ${pool.length} ${natName(c) === 'Spain' ? 'Spanish' : 'Portuguese'} cities on the map"><strong>${rankIn(c, f, pool)}</strong><small>${l}</small></div>`).join('')}</div></div>
+    <div class="ranks">${rk.map(([l, f]) => `<div class="rk" title="${ES ? tr(`Rank among the ${pool.length} Spanish cities on the map`, `Posição entre as ${pool.length} cidades espanholas do mapa`) : tr(`Rank among the ${pool.length} Portuguese cities on the map`, `Posição entre as ${pool.length} cidades portuguesas do mapa`)}"><strong>${rankIn(c, f, pool)}</strong><small>${l}</small></div>`).join('')}</div></div>
     <div class="tbs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-t="${k}" class="${k === tab ? 'on' : ''}" aria-selected="${k === tab}">${l.toUpperCase()}</button>`).join('')}</div>
     <div class="bd">${body(c)}</div>`;
   el.querySelector('#cvclose').onclick = close;
@@ -246,75 +248,75 @@ function body(c) {
   if (tab === 'citizens') {
     const a65 = c.age ? (c.age.a65 || 0) / sum(c.age) : null, n65 = NAT.age ? NAT.age.a65 / sum(NAT.age) : null;
     const ab = c.born && c.born.total ? c.born.abroad / c.born.total : null, nab = NAT.born ? NAT.born.abroad / NAT.born.total : null;
-    let h = `<div class="kp"><div><strong>${pct(a65, 0)}</strong><small>aged 65+</small><small>${vsNat(a65, n65, v => pct(v, 0), false, WHO)}</small></div>
-      <div><strong>${pct(c.degrees, 0)}</strong><small>have a degree (${ES ? '25+' : '21+'})</small><small>${vsNat(c.degrees, NAT.degrees, v => pct(v, 0), true, WHO)}</small></div>
-      <div><strong>${pct(ab, 0)}</strong><small>${esc(D.meta.bornLabel || 'born abroad')}</small><small>${vsNat(ab, nab, v => pct(v, 0), true, WHO)}</small></div></div>`;
-    h += pictoRow('Workforce', 'by occupation', L.occ || [], c.occ, NAT.occ, 20, NN);
-    h += pictoRow('Generations', 'by age', L.age || [], c.age, NAT.age, 20, NN);
-    h += pictoRow('Commute', M.commuteNote || 'how people get to work', L.commute || [], c.commute, NAT.commute, 20, NN);
-    h += pictoRow('Education', M.eduNote || 'highest level completed', L.edu || [], c.edu, NAT.edu, 20, NN);
-    h += `<p class="cap" style="margin-top:12px">${ES ? 'Censo de Población 2021 (INE). Spain\'s census does not record how people get to work. ' : 'Censos 2021 (INE). '}Figures are rounded so each row adds up; hover a figure group for its exact share. ▲▼ = at least 1.5× or at most 0.67× ${NN}'s share.</p>`;
+    let h = `<div class="kp"><div><strong>${pct(a65, 0)}</strong><small>${tr('aged 65+', 'com 65+ anos')}</small><small>${vsNat(a65, n65, v => pct(v, 0), false, WHO)}</small></div>
+      <div><strong>${pct(c.degrees, 0)}</strong><small>${tr('have a degree', 'têm curso superior')} (${ES ? '25+' : '21+'})</small><small>${vsNat(c.degrees, NAT.degrees, v => pct(v, 0), true, WHO)}</small></div>
+      <div><strong>${pct(ab, 0)}</strong><small>${esc(D.meta.bornLabel || tr('born abroad', 'nascidos no estrangeiro'))}</small><small>${vsNat(ab, nab, v => pct(v, 0), true, WHO)}</small></div></div>`;
+    h += pictoRow(tr('Workforce', 'Força de trabalho'), tr('by occupation', 'por profissão'), L.occ || [], c.occ, NAT.occ, 20, NN);
+    h += pictoRow(tr('Generations', 'Gerações'), tr('by age', 'por idade'), L.age || [], c.age, NAT.age, 20, NN);
+    h += pictoRow(tr('Commute', 'Deslocações'), M.commuteNote || tr('how people get to work', 'como as pessoas vão para o trabalho'), L.commute || [], c.commute, NAT.commute, 20, NN);
+    h += pictoRow(tr('Education', 'Educação'), M.eduNote || tr('highest level completed', 'nível mais alto completo'), L.edu || [], c.edu, NAT.edu, 20, NN);
+    h += `<p class="cap" style="margin-top:12px">${ES ? tr('Censo de Población 2021 (INE). Spain\'s census does not record how people get to work. ', 'Censo de Población 2021 (INE). O censo espanhol não regista como as pessoas vão para o trabalho. ') : 'Censos 2021 (INE). '}${tr(`Figures are rounded so each row adds up; hover a figure group for its exact share. ▲▼ = at least 1.5× or at most 0.67× ${NN}'s share.`, `Os números são arredondados para que cada linha some o total; passe o rato sobre um grupo de figuras para ver a percentagem exata. ▲▼ = pelo menos 1,5× ou no máximo 0,67× a quota de ${NN}.`)}</p>`;
     h += trend(c);
     return h;
   }
   if (tab === 'districts') {
     const ds = districtsOf(c).filter(d => d.v > 0).sort((a, b) => b.lq - a.lq);
-    let h = `<p class="cap">Every city has the same kinds of districts; what differs is how big they are. ×N compares the share of employed residents in each sector with ${NN}'s (location quotient). The leading districts are placed on the city's hexes.</p>`;
-    h += ds.map(d => `<div class="dist"><span class="ic"><svg viewBox="0 0 24 24">${SVGI[d.icon]}</svg></span><span><b>${esc(d.name)}</b><small>${esc(d.desc)} · ${int(d.v)} workers · ${pct(d.share)}</small></span><em class="${d.lq >= 1.2 ? 'up' : d.lq <= .8 ? 'dn' : ''}">×${d.lq.toFixed(2)}</em></div>`).join('');
+    let h = `<p class="cap">${tr(`Every city has the same kinds of districts; what differs is how big they are. ×N compares the share of employed residents in each sector with ${NN}'s (location quotient). The leading districts are placed on the city's hexes.`, `Todas as cidades têm os mesmos tipos de bairros; o que muda é o seu tamanho. ×N compara a percentagem de residentes empregados em cada setor com a de ${NN} (quociente de localização). Os bairros principais são colocados nos hexágonos da cidade.`)}</p>`;
+    h += ds.map(d => `<div class="dist"><span class="ic"><svg viewBox="0 0 24 24">${SVGI[d.icon]}</svg></span><span><b>${esc(d.name)}</b><small>${esc(d.desc)} · ${int(d.v)} ${tr('workers', 'trabalhadores')} · ${pct(d.share)}</small></span><em class="${d.lq >= 1.2 ? 'up' : d.lq <= .8 ? 'dn' : ''}">×${fx(d.lq, 2)}</em></div>`).join('');
     h += members(c);
     return h;
   }
   if (tab === 'economy') {
     const am = anchorOf(c);
     const rows = ES ? [
-      ['Unemployment', pct(c.unemp), pct(NAT.unemp), '2021'],
-      ['Gross income per tax return', c.income ? '€' + int(c.income) : '—', NAT.income ? '€' + int(NAT.income) : '—', '2024'],
-      ['Median income per return', am.incomeMedian ? '€' + int(am.incomeMedian) : '—', '', '2024'],
-      ['Disposable income per return', am.incomeDisp ? '€' + int(am.incomeDisp) : '—', '', '2024'],
+      [tr('Unemployment', 'Desemprego'), pct(c.unemp), pct(NAT.unemp), '2021'],
+      [tr('Gross income per tax return', 'Rendimento bruto por declaração'), c.income ? EU(c.income) : '—', NAT.income ? EU(NAT.income) : '—', '2024'],
+      [tr('Median income per return', 'Rendimento mediano por declaração'), am.incomeMedian ? EU(am.incomeMedian) : '—', '', '2024'],
+      [tr('Disposable income per return', 'Rendimento disponível por declaração'), am.incomeDisp ? EU(am.incomeDisp) : '—', '', '2024'],
     ] : [
-      ['GDP (estimate)', eur(c.gold), eur(NAT.gold), ''],
-      ['GDP per person', perPerson(c) ? '€' + int(perPerson(c)) : '—', '€' + int(perPerson(NAT)), ''],
-      ['Unemployment', pct(c.unemp), pct(NAT.unemp), ''],
-      ['Gross income per taxpayer', c.income ? '€' + int(c.income) : '—', '€' + int(NAT.income), '2024'],
-      ['Average monthly earnings', c.earnings ? '€' + int(c.earnings) : '—', NAT.earnings ? '€' + int(NAT.earnings) : '—', '2024, by workplace'],
-      ['Purchasing power (PT = 100)', c.ipc ? c.ipc.toFixed(0) : '—', '100', '2023'],
-      ['House prices, median €/m²', c.house ? '€' + int(c.house) : '—', NAT.house ? '€' + int(NAT.house) : '—', D.meta.houseYear || ''],
-      ['New rents, median €/m²', c.rent ? '€' + c.rent.toFixed(2) : '—', NAT.rent ? '€' + NAT.rent.toFixed(2) : '—', D.meta.rentYear || ''],
+      [tr('GDP (estimate)', 'PIB (estimativa)'), eur(c.gold), eur(NAT.gold), ''],
+      [tr('GDP per person', 'PIB por pessoa'), perPerson(c) ? EU(perPerson(c)) : '—', EU(perPerson(NAT)), ''],
+      [tr('Unemployment', 'Desemprego'), pct(c.unemp), pct(NAT.unemp), ''],
+      [tr('Gross income per taxpayer', 'Rendimento bruto por sujeito passivo'), c.income ? EU(c.income) : '—', EU(NAT.income), '2024'],
+      [tr('Average monthly earnings', 'Ganho médio mensal'), c.earnings ? EU(c.earnings) : '—', NAT.earnings ? EU(NAT.earnings) : '—', tr('2024, by workplace', '2024, por local de trabalho')],
+      [tr('Purchasing power (PT = 100)', 'Poder de compra (PT = 100)'), c.ipc ? fx(c.ipc, 0) : '—', '100', '2023'],
+      [tr('House prices, median €/m²', 'Preço da habitação, mediana €/m²'), c.house ? EU(c.house) : '—', NAT.house ? EU(NAT.house) : '—', D.meta.houseYear || ''],
+      [tr('New rents, median €/m²', 'Novas rendas, mediana €/m²'), c.rent ? EU2(c.rent) : '—', NAT.rent ? EU2(NAT.rent) : '—', D.meta.rentYear || ''],
     ];
     let h = `<table><thead><tr><th></th><th class="n">${esc(c.name)}</th><th class="n">${NN}</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r[0])}${r[3] ? ` <small style="color:var(--mute)">${esc(r[3])}</small>` : ''}</td><td class="n">${esc(r[1])}</td><td class="n">${esc(r[2])}</td></tr>`).join('')}</tbody></table>`;
-    if (c.kind === 'metro') h += `<p class="cap">For areas of several municipalities, prices, rents, income and purchasing power are population-weighted averages of the municipal figures.</p>`;
-    if (ES) h += `<p class="cap">Income: Spanish tax agency (AEAT), IRPF returns 2024. GDP, earnings, house prices and rents are not on this map for Spain.</p>`;
+    if (c.kind === 'metro') h += `<p class="cap">${tr('For areas of several municipalities, prices, rents, income and purchasing power are population-weighted averages of the municipal figures.', 'Nas áreas com vários municípios, preços, rendas, rendimento e poder de compra são médias dos valores municipais ponderadas pela população.')}</p>`;
+    if (ES) h += `<p class="cap">${tr('Income: Spanish tax agency (AEAT), IRPF returns 2024. GDP, earnings, house prices and rents are not on this map for Spain.', 'Rendimento: Agência Tributária espanhola (AEAT), declarações de IRPF de 2024. PIB, ganhos, preços da habitação e rendas não constam deste mapa para Espanha.')}</p>`;
     if (!c.jobs) return h;
     const J = D.jobLabels, tot = sum(c.jobs), NATJOBS = NAT.jobs || {}, NATEMP = sum(NATJOBS);
     const e = Object.entries(c.jobs).sort((a, b) => b[1] - a[1]);
-    h += `<h5>Jobs by sector <small>employed residents, ${ES ? 'Censo' : 'Censos'} 2021</small></h5>` + e.map(([k, v]) => { const lq = (v / tot) / ((NATJOBS[k] || 1) / NATEMP); return `<div class="bar"><span>${esc(J[k] || k)}</span><span><i style="width:${(100 * v / e[0][1]).toFixed(1)}%"></i></span><span>${pct(v / tot, 0)}${lq >= 1.3 ? ` <b class="up">×${lq.toFixed(1)}</b>` : ''}</span></div>`; }).join('');
+    h += `<h5>${tr('Jobs by sector', 'Empregos por setor')} <small>${tr('employed residents', 'residentes empregados')}, ${ES ? 'Censo' : 'Censos'} 2021</small></h5>` + e.map(([k, v]) => { const lq = (v / tot) / ((NATJOBS[k] || 1) / NATEMP); return `<div class="bar"><span>${esc(J[k] || k)}</span><span><i style="width:${(100 * v / e[0][1]).toFixed(1)}%"></i></span><span>${pct(v / tot, 0)}${lq >= 1.3 ? ` <b class="up">×${fx(lq, 1)}</b>` : ''}</span></div>`; }).join('');
     if (c.gdpNote) h += `<p class="cap" style="margin-top:10px">${esc(c.gdpNote)}</p>`;
     return h;
   }
   if (tab === 'compare') {
     const others = CITIES.filter(x => x !== c);
     const o = CITIES.find(x => x.name === cmpWith) || others.find(x => x.country === c.country) || others[0];
-    const opts = [['Portugal', others.filter(x => (x.country || 'PT') === 'PT')], ['Spain', others.filter(x => x.country === 'ES')]].map(([g, xs]) => `<optgroup label="${g}">${[...xs].sort((a, b) => a.name.localeCompare(b.name)).map(x => `<option ${x === o ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
+    const opts = [['Portugal', others.filter(x => (x.country || 'PT') === 'PT')], [tr('Spain', 'Espanha'), others.filter(x => x.country === 'ES')]].map(([g, xs]) => `<optgroup label="${g}">${[...xs].sort((a, b) => a.name.localeCompare(b.name)).map(x => `<option ${x === o ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
     const mixed = (c.country || 'PT') !== (o.country || 'PT');
     const am = anchorOf(c), bm = anchorOf(o), cl = (k) => x => (x === c ? am : bm)[k];
-    const txt = [['Regional language', x => lensName('lang', (x === c ? am : bm).lang)], ['Wine region', x => lensName('wine', (x === c ? am : bm).wine)]];
+    const txt = [[tr('Regional language', 'Língua regional'), x => lensName('lang', (x === c ? am : bm).lang)], [tr('Wine region', 'Região vinícola'), x => lensName('wine', (x === c ? am : bm).wine)]];
     const anyPT = c.country !== 'ES' || o.country !== 'ES';
-    const rows = [['Population', x => x.pop, int], ['Density', density, v => int(v) + ' /km²'], ...(anyPT ? [['GDP (estimate)', x => x.gold, eur], ['GDP per person', perPerson, v => '€' + int(v)]] : []), ['Growth 2021–25', growth, v => (v >= 0 ? '+' : '') + pct(v)],
-      ['Unemployment', x => x.unemp, v => pct(v)], ['Have a degree' + (mixed ? ' (PT 21+, ES 25+)' : ''), x => x.degrees, v => pct(v, 0)], ['Income ' + (mixed ? '(PT per taxpayer, ES per tax return)' : c.country === 'ES' ? 'per tax return' : 'per taxpayer'), x => x.income, v => '€' + int(v)],
-      ...(anyPT ? [['House €/m²', x => x.house, v => '€' + int(v)]] : []), ['Aged 65+', x => x.age ? x.age.a65 / sum(x.age) : null, v => pct(v, 0)], ['Born abroad', x => x.born && x.born.total ? x.born.abroad / x.born.total : null, v => pct(v, 0)], ['Science workers', x => x.sci, int], ['Culture workers', x => x.cult, int],
-      ['Mean temperature', cl('tmean'), v => v.toFixed(1) + ' °C'], ['Summer heat', cl('tmaxw'), v => v.toFixed(1) + ' °C'], ['Winter cold', cl('tminc'), v => v.toFixed(1) + ' °C'], ['Rainfall', cl('rain'), v => int(v) + ' mm']];
-    return `<label class="cap" for="cmpsel">Compare ${esc(c.name)} with</label><select id="cmpsel">${opts}</select>
+    const rows = [[tr('Population', 'População'), x => x.pop, int], [tr('Density', 'Densidade'), density, v => int(v) + ' /km²'], ...(anyPT ? [[tr('GDP (estimate)', 'PIB (estimativa)'), x => x.gold, eur], [tr('GDP per person', 'PIB por pessoa'), perPerson, EU]] : []), [tr('Growth 2021–25', 'Crescimento 2021–25'), growth, v => (v >= 0 ? '+' : '') + pct(v)],
+      [tr('Unemployment', 'Desemprego'), x => x.unemp, v => pct(v)], [tr('Have a degree', 'Curso superior') + (mixed ? ' (PT 21+, ES 25+)' : ''), x => x.degrees, v => pct(v, 0)], [tr('Income ', 'Rendimento ') + (mixed ? tr('(PT per taxpayer, ES per tax return)', '(PT por sujeito passivo, ES por declaração)') : c.country === 'ES' ? tr('per tax return', 'por declaração') : tr('per taxpayer', 'por sujeito passivo')), x => x.income, EU],
+      ...(anyPT ? [[tr('House €/m²', 'Habitação €/m²'), x => x.house, EU]] : []), [tr('Aged 65+', '65+ anos'), x => x.age ? x.age.a65 / sum(x.age) : null, v => pct(v, 0)], [tr('Born abroad', 'Nascidos no estrangeiro'), x => x.born && x.born.total ? x.born.abroad / x.born.total : null, v => pct(v, 0)], [tr('Science workers', 'Trabalhadores da ciência'), x => x.sci, int], [tr('Culture workers', 'Trabalhadores da cultura'), x => x.cult, int],
+      [tr('Mean temperature', 'Temperatura média'), cl('tmean'), v => fx(v, 1) + ' °C'], [tr('Summer heat', 'Calor de verão'), cl('tmaxw'), v => fx(v, 1) + ' °C'], [tr('Winter cold', 'Frio de inverno'), cl('tminc'), v => fx(v, 1) + ' °C'], [tr('Rainfall', 'Precipitação'), cl('rain'), v => int(v) + ' mm']];
+    return `<label class="cap" for="cmpsel">${tr(`Compare ${esc(c.name)} with`, `Comparar ${esc(c.name)} com`)}</label><select id="cmpsel">${opts}</select>
       <table class="cmp" style="margin-top:10px"><thead><tr><th></th><th class="n">${esc(c.name)}</th><th class="n">${esc(o.name)}</th></tr></thead><tbody>${rows.map(([l, f, fm]) => {
         const a = f(c), b = f(o), mx = Math.max(Math.abs(a || 0), Math.abs(b || 0)) || 1;
         return `<tr><td>${esc(l)}</td><td class="n">${a == null ? '—' : esc(fm(a))}<div class="bb" style="width:${100 * Math.abs(a || 0) / mx}%"></div></td><td class="n">${b == null ? '—' : esc(fm(b))}<div class="bb b2" style="width:${100 * Math.abs(b || 0) / mx}%"></div></td></tr>`;
       }).join('')}${txt.map(([l, f]) => `<tr><td>${esc(l)}</td><td class="n">${esc(f(c))}</td><td class="n">${esc(f(o))}</td></tr>`).join('')}</tbody></table>
-      ${mixed ? '<p class="cap" style="margin-top:8px">GDP and house prices are on this map for Portugal only. Income and degrees are measured differently in the two countries.</p>' : ''}`;
+      ${mixed ? `<p class="cap" style="margin-top:8px">${tr('GDP and house prices are on this map for Portugal only. Income and degrees are measured differently in the two countries.', 'O PIB e os preços da habitação só constam deste mapa para Portugal. O rendimento e os cursos superiores são medidos de forma diferente nos dois países.')}</p>` : ''}`;
   }
   return '';
 }
 function members(c) {
   const ms = c.munis.map(d => MUNI[P.muniIdx.get(d)]).filter(Boolean).sort((a, b) => b.pop - a.pop);
-  return `<h5>Member municipalities (${ms.length})</h5><table><thead><tr><th>Municipality</th><th class="n">People</th><th class="n">/km²</th><th class="n">Income</th></tr></thead><tbody>${ms.map(m => `<tr data-dico="${esc(m.dico)}"><td>${esc(m.name)}</td><td class="n">${esc(fmtN(m.pop))}</td><td class="n">${m.density ? int(m.density) : '—'}</td><td class="n">${m.income ? '€' + esc(fmtN(m.income)) : '—'}</td></tr>`).join('')}</tbody></table><p class="cap">Hover a row to find it on the map; click to fly there.</p>`;
+  return `<h5>${tr('Member municipalities', 'Municípios membros')} (${ms.length})</h5><table><thead><tr><th>${tr('Municipality', 'Município')}</th><th class="n">${tr('People', 'Pessoas')}</th><th class="n">/km²</th><th class="n">${tr('Income', 'Rendimento')}</th></tr></thead><tbody>${ms.map(m => `<tr data-dico="${esc(m.dico)}"><td>${esc(m.name)}</td><td class="n">${esc(fmtN(m.pop))}</td><td class="n">${m.density ? int(m.density) : '—'}</td><td class="n">${m.income ? esc(eur(m.income)) : '—'}</td></tr>`).join('')}</tbody></table><p class="cap">${tr('Hover a row to find it on the map; click to fly there.', 'Passe o rato sobre uma linha para a encontrar no mapa; clique para lá ir.')}</p>`;
 }
 function trend(c) {
   const s = c.popSeries; if (!s) return '';
@@ -322,9 +324,9 @@ function trend(c) {
   const lo = Math.min(...vs), hi = Math.max(...vs), pad = (hi - lo) * .15 || hi * .01, W = 460, H = 120;
   const X = i => 30 + i * (W - 60) / (ys.length - 1), Y = v => 10 + (H - 34) * (1 - (v - lo + pad) / (hi - lo + 2 * pad));
   const g = growth(c);
-  return `<h5>Population ${ys[0]}–${ys[ys.length - 1]} <small>${g == null ? '' : (g >= 0 ? '+' : '') + pct(g)}</small></h5>
+  return `<h5>${tr('Population', 'População')} ${ys[0]}–${ys[ys.length - 1]} <small>${g == null ? '' : (g >= 0 ? '+' : '') + pct(g)}</small></h5>
   <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block"><path d="${vs.map((v, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(v)).join('')}" fill="none" stroke="#e7cf93" stroke-width="2.5"/>${vs.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="#1a140f" stroke="#e7cf93" stroke-width="2"><title>${ys[i]}: ${int(v)}</title></circle><text x="${X(i)}" y="${H - 6}" fill="#b9ab8c" font-size="12" text-anchor="middle">${ys[i]}</text>`).join('')}<text x="${X(0)}" y="${Y(vs[0]) - 9}" fill="#f3ead6" font-size="12" text-anchor="middle">${fmtN(vs[0])}</text><text x="${X(vs.length - 1)}" y="${Y(vs[vs.length - 1]) - 9}" fill="#f3ead6" font-size="12" text-anchor="middle">${fmtN(vs[vs.length - 1])}</text></svg>
-  <p class="cap">${c.country === 'ES' ? 'INE, official municipal register (padrón) figures, 1 January.' : 'INE annual estimates (31 Dec), built from administrative records since 2021. They run higher than the census count used elsewhere on this map, so compare years within this chart only.'}</p>`;
+  <p class="cap">${c.country === 'ES' ? tr('INE, official municipal register (padrón) figures, 1 January.', 'INE, números oficiais do registo municipal (padrón), 1 de janeiro.') : tr('INE annual estimates (31 Dec), built from administrative records since 2021. They run higher than the census count used elsewhere on this map, so compare years within this chart only.', 'Estimativas anuais do INE (31 dez.), feitas a partir de registos administrativos desde 2021. São mais altas do que a contagem dos Censos usada no resto do mapa, por isso compare os anos apenas dentro deste gráfico.')}</p>`;
 }
 
 function open(c, push = true) {
