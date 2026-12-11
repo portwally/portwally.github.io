@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciencia · Walter Tengler</title>
+<link rel="canonical" href="https://portwally.com/sci/es/">
+<link rel="alternate" hreflang="en" href="https://portwally.com/sci/">
+<link rel="alternate" hreflang="pt-PT" href="https://portwally.com/sci/pt/">
+<link rel="alternate" hreflang="de" href="https://portwally.com/sci/de/">
+<link rel="alternate" hreflang="es" href="https://portwally.com/sci/es/">
+<link rel="alternate" hreflang="x-default" href="https://portwally.com/sci/">
+<meta name="description" content="Mapas y modelos interactivos hechos con datos abiertos: la tormenta Kristin (2026), los incendios de Pedrógão Grande (2017), el simulador de circulación oceánica OCEANOS y la Península Ibérica en estadísticas.">
+<meta property="og:title" content="Ciencia · Cuatro reconstrucciones con datos abiertos">
+<meta property="og:description" content="Una tormenta, un incendio, la circulación de vuelco del océano y la Península Ibérica en cifras, como figuras interactivas.">
+<meta property="og:image" content="https://portwally.com/sci/img/kristin.jpg">
+<meta property="og:url" content="https://portwally.com/sci/es/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:locale:alternate" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--desk:#e7e5e0;--paper:#fff;--ink:#141414;--muted:#5b5b5b;--rule:#1a1a1a;--soft:#d6d3cc;--link:#1a4fa0}
+@media (prefers-color-scheme:dark){:root{--desk:#0f1012;--paper:#1b1c1f;--ink:#e9e7e2;--muted:#a3a19b;--rule:#d8d5cf;--soft:#3a3a3d;--link:#8fb4ff}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--desk);color:var(--ink);font:16.5px/1.55 "STIX Two Text",Georgia,serif;padding:32px 16px 64px}
+.page{max-width:1000px;margin:0 auto;background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.12),0 12px 40px rgba(0,0,0,.08);padding:48px 64px 56px}
+.run{display:flex;justify-content:space-between;font:12px/1.4 "Source Sans 3",sans-serif;color:var(--muted);border-bottom:.5px solid var(--soft);padding-bottom:8px}
+.type{font:600 12px "Source Sans 3",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:30px 0 8px}
+h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;font-weight:600;letter-spacing:-.005em}
+.auth{margin-top:14px;font-size:17px}
+.auth sup{font-size:11px}
+.aff{font-size:13.5px;color:var(--muted);font-style:italic;margin-top:2px}
+.dates{font:12.5px "Source Sans 3",sans-serif;color:var(--muted);margin-top:10px}
+.abstract{margin:26px 0 8px;padding:16px 0;border-top:1.5px solid var(--rule);border-bottom:.5px solid var(--rule)}
+.abstract h2{font:700 13px "Source Sans 3",sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.abstract p{text-align:justify;hyphens:auto}
+.kw{font-size:14px;margin-top:10px}
+.kw b{font:700 13px "Source Sans 3",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.cols{columns:2;column-gap:36px;margin-top:22px}
+.cols p{text-align:justify;hyphens:auto;margin-bottom:10px}
+.cols p+p{text-indent:1.4em;margin-top:-10px}
+h3{font-size:17px;font-weight:700;margin:18px 0 6px;break-after:avoid}
+h3 .no{margin-right:8px}
+h3 a{color:inherit;text-decoration:none}
+h3 a:hover{color:var(--link)}
+figure{break-inside:avoid;margin:10px 0 14px}
+figure .pic{aspect-ratio:16/10;overflow:hidden;border:.5px solid var(--soft);background:#000}
+figure .pic a{display:block;height:100%}
+figure img{width:100%;height:100%;object-fit:cover;display:block}
+figcaption{font:13.5px/1.45 "Source Sans 3",sans-serif;margin-top:6px;color:var(--ink)}
+figcaption b{font-weight:700}
+.open{display:inline-block;font:600 13.5px "Source Sans 3",sans-serif;color:var(--link);text-decoration:none;margin-top:3px}
+.open:hover{text-decoration:underline}
+.data{font-size:14px;color:var(--muted)}
+.data i{color:var(--ink)}
+a.cite{color:var(--link);text-decoration:none}
+.tbl{margin:26px 0 6px;break-inside:avoid}
+.tbl .cap{font:13.5px "Source Sans 3",sans-serif;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font:14px/1.4 "Source Sans 3",sans-serif}
+th,td{text-align:left;padding:6px 8px;vertical-align:top}
+thead th{border-top:1.5px solid var(--rule);border-bottom:.5px solid var(--rule);font-weight:700}
+tbody tr:last-child td{border-bottom:1.5px solid var(--rule)}
+td a{color:var(--link);text-decoration:none;font-weight:600}
+.scroll{overflow-x:auto}
+.refs{margin-top:26px;border-top:.5px solid var(--soft);padding-top:14px}
+.refs h2{font-size:17px;margin-bottom:8px}
+.refs ol{columns:2;column-gap:36px;font-size:13.5px;line-height:1.45;padding-left:1.6em}
+.refs li{break-inside:avoid;margin-bottom:6px}
+.foot{display:flex;justify-content:space-between;font:12px "Source Sans 3",sans-serif;color:var(--muted);border-top:.5px solid var(--soft);margin-top:28px;padding-top:8px}
+.foot a{color:var(--link);text-decoration:none}
+.lang a,.lang b{font:600 12px "Source Sans 3",sans-serif;letter-spacing:.06em;padding:1px 6px;border:.5px solid var(--soft);border-radius:3px;text-decoration:none;color:var(--muted)}
+.lang b{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.run .r{display:flex;gap:12px;align-items:center}
+.lang{white-space:nowrap}
+@media (max-width:560px){.run .r>span:first-child{display:none}}
+@media (max-width:760px){.page{padding:28px 18px 36px}.cols,.refs ol{columns:1}body{padding:0}.page{box-shadow:none}}
+</style></head>
+<body><article class="page">
+<div class="run"><span>portwally · Cuadernos de Datos Abiertos</span><span class="r"><span>Vol. 1 · 2026 · portwally.com/sci</span><span class="lang"><a href="../" hreflang="en" lang="en">EN</a> <a href="../pt/" hreflang="pt-PT" lang="pt-PT">PT</a> <a href="../de/" hreflang="de" lang="de">DE</a> <b>ES</b></span></span></div>
+
+<div class="type">Colección · Figuras interactivas</div>
+<h1>Cuatro reconstrucciones con datos abiertos: una tormenta, un incendio forestal, la circulación de vuelco del océano y la Península Ibérica en cifras</h1>
+<div class="auth">Walter Tengler<sup>1</sup></div>
+<div class="aff"><sup>1</sup>portwally.com, Portugal</div>
+<div class="dates">Colección iniciada en 2026 · Se amplía con nuevos proyectos · Cada figura es interactiva: ábrala para explorarla</div>
+
+<section class="abstract"><h2>Resumen</h2>
+<p>Esta colección reúne mapas y modelos interactivos construidos íntegramente con datos abiertos. Dos reconstruyen acontecimientos concretos en Portugal: la tormenta y las inundaciones de enero a abril de 2026 (<a class="cite" href="#s2">§2</a>) y los incendios de Pedrógão Grande del 17 de junio de 2017 (<a class="cite" href="#s3">§3</a>). Uno es un simulador didáctico de la Circulación Meridional de Vuelco del Atlántico (<a class="cite" href="#s4">§4</a>). Otro presenta estadísticas oficiales de Portugal y España como un mapa hexagonal al estilo de un juego de estrategia (<a class="cite" href="#s5">§5</a>). Cada figura indica sus fuentes; la Tabla 1 resume datos y métodos.</p>
+<p class="kw"><b>Palabras clave</b> · reconstrucción de tormentas · propagación de incendios · AMOC · modelo de orden reducido · estadísticas oficiales · mapas narrativos</p>
+</section>
+
+<div class="cols">
+  <h3 id="s1"><span class="no">1</span>Introducción</h3>
+  <p>Cada día se publican datos públicos sobre el tiempo, los incendios, los ríos y la población, pero rara vez en una forma que permita verlos suceder. Cada proyecto parte de una pregunta y la responde con una figura que se puede explorar: avanzar en el tiempo, cambiar de capa, modificar un parámetro.</p>
+  <p>Los proyectos son páginas web independientes. Funcionan en el navegador y no necesitan cuenta. Los proyectos en sí están en inglés y, donde se indica, en portugués.</p>
+
+  <h3 id="s2"><a href="../../kristin/"><span class="no">2</span>Kristin: tormenta e inundaciones en el centro de Portugal</a></h3>
+  <figure><div class="pic"><a href="../../kristin/"><img src="../img/kristin.jpg" alt="Kristin: vista inicial sobre una imagen de satélite del centro de Portugal, con las cifras principales de la tormenta" width="800" height="500" loading="lazy"></a></div>
+    <figcaption><b>Figura 1.</b> Vista inicial de la reconstrucción, noche del 27 al 28 de enero de 2026: racha máxima de 176 km/h (Monte Real), alrededor de un millón de clientes sin electricidad, 14 803 ha de bosque cartografiadas como dañadas por el viento. Después la historia avanza hora a hora en tres actos: el viento, el agua, el bosque.<br><a class="open" href="../../kristin/">Abrir figura interactiva (en inglés) →</a></figcaption></figure>
+  <p>En una sola noche, una tormenta cruzó el centro de Portugal con las rachas más fuertes registradas nunca por sus estaciones. La reconstrucción combina viento de reanálisis, lluvia y nubes vistas por satélite, estaciones de aforo y la cartografía de emergencia de las inundaciones y del bosque dañado.</p>
+  <p class="data"><i>Datos:</i> ERA5 <a class="cite" href="#r1">[1]</a>, NASA GPM IMERG <a class="cite" href="#r2">[2]</a>, Copernicus EMS EMSR861/864 <a class="cite" href="#r3">[3]</a>, SNIRH <a class="cite" href="#r4">[4]</a>, MTG IR (EUMETSAT).</p>
+
+  <h3 id="s3"><a href="../../fogos2017/"><span class="no">3</span>Burn clock: Pedrógão Grande y Góis, 17 de junio de 2017</a></h3>
+  <figure><div class="pic"><a href="../../fogos2017/"><img src="../img/fogos2017.jpg" alt="Burn clock a las 22:00 del 17 de junio de 2017: la superficie quemada alrededor de Pedrógão Grande, flechas de viento ERA5 y el gráfico de superficie quemada por hora" width="800" height="500" loading="lazy"></a></div>
+    <figcaption><b>Figura 2.</b> Burn clock a las 22:00 del 17 de junio de 2017: superficie quemada hasta ese momento, flechas de viento ERA5 y hectáreas quemadas por hora (abajo). Otras vistas muestran imágenes de antes y después y la severidad del fuego. Las víctimas aparecen solo como cifras por localidad.<br><a class="open" href="../../fogos2017/">Abrir figura interactiva (en inglés) →</a></figcaption></figure>
+  <p>Un mapa narrativo bilingüe de los incendios del 17 al 19 de junio de 2017. Los perímetros horarios de propagación del fuego se muestran junto al viento de la misma hora; las imágenes Sentinel-2 muestran el territorio antes y después, así como un índice de severidad calculado a partir de ellas.</p>
+  <p class="data"><i>Datos:</i> PT-FireSprd <a class="cite" href="#r5">[5]</a>, ERA5 <a class="cite" href="#r1">[1]</a>, Sentinel-2 L2A <a class="cite" href="#r6">[6]</a>, NASA GIBS <a class="cite" href="#r7">[7]</a>.</p>
+
+  <h3 id="s4"><a href="../../oceanos/"><span class="no">4</span>OCEANOS: un simulador de la circulación de vuelco</a></h3>
+  <figure><div class="pic"><a href="../../oceanos/"><img src="../img/oceanos.jpg" alt="Simulador OCEANOS: corrientes en un globo 3D con indicadores de la AMOC" width="1000" height="625" loading="lazy"></a></div>
+    <figcaption><b>Figura 3.</b> Corrientes superficiales y profundas del Atlántico en un globo 3D, con la intensidad de la AMOC, el transporte de calor y las zonas de formación de agua profunda. El deshielo, la salinidad y el viento pueden cambiarse mientras el modelo funciona.<br><a class="open" href="../../oceanos/">Abrir figura interactiva (en inglés) →</a></figcaption></figure>
+  <p>Un modelo didáctico de orden reducido, no una predicción. Los escenarios van de 1850 al futuro; los experimentos de punto de inflexión aumentan el aporte de agua dulce hasta que la circulación se debilita, con un modo de figura impresa para capturas de pantalla.</p>
+  <p class="data"><i>Valores de referencia:</i> red RAPID, 26,5° N <a class="cite" href="#r8">[8]</a>.</p>
+
+  <h3 id="s5"><a href="../../civ/"><span class="no">5</span>Península Ibérica: estadísticas como mapa de estrategia</a></h3>
+  <figure><div class="pic"><a href="../../civ/"><img src="../img/civ.jpg" alt="Península Ibérica: Portugal y España en un mapa hexagonal ilustrado, con la población de las ciudades y un minimapa" width="800" height="500" loading="lazy"></a></div>
+    <figcaption><b>Figura 4.</b> Portugal y España en una cuadrícula hexagonal al estilo de un juego de estrategia por turnos, con las islas, la población de las ciudades y un minimapa. Veinticuatro lentes colorean el mapa según crecimiento, edad, alquileres, desplazamientos al trabajo, exportaciones, bosque, clima y más.<br><a class="open" href="../../civ/">Abrir figura interactiva (en inglés) →</a></figcaption></figure>
+  <p>Cada hexágono contiene valores reales de las estadísticas nacionales; los consejeros resumen una región y un almanaque explica cada lente. Las vistas se pueden compartir como enlaces o descargar como imágenes.</p>
+  <p class="data"><i>Datos:</i> INE <a class="cite" href="#r9">[9]</a>, Eurostat <a class="cite" href="#r10">[10]</a>, CHELSA v2.1 <a class="cite" href="#r11">[11]</a>, OpenStreetMap <a class="cite" href="#r12">[12]</a>.</p>
+</div>
+
+<div class="tbl"><div class="cap"><b>Tabla 1.</b> Los proyectos de un vistazo.</div>
+<div class="scroll"><table>
+<thead><tr><th>§</th><th>Proyecto</th><th>Tema</th><th>Periodo</th><th>Método</th><th>Idiomas</th></tr></thead>
+<tbody>
+<tr><td>2</td><td><a href="../../kristin/">Kristin</a></td><td>Tormenta, inundaciones</td><td>ene.–abr. 2026</td><td>Reconstrucción horaria, mapa narrativo</td><td>EN, PT</td></tr>
+<tr><td>3</td><td><a href="../../fogos2017/">Burn clock</a></td><td>Incendio forestal</td><td>17–19 jun. 2017</td><td>Propagación horaria del fuego, mapa narrativo</td><td>EN, PT</td></tr>
+<tr><td>4</td><td><a href="../../oceanos/">OCEANOS</a></td><td>Circulación oceánica</td><td>1850 → futuro</td><td>Modelo de orden reducido</td><td>EN</td></tr>
+<tr><td>5</td><td><a href="../../civ/">Península Ibérica</a></td><td>Estadísticas regionales</td><td>Datos más recientes</td><td>Mapa de datos en cuadrícula hexagonal</td><td>EN, PT</td></tr>
+</tbody></table></div></div>
+
+<section class="refs"><h2>Referencias</h2><ol>
+<li id="r1">Hersbach, H. et al. (2023). ERA5 hourly data on single levels from 1940 to present. Copernicus Climate Change Service (C3S) Climate Data Store. doi:10.24381/cds.adbb2d47</li>
+<li id="r2">NASA Global Precipitation Measurement (GPM), IMERG precipitation product. NASA GES DISC.</li>
+<li id="r3">Copernicus Emergency Management Service, rapid mapping activations EMSR861 and EMSR864.</li>
+<li id="r4">SNIRH, Sistema Nacional de Informação de Recursos Hídricos. Agência Portuguesa do Ambiente.</li>
+<li id="r5">PT-FireSprd, database of wildfire spread in Portugal.</li>
+<li id="r6">Copernicus Sentinel-2 Level-2A data (2017), via Element84 Earth Search.</li>
+<li id="r7">NASA Global Imagery Browse Services (GIBS), MODIS and VIIRS corrected reflectance, 17–18 June 2017.</li>
+<li id="r8">RAPID-MOCHA array, Atlantic Meridional Overturning Circulation observations at 26.5° N, 2004–2023.</li>
+<li id="r9">Instituto Nacional de Estatística (INE), Portugal; and Instituto Nacional de Estadística, Spain.</li>
+<li id="r10">Eurostat, regional statistics (NUTS).</li>
+<li id="r11">Karger, D. N. et al. (2017). Climatologies at high resolution for the earth's land surface areas. <i>Scientific Data</i> 4, 170122. (CHELSA v2.1)</li>
+<li id="r12">OpenStreetMap contributors. Disponible bajo la Open Database Licence.</li>
+</ol></section>
+
+<div class="foot"><span>Las listas completas de fuentes y licencias están en cada proyecto.</span><a href="../../">portwally.com</a></div>
+</article></body></html>
