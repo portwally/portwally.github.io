@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://portwally.com/128Can/">
     <title>C128Can - a Commodore 128 emulator for the Apple IIgs</title>
-    <meta name="description" content="C128Can is a Commodore 128 emulator that runs on the Apple IIgs, written in 65816 assembly. BASIC 7.0 in 40 and 80 columns, C64 mode, D64, D71 and D81 disks, and a launcher for GS/OS. In development.">
+    <meta name="description" content="C128Can is a Commodore 128 emulator that runs on the Apple IIgs, written in 65816 assembly. BASIC 7.0 in 40 and 80 columns, C64 mode, D64, D71 and D81 disks, and a launcher for GS/OS. Free: version 1.0.">
     <link rel="icon" type="image/png" href="img/icon.png">
     <link rel="apple-touch-icon" href="img/icon.png">
     <meta name="keywords" content="Apple IIgs, Commodore 128, C128 emulator, C64 mode, BASIC 7.0, VDC, 80 columns, GS/OS, 65816, D64, D71, D81, 1571, Merlin 32, retro computing">
@@ -165,15 +165,20 @@
     <p>Its screens are compared with those of the VICE emulator&rsquo;s C128, and its C64 mode with C64Can.</p>
 
     <h2 id="manual"><span class="ln">100 REM</span> <span class="rv">The manual</span></h2>
-    <p>The User&rsquo;s Guide has 49 pages: getting started, the launcher and its options, 128 mode and C64 mode, keys and joysticks, the menu, disks, cartridges and tapes, what to do when something goes wrong, and what C128Can does not do.</p>
-    <a class="go" href="C128Can-Manual.pdf" download>DLOAD"MANUAL" (PDF, 0.9 MB)</a>
+    <p>The User&rsquo;s Guide has 52 pages: getting started, the launcher and its options, 128 mode and C64 mode and how to run C64 software, keys and joysticks, the menu, disks, cartridges and tapes, what to do when something goes wrong, and what C128Can does not do.</p>
+    <a class="go" href="C128Can-Manual.pdf" download>DLOAD"MANUAL" (PDF, 1.0 MB)</a>
 
     <h2 id="get"><span class="ln">110 REM</span> <span class="rv">How to get it</span></h2>
-<pre class="listing"><span class="rev">0 "C128CAN         " 28 2A</span>
-0    "NOT OUT YET"      PRG
-0    "IN DEVELOPMENT"   PRG
+<pre class="listing"><span class="rev">0 "C128CAN 1.0     " 28 2A</span>
+0    "FREE"             PRG
+0    "NO ROMS"          PRG
 1328 BLOCKS FREE.</pre>
-    <p style="margin-top:14px">C128Can is still being tested. The disks will be on this page when it is ready, and they will be free. The C128&rsquo;s ROMs will not be on them: you bring your own.</p>
+    <p style="margin-top:14px">C128Can 1.0 is free. The download has two disks, the manual and a read-me. The C128&rsquo;s ROMs are not on the disks: copy your own ROM files, and your disk images, into C128Can&rsquo;s folder (the manual, Chapter 1).</p>
+    <ul class="list">
+        <li><b>32 MB</b> C128Can.2mg, a hard disk with System 6.1 that opens with C128Can&rsquo;s folder. Use it in an emulator, or on a hard disk or CF card of a real IIgs.</li>
+        <li><b>800K</b> C128Can.po, a disk with C128Can alone: boot it to start from ProDOS 8, or copy its files to a System 6 disk of your own.</li>
+    </ul>
+    <a class="go" href="C128Can-1.0.zip" download ping="/ping">DLOAD"C128CAN" (ZIP, 3.0 MB)</a>
 
     <h2><span class="ln">120 REM</span> <span class="rv">More for the Apple IIgs</span></h2>
     <p>By Walter Tengler. <a href="../">All of it on one page</a>. The other Commodores: <a href="../64can/">C64Can</a>, <a href="../vic20can/">VIC20Can</a> and <a href="../petcan/">PETCan</a>.</p>
