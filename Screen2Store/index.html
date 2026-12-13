@@ -1,274 +1,223 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Screen2Store — Screenshots for the App Store and Google Play</title>
 <link rel="canonical" href="https://portwally.com/Screen2Store/">
-    <title>Screen2Store — Beautiful store-listing screenshots in minutes</title>
-    <meta name="description" content="A native macOS studio for designing marketing screenshots for iOS, iPadOS, macOS and Android app listings. Drop your screenshot, pick a background, add a caption — exported at the exact pixel size every store requires, in every language you ship.">
-    <meta name="keywords" content="Screen2Store, marketing screenshots, app listing screenshots, store listing screenshots, macOS app, screenshot generator, localization, iPhone screenshots, iPad screenshots, Mac screenshots, Android screenshots">
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="banner.png">
-    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</head>
-<body>
-    <nav>
-        <div class="logo">Screen2Store</div>
-        <div class="nav-links">
-            <a href="#stores">Stores</a>
-            <a href="#features">Features</a>
-            <a href="#gallery">Screenshots</a>
-            <a href="#how">How it works</a>
-            <a href="#support">Support</a>
-            <a href="privacy.html">Privacy</a>
-        </div>
-        <details class="nav-menu">
-            <summary aria-label="Menu"><span class="nav-menu-icon" aria-hidden="true"></span></summary>
-            <div class="nav-menu-panel">
-                <a href="#stores">Stores</a>
-                <a href="#features">Features</a>
-                <a href="#gallery">Screenshots</a>
-                <a href="#how">How it works</a>
-                <a href="#support">Support</a>
-                <a href="privacy.html">Privacy</a>
-            </div>
-        </details>
-    </nav>
+<meta name="description" content="Screen2Store is a Mac app for making App Store and Google Play screenshots: put each screenshot on a background, add a caption in every language, export pixel-perfect PNGs for all eighteen store sizes, or upload them straight to the stores.">
+<meta name="keywords" content="Screen2Store, App Store screenshots, Google Play screenshots, store listing screenshots, macOS app, screenshot generator, localization, App Store Connect upload">
+<link rel="icon" type="image/png" href="banner.png">
+<script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0E12;--panel:#15171D;--ink:#F3F4F7;--text:#C4C7D0;--dim:#868A96;--line:rgba(255,255,255,.10);--grad:linear-gradient(90deg,#F97373,#8B5CF6 50%,#4F46E5);color-scheme:dark}
 
-    <header class="hero">
-        <div class="hero-content">
-            <span class="platform-chip">Native for macOS 14.6+</span>
-            <h1>Beautiful store screenshots,<br><span class="accent">in minutes.</span></h1>
-            <p class="tagline">One Mac app. Every store size. Every language you ship.</p>
-            <p class="subtitle">Drop a raw screenshot, pick a background, add a caption — Screen2Store renders pixel-perfect PNGs at every size required for iOS, iPadOS, macOS and Android app listings. Manage all your apps and locales in one place.</p>
-            <div class="cta-row">
-                <a href="https://apps.apple.com/us/app/screen2store/id6767221933" class="app-store-badge" aria-label="Download Screen2Store on the Mac App Store" ping="/ping">
-                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the Mac App Store">
-                </a>
-                <a href="#features" class="btn btn-secondary">See what it does</a>
-            </div>
-            <img src="banner.png" alt="Screen2Store — design store-listing screenshots for iOS, iPadOS, macOS and Android on a Mac" class="hero-image">
-        </div>
-    </header>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+img{max-width:100%;display:block}
+a{color:inherit}
+kbd{font:inherit;font-size:.85em;padding:.05em .35em;border:1px solid var(--line);border-radius:5px}
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem max(1.25rem,env(safe-area-inset-left));backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px)}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:700;text-decoration:none;font-size:1.05rem}
+.logo::before{content:"";width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,#F97373,#8B5CF6 55%,#4F46E5)}
+.nav-links{display:flex;align-items:center;gap:1.6rem}
+.nav-links a{text-decoration:none;font-size:.92rem;white-space:nowrap}
+.nav-menu{display:none;position:relative}
+.nav-menu summary{list-style:none;cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+.nav-menu summary::-webkit-details-marker{display:none}
+.nav-menu-icon,.nav-menu-icon::before,.nav-menu-icon::after{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s}
+.nav-menu-icon{position:relative}
+.nav-menu-icon::before,.nav-menu-icon::after{content:"";position:absolute;left:0}
+.nav-menu-icon::before{top:-6px}.nav-menu-icon::after{top:6px}
+.nav-menu[open] .nav-menu-icon{background:transparent}
+.nav-menu[open] .nav-menu-icon::before{transform:translateY(6px) rotate(45deg)}
+.nav-menu[open] .nav-menu-icon::after{transform:translateY(-6px) rotate(-45deg)}
+.nav-menu-panel{position:absolute;right:0;top:calc(100% + .6rem);min-width:220px;padding:.45rem;display:flex;flex-direction:column;border-radius:14px}
+.nav-menu-panel a{text-decoration:none;padding:.7rem .9rem;border-radius:9px}
+@media (max-width:820px){.nav-links{display:none}.nav-menu{display:block}}
+.table-wrap{overflow-x:auto}
+table.sizes{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.sizes th{text-align:left;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:.6rem .8rem .6rem 0}
+table.sizes td{padding:.75rem .8rem .75rem 0;border-top:1px solid var(--line);vertical-align:top}
+table.sizes td:first-child{white-space:nowrap}
+table.sizes td.px{white-space:nowrap;font-weight:600}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;margin-bottom:2.25rem}
+.fcols h4{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.75rem}
+.fcols p{margin-bottom:1.1rem}
+.fcols a{display:inline-block;text-decoration:none;margin:0 .65rem .4rem 0}
+.fbottom{padding-top:1.1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.fbottom a{text-decoration:none;margin-right:1.1rem}
+@media (max-width:900px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.fcols{grid-template-columns:minmax(0,1fr)}}
 
-    <main>
-        <section id="stores" class="stores">
-            <div class="wrap">
-                <span class="section-eyebrow">Stores covered</span>
-                <h2 class="section-title">Two stores. Eighteen exact pixel sizes. Out of the box.</h2>
-                <p class="section-lede">Screen2Store ships with the full catalogue of screenshot dimensions Apple and Google currently require. Pick the ones your app needs — the rest stay out of your way.</p>
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;color:var(--ink);letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+nav{background:rgba(13,14,18,.8);border-bottom:1px solid var(--line);color:var(--ink)}
+.nav-links a{color:var(--text)}.nav-links a:hover{color:var(--ink)}
+.nav-cta{color:var(--bg)!important;background:var(--ink);padding:.45rem .9rem;border-radius:999px}
+.nav-menu-panel{background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.nav-menu-panel a{color:var(--ink)}.nav-menu-panel a:hover{background:rgba(255,255,255,.06)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(1.25rem,env(safe-area-inset-left));padding-right:max(1.25rem,env(safe-area-inset-right))}
+.hero{padding-block:5rem 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto;height:70%;background:radial-gradient(closest-side,rgba(139,92,246,.28),transparent);pointer-events:none}
+.hero .wrap{position:relative}
+.rule{height:3px;width:72px;background:var(--grad);border-radius:3px;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.5rem,6vw,4.8rem);font-weight:700;max-width:14ch;margin-bottom:1.3rem}
+.hero p.lead{font-size:1.15rem;max-width:40rem;margin-bottom:2rem}
+.ctas{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;margin-bottom:3.5rem}
+.ctas img{height:44px;width:auto}
+.ctas a.text{color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:2px}
+.hero-shot img{border-radius:14px 14px 0 0;border:1px solid var(--line);border-bottom:0;box-shadow:0 -10px 80px -20px rgba(139,92,246,.35)}
+.tour{border-top:1px solid var(--line);padding-block:5rem}
+.tour-head{max-width:42rem;margin-bottom:3rem}
+.tour-head h2{font-size:clamp(1.9rem,3.6vw,3rem);margin-bottom:.8rem}
+.tour-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4rem}
+.tour-step{min-height:72vh;padding-block:2rem;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .3s;scroll-margin-top:5rem}
+.tour-step.active,.tour-step:first-child{opacity:1}
+.tour-step .count{font:600 .8rem/1 "Space Grotesk",Inter,sans-serif;letter-spacing:.12em;color:var(--dim);margin-bottom:1rem}
+.tour-step h3{font-size:clamp(1.6rem,2.6vw,2.2rem);margin-bottom:1rem}
+.tour-step p{margin-bottom:.8rem;max-width:34rem}
+.tour-step b{color:var(--ink);font-weight:600}
+.inline-shot{display:none}
+.stage{position:sticky;top:6rem;align-self:start;height:calc(100vh - 8rem);display:flex;align-items:center;justify-content:center}
+.stage img,.stage pre{max-height:100%;width:auto;max-width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,0,0,.8);transition:opacity .25s}
+.tree{font:500 .9rem/1.65 ui-monospace,"SF Mono",Menlo,monospace;background:var(--panel);color:var(--ink);padding:1.5rem 1.8rem;overflow-x:auto}
+.section{border-top:1px solid var(--line);padding-block:5rem}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4rem;align-items:start}
+.split h2{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:1rem}
+.split p{margin-bottom:.8rem} .split b{color:var(--ink)}
+table.sizes th{color:var(--dim)} table.sizes td{color:var(--text)} table.sizes td.px{color:var(--ink)} table.sizes td.note{color:var(--dim);font-size:.9rem}
+.howto{list-style:none;display:grid;gap:1.4rem;counter-reset:howto}
+.howto li{counter-increment:howto;position:relative;padding-left:2.8rem}
+.howto li::before{content:counter(howto);position:absolute;left:0;top:0;width:1.9rem;height:1.9rem;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 .95rem/1 "Space Grotesk",Inter,sans-serif;color:var(--ink)}
+.howto b{color:var(--ink);font-weight:600}
+.placeholder{border:1.5px dashed rgba(139,92,246,.6);border-radius:12px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.5rem;color:#C9B8FF;background:rgba(139,92,246,.08);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:1.4rem 1.4rem 1.4rem 0}
+.facts dt{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:.35rem}
+.facts dd{color:var(--ink);font-weight:600}
+.support h2{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:.8rem}
+.help-shot{border-radius:12px;border:1px solid var(--line);box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+.disclaimer{padding-block:2.5rem;border-top:1px solid var(--line)}
+.disclaimer p{font-size:.82rem;color:var(--dim);max-width:62rem}
+.disclaimer a{color:var(--text)}
+.support a.mail{color:var(--ink);font-weight:600}
+footer{background:#08090C;border-top:1px solid var(--line);font-size:.85rem;color:var(--dim);padding-block:3rem 1.75rem}
+.footer-inner{max-width:1240px;margin:0 auto;padding-left:max(1.25rem,env(safe-area-inset-left));padding-right:max(1.25rem,env(safe-area-inset-right))}
+.fcols h4{color:var(--ink)} .fcols a{color:var(--dim)} .fcols a:hover,.fbottom a:hover{color:var(--ink)}
+.fbottom{border-top:1px solid var(--line)} .fbottom a{color:var(--text)}
+@media (max-width:980px){
+  .tour-grid,.split{grid-template-columns:minmax(0,1fr);gap:2rem}
+  .stage{display:none}
+  .tour-step{min-height:0;opacity:1;padding-block:1.6rem;border-top:1px solid var(--line)}
+  .tour-step:first-child{border-top:0}
+  .inline-shot{display:block;margin-top:1rem;border-radius:10px;border:1px solid var(--line)}
+  #add .inline-shot,#languages .inline-shot{max-width:min(100%,240px)}
+  #presets .inline-shot{max-width:min(100%,300px)}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.tour-step,.stage img{transition:none}}
+</style></head>
+<body id="top">
+<nav class="">
+  <a class="logo" href="#top">Screen2Store</a>
+  <div class="nav-links"><a href="#how">How it works</a><a href="#sizes">Sizes</a><a href="#upload">Upload</a><a href="#support">Support</a><a class="nav-cta" href="https://apps.apple.com/us/app/screen2store/id6767221933">Download</a></div>
+  <details class="nav-menu">
+    <summary aria-label="Menu"><span class="nav-menu-icon" aria-hidden="true"></span></summary>
+    <div class="nav-menu-panel"><a href="#how">How it works</a><a href="#sizes">Sizes</a><a href="#upload">Upload</a><a href="#support">Support</a><a href="https://apps.apple.com/us/app/screen2store/id6767221933">Download on the App Store</a></div>
+  </details>
+</nav>
+<header class="hero"><div class="wrap">
+  <div class="rule"></div>
+  <h1>Screenshots for the App Store and Google Play.</h1>
+  <p class="lead">A Mac app for making store screenshots: put each screenshot on a background, add a caption in every language, export pixel-perfect PNGs for all eighteen store sizes, or upload them straight to the stores.</p>
+  <div class="ctas"><a href="https://apps.apple.com/us/app/screen2store/id6767221933" ping="/ping"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the Mac App Store"></a><a class="text" href="#how">Take the tour ↓</a></div>
+  <figure class="hero-shot"><img src="img/window-editor.jpg" alt="Screen2Store with a phone screenshot on a gradient background"></figure>
+</div></header>
 
-                <div class="stores-grid">
-                    <div class="store-tile" style="--tile-color: var(--apple);">
-                        <span class="store-eyebrow">Apple App Store</span>
-                        <h3>iPhone, iPad &amp; Mac</h3>
-                        <p>Every current Connect-required size, both portrait and landscape where applicable.</p>
-                        <div class="size-pills">
-                            <span class="size-pill"><strong>iPhone 6.9"</strong><span>1320×2868</span></span>
-                            <span class="size-pill"><strong>iPhone 6.5"</strong><span>1284×2778</span></span>
-                            <span class="size-pill"><strong>iPhone 5.5"</strong><span>1242×2208</span></span>
-                            <span class="size-pill"><strong>iPad 13"</strong><span>2064×2752</span></span>
-                            <span class="size-pill"><strong>iPad 12.9"</strong><span>2048×2732</span></span>
-                            <span class="size-pill"><strong>Mac</strong><span>2880×1800</span></span>
-                            <span class="size-pill"><strong>Mac</strong><span>2560×1600</span></span>
-                            <span class="size-pill"><strong>Mac</strong><span>1440×900</span></span>
-                        </div>
-                    </div>
-                    <div class="store-tile" style="--tile-color: var(--google);">
-                        <span class="store-eyebrow">Google Play</span>
-                        <h3>Phone, tablet &amp; feature graphic</h3>
-                        <p>Phone, 7-inch and 10-inch tablet sizes plus the 1024×500 feature graphic, ready to upload.</p>
-                        <div class="size-pills">
-                            <span class="size-pill"><strong>Phone</strong><span>1080×1920</span></span>
-                            <span class="size-pill"><strong>Phone</strong><span>1920×1080</span></span>
-                            <span class="size-pill"><strong>7" tablet</strong><span>1200×1920</span></span>
-                            <span class="size-pill"><strong>10" tablet</strong><span>1600×2560</span></span>
-                            <span class="size-pill"><strong>Feature graphic</strong><span>1024×500</span></span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<main>
+<section class="tour" id="how"><div class="wrap">
+  <div class="tour-head"><h2>How it works</h2><p>Eight steps, in the order you'll use them.</p></div>
+  <div class="tour-grid">
+    <div class="tour-steps"><article class="tour-step" id="add" data-img="sidebar.jpg" data-alt="The sidebar with three apps and their languages">
+      <p class="count">01 / 08</p><h3>Add your app</h3><p>Click <b>+</b> at the top of the sidebar and give the app a name. Every app keeps its own sizes, languages, screens and preset, so all the apps you ship sit side by side.</p><p>Right-click an app and choose <b>App Details…</b> to enter its bundle ID and Google Play package name. You only need those for uploading.</p><img class="inline-shot" src="img/sidebar.jpg" alt="The sidebar with three apps and their languages" loading="lazy">
+    </article><article class="tour-step" id="sizes" data-img="device-sizes.jpg" data-alt="The screen-size picker with iPhone, iPad, Mac and Google Play sizes">
+      <p class="count">02 / 08</p><h3>Choose the sizes you need</h3><p>Click <b>Devices…</b> above the canvas and tick the sizes this app needs. All eighteen sizes Apple and Google ask for are built in, portrait and landscape where they exist.</p><p>Each size gets its own row of screens, so an iPhone set and a Mac set can tell different stories.</p><img class="inline-shot" src="img/device-sizes.jpg" alt="The screen-size picker with iPhone, iPad, Mac and Google Play sizes" loading="lazy">
+    </article><article class="tour-step" id="screens" data-img="window-editor.jpg" data-alt="The editor with a phone screenshot on a gradient background">
+      <p class="count">03 / 08</p><h3>Drop in your screenshots</h3><p>Drag PNG, JPG or HEIC files onto the canvas or the screen strip. Each one becomes the next screen for the size and language you have selected.</p><p>Drag screens in the strip to change their order. Drag the screenshot on the canvas to place it; guides snap it to the center.</p><img class="inline-shot" src="img/window-editor.jpg" alt="The editor with a phone screenshot on a gradient background" loading="lazy">
+    </article><article class="tour-step" id="background" data-img="window-wallpaper.jpg" data-alt="The Background tab with macOS wallpapers">
+      <p class="count">04 / 08</p><h3>Pick a background</h3><p>Open the <b>Background</b> tab. Choose a solid color, a linear or radial gradient from twelve presets, one of the macOS wallpapers, or an image of your own.</p><p>Backgrounds fill the full store size, so nothing is cropped or stretched on export.</p><img class="inline-shot" src="img/window-wallpaper.jpg" alt="The Background tab with macOS wallpapers" loading="lazy">
+    </article><article class="tour-step" id="caption" data-img="window-caption.jpg" data-alt="The Text tab with caption, font, size, color and shadow controls">
+      <p class="count">05 / 08</p><h3>Write the caption</h3><p>Open the <b>Text</b> tab and type a caption, plus an optional subtitle. Set the font, weight, size, color, alignment, line spacing and shadow.</p><p>Drag the caption on the canvas to move it. Hold <kbd>⌥</kbd> while dragging to place it freely instead of on the grid.</p><img class="inline-shot" src="img/window-caption.jpg" alt="The Text tab with caption, font, size, color and shadow controls" loading="lazy">
+    </article><article class="tour-step" id="presets" data-img="presets.jpg" data-alt="The preset library with seven saved presets">
+      <p class="count">06 / 08</p><h3>Save the look as a preset</h3><p>When a screen looks right, open <b>Presets</b>, name it and click <b>Save current</b>. Make it the app's default and every screen that follows the preset picks up the look.</p><p>Presets are shared across all your apps. Turn off <b>Follow project preset</b> on a single screen to style it on its own.</p><img class="inline-shot" src="img/presets.jpg" alt="The preset library with seven saved presets" loading="lazy">
+    </article><article class="tour-step" id="languages" data-img="sidebar.jpg" data-alt="Languages listed under each app in the sidebar">
+      <p class="count">07 / 08</p><h3>Add every language you ship</h3><p>Click <b>Add language…</b> under an app. Each language keeps its own caption on every screen, while the backgrounds and layout stay shared.</p><p>Screen2Store itself speaks English, German, French, Italian, Spanish, Korean and Chinese.</p><img class="inline-shot" src="img/sidebar.jpg" alt="Languages listed under each app in the sidebar" loading="lazy">
+    </article><article class="tour-step" id="export" data-img="" data-alt="">
+      <p class="count">08 / 08</p><h3>Export or upload</h3><p>Click <b>Export…</b> and pick a folder. Screen2Store writes one PNG per screen at the exact pixel size, sorted by app, language, store and device.</p><p>Or click <b>Upload…</b> to send the sets straight to App Store Connect and Google Play. <b>Check Stores</b> shows what each store has now before anything changes.</p><pre class="inline-shot tree">Screen2Store/
+└─ en-US/
+   ├─ App Store · iOS/
+   │  └─ iPhone 6.9&quot;/
+   │     ├─ 01.png
+   │     └─ 02.png
+   ├─ App Store · macOS/
+   │  └─ Mac 2880×1800/01.png
+   └─ Google Play/
+      └─ Phone (portrait)/01.png</pre>
+    </article></div>
+    <div class="stage" aria-hidden="true"><img id="stageImg" src="img/sidebar.jpg" alt=""><pre id="stageTree" class="tree" hidden>Screen2Store/
+└─ en-US/
+   ├─ App Store · iOS/
+   │  └─ iPhone 6.9&quot;/
+   │     ├─ 01.png
+   │     └─ 02.png
+   ├─ App Store · macOS/
+   │  └─ Mac 2880×1800/01.png
+   └─ Google Play/
+      └─ Phone (portrait)/01.png</pre></div>
+  </div>
+</div></section>
 
-        <section id="features" class="bento">
-            <div class="wrap">
-                <span class="section-eyebrow">Inside the app</span>
-                <h2 class="section-title">A full screenshot studio. Nothing extra.</h2>
-                <p class="section-lede">Drag-drop import, painterly backgrounds, typography you actually want to use, and per-app presets you apply across every locale with one click.</p>
+<section class="section" id="sizes"><div class="wrap split">
+  <div><h2>Every size, built in</h2><p>Tick the sizes an app needs. Screen2Store renders each one at exactly the resolution the store asks for, portrait and landscape where they exist.</p></div>
+  <div class="table-wrap"><table class="sizes">
+  <thead><tr><th>Store</th><th>Size</th><th>Pixels</th><th>Also</th></tr></thead>
+  <tbody><tr><td>App Store</td><td>iPhone 6.9″</td><td class="px">1320 × 2868</td><td class="note">landscape 2868 × 1320</td></tr><tr><td>App Store</td><td>iPhone 6.5″</td><td class="px">1284 × 2778</td><td class="note">landscape 2778 × 1284</td></tr><tr><td>App Store</td><td>iPhone 5.5″</td><td class="px">1242 × 2208</td><td class="note"></td></tr><tr><td>App Store</td><td>iPad 13″</td><td class="px">2064 × 2752</td><td class="note">landscape 2752 × 2064</td></tr><tr><td>App Store</td><td>iPad 12.9″</td><td class="px">2048 × 2732</td><td class="note">landscape 2732 × 2048</td></tr><tr><td>App Store</td><td>Mac</td><td class="px">2880 × 1800</td><td class="note">also 2560 × 1600, 1440 × 900, 1280 × 800</td></tr><tr><td>Google Play</td><td>Phone</td><td class="px">1080 × 1920</td><td class="note">landscape 1920 × 1080</td></tr><tr><td>Google Play</td><td>7″ tablet</td><td class="px">1200 × 1920</td><td class="note"></td></tr><tr><td>Google Play</td><td>10″ tablet</td><td class="px">1600 × 2560</td><td class="note"></td></tr><tr><td>Google Play</td><td>Feature graphic</td><td class="px">1024 × 500</td><td class="note"></td></tr></tbody>
+</table></div>
+</div></section>
 
-                <div class="bento-grid">
-                    <div class="bento-cell span-3 bento-accent">
-                        <div class="pill-icon">⤓</div>
-                        <h3>Drop. Render. Ship.</h3>
-                        <p>Drop any PNG, JPG or HEIC onto the canvas — Screen2Store composites it onto the background instantly, at the exact target resolution. Drag the screenshot anywhere; centre snap-guides keep it perfectly aligned.</p>
-                    </div>
-                    <div class="bento-cell span-3">
-                        <div class="pill-icon">◐</div>
-                        <h3>Backgrounds, three ways</h3>
-                        <p>Solid colours, two-stop gradients (twelve curated presets), or images. Pick from the macOS system wallpapers built in, or import your own.</p>
-                    </div>
-                    <div class="bento-cell span-2">
-                        <div class="pill-icon">A</div>
-                        <h3>Real typography</h3>
-                        <p>Full system font picker, weight, color, alignment, line spacing, drop shadow. Text positions itself above, below or as overlay.</p>
-                    </div>
-                    <div class="bento-cell span-2">
-                        <div class="pill-icon">🌐</div>
-                        <h3>Every language</h3>
-                        <p>Add as many locales as you ship. Each locale gets its own caption per slot — switch in the sidebar, edit, export. Folders organised <code>en-US/</code>, <code>de-DE/</code>…</p>
-                    </div>
-                    <div class="bento-cell span-2">
-                        <div class="pill-icon">★</div>
-                        <h3>Save as preset</h3>
-                        <p>Background plus type style equals one preset. Apply it to every screen of an app, or override on a single slot when you need to.</p>
-                    </div>
-                    <div class="bento-cell span-3">
-                        <div class="pill-icon">⤴</div>
-                        <h3>Pixel-perfect export</h3>
-                        <p>Pick a folder. Screen2Store writes <code>&lt;App&gt;/&lt;locale&gt;/&lt;store&gt;/&lt;device&gt;/NN.png</code> — every PNG at exactly the size that store requires, ready to drag straight into App Store Connect or Play Console.</p>
-                    </div>
-                    <div class="bento-cell span-3">
-                        <div class="pill-icon">⌘</div>
-                        <h3>One library, many apps</h3>
-                        <p>Add as many apps as you maintain. Each one keeps its own enabled device sizes, locales, presets and screen slots. Switch between them from the sidebar.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="section" id="upload"><div class="wrap split">
+  <div><h2>Upload without leaving the app</h2>
+    <p>Add an App Store Connect API key or a Google Play service account under <b>Settings → Accounts</b>; keys stay in your Keychain.</p>
+    <p><b>Check Stores</b> shows what each store has now and what would change. <b>Upload</b> keeps unchanged screenshots, and a failed or stopped upload leaves the store as it was.</p></div>
+  <ol class="howto">
+    <li><b>Add an account.</b> In <b>Settings → Accounts</b>, add your App Store Connect API key (.p8 file, Key ID and Issuer ID) or your Google Play service account key. Test it with one click.</li>
+    <li><b>Tell Screen2Store which app.</b> Right-click the app in the sidebar, choose <b>App Details…</b> and enter its bundle ID or Play package name.</li>
+    <li><b>Check, then upload.</b> Click <b>Upload…</b>, narrow it down by language or size if you like, press <b>Check Stores</b> to see what will change, then <b>Upload</b>.</li>
+  </ol>
+</div></section>
 
-        <section id="gallery" class="gallery">
-            <div class="wrap">
-                <span class="section-eyebrow">Screenshots</span>
-                <h2 class="section-title">See the studio in action.</h2>
-                <p class="section-lede">A real macOS app: native sidebar, glass toolbar, drag-drop everywhere. Every screen below was made with Screen2Store itself.</p>
+<section class="section"><div class="wrap"><dl class="facts">
+  <div><dt>Runs on</dt><dd>macOS 14.6+, Apple silicon and Intel</dd></div>
+  <div><dt>Interface</dt><dd>7 languages</dd></div>
+  <div><dt>Privacy</dt><dd>No account, no tracking in the app</dd></div>
+  <div><dt>Price</dt><dd>No subscription, no in-app purchases</dd></div>
+</dl></div></section>
 
-                <div class="gallery-grid">
-                    <figure class="shot">
-                        <img src="screenshots/shot-1-caption-subtitle.png" alt="Screen2Store's Text inspector showing the caption and subtitle editors with separate font, weight, color, alignment, line spacing and drop-shadow controls — overlaying a stylised app screenshot on a charcoal canvas." loading="lazy">
-                        <figcaption>
-                            <span class="shot-kicker">Caption &amp; subtitle</span>
-                            <span class="shot-title">Two independent text layers, each with its own font, size, weight, color and shadow.</span>
-                        </figcaption>
-                    </figure>
+<section class="section support" id="support"><div class="wrap split">
+  <div><h2>Questions or ideas?</h2>
+    <p>Screen2Store is made by one developer. Write to <a class="mail" href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a> with bugs, questions or the feature you are missing.</p>
+    <p>The built-in Help (<kbd>⌘</kbd><kbd>?</kbd>) explains every step in detail, from adding an app to uploading.</p></div>
+  <img class="help-shot" src="img/help.jpg" alt="The Screen2Store Help window open on The Workflow" loading="lazy">
+</div></section>
 
-                    <figure class="shot">
-                        <img src="screenshots/shot-2-wallpaper-background.png" alt="Background inspector with the Wallpaper sub-tab open — a grid of macOS system wallpapers (Mac Blue, Mac Pink, iMac Green, etc.) and a preview of the chosen wallpaper used behind a sample app screenshot." loading="lazy">
-                        <figcaption>
-                            <span class="shot-kicker">Wallpapers built in</span>
-                            <span class="shot-title">Pick a macOS system wallpaper — Mac &amp; iMac color collections, Sonoma, Default — as your background in one click.</span>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="shot">
-                        <img src="screenshots/shot-3-own-background.png" alt="Lake Tahoe wallpaper used as the canvas background with a 1977 retro-conversion app screenshot composited on top." loading="lazy">
-                        <figcaption>
-                            <span class="shot-kicker">Bring your own</span>
-                            <span class="shot-title">Drop any image — your own brand photo, a landscape, a gradient render — as the screenshot's background.</span>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="shot">
-                        <img src="screenshots/shot-4-device-presets.png" alt="The Devices… sheet listing every store-required screenshot size: iPhone 6.9 / 6.5 / 5.5, iPad 13 / 12.9, Mac 2880×1800 / 2560×1600 / 1440×900 / 1280×800, Google Play phone, tablet, feature graphic." loading="lazy">
-                        <figcaption>
-                            <span class="shot-kicker">Every store size</span>
-                            <span class="shot-title">All 18 currently-required pixel sizes from the Apple App Store and Google Play, pre-bundled.</span>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="shot">
-                        <img src="screenshots/shot-5-help.png" alt="Screen2Store's in-app Help window — a sidebar of topics (Welcome, The Workflow, Apps & Languages, Screens & Devices, The Canvas, The Inspector, Presets & Layout Sync, Exporting, Keyboard Shortcuts) and a detailed three-step workflow on the right." loading="lazy">
-                        <figcaption>
-                            <span class="shot-kicker">Built-in workflow guide</span>
-                            <span class="shot-title">An honest, hand-written Help window — nine topics covering everything from the canvas to the export folder structure.</span>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="shot">
-                        <img src="screenshots/shot-6-shared-presets.png" alt="Presets tab showing a global preset library — Crisp, Default, International, One Color Set, Retro, Screen2Store, Soft Colors — each with a coloured swatch, available across every app project." loading="lazy">
-                        <figcaption>
-                            <span class="shot-kicker">Shared preset library</span>
-                            <span class="shot-title">Design one look, reuse it everywhere. Presets are shared across every app you maintain.</span>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="shot">
-                        <img src="screenshots/shot-7-languages.png" alt="Sidebar with four apps — 1977, Screen2Store, Retrotube — each expanded to show its locales: English (US), German, Portuguese (Portugal), Japanese." loading="lazy">
-                        <figcaption>
-                            <span class="shot-kicker">Every language</span>
-                            <span class="shot-title">Each app gets its own set of locales. Exports are organised by OS, screen size, and language — drag straight into App Store Connect.</span>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="shot">
-                        <img src="screenshots/shot-8-gradient-presets.png" alt="Alerta app composed on the iPhone 6.9-inch canvas (1320 × 2868 pixels) — the Apple App Store screenshot size required for the largest iPhones." loading="lazy">
-                        <figcaption>
-                            <span class="shot-kicker">iPhone 6.9″ · 1320 × 2868</span>
-                        </figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <section id="how" class="flow">
-            <div class="wrap">
-                <span class="section-eyebrow">Flow</span>
-                <h2 class="section-title">Add an app. Drop screenshots. Export.</h2>
-                <p class="section-lede">No subscriptions, no template marketplace, no learning curve. Three steps you can stop at any time.</p>
-
-                <div class="flow-steps">
-                    <div class="flow-step">
-                        <h3>Add your app</h3>
-                        <p>Click <em>+ Add App</em> in the sidebar. Pick which device sizes you need from the Devices… picker — iPhone, iPad, Mac, Play phone, Play tablet, feature graphic.</p>
-                    </div>
-                    <div class="flow-step">
-                        <h3>Drop &amp; design</h3>
-                        <p>Drag your raw screenshots onto the canvas. Set the background, type a caption, choose your font. Save the combination as a preset and apply it to every screen with one click.</p>
-                    </div>
-                    <div class="flow-step">
-                        <h3>Export</h3>
-                        <p>Hit Export, pick a folder. PNGs land in tidy per-locale, per-device subfolders at the exact pixel size each store wants — ready to upload.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="requirements">
-            <div class="wrap">
-                <span class="section-eyebrow">Requirements</span>
-                <h2 class="section-title">Runs on modern Macs.</h2>
-                <div class="req-chips">
-                    <div class="req-chip">macOS 14.6 or later</div>
-                    <div class="req-chip">Apple Silicon or Intel</div>
-                    <div class="req-chip">No network required</div>
-                    <div class="req-chip">No account, no tracking</div>
-                </div>
-            </div>
-        </section>
-
-        <section id="support" class="support">
-            <div class="wrap">
-                <span class="section-eyebrow">Support</span>
-                <h2 class="section-title">Questions, bug reports, feature ideas?</h2>
-                <p class="section-lede">Email me directly. I read everything and usually reply within a day.</p>
-                <a href="mailto:walter.tengler@gmail.com?subject=Screen2Store" class="support-card">
-                    <span class="support-icon">✉</span>
-                    <span class="support-email">walter.tengler@gmail.com</span>
-                </a>
-            </div>
-        </section>
-
-        <section class="disclaimer-strip">
-            <div class="wrap">
-                <p class="disclaimer-text">
-                    <strong>Disclaimer.</strong> Screen2Store generates marketing PNGs entirely on your Mac — nothing is uploaded to any server, and the app does not interact with App Store Connect or Google Play directly. Apple and Google may change their screenshot dimensions, file-format requirements or upload policies at any time; the bundled size catalogue reflects requirements at the time of release and may need to be reviewed before submission. Screen2Store is provided <em>as is</em> without warranty of any kind; the author accepts no liability for store rejections, lost work, or any other damages resulting from use of this software. Full terms in the <a href="imprint.html">imprint</a>.
-                </p>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-wrap">
-            <div class="fcols">
+<section class="disclaimer"><div class="wrap">
+  <p><b>Disclaimer.</b> Screen2Store makes screenshots on your Mac. It contacts App Store Connect or Google Play only when you use Upload, with the keys you add, which stay in your Mac's Keychain. Apple and Google may change their screenshot sizes, file requirements or upload rules at any time; check the current requirements before you submit. Screen2Store is provided <em>as is</em>, without warranty of any kind; the author accepts no liability for store rejections, lost work or other damages from using it. Full terms in the <a href="imprint.html">legal notice</a>.</p>
+</div></section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div class="fcols">
                 <div>
                     <h4>Mac utilities and creative</h4>
                     <p><a href="../CyanHero/">CyanHero</a><a href="../cianodose/">CianoDose</a><a href="../Aichive/">Aichive</a><a href="../coresdoamor/">Cores do Amor</a><a href="../FCPXClean/">Render Sweep</a><a href="../EasyDup/">EasyDup</a><a href="../ExifEasy/">ExifEasy</a><a href="../File Vortex/">File Vortex</a><a href="../SlimPix/">SlimPix</a><a href="../Scanora/">Scanora</a><a href="../Adsensemonitor/">AdSense Monitor</a><a href="../Wallys Manager/">Wally's Manager</a></p>
@@ -292,17 +241,35 @@
                     <p><a href="../TheCans/">The Cans</a><a href="../64can/">C64Can</a><a href="../petcan/">PETCan</a><a href="../vic20can/">VIC20Can</a><a href="../zx81can/">ZX81Can</a><a href="../128Can/">C128Can</a><a href="../5200can/">5200Can</a><a href="../2600Can/">2600Can</a><a href="../GSLauncher/">GSLauncher</a><a href="../GSCommander/">GS Commander</a><a href="../MegaconvertGS/">MegaconvertGS</a><a href="../Conquer-GS/">Conquer GS</a><a href="../Conquer3/">Conquer 3: Sandstorm</a><a href="../Conquer4/">Conquer 4: Mirage</a><a href="../iron-front/">Iron Front</a><a href="../orbweaver/">Orbweaver</a><a href="../GTApple/">Grand Theft Apple</a><a href="../Terra%20Incognita/">Terra Incognita</a><a href="../Gaivota/">GAIVOTA</a><a href="../Theos/">Theos</a><a href="../TenthSun/">Tenth Sun</a><a href="../Hyperhaul/">Hyperhaul</a><a href="../TileTown/">TileTown</a><a href="../TileTown%202/">TileTown 2</a></p>
                 </div>
             </div>
-            <div class="fbottom">
-                <div><a href="#support">Support</a><a href="privacy.html" rel="nofollow">Privacy Policy</a><a href="imprint.html" rel="nofollow">Legal Notice</a><a href="../">All apps</a></div>
-                <div>Made with ♥ in Portugal · Walter Tengler · 2026</div>
-            </div>
-        </div>
-    </footer>
-    <script>
-        // Close the phone menu after a link is chosen, or when tapping outside it.
-        const navMenu = document.querySelector('.nav-menu');
-        navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { navMenu.open = false; }));
-        document.addEventListener('click', event => { if (!navMenu.contains(event.target)) navMenu.open = false; });
-    </script>
-</body>
-</html>
+            
+    
+    <div class="fbottom">
+      <div><a href="#support">Support</a><a href="privacy.html" rel="nofollow">Privacy Policy</a><a href="imprint.html" rel="nofollow">Legal Notice</a><a href="../">All apps</a></div>
+      <div>Made with ♥ in Portugal · Walter Tengler · 2026</div>
+    </div>
+  </div>
+</footer>
+<script>
+const navMenu = document.querySelector('.nav-menu');
+navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { navMenu.open = false; }));
+document.addEventListener('click', e => { if (!navMenu.contains(e.target)) navMenu.open = false; });
+</script>
+<script>
+const stageImg = document.getElementById('stageImg');
+const stageTree = document.getElementById('stageTree');
+const steps = [...document.querySelectorAll('.tour-step')];
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    steps.forEach(s => s.classList.toggle('active', s === e.target));
+    const img = e.target.dataset.img;
+    stageTree.hidden = !!img; stageImg.hidden = !img;
+    if (img && !stageImg.src.endsWith(img)) {
+      stageImg.style.opacity = 0;
+      setTimeout(() => { stageImg.src = 'img/' + img; stageImg.alt = e.target.dataset.alt; stageImg.style.opacity = 1; }, 150);
+    }
+  });
+}, {rootMargin: '-45% 0px -50% 0px'});
+steps.forEach(s => io.observe(s));
+</script>
+</body></html>
