@@ -13,37 +13,53 @@
         <a href="index.html" class="back-link">&larr; Back to Screen2Store</a>
 
         <h1>Privacy Policy</h1>
-        <p><strong>Last updated:</strong> 7 May 2026</p>
+        <p><strong>Last updated:</strong> 13 December 2026</p>
 
         <h2>1. Summary</h2>
-        <p>Screen2Store runs entirely on your Mac. It has no server, no account system, and does not transmit anything about you, your projects or the screenshots you import. There is nothing to opt out of because nothing is collected.</p>
+        <p>Screen2Store runs on your Mac. It has no Screen2Store server and no account system, and it never sends anything about you, your projects or your screenshots to the developer. The only time it connects to the internet is when you choose to upload screenshots to the App Store or Google Play, or test a store account: it then talks directly to Apple or Google, using keys you add yourself.</p>
 
         <h2>2. What Screen2Store reads from your Mac</h2>
-        <p>Screen2Store is a sandboxed macOS application. It only reads files you explicitly drag onto its canvas or select via a file picker — typically your own raw screenshot PNGs and any custom background images you choose to use. The app additionally enumerates the public macOS system wallpaper folder (<code>/System/Library/Desktop Pictures/</code>) so it can offer those images as background presets.</p>
-        <p>Imported images are copied into the app's sandbox container under <em>Application Support → Screen2Store</em> and referenced from there. They never leave your Mac.</p>
+        <p>Screen2Store is a sandboxed macOS application. It only reads files you explicitly drag onto its canvas or select via a file picker — typically your own raw screenshot PNGs, any custom background images you choose to use and, if you set up uploading, the App Store Connect key (<code>.p8</code>) or Google Play service-account key (<code>.json</code>) you pick. The app additionally enumerates the public macOS system wallpaper folder (<code>/System/Library/Desktop Pictures/</code>) so it can offer those images as background presets.</p>
+        <p>Imported images are copied into the app's sandbox container under <em>Application Support → Screen2Store</em> and referenced from there.</p>
 
-        <h2>3. What Screen2Store writes</h2>
-        <p>The exported PNGs are written to a folder you pick yourself via the standard macOS save panel. Screen2Store cannot write anywhere else without an explicit user-granted scope.</p>
+        <h2>3. Where Screen2Store keeps your data</h2>
+        <ul>
+            <li>Your apps, screens, presets and imported images stay in the app's sandbox container on your Mac.</li>
+            <li>Store keys you add are stored in your Mac's Keychain. The account name, Key ID, Issuer ID or service-account email are kept in the app's preferences on your Mac.</li>
+            <li>Keys are never included in a library export, and nothing is synced to any server.</li>
+        </ul>
 
-        <h2>4. What Screen2Store does not collect</h2>
+        <h2>4. What Screen2Store writes</h2>
+        <p>Exported PNGs and exported library bundles are written to a folder you pick yourself via the standard macOS panels. Screen2Store cannot write anywhere else without an explicit user-granted scope.</p>
+
+        <h2>5. Uploading to the App Store and Google Play</h2>
+        <p>Uploading is optional and only happens when you click <strong>Upload</strong>, <strong>Check Stores</strong> or <strong>Test</strong> on an account. Screen2Store then connects directly from your Mac to:</p>
+        <ul>
+            <li><strong>Apple</strong> — the App Store Connect API (<code>api.appstoreconnect.apple.com</code>), authenticated with your App Store Connect API key.</li>
+            <li><strong>Google</strong> — Google's sign-in service (<code>oauth2.googleapis.com</code>) and the Google Play Developer API (<code>androidpublisher.googleapis.com</code>), authenticated with your service-account key.</li>
+        </ul>
+        <p>What is sent: the screenshots you chose to upload (rendered as PNG), your app's bundle ID or package name, the languages and screenshot sizes involved, and the signed requests needed to read and replace the screenshots in your store listing. Your private keys themselves are never sent; they only sign the requests on your Mac. Nothing passes through the developer, and the developer receives no copy.</p>
+        <p>Apple and Google process this data under their own terms and privacy policies: <a href="https://www.apple.com/legal/privacy/" rel="nofollow">Apple Privacy Policy</a> and <a href="https://policies.google.com/privacy" rel="nofollow">Google Privacy Policy</a>.</p>
+
+        <h2>6. What Screen2Store does not collect</h2>
         <ul>
             <li>No personally identifying information</li>
-            <li>No account or login data — there is no account system</li>
+            <li>No Screen2Store account or login data — there is no account system</li>
             <li>No analytics, telemetry, crash reports or usage tracking</li>
             <li>No advertising identifiers</li>
             <li>No network requests to any Screen2Store servers — because there are no Screen2Store servers</li>
         </ul>
 
-        <h2>5. Third-party services</h2>
-        <p>Screen2Store uses only Apple system frameworks (SwiftUI, SwiftData, Foundation, AppKit). No third-party SDKs, analytics or advertising services are bundled.</p>
+        <h2>7. Third-party services</h2>
+        <p>Screen2Store uses only Apple system frameworks (SwiftUI, SwiftData, Foundation, AppKit, CryptoKit, Security). No third-party SDKs, analytics or advertising services are bundled. The only outside services it contacts are Apple's and Google's store APIs described in section 5, and only when you upload.</p>
 
-        <h2>6. Children's privacy</h2>
+        <h2>8. Children's privacy</h2>
         <p>Screen2Store is a general-audience developer/designer tool. It does not knowingly process data from children under 13.</p>
 
-        <h2>7. Changes</h2>
-        <p>If this policy changes in a future version, the updated date at the top will reflect it. Because no information is stored by us, there is nothing to migrate or delete.</p>
+        <h2>9. Changes</h2>
+        <p>If this policy changes in a future version, the updated date at the top will reflect it. Because the developer stores no information about you, there is nothing to migrate or delete. To remove your store keys, delete the account in Screen2Store's Settings → Accounts.</p>
 
-        <h2>8. Contact</h2>
+        <h2>10. Contact</h2>
         <p>Questions about Screen2Store or this policy: <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a></p>
     </div>
 </body>
