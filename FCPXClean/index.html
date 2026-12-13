@@ -1,300 +1,364 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Render Sweep: Free Up Space in Final Cut Pro Libraries, for Mac</title>
 <link rel="canonical" href="https://portwally.com/FCPXClean/">
-    <title>Render Sweep — Reclaim the space Final Cut Pro forgot</title>
-    <meta name="description" content="A native macOS utility that finds and safely removes render files, proxies, optimized media and analysis data inside your Final Cut Pro libraries. Original footage is never touched. Everything goes to the Trash.">
-    <meta name="keywords" content="Render Sweep, Final Cut Pro cleaner, FCP cache, render files, proxy media, optimized media, analysis files, macOS utility, Final Cut Pro disk space, fcpbundle cleaner">
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="icon.png">
-    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<meta name="description" content="Render Sweep finds the render files, proxies, optimized media and analysis files inside your Final Cut Pro libraries and moves the ones you pick to the Trash. Your original footage is never touched.">
+<meta name="keywords" content="Render Sweep, Final Cut Pro, render files, proxy media, optimized media, analysis files, cache, cleaner, disk space, fcpbundle, macOS, Mac, app">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root {
+  --bg: #0d0f14; --panel: #151821; --line: #262a36;
+  --ink: #f4f2f7; --text: #c4c6d0; --dim: #868a99;
+  --render: #ff8a7a; --proxy: #38d6d1; --optim: #a884ff; --flow: #bedd5a;
+  --plum: #63355a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--ink); }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.kicker { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
+h1, h2, h3 { color: var(--ink); letter-spacing: -.02em; }
+.shot { filter: drop-shadow(0 30px 60px rgba(0,0,0,.55)); }
+
+/* The four cache colours, as in the app */
+.ribbon { display: flex; height: 6px; }
+.ribbon i { flex: 1; }
+
+/* Hero */
+.hero { padding: 72px 0 0; position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: -20% -10% auto -10%; height: 720px; pointer-events: none; filter: blur(10px);
+  background: radial-gradient(closest-side at 20% 40%, rgba(255,138,122,.22), transparent), radial-gradient(closest-side at 75% 30%, rgba(168,132,255,.22), transparent), radial-gradient(closest-side at 50% 75%, rgba(56,214,209,.14), transparent); }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: end; }
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; color: var(--ink); font-weight: 700; font-size: 18px; }
+.brand img { width: 44px; height: 44px; border-radius: 10px; }
+.hero h1 { font-size: clamp(42px, 6vw, 78px); line-height: 1; font-weight: 800; margin-bottom: 22px; }
+.hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--render), var(--optim) 55%, var(--proxy)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p.lead { font-size: 18px; max-width: 560px; margin-bottom: 28px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; }
+.btn-light { background: var(--ink); color: #111318; }
+.btn-line { border: 1px solid var(--line); color: var(--ink); }
+.btn:hover { filter: brightness(1.08); }
+.legend { list-style: none; padding-bottom: 26px; }
+.legend li { display: grid; grid-template-columns: 14px 1fr auto; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.legend li:last-child { border-bottom: 0; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); transform: translateY(1px); }
+.legend b { color: var(--ink); font-weight: 600; }
+.legend span { color: var(--dim); font-size: 14px; }
+.hero-shot { grid-column: 1 / -1; margin-top: 44px; }
+
+/* Steps strip */
+.steps { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); margin-top: 56px; }
+.steps .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+.step { padding: 26px 22px; border-right: 1px solid var(--line); }
+.step:last-child { border-right: 0; }
+.step b { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+.step span { color: var(--ink); font-weight: 600; }
+.step p { font-size: 14px; color: var(--dim); }
+
+section { padding: 96px 0; }
+.head { max-width: 720px; margin-bottom: 56px; }
+.head h2 { font-size: clamp(32px, 4.4vw, 50px); line-height: 1.05; margin-bottom: 14px; font-weight: 800; }
+
+/* Story rows: screenshot on one side, explanation on the other */
+.row { display: grid; grid-template-columns: 1.45fr 1fr; gap: 56px; align-items: center; padding: 56px 0; border-top: 1px solid var(--line); }
+.row:first-of-type { border-top: 0; padding-top: 0; }
+.row.flip { grid-template-columns: 1fr 1.45fr; }
+.row.flip figure { order: 2; }
+.row figure { margin: 0; }
+.row .num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; font-weight: 700; color: #111318; background: var(--c, var(--ink)); margin-bottom: 18px; }
+.row h3 { font-size: 28px; line-height: 1.15; margin-bottom: 14px; font-weight: 700; }
+.row p { margin-bottom: 14px; }
+.row ul { list-style: none; margin-top: 6px; }
+.row li { padding: 8px 0 8px 22px; border-bottom: 1px solid var(--line); position: relative; font-size: 15px; }
+.row li:last-child { border-bottom: 0; }
+.row li::before { content: ""; position: absolute; left: 0; top: 16px; width: 8px; height: 8px; border-radius: 2px; background: var(--c, var(--dim)); }
+.row figcaption { font-size: 13px; color: var(--dim); margin-top: 16px; text-align: center; }
+/* Close-up crop of a screenshot */
+.zoom { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); background: #0f1115; box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+.zoom img { width: 190%; max-width: none; transform: translate(-23%, -6.4%); }
+.row.portrait { grid-template-columns: .8fr 1fr; }
+.row.portrait figure img { max-height: 640px; width: auto; margin: 0 auto; }
+
+/* What it cleans: a plain table */
+table.cats { width: 100%; border-collapse: collapse; font-size: 15px; }
+.cats th { text-align: left; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); font-weight: 600; padding: 0 16px 14px 0; border-bottom: 1px solid var(--line); }
+.cats td { padding: 20px 16px 20px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cats td:first-child { white-space: nowrap; color: var(--ink); font-weight: 600; }
+.cats td:first-child i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); margin-right: 10px; transform: translateY(1px); }
+.cats tr.locked td { color: var(--dim); }
+.cats tr.locked td:first-child { color: var(--text); }
+
+/* Safety: two columns of ruled lines */
+.facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; list-style: none; border-top: 1px solid var(--line); }
+.facts li { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.facts b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
+
+/* Get it */
+.getit { text-align: center; padding: 96px 0; border-top: 1px solid var(--line); background: radial-gradient(closest-side at 50% 0%, rgba(99,53,90,.55), transparent 80%); }
+.getit img.icon { width: 96px; height: 96px; border-radius: 22px; margin: 0 auto 22px; }
+.getit h2 { font-size: clamp(32px, 4.4vw, 48px); font-weight: 800; margin-bottom: 12px; }
+.getit p { max-width: 560px; margin: 0 auto 26px; }
+.getit .reqs { margin-top: 26px; color: var(--dim); font-size: 14px; }
+.getit .support { margin-top: 10px; font-size: 14px; color: var(--dim); }
+.disclaimer { font-size: 13px; color: var(--dim); max-width: 860px; margin: 0 auto; padding: 0 24px 56px; text-align: center; }
+
+/* Footer, organised like the Cores do Amor page */
+footer { border-top: 1px solid var(--line); padding: 44px 0 28px; font-size: 13.5px; color: var(--dim); background: #0a0b0f; }
+.fcols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-bottom: 36px; }
+.fcols p { margin-bottom: 18px; }
+.fcols h4 { color: var(--ink); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 12px; }
+.fcols a { color: var(--dim); text-decoration: none; display: inline-block; margin: 0 10px 6px 0; }
+.fcols a:hover { color: var(--ink); }
+.fbottom { border-top: 1px solid var(--line); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.fbottom a { color: var(--text); text-decoration: none; margin-right: 18px; }
+.fbottom a:hover { color: var(--ink); }
+
+@media (max-width: 940px) {
+  .hero .wrap, .row, .row.flip, .row.portrait, .facts { grid-template-columns: minmax(0, 1fr); }
+  .row.flip figure { order: 0; }
+  .row { gap: 28px; }
+  .steps .wrap, .fcols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .step:nth-child(2) { border-right: 0; }
+}
+@media (max-width: 560px) {
+  .steps .wrap, .fcols { grid-template-columns: minmax(0, 1fr); }
+  .step { border-right: 0; border-bottom: 1px solid var(--line); }
+  .cats thead { display: none; }
+  .cats td { display: block; padding: 6px 0; border: 0; }
+  .cats tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+}
+</style>
 </head>
 <body>
-    <nav>
-        <div class="logo">
-            <img class="logo-icon" src="icon.png" alt="Render Sweep icon">
-            Render Sweep
-        </div>
-        <div class="nav-links">
-            <a href="#what">What it cleans</a>
-            <a href="#safety">Safety</a>
-            <a href="#how">How it works</a>
-            <a href="#support">Support</a>
-            <a href="privacy.html">Privacy</a>
-        </div>
-    </nav>
 
-    <header class="hero">
-        <div class="hero-content">
-            <span class="platform-chip">Native for macOS 15.6+ &middot; Final Cut Pro 10.6+</span>
-            <h1>Reclaim the space<br><span class="accent">Final Cut Pro</span> forgot.</h1>
-            <p class="tagline">Four cache types. One sweep. Gigabytes back on your drive.</p>
-            <p class="subtitle">Render Sweep scans your Final Cut Pro libraries and finds the regeneratable data you don't need — render files, proxies, optimized media and analysis files — then moves what you pick to the Trash. Your Original Media is never selectable.</p>
-            <div class="cta-row">
-                <a href="https://apps.apple.com/us/app/render-sweep/id6763284089" class="app-store-badge" aria-label="Download Render Sweep on the App Store" ping="/ping">
-                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
-                </a>
-                <a href="#what" class="btn btn-secondary">See what it cleans</a>
-            </div>
-            <img src="banner.png" alt="Render Sweep — macOS app showing a Final Cut Pro library with reclaimable render files, proxies, optimized and cache media" class="hero-image">
-        </div>
-    </header>
+<div class="ribbon"><i style="background:var(--render)"></i><i style="background:var(--proxy)"></i><i style="background:var(--optim)"></i><i style="background:var(--flow)"></i></div>
 
-    <main>
-        <section id="what" class="categories">
-            <div class="wrap">
-                <span class="section-eyebrow">Coverage</span>
-                <h2 class="section-title">Four cache types Final Cut Pro will regenerate on demand.</h2>
-                <p class="section-lede">Every event inside every <code>.fcpbundle</code> gets its reclaimable size broken down by category. You pick which types to sweep per library, per event, or across every source at once.</p>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="brand"><img src="icon.png" alt="">Render Sweep</div>
+      <h1>Reclaim the space <em>Final Cut Pro</em> forgot.</h1>
+      <p class="lead">Render Sweep finds the render files, proxies, optimized media and analysis files inside your Final Cut Pro libraries, shows you exactly how much space each one takes, and moves the ones you pick to the Trash. Your original footage is never touched.</p>
+      <div class="ctas">
+        <a class="btn btn-light" href="https://apps.apple.com/us/app/render-sweep/id6763284089" ping="/ping"> Download on the Mac App Store</a>
+        <a class="btn btn-line" href="#how">See how it works ↓</a>
+      </div>
+    </div>
+    <ul class="legend" aria-label="The four cache types">
+      <li style="--c:var(--render)"><i></i><b>Render Files</b><span>timeline and effect renders</span></li>
+      <li style="--c:var(--proxy)"><i></i><b>Proxy Media</b><span>low-res editing copies</span></li>
+      <li style="--c:var(--optim)"><i></i><b>Optimized Media</b><span>ProRes transcodes</span></li>
+      <li style="--c:var(--flow)"><i></i><b>Analysis Files</b><span>optical flow, stabilization</span></li>
+    </ul>
+    <div class="hero-shot"><img class="shot" src="img/table.webp" width="2400" height="1474" alt="Render Sweep showing seven Final Cut Pro libraries with a colored bar per library: 132.5 GB of caches in total"></div>
+  </div>
+  <div class="steps">
+    <div class="wrap">
+      <div class="step"><b style="color:var(--render)">1 · Scan</b><span>Pick a drive or folder</span><p>Internal, external or network.</p></div>
+      <div class="step"><b style="color:var(--proxy)">2 · Review</b><span>See every library and event</span><p>Sizes per cache type.</p></div>
+      <div class="step"><b style="color:var(--optim)">3 · Pick</b><span>Tick what to sweep</span><p>Per event, library or everything.</p></div>
+      <div class="step"><b style="color:var(--flow)">4 · Trash</b><span>Confirm and move to Trash</span><p>Nothing is deleted for good.</p></div>
+    </div>
+  </div>
+</header>
 
-                <div class="cat-grid">
-                    <div class="cat-tile" style="--tile-color: var(--render);">
-                        <div class="cat-icon">◐</div>
-                        <div class="cat-name">Render Files</div>
-                        <div class="cat-sub">Timeline &amp; effect renders</div>
-                        <div class="cat-detail">Cached previews of your timeline. FCP rebuilds them automatically the next time you scrub through. Often the biggest win in an old project.</div>
-                    </div>
-                    <div class="cat-tile" style="--tile-color: var(--proxy);">
-                        <div class="cat-icon">◨</div>
-                        <div class="cat-name">Proxy Media</div>
-                        <div class="cat-sub">Low-res editing copies</div>
-                        <div class="cat-detail">Small proxies used for smooth editing on lower-powered hardware. Safe to remove — originals stay intact and proxies can be re-created with one menu command.</div>
-                    </div>
-                    <div class="cat-tile" style="--tile-color: var(--optimized);">
-                        <div class="cat-icon">◇</div>
-                        <div class="cat-name">Optimized Media</div>
-                        <div class="cat-sub">ProRes transcodes</div>
-                        <div class="cat-detail">Heavy ProRes copies generated from camera originals for performance. FCP can regenerate them, or simply edit from the originals once they're gone.</div>
-                    </div>
-                    <div class="cat-tile" style="--tile-color: var(--analysis);">
-                        <div class="cat-icon">≈</div>
-                        <div class="cat-name">Analysis Files</div>
-                        <div class="cat-sub">Optical flow &amp; stabilization</div>
-                        <div class="cat-detail">Slow-motion optical flow maps and stabilization analysis. FCP regenerates them the next time you apply the effect — just not instantly.</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="gallery">
-            <div class="wrap">
-                <span class="section-eyebrow">Inside the app</span>
-                <h2 class="section-title">Every gigabyte accounted for.</h2>
-                <p class="section-lede">A flat table of Final Cut Pro libraries with a color-coded stacked bar per row, tri-state checkboxes per category, and a master row at the top that sweeps every library at once. Move what you pick to the Trash and the library re-scans itself.</p>
-
-                <div class="gallery-grid">
-                    <div class="shot feature">
-                        <figure>
-                            <img src="shot-main.png" alt="Render Sweep main window showing a scanned Projects folder with seven Final Cut Pro libraries, colored proportional bars per library, and tri-state checkboxes for Render, Proxy, Optim. and Flow categories" loading="lazy">
-                        </figure>
-                        <div class="shot-caption">
-                            <span class="shot-kicker" style="--shot-color: var(--render);">Reclaim disk space</span>
-                            <span class="shot-title">Every Final Cut Pro library on the volume, its events, and exactly where the gigabytes live — in a single scrollable table.</span>
-                        </div>
-                    </div>
-
-                    <div class="shot">
-                        <figure>
-                            <img src="shot-gain.png" alt="Render Sweep main view with every category selected on the All libraries master row and a total savings of 132.5 GB visible in the bottom toolbar" loading="lazy">
-                        </figure>
-                        <div class="shot-caption">
-                            <span class="shot-kicker" style="--shot-color: var(--analysis);">Look at the gain</span>
-                            <span class="shot-title">Tick a category on the master row and every library is swept at once. The bottom toolbar counts the gigabytes you're about to free.</span>
-                        </div>
-                    </div>
-
-                    <div class="shot">
-                        <figure>
-                            <img src="shot-trash.png" alt="Confirmation sheet showing 26 folders totalling 132.5 GB about to be moved to Trash, broken down by category: Render 34.1 GB, Proxy 13.1 GB, Optimized 60.5 GB, Analysis 24.8 GB" loading="lazy">
-                        </figure>
-                        <div class="shot-caption">
-                            <span class="shot-kicker" style="--shot-color: var(--optimized);">Confirm · Trash</span>
-                            <span class="shot-title">Every cleanup is reviewed: folder count, total size, breakdown per category. Nothing is permanently deleted.</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="bento">
-            <div class="wrap">
-                <span class="section-eyebrow">Why it's different</span>
-                <h2 class="section-title">Not a generic disk cleaner. A specialist.</h2>
-                <p class="section-lede">Render Sweep reads the exact folder layout Final Cut Pro uses inside every <code>.fcpbundle</code>. It knows which folders are regeneratable and which contain your camera footage — and refuses to touch the latter.</p>
-
-                <div class="bento-grid">
-                    <div class="bento-cell span-3 bento-accent">
-                        <div class="pill-icon">↺</div>
-                        <h3>Trash, never permanent</h3>
-                        <p>Every selected folder goes through <code>FileManager.trashItem</code>. Change your mind, restore from the Trash. Empty it when you're sure.</p>
-                    </div>
-                    <div class="bento-cell span-3">
-                        <div class="pill-icon">◉</div>
-                        <h3>Original Media is untouchable</h3>
-                        <p>Folders named <code>Original Media</code> are displayed for visibility but can never be selected. A <code>precondition</code> in the cleaner refuses to trash them even if the UI were bypassed.</p>
-                    </div>
-                    <div class="bento-cell span-2">
-                        <div class="pill-icon">◍</div>
-                        <h3>Proportional bars</h3>
-                        <p>Each library's bar is scaled to the largest one in the scan. At a glance you see where the gigabytes actually live.</p>
-                    </div>
-                    <div class="bento-cell span-2">
-                        <div class="pill-icon">⇅</div>
-                        <h3>Per-event selection</h3>
-                        <p>Tri-state checkboxes roll up from events to libraries to the whole scan. Sweep one category across every library with one click.</p>
-                    </div>
-                    <div class="bento-cell span-2">
-                        <div class="pill-icon">○</div>
-                        <h3>No account. No telemetry.</h3>
-                        <p>Runs entirely on your Mac. Nothing leaves your machine.</p>
-                    </div>
-                    <div class="bento-cell span-6">
-                        <div class="pill-icon">✻</div>
-                        <h3>Scan any volume — internal, external, or network-mounted.</h3>
-                        <p>Point Render Sweep at a drive, a folder, or a network share and it walks the tree for every <code>.fcpbundle</code> package. Each library appears as a row in the main table with its own per-category breakdown. Large scans are async so the UI stays responsive.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="safety" class="safety">
-            <div class="wrap">
-                <span class="section-eyebrow">Safety model</span>
-                <h2 class="section-title">Two lanes. No ambiguity.</h2>
-                <p class="section-lede">Every folder inside a scanned library is classified before you see it. Caches are selectable and colored. Original Media shows up but is locked — the UI will not let you remove it.</p>
-
-                <div class="safety-rows">
-                    <div class="safety-row tier-safe">
-                        <div class="safety-label"><span class="safety-dot"></span>Cache — Safe to remove</div>
-                        <div class="safety-body"><strong>Render Files, Proxy Media, Optimized Media, Analysis Files.</strong> All four are regenerated by Final Cut Pro on demand. Some regeneration is instant (renders on playback), some takes a moment (optical flow on first use).</div>
-                        <div class="safety-meta">Selectable, color-coded</div>
-                    </div>
-                    <div class="safety-row tier-locked">
-                        <div class="safety-label"><span class="safety-dot"></span>Original Media — Locked</div>
-                        <div class="safety-body"><strong>Your actual camera footage.</strong> Shown in the library breakdown for visibility, but can never be checked, selected, or trashed. A safety guard in the cleaner refuses the operation even if the UI were bypassed.</div>
-                        <div class="safety-meta">Non-selectable</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="how" class="flow">
-            <div class="wrap">
-                <span class="section-eyebrow">Flow</span>
-                <h2 class="section-title">Scan. Review. Trash.</h2>
-                <p class="section-lede">No preset cleanup recipes, no profiles, no auto-mode. You stay in control of every byte that leaves your drive.</p>
-
-                <div class="flow-steps">
-                    <div class="flow-step">
-                        <h3>Scan a volume</h3>
-                        <p>Pick a drive or folder. Render Sweep walks the tree for every <code>.fcpbundle</code> and reads each library's events to size every category — internal, external, or mounted network shares.</p>
-                    </div>
-                    <div class="flow-step">
-                        <h3>Review &amp; select</h3>
-                        <p>Each library becomes an expandable row. Four category checkboxes per row, per event, and across the whole scan. A proportional bar shows where the biggest wins are. Toggle <em>Fixed</em> vs <em>Proportional</em> to compare across libraries.</p>
-                    </div>
-                    <div class="flow-step">
-                        <h3>Move to Trash</h3>
-                        <p>A confirmation sheet shows total folders, total size, and the category breakdown. Confirm and Render Sweep moves everything to the Trash, re-scans the libraries, and updates the numbers.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="requirements">
-            <div class="wrap">
-                <span class="section-eyebrow">Requirements</span>
-                <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Runs on modern Macs.</h2>
-                <div class="req-chips">
-                    <div class="req-chip">macOS 15.6 or later</div>
-                    <div class="req-chip">Final Cut Pro 10.6 or later</div>
-                    <div class="req-chip">Apple Silicon or Intel</div>
-                    <div class="req-chip">Libraries on any mounted volume</div>
-                    <div class="req-chip">No account, no tracking</div>
-                </div>
-            </div>
-        </section>
-
-        <section id="support" class="support">
-            <div class="wrap">
-                <span class="section-eyebrow">Support</span>
-                <h2 class="section-title">Questions, bug reports, feature ideas?</h2>
-                <p class="section-lede">Email me directly. I read everything and usually reply within a day.</p>
-                <a href="mailto:walter.tengler@gmail.com?subject=Render%20Sweep" class="support-card">
-                    <span class="support-icon">✉</span>
-                    <span class="support-email">walter.tengler@gmail.com</span>
-                </a>
-            </div>
-        </section>
-
-        <section class="disclaimer-strip">
-            <div class="wrap">
-                <p class="disclaimer-text">
-                    <strong>Disclaimer.</strong> Render Sweep moves selected folders to the macOS Trash — never permanent deletion — and every cleanup requires your explicit confirmation. Folders named <em>Original Media</em> cannot be selected in the UI and are refused by a safety guard in the cleaner. However, no software is guaranteed bug-free, and Final Cut Pro's library layout can change in future updates. Always maintain your own backups of important projects. Render Sweep is provided <em>as is</em> without warranty of any kind; the author accepts no liability for any data loss, loss of work, or other damages resulting from use of this software. Full terms in the <a href="imprint.html">imprint</a>.
-                </p>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-wrap">
-            <div class="footer-links footer-primary">
-                <a href="#support">Support</a>
-                <a href="privacy.html">Privacy</a>
-                <a href="imprint.html">Imprint</a>
-            </div>
-            <div class="footer-links" style="margin-top: 1rem;">
-                <a href="../Aichive/">Aichive</a>
-                <a href="../SOSIberico/">SOS Ibérica</a>
-                <a href="../Cuida24/">Cuida24</a>
-                <a href="../Fugiu/">Fugiu!</a>
-                <a href="../MegaconvertGS/">MegaconvertGS</a>
-                <a href="../Alerta/">Alerta</a>
-                <a href="../Fire/">Fire</a>
-                <a href="../Terramoto/">Terramoto</a>
-                <a href="../Wallys Manager/">Wally's Manager</a>
-                <a href="../Fluvio/">Fluvio</a>
-                <a href="../EUEnergyMonitor/">EU Energy Monitor</a>
-            </div>
-            <div class="footer-links" style="margin-top: 0.5rem;">
-                <a href="../File Vortex/">File Vortex</a>
-                <a href="../EasyDup/">EasyDup</a>
-                <a href="../ExifEasy/">ExifEasy</a>
-                <a href="../SlimPix/">SlimPix</a>
-                <a href="../Sobrium/">Sobrium</a>
-                <a href="../Scanora/">Scanora</a>
-                <a href="../Screen2Store/">Screen2Store</a>
-                <a href="../Bomba/">Bomba</a>
-            </div>
-            <div class="footer-links" style="margin-top: 0.5rem;">
-                <a href="../coresdoamor/">Cores do Amor</a>
-                                <a href="../RetroBrowse/">Retro Browse</a>
-                <a href="../RetroGraphicsConverter/">Retro Graphics</a>
-                <a href="../CyanHero/">CyanHero</a>
-                <a href="../cianodose/">CianoDose</a>
-                <a href="../Bitpast/">BitPast</a>
-                <a href="../Adsensemonitor/">AdSense Monitor</a>
-                <a href="../Comboiotreck/">Comboiotreck</a>
-                <a href="../Conquer-GS/">Conquer GS</a>
-                <a href="../CertificadoEnergetico/">Certificado Energético</a>
-                <a href="../climaviva/">Clima Viva</a>
-                <a href="../emergengy-reminder/">Emergency Reminder</a>
-                <a href="../Pibup/">Pibup</a>
-            </div>
-            <p>&copy; 2026 Walter Tengler. All rights reserved.</p>
-        </div>
-    <div style="margin:12px 0;padding-top:12px;border-top:1px solid rgba(128,128,128,0.2);text-align:center;">
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../Adsensemonitor/" style="color:inherit;text-decoration:none;">AdSense Monitor</a> &middot; <a href="../Aichive/" style="color:inherit;text-decoration:none;">Aichive</a> &middot; <a href="../Alerta/" style="color:inherit;text-decoration:none;">Alerta</a> &middot; <a href="../AppleIIASCIIArt/" style="color:inherit;text-decoration:none;">1977</a> &middot; <a href="../MissileTag/" style="color:inherit;text-decoration:none;">Missile Tag</a> &middot; <a href="../Bitpast/" style="color:inherit;text-decoration:none;">BitPast</a></p>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../Bomba/" style="color:inherit;text-decoration:none;">Bomba</a> &middot; <a href="../CertificadoEnergetico/" style="color:inherit;text-decoration:none;">Certificado Energético</a> &middot; <a href="../Comboiotreck/" style="color:inherit;text-decoration:none;">Comboiotreck</a> &middot; <a href="../Conquer-GS/" style="color:inherit;text-decoration:none;">Conquer GS</a> &middot; <a href="../CyanHero/" style="color:inherit;text-decoration:none;">CyanHero</a> &middot; <a href="../cianodose/" style="color:inherit;text-decoration:none;">CianoDose</a> &middot; <a href="../EUEnergyMonitor/" style="color:inherit;text-decoration:none;">EU Energy Monitor</a> &middot; <a href="../EasyDup/" style="color:inherit;text-decoration:none;">EasyDup</a></p>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../ExifEasy/" style="color:inherit;text-decoration:none;">ExifEasy</a> &middot; <a href="../File Vortex/" style="color:inherit;text-decoration:none;">File Vortex</a> &middot; <a href="../Fire/" style="color:inherit;text-decoration:none;">Fire</a> &middot; <a href="../Flipside/" style="color:inherit;text-decoration:none;">Flipside</a> &middot; <a href="../MilkyWaySim/" style="color:inherit;text-decoration:none;">Milky Way Sim</a> &middot; <a href="../Fluvio/" style="color:inherit;text-decoration:none;">Fluvio</a> &middot; <a href="../Fugiu/" style="color:inherit;text-decoration:none;">Fugiu!</a></p>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../Pibup/" style="color:inherit;text-decoration:none;">PIBUP</a> &middot; <a href="../RetroGraphicsConverter/" style="color:inherit;text-decoration:none;">Retro Graphics</a> &middot; <a href="../RetroTube/" style="color:inherit;text-decoration:none;">Retro Tube</a> &middot; <a href="../SOSIberico/" style="color:inherit;text-decoration:none;">SOS Ibérica</a></p>
-    <a href="../RetroTV/">Retro TV</a>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../Scanora/" style="color:inherit;text-decoration:none;">Scanora</a> &middot; <a href="../SlimPix/" style="color:inherit;text-decoration:none;">SlimPix</a> &middot; <a href="../Terramoto/" style="color:inherit;text-decoration:none;">Terramoto</a> &middot; <a href="../TileTown/" style="color:inherit;text-decoration:none;">TileTown</a> &middot; <a href="../TileTown%202/" style="color:inherit;text-decoration:none;">TileTown 2</a> &middot; <a href="../climaviva/" style="color:inherit;text-decoration:none;">Clima Viva</a> &middot; <a href="../coresdoamor/" style="color:inherit;text-decoration:none;">Cores do Amor</a></p>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../emergengy-reminder/" style="color:inherit;text-decoration:none;">Emergency Reminder</a> &middot; <a href="../GSRemap/" style="color:inherit;text-decoration:none;">GS Remap</a> &middot; <a href="../GSCommander/" style="color:inherit;text-decoration:none;">GS Commander</a> &middot; <a href="../GSLauncher/" style="color:inherit;text-decoration:none;">GSLauncher</a> &middot; <a href="../Conquer3/" style="color:inherit;text-decoration:none;">Conquer 3: Sandstorm</a> &middot; <a href="../Conquer4/" style="color:inherit;text-decoration:none;">Conquer 4: Mirage</a> &middot; <a href="../EmuBuddy/" style="color:inherit;text-decoration:none;">EmuBuddy</a> &middot; <a href="../Demos/" style="color:inherit;text-decoration:none;">IIgs Demos</a> &middot; <a href="../Hyperhaul/" style="color:inherit;text-decoration:none;">Hyperhaul</a> &middot; <a href="../GTApple/" style="color:inherit;text-decoration:none;">Grand Theft Apple</a> &middot; <a href="../Terra%20Incognita/" style="color:inherit;text-decoration:none;">Terra Incognita</a> &middot; <a href="../Gaivota/" style="color:inherit;text-decoration:none;">GAIVOTA</a> &middot; <a href="../Theos/" style="color:inherit;text-decoration:none;">Theos</a> &middot; <a href="../TenthSun/" style="color:inherit;text-decoration:none;">Tenth Sun</a> &middot; <a href="../64can/" style="color:inherit;text-decoration:none;">C64Can</a> &middot; <a href="../petcan/" style="color:inherit;text-decoration:none;">PETCan</a> &middot; <a href="../vic20can/" style="color:inherit;text-decoration:none;">VIC20Can</a> &middot; <a href="../5200can/" style="color:inherit;text-decoration:none;">5200Can</a> &middot; <a href="../zx81can/" style="color:inherit;text-decoration:none;">ZX81Can</a> &middot; <a href="../128Can/" style="color:inherit;text-decoration:none;">C128Can</a> &middot; <a href="../2600Can/" style="color:inherit;text-decoration:none;">2600Can</a> &middot; <a href="../TheCans/" style="color:inherit;text-decoration:none;">The Cans</a> &middot; <a href="../iron-front/" style="color:inherit;text-decoration:none;">Iron Front</a> &middot; <a href="../orbweaver/" style="color:inherit;text-decoration:none;">Orbweaver</a></p>
+<section id="how">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">How it works</div>
+      <h2>From a full drive to gigabytes back, in four steps</h2>
+      <p>Every screenshot below is the real app, with demo libraries.</p>
     </div>
 
-    </footer>
+    <div class="row" style="--c:var(--render)">
+      <figure><img class="shot" src="img/empty.webp" width="2400" height="1474" loading="lazy" alt="Render Sweep's start screen with a Scan a Volume button"></figure>
+      <div>
+        <div class="num">1</div>
+        <h3>Point it at a drive</h3>
+        <p>Click <b>Scan a Volume</b> and choose an internal drive, an external SSD, a network share or any folder. Render Sweep looks through it and finds every Final Cut Pro library on it.</p>
+        <ul>
+          <li>Scans run in the background, so big drives don't freeze the app</li>
+          <li>Add more drives with the + button; each one gets its own entry in the sidebar</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row flip" style="--c:var(--proxy)">
+      <figure class="zoom"><img src="img/table.webp" width="2400" height="1474" loading="lazy" alt="Close-up of the library table: each library with its events, total size, a colored bar and the cache checkboxes"></figure>
+      <div>
+        <div class="num">2</div>
+        <h3>See where the gigabytes are</h3>
+        <p>Every library becomes a row, with its events underneath. The colored bar shows how much of each cache type it holds, so the biggest wins stand out straight away.</p>
+        <ul>
+          <li>Total size and last-modified date for every library</li>
+          <li>Open a library to see each event on its own</li>
+          <li>The gear menu shows the library in Finder or opens it in Final Cut Pro</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row" style="--c:var(--optim)">
+      <figure><img class="shot" src="img/selected.webp" width="2400" height="1474" loading="lazy" alt="Every cache type ticked on the All libraries row, with 132.5 GB counted at the bottom"></figure>
+      <div>
+        <div class="num">3</div>
+        <h3>Tick what you want to sweep</h3>
+        <p>Use the checkboxes in the Render, Proxy, Optim. and Flow columns: for one event, a whole library, or every library at once on the <b>All libraries</b> row.</p>
+        <ul>
+          <li>Library checkboxes show a dash when only some events are ticked</li>
+          <li>The counter at the bottom adds up what you're about to free</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row flip" style="--c:var(--flow)">
+      <figure><img class="shot" src="img/confirm.webp" width="2400" height="1474" loading="lazy" alt="The Move to Trash sheet: 26 folders, 132.5 GB, with the size of each cache type"></figure>
+      <div>
+        <div class="num">4</div>
+        <h3>Check, then move to the Trash</h3>
+        <p>Before anything moves, a sheet shows how many folders and how much space, split by cache type. Confirm, and the folders go to the macOS Trash.</p>
+        <ul>
+          <li>Nothing is deleted for good: restore anything from the Trash until you empty it</li>
+          <li>If Final Cut Pro is open, you're warned first</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row" style="--c:var(--render)">
+      <figure><img class="shot" src="img/result.webp" width="2400" height="1474" loading="lazy" alt="Cleaning complete: 26 folders moved to the Trash, 132.5 GB"></figure>
+      <div>
+        <h3>And you're done</h3>
+        <p>A summary tells you how many folders went to the Trash and how much space you'll get back. The libraries are rescanned so the numbers are up to date. Empty the Trash when you're sure.</p>
+        <p>If a folder can't be moved, for example on a read-only drive, the summary says so instead of failing silently.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">What it cleans</div>
+      <h2>Four cache types Final Cut Pro rebuilds on its own</h2>
+      <p>Render Sweep knows the folder layout inside every <code>.fcpbundle</code>. These four are safe to remove; your camera footage is not, and can't be selected.</p>
+    </div>
+    <table class="cats">
+      <thead><tr><th>Cache</th><th>What it is</th><th>How Final Cut Pro gets it back</th></tr></thead>
+      <tbody>
+        <tr style="--c:var(--render)"><td><i></i>Render Files</td><td>Rendered previews of your timeline and effects. Often the biggest win in old projects.</td><td>Rebuilt automatically when you play the timeline again.</td></tr>
+        <tr style="--c:var(--proxy)"><td><i></i>Proxy Media</td><td>Small copies for smooth editing on slower Macs.</td><td>Create them again with one command in Final Cut Pro.</td></tr>
+        <tr style="--c:var(--optim)"><td><i></i>Optimized Media</td><td>Large ProRes copies of your camera files.</td><td>Create them again, or simply edit from the originals.</td></tr>
+        <tr style="--c:var(--flow)"><td><i></i>Analysis Files</td><td>Optical flow and stabilization data.</td><td>Recalculated the next time you use the effect.</td></tr>
+        <tr class="locked" style="--c:#4b5060"><td><i></i>Original Media</td><td>Your actual camera footage.</td><td>Shown for reference, never selectable. A safety check refuses it even if the interface were bypassed.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">More in the app</div>
+      <h2>The details that save you time</h2>
+    </div>
+
+    <div class="row" style="--c:var(--optim)">
+      <figure><img class="shot" src="img/external.webp" width="2400" height="1474" loading="lazy" alt="A library with a note that its cache is on another drive, and a cache package on an external SSD marked External Cache"></figure>
+      <div>
+        <h3>Caches on other drives</h3>
+        <p>If a library keeps its cache in another place (set in Final Cut Pro's library properties), Render Sweep follows it and adds it to that library.</p>
+        <ul>
+          <li>If it can't reach the cache yet, the library shows a note: scan that drive too</li>
+          <li>Cache packages found on their own get an <b>External Cache</b> tag</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row flip" style="--c:var(--proxy)">
+      <figure><img class="shot" src="img/fixed.webp" width="2400" height="1474" loading="lazy" alt="Fixed bar view: every bar the same width, split by cache type"></figure>
+      <div>
+        <h3>Fixed or proportional bars</h3>
+        <p><b>Proportional</b> scales every bar to the biggest library, so you compare libraries with each other. <b>Fixed</b> gives every library the same width, so you see the mix of cache types inside each one.</p>
+      </div>
+    </div>
+
+    <div class="row portrait" style="--c:var(--flow)">
+      <figure><img class="shot" src="img/help.webp" width="1394" height="1720" loading="lazy" alt="The built-in help window explaining each step and cache type"></figure>
+      <div>
+        <h3>Help built right in</h3>
+        <p>Every step and every cache type explained in the app, in English, German, Spanish, French, Italian, Korean and Portuguese.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">Safe and private</div>
+      <h2>Built to never cost you footage</h2>
+    </div>
+    <ul class="facts">
+      <li><b>Trash, never permanent</b>Every folder goes to the macOS Trash, the same way Finder does it. Change your mind and put it back.</li>
+      <li><b>Original Media is locked</b>Camera footage is shown for reference but can never be ticked or moved.</li>
+      <li><b>You confirm every clean</b>No automatic mode, no presets. Folder count and size are shown before anything moves.</li>
+      <li><b>Nothing leaves your Mac</b>No account, no analytics, no network access. It reads folder sizes, never the contents of your media.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="getit">
+  <div class="wrap">
+    <img class="icon" src="icon.png" alt="">
+    <h2>Render Sweep for Mac</h2>
+    <p>Free up the space your old projects are still holding on to.</p>
+    <a class="btn btn-light" href="https://apps.apple.com/us/app/render-sweep/id6763284089" ping="/ping"> Download on the Mac App Store</a>
+    <div class="reqs">macOS 15.6 or later · Apple silicon and Intel · Final Cut Pro 10.6 or later · English, Deutsch, Español, Français, Italiano, 한국어, Português</div>
+    <div class="support">Questions or ideas? <a href="mailto:walter.tengler@gmail.com?subject=Render%20Sweep">walter.tengler@gmail.com</a></div>
+  </div>
+</div>
+
+<p class="disclaimer">Render Sweep moves folders to the Trash and never deletes anything for good, and Original Media can't be selected. Still, no software is free of bugs and Final Cut Pro's library layout can change, so keep backups of important projects. Render Sweep is provided as is, without warranty. Not affiliated with Apple Inc.; Final Cut Pro is a trademark of Apple Inc. Full terms in the <a href="imprint.html">legal notice</a>.</p>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <h4>Mac utilities and creative</h4>
+        <p><a href="../Screen2Store/">Screen2Store</a><a href="../CyanHero/">CyanHero</a><a href="../cianodose/">CianoDose</a><a href="../Aichive/">Aichive</a><a href="../coresdoamor/">Cores do Amor</a><a href="../EasyDup/">EasyDup</a><a href="../ExifEasy/">ExifEasy</a><a href="../File Vortex/">File Vortex</a><a href="../SlimPix/">SlimPix</a><a href="../Scanora/">Scanora</a><a href="../Adsensemonitor/">AdSense Monitor</a><a href="../Wallys Manager/">Wally's Manager</a></p>
+        <h4>Retro on the Mac</h4>
+        <p><a href="../RetroTV/">Retro TV</a><a href="../RetroTube/">Retro Tube</a><a href="../RetroGraphicsConverter/">Retro Graphics</a><a href="../Bitpast/">BitPast</a><a href="../GSRemap/">GS Remap</a><a href="../AppleIIASCIIArt/">1977 ASCII Art</a><a href="../RetroBrowse/">Retro Browse</a><a href="../EmuBuddy/">EmuBuddy</a><a href="../Demos/">IIgs Demos</a></p>
+      </div>
+      <div>
+        <h4>Portugal</h4>
+        <p><a href="../Alerta/">Alerta</a><a href="../Bomba/">Bomba</a><a href="../Comboiotreck/">Comboiotreck</a><a href="../climaviva/">Clima Viva</a><a href="../Fluvio/">Fluvio</a><a href="../Fugiu/">Fugiu!</a><a href="../Pibup/">PIBUP</a><a href="../CertificadoEnergetico/">Certificado Energético</a><a href="../SOSIberico/">SOS Ibérica</a><a href="../Cuida24/">Cuida24</a></p>
+        <h4>Europe and global</h4>
+        <p><a href="../Fire/">Fire</a><a href="../EUEnergyMonitor/">EU Energy Monitor</a><a href="../Terramoto/">Terramoto</a><a href="../MissileTag/">Missile Tag</a></p>
+      </div>
+      <div>
+        <h4>Utilities and planning</h4>
+        <p><a href="../Sobrium/">Sobrium</a><a href="../emergengy-reminder/">Emergency Reminder</a></p>
+        <h4>Games</h4>
+        <p><a href="../Flipside/">Flipside</a><a href="../MilkyWaySim/">Milky Way Sim</a></p>
+      </div>
+      <div>
+        <h4>Apple IIgs</h4>
+        <p><a href="../TheCans/">The Cans</a><a href="../64can/">C64Can</a><a href="../petcan/">PETCan</a><a href="../vic20can/">VIC20Can</a><a href="../zx81can/">ZX81Can</a><a href="../128Can/">C128Can</a><a href="../5200can/">5200Can</a><a href="../2600Can/">2600Can</a><a href="../GSLauncher/">GSLauncher</a><a href="../GSCommander/">GS Commander</a><a href="../MegaconvertGS/">MegaconvertGS</a><a href="../Conquer-GS/">Conquer GS</a><a href="../Conquer3/">Conquer 3: Sandstorm</a><a href="../Conquer4/">Conquer 4: Mirage</a><a href="../iron-front/">Iron Front</a><a href="../orbweaver/">Orbweaver</a><a href="../GTApple/">Grand Theft Apple</a><a href="../Terra%20Incognita/">Terra Incognita</a><a href="../Gaivota/">GAIVOTA</a><a href="../Theos/">Theos</a><a href="../TenthSun/">Tenth Sun</a><a href="../Hyperhaul/">Hyperhaul</a><a href="../TileTown/">TileTown</a><a href="../TileTown%202/">TileTown 2</a></p>
+      </div>
+    </div>
+    <div class="fbottom">
+      <div><a href="privacy.html" rel="nofollow">Privacy Policy</a><a href="imprint.html" rel="nofollow">Legal Notice</a><a href="../">All apps</a></div>
+      <div>Made with ♥ in Portugal · Walter Tengler · 2026</div>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
