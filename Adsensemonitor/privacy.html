@@ -20,7 +20,7 @@
     <main class="legal-page">
 
         <h1>Privacy Policy</h1>
-        <p><strong>Last updated:</strong> March 25, 2026</p>
+        <p><strong>Last updated:</strong> December 13, 2026</p>
 
         <h2>1. Introduction</h2>
         <p>AdSense Monitor ("we", "our", or "the app") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our mobile application.</p>
@@ -43,15 +43,21 @@
         </ul>
         <p>This cached data is stored only on your device and can be cleared at any time from the app's Settings.</p>
 
+        <h3>2.4 Widget Data</h3>
+        <p>If you use the Home Screen or Lock Screen widget, the app saves a small earnings summary (today, yesterday, this month, the last 7 days, the currency and the time of the last update) in storage on your device that only the app and its widget can read. The widget shows this summary and does not connect to Google itself. The summary is removed when you sign out.</p>
+
+        <h3>2.5 Ad Consent Choices</h3>
+        <p>In regions where the law requires it (for example the European Economic Area, the United Kingdom and Switzerland), the app shows Google's consent message before ads are personalized. Your choice is stored on your device by Google's User Messaging Platform. You can change it at any time under Settings &rarr; Privacy Settings in the app.</p>
+
         <h2>3. Information We Do NOT Collect</h2>
-        <p>AdSense Monitor does not collect, store, or transmit:</p>
+        <p>We, the developer, do not collect, receive, or store:</p>
         <ul>
             <li>Your Google account password</li>
             <li>Location data</li>
             <li>Device identifiers or analytics</li>
             <li>Usage tracking or behavioral data</li>
         </ul>
-        <p>All communication happens directly between your device and Google's servers. We do not operate any backend servers or intermediary services.</p>
+        <p>All communication happens directly between your device and Google's servers. We do not operate any backend servers or intermediary services, and we never see your account data. The only exception is the advertising described in section 4: the Google Mobile Ads SDK in the app may itself collect data, such as device identifiers, and send it to Google.</p>
 
         <h2>4. Third-Party Services</h2>
         <p>AdSense Monitor uses the following third-party services:</p>
@@ -59,7 +65,8 @@
             <li><strong>Google OAuth 2.0:</strong> For secure authentication with your Google account. You can review Google's privacy policy at <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a>.</li>
             <li><strong>Google AdSense Management API v2:</strong> To retrieve your AdSense earnings and payment data.</li>
             <li><strong>Google AdMob API v1:</strong> To retrieve your AdMob app earnings, impressions, and ad unit performance.</li>
-            <li><strong>Google AdMob:</strong> We use Google AdMob to display advertisements in the app. Google may collect and use data for personalized advertising, including device identifiers and usage data. You can learn about ad personalization settings at <a href="https://adssettings.google.com" target="_blank">adssettings.google.com</a>.</li>
+            <li><strong>Google AdMob:</strong> We use Google AdMob to display advertisements in the app. Google may collect and use data such as device identifiers, IP address, and ad interactions to show, measure, and (where you have agreed) personalize ads. The app does not ask for permission to track you across other companies' apps and websites, so Apple's advertising identifier (IDFA) is not available to Google. Learn how Google uses this data at <a href="https://policies.google.com/technologies/partner-sites" target="_blank">policies.google.com/technologies/partner-sites</a>; you can manage ad personalization at <a href="https://adssettings.google.com" target="_blank">adssettings.google.com</a>.</li>
+            <li><strong>Google User Messaging Platform:</strong> Shows the ad consent message where required and stores your choice on your device (see section 2.5).</li>
         </ul>
 
         <h2>5. Data Storage and Retention</h2>
@@ -67,6 +74,8 @@
         <ul>
             <li><strong>Authentication tokens:</strong> Stored in Apple Keychain until you sign out.</li>
             <li><strong>Cached reports:</strong> Stored temporarily for performance; cleared on sign-out or manually via Settings.</li>
+            <li><strong>Widget summary:</strong> Replaced with each refresh; removed on sign-out.</li>
+            <li><strong>Ad consent choice:</strong> Stored until you change it in Settings or uninstall the app.</li>
             <li><strong>User preferences:</strong> Stored until you uninstall the app.</li>
         </ul>
         <p>All data can be deleted by signing out within the app or by uninstalling the app.</p>
@@ -77,7 +86,7 @@
             <li>All API communication uses HTTPS encryption</li>
             <li>Authentication tokens are stored in Apple's secure Keychain</li>
             <li>We use OAuth 2.0 — your Google password is never shared with the app</li>
-            <li>No data is synced to cloud services or third-party servers</li>
+            <li>Your account data is not synced to cloud services or third-party servers</li>
         </ul>
 
         <h2>7. Children's Privacy</h2>
@@ -87,7 +96,8 @@
         <p>You have full control over your data:</p>
         <ul>
             <li><strong>Access:</strong> All your data is visible within the app</li>
-            <li><strong>Deletion:</strong> Clear cached data from Settings or sign out to remove all stored data</li>
+            <li><strong>Deletion:</strong> Clear cached data from Settings or sign out to remove all stored account data</li>
+            <li><strong>Ad consent:</strong> Change or withdraw your ad consent at any time under Settings &rarr; Privacy Settings (shown where the consent rules apply)</li>
             <li><strong>Revoke Access:</strong> You can revoke the app's access to your Google account at any time via <a href="https://myaccount.google.com/permissions" target="_blank">myaccount.google.com/permissions</a></li>
         </ul>
 
