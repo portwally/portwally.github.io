@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://portwally.com/cianodose/">
+<title>CianoDose: Cyanotype Exposure Calculator and UV Dose Timer for Mac</title>
+<meta name="description" content="CianoDose for Mac: measure the UV light and get the right cyanotype exposure time, in the sun or under a lamp. Learns from every print you rate.">
+<meta name="keywords" content="cyanotype, exposure calculator, UV dose, UVA meter, cyanotype timer, test strip, alternative process, sun printing, UV lamp, macOS app">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CianoDose">
+<meta property="og:title" content="CianoDose: Cyanotype Exposure by Dose">
+<meta property="og:description" content="Measure the UV light and CianoDose tells you how long to expose your cyanotype, in the sun or under a lamp. It learns from every print you rate.">
+<meta property="og:url" content="https://portwally.com/cianodose/">
+<meta property="og:image" content="https://portwally.com/cianodose/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The CianoDose calculator">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/icons/cianodose.png">
+<link rel="apple-touch-icon" href="../assets/icons/cianodose.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --prussian:#0f2a52; --prussian-2:#14366a; --deep:#0a1e3c;
+  --paper:#f3efe4; --cyan:#7fd0ff; --cyan-2:#a9e1ff;
+  --text:#e9f1fb; --muted:#a9bdd6; --line:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:var(--text);line-height:1.65;
+  background:var(--prussian);
+  background-image:
+    radial-gradient(1200px 600px at 80% -10%, #1d4a8a 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, #123c75 0%, transparent 60%);
+  -webkit-font-smoothing:antialiased}
+/* paper grain over everything, like a print */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:var(--cyan)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+/* ---------- hero ---------- */
+.hero{padding:72px 0 40px;text-align:center}
+.print{display:inline-block;padding:28px 34px 24px;border-radius:6px;position:relative;
+  background:linear-gradient(160deg,#1b4a8f,#0e2a55);
+  box-shadow:0 0 0 10px var(--paper),0 0 0 11px rgba(0,0,0,.15),0 30px 60px rgba(0,0,0,.45)}
+/* brushed emulsion edge */
+.print::after{content:"";position:absolute;inset:-6px;border-radius:10px;pointer-events:none;
+  box-shadow:inset 0 0 0 6px rgba(20,54,106,.55);filter:blur(2px)}
+.print img{width:112px;height:112px;display:block;margin:0 auto 10px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+.print h1{font-size:44px;letter-spacing:-.02em;font-weight:800;color:#fff}
+.hero .claim{font-size:28px;font-weight:700;margin:40px auto 10px;max-width:760px;letter-spacing:-.01em}
+.hero .lead{font-size:18px;color:var(--muted);max-width:720px;margin:0 auto}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.badge{border:1px solid var(--line);background:rgba(255,255,255,.06);padding:7px 14px;border-radius:999px;font-size:14px;color:var(--muted)}
+.badge.store{background:#fff;color:var(--prussian);font-weight:700;border:none}
+.hero-shot{margin:48px auto 0;max-width:1000px}
+.hero-shot img{width:100%;display:block;filter:drop-shadow(0 30px 50px rgba(0,0,0,.5))}
+
+/* ---------- formula ---------- */
+.formula{margin:70px auto 0;max-width:900px;text-align:center}
+.formula h2{font-size:30px;letter-spacing:-.01em}
+.formula p{color:var(--muted);margin-top:8px}
+.eq{margin:24px auto 0;display:inline-block;font-size:19px;font-weight:600;
+  padding:18px 26px;border-radius:12px;border:1px dashed rgba(169,225,255,.45);background:rgba(10,30,60,.45)}
+.eq span{color:var(--cyan-2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.step{text-align:left;padding:22px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.step b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--cyan);color:var(--deep);margin-right:8px}
+.step h3{display:inline;font-size:18px}
+.step p{color:var(--muted);margin-top:10px;font-size:15px}
+
+/* ---------- manual ---------- */
+.manual{display:grid;grid-template-columns:230px 1fr;gap:48px;margin-top:90px;padding-bottom:40px}
+.toc{position:sticky;top:24px;align-self:start;font-size:14px}
+.toc h4{text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--muted);margin-bottom:10px}
+.toc a{display:block;color:var(--text);text-decoration:none;padding:6px 10px;border-left:2px solid var(--line)}
+.toc a:hover{border-left-color:var(--cyan);color:var(--cyan-2)}
+.chapter{padding:10px 0 56px;border-bottom:1px solid var(--line);margin-bottom:46px}
+.chapter:last-child{border-bottom:none}
+.num{font-size:64px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(169,225,255,.55)}
+.chapter h2{font-size:30px;margin:6px 0 12px;letter-spacing:-.01em}
+.chapter p{color:#d4e2f3;max-width:70ch}
+.chapter ul{margin:12px 0 0 20px;color:#d4e2f3;max-width:70ch}
+.chapter li{margin:6px 0}
+.chapter li strong{color:#fff}
+.shot{margin:26px 0 0}
+.shot img{width:100%;display:block;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
+.shot figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tip{margin-top:18px;padding:14px 16px;border-radius:10px;background:rgba(127,208,255,.10);border:1px solid rgba(127,208,255,.25);font-size:15px;color:#d9ecfb}
+.tip b{color:var(--cyan-2)}
+kbd{font-family:inherit;font-size:13px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:rgba(255,255,255,.06)}
+
+/* ---------- footer ---------- */
+.cta{text-align:center;padding:60px 24px;margin-top:20px;background:var(--paper);color:var(--prussian)}
+.cta h2{font-size:30px}
+.cta p{margin-top:8px;color:#3a4f6b}
+.cta .badge.store{display:inline-block;margin-top:18px;background:var(--prussian);color:#fff;padding:12px 22px;font-size:16px}
+footer{padding:36px 24px;text-align:center;font-size:14px;color:var(--muted);background:var(--deep)}
+footer a{color:var(--muted);margin:0 10px}
+@media (max-width:900px){
+  .manual{grid-template-columns:1fr}.toc{display:none}
+  .steps,.pair{grid-template-columns:1fr}
+  .hero .claim{font-size:23px}
+}
+</style>
+<script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="print">
+    <img src="img/icon.png" alt="CianoDose app icon">
+    <h1>CianoDose</h1>
+  </div>
+  <p class="claim">Light changes. The dose doesn't.</p>
+  <p class="lead">An exposure calculator for cyanotype on the Mac. Measure the UV light, and CianoDose tells you how long to expose, in the sun or under a lamp. It learns from every print you rate.</p>
+  <div class="badges">
+    <span class="badge store">Coming soon to the Mac App Store</span>
+    <span class="badge">macOS 14 Sonoma or later</span>
+    <span class="badge">English · Deutsch · Português</span>
+  </div>
+  <div class="hero-shot"><img src="img/calculator.png" alt="The CianoDose calculator showing an exposure time of 31 seconds"></div>
+</header>
+
+<section class="wrap formula">
+  <h2>Expose by dose, not by the clock</h2>
+  <p>A print needs a certain amount of UV light. When a cloud passes, the same amount takes longer.<br>CianoDose counts that amount, so the print comes out the same.</p>
+  <div class="eq">Dose <span>(mJ/cm²)</span> = UVA <span>(µW/cm²)</span> ÷ 1000 × time <span>(s)</span> × filter</div>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Set up</h3><p>Choose the profile (paper, emulsion, light source) and type the reading from your UVA meter. The time appears at once.</p></div>
+    <div class="step"><b>2</b><h3>Expose</h3><p>Start the timer. If the light changes, type the new reading: the rest of the time is worked out from the dose still missing.</p></div>
+    <div class="step"><b>3</b><h3>Rate</h3><p>When the print is dry, say whether it is too light, perfect or too dark. The next print gets the right dose.</p></div>
+  </div>
+</section>
+
+<main class="wrap manual">
+  <nav class="toc">
+    <h4>Manual</h4>
+    <a href="#start">1 · Getting started</a>
+    <a href="#calculator">2 · The calculator</a>
+    <a href="#timer">3 · The timer</a>
+    <a href="#strips">4 · Test strips</a>
+    <a href="#rating">5 · Rating and learning</a>
+    <a href="#log">6 · The log</a>
+    <a href="#library">7 · Profiles and materials</a>
+    <a href="#sun">8 · Sun or lamp</a>
+    <a href="#data">9 · Backup and export</a>
+  </nav>
+
+  <div>
+    <section class="chapter" id="start">
+      <div class="num">01</div>
+      <h2>Getting started</h2>
+      <p>A <strong>profile</strong> is one combination of paper, emulsion and light source. It remembers the dose that prints well. On first launch, CianoDose asks for your first profile:</p>
+      <ul>
+        <li><strong>Paper:</strong> any name you like, for example “Hahnemühle Platinum Rag”.</li>
+        <li><strong>Emulsion:</strong> classic or new cyanotype.</li>
+        <li><strong>Light source:</strong> the sun or your UV lamp. This decides how readings are treated (see chapter 8).</li>
+      </ul>
+      <p>You don’t need to know the dose. Choose <em>Continue to test strip</em>: CianoDose only asks for one reading and proposes a wide first test strip of five strips, each twice as long as the one before. The best strip becomes the profile’s starting dose. A finer strip in ⅓ stops then makes it exact.</p>
+      <div class="tip"><b>Tip:</b> measure where the paper lies, with the meter pointing at the light source.</div>
+    </section>
+
+    <section class="chapter" id="calculator">
+      <div class="num">02</div>
+      <h2>The calculator</h2>
+      <p>Choose the profile and type the UVA reading in µW/cm². Several readings are averaged. The exposure time appears in large digits, with the profile’s target dose below it and how it was learned (“Learned, 2 rated perfect”).</p>
+      <ul>
+        <li><strong>Start timer</strong> (<kbd>Return</kbd>) counts down after a short countdown, so you have time to uncover the frame.</li>
+        <li><strong>Save as exposure</strong> logs a print you timed yourself.</li>
+        <li><strong>Correction and details</strong> holds the correction for the next print (set by your ratings) and the effective intensity.</li>
+        <li><strong>Printing through glass or a filter?</strong> Shows the filter choice, for a contact frame or a UV filter.</li>
+        <li>With a lamp, a reading that differs from the last one by more than a factor of 2 is flagged, in case of a typo.</li>
+      </ul>
+      <figure class="shot"><img src="img/calculator.png" alt="Calculator"><figcaption>The calculator: one reading, one time. The line at the top shows where you are: Set up, Expose, Rate.</figcaption></figure>
+    </section>
+
+    <section class="chapter" id="timer">
+      <div class="num">03</div>
+      <h2>The timer</h2>
+      <p>The timer counts <strong>dose</strong>, not seconds. If the sun goes behind a cloud, measure again and type the new value: the remaining time follows from the dose still missing. A mistyped value can be taken back.</p>
+      <ul>
+        <li>The bar shows the dose, with a block for each reading and a mark at the target.</li>
+        <li>Spoken warnings at 30 and 10 seconds, then a signal that repeats until you confirm.</li>
+        <li><strong>Covered now</strong> counts the extra time as exposure; <strong>Covered on time</strong> logs exactly the target dose.</li>
+        <li>The timer keeps your Mac awake and keeps counting even if you quit the app. A small pie in the menu bar fills with the dose.</li>
+      </ul>
+      <div class="pair">
+        <figure class="shot"><img src="img/timer.png" alt="Timer running"><figcaption>Running: the light changed from 3,200 to 2,400 µW/cm².</figcaption></figure>
+        <figure class="shot"><img src="img/timer-over.png" alt="Target dose reached"><figcaption>Target reached: cover the paper.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="strips">
+      <div class="num">04</div>
+      <h2>Test strips</h2>
+      <p>All strips start uncovered. At each signal you cover the next one, so strip 1 gets the shortest time and the last strip the longest. Steps of ⅓, ½ or 1 stop.</p>
+      <ul>
+        <li>The schedule shows every cover time and the dose each strip will get. A warning appears if two signals come too close together.</li>
+        <li>“Cover strip 3 now” is shown and spoken, with a short heads-up before.</li>
+        <li>Afterwards, wash and dry the strip and pick the best one, or “between this one and the next”. A finished strip waits for you even after a restart.</li>
+        <li>Nothing fits? <em>Repeat longer</em> or <em>shorter</em> continues exactly where the last strip ended.</li>
+      </ul>
+      <div class="pair">
+        <figure class="shot"><img src="img/teststrip-setup.png" alt="Test strip setup"><figcaption>Setup with doses per strip.</figcaption></figure>
+        <figure class="shot"><img src="img/teststrip-running.png" alt="Test strip running"><figcaption>Strips 1 and 2 are covered; strip 3 is next.</figcaption></figure>
+      </div>
+      <figure class="shot"><img src="img/teststrip-choose.png" alt="Choosing the best strip"><figcaption>Pick the best strip: it sets the profile’s target dose.</figcaption></figure>
+    </section>
+
+    <section class="chapter" id="rating">
+      <div class="num">05</div>
+      <h2>Rating and learning</h2>
+      <p>A print has to dry before you can judge it. CianoDose keeps a list of prints waiting for a rating and reminds you in the calculator and the sidebar.</p>
+      <ul>
+        <li>Rate them one after another with big buttons or the keys <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>.</li>
+        <li>Too light or too dark? Say how much (a little, clearly, a lot). The correction for the next print is set from the dose that print really got.</li>
+        <li>The target dose is the weighted mean of the prints rated <strong>perfect</strong>: the newest counts fully, each older one 0.7 times less.</li>
+      </ul>
+      <figure class="shot"><img src="img/rating.png" alt="Rating sheet"><figcaption>Rating a dried print.</figcaption></figure>
+    </section>
+
+    <section class="chapter" id="log">
+      <div class="num">06</div>
+      <h2>The log</h2>
+      <p>Every print, with date, profile, UVA, time and dose, and how far the dose was from the profile’s target in stops. Add a photo of the result, stars and notes.</p>
+      <ul>
+        <li>Filter by profile, or show only unrated prints.</li>
+        <li>Deleted something by mistake? <kbd>⌘Z</kbd> brings it back.</li>
+        <li>Export the log as CSV for a spreadsheet.</li>
+      </ul>
+      <figure class="shot"><img src="img/log.png" alt="Log"><figcaption>The log with the inspector: rating, stars and the result photo.</figcaption></figure>
+    </section>
+
+    <section class="chapter" id="library">
+      <div class="num">07</div>
+      <h2>Profiles and materials</h2>
+      <p>Papers, emulsions, light sources and filters live under <em>Materials</em>. Each profile shows a chart of its rated prints over time with the target line, so you can see the learning.</p>
+      <ul>
+        <li>Deleting a paper or lamp never deletes log entries.</li>
+        <li>Measure a filter’s transmission: one reading with the filter over the sensor, one without. Transmission = with ÷ without.</li>
+      </ul>
+      <figure class="shot"><img src="img/profile.png" alt="Profile with dose chart"><figcaption>A profile with its dose history.</figcaption></figure>
+    </section>
+
+    <section class="chapter" id="sun">
+      <div class="num">08</div>
+      <h2>Sun or lamp</h2>
+      <p>Most UVA meters are calibrated for a 365 nm lamp. Sunlight has a different mix of UV, so a sun reading is not a true value, but sun readings compare well with each other. That is why sun and lamp get separate profiles.</p>
+      <ul>
+        <li><strong>Sun:</strong> measure before every print. The reading is cleared after each print.</li>
+        <li><strong>Lamp:</strong> one reading is enough for several prints; it stays for the next sheet.</li>
+      </ul>
+    </section>
+
+    <section class="chapter" id="data">
+      <div class="num">09</div>
+      <h2>Backup and export</h2>
+      <p>Save everything, including photos, to one backup file. Import it on another Mac: merge it with what is there, or replace everything. Your data stays on your Mac. No account, no tracking.</p>
+    </section>
+  </div>
+</main>
+
+<section class="cta">
+  <h2>Make your next print the right one</h2>
+  <p>CianoDose for macOS 14 Sonoma or later. Making the negatives? Try <a href="../CyanHero/">CyanHero</a>.</p>
+  <span class="badge store">Coming soon to the Mac App Store</span>
+</section>
+
+<footer>
+  <a href="privacy.html" rel="nofollow">Privacy Policy</a>
+  <a href="imprint.html" rel="nofollow">Legal Notice</a>
+  <a href="mailto:walter.tengler@gmail.com">Email</a>
+  <a href="../">All apps →</a>
+  <p style="margin-top:14px">Made with ❤️ for cyanotype printers · Walter Tengler</p>
+</footer>
+</body>
+</html>
