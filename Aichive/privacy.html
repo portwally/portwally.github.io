@@ -83,44 +83,53 @@ footer .wrap{max-width:1240px;margin:0 auto;padding:0 2rem}
 <body>
 <nav><a class="logo" href="./" style="color:var(--ink);text-decoration:none;margin:0">Aichive</a><div class="links"><a href="./#scan">Tour</a><a href="./#apps">Apps</a><a href="./#support">Support</a><a href="privacy.html" style="color:var(--ink)">Privacy</a></div></nav>
 <main class="legal">
-        <a href="./" class="back">&larr; Back to Aichive</a>
+<a href="./" class="back">&larr; Back to Aichive</a>
 
-        <h1>Privacy Policy</h1>
-        <p><strong>Last updated:</strong> 22 April 2026</p>
+<h1>Privacy Policy</h1>
+<p class="lead">Applies to Aichive 1.3 and later. Last updated 13 December 2026.</p>
 
-        <h2>1. Summary</h2>
-        <p>Aichive runs entirely on your Mac. It does not have a server, does not have an account system, and does not transmit any information about you or the files it scans. There is nothing to opt out of because nothing is collected.</p>
+<h2>1. Summary</h2>
+<p>Aichive runs entirely on your Mac. It has no server, no account system and no network access, and it does not collect, store or transmit any information about you or your files. There is nothing to opt out of because nothing is collected.</p>
 
-        <h2>2. What Aichive reads from your Mac</h2>
-        <p>Aichive is a sandboxed macOS application. On first launch it asks you to grant access to your home folder via the standard macOS file picker. Until you confirm, Aichive cannot read any file. Once granted, the scope is persisted locally as a security-scoped bookmark and reused on future launches.</p>
-        <p>Within that granted scope, Aichive reads the file system at well-known locations used by supported AI apps — for example <code>~/.claude/</code>, <code>~/Library/Application Support/Claude/</code>, <code>~/Library/Application Support/Code/</code>, <code>~/.gemini/</code>, <code>~/.ollama/</code>, and similar. It records the file path, display name, category, size, and safety level — all locally, in memory, for the duration of the session.</p>
-        <p>Aichive never opens, reads, or transmits the contents of any file it finds. It only uses file-system metadata (path, size, existence).</p>
+<h2>2. Access to your home folder</h2>
+<p>Aichive is a sandboxed Mac app. On first launch it asks you to choose your home folder in the standard macOS folder picker; until you do, it cannot read anything. Only your real home folder is accepted. Your choice is saved on your Mac as a security-scoped bookmark so you are not asked again. <strong>File &rsaquo; Reset Home Folder Access&hellip;</strong> removes that bookmark.</p>
 
-        <h2>3. What Aichive does not collect</h2>
-        <ul>
-            <li>No personally identifying information</li>
-            <li>No account or login data — there is no account system</li>
-            <li>No analytics, telemetry, crash reports or usage tracking</li>
-            <li>No advertising identifiers</li>
-            <li>No network requests to any Aichive servers — because there are no Aichive servers</li>
-        </ul>
+<h2>3. What Aichive reads</h2>
+<p>Within your home folder, Aichive looks only at the locations used by the AI apps it supports, for example <code>~/.claude/</code>, <code>~/.codex/</code>, <code>~/.ollama/</code>, <code>~/.cache/huggingface/</code>, <code>~/Library/Application Support/Claude/</code>, <code>~/Library/Application Support/Code/</code> and <code>~/Library/Caches/</code>. For each item it reads file system information: the path, whether it exists, its size on disk and, for command-line tools, where a launcher link points. It does not open the files themselves, with one exception:</p>
+<ul>
+<li><strong>Claude Code worktree transcripts.</strong> To tell whether a worktree folder under <code>~/.claude/projects/</code> is stale, Aichive reads the beginning (at most 64 KB) of each session transcript in that folder and takes only the recorded working directory (the <code>cwd</code> value), then checks whether that directory still exists. Nothing else from the transcript is used or kept.</li>
+</ul>
+<p>Aichive also asks macOS which of the supported apps are installed and which are running, so it can dim apps you don't have and warn you to quit an app before cleaning it.</p>
+<p>Scan results exist only in memory while Aichive is open. They are not written to disk, logged or sent anywhere.</p>
 
-        <h2>4. What happens when you clean files</h2>
-        <p>When you confirm a cleanup, Aichive calls the macOS API <code>FileManager.trashItem(at:)</code> for each selected item. The item is moved to your Trash — it is not permanently deleted by Aichive. You can restore anything from the Trash until you choose to empty it.</p>
-        <p>Items that are flagged as "unsafe" (user settings, OAuth tokens, plugin configs) cannot be selected in the UI and are never moved.</p>
+<h2>4. What Aichive does not collect</h2>
+<ul>
+<li>No personal information</li>
+<li>No account or login data; there is no account system</li>
+<li>No analytics, telemetry, crash reports or usage tracking</li>
+<li>No advertising identifiers</li>
+<li>No network connections of any kind: the app has no network permission, so macOS itself prevents it from going online</li>
+</ul>
 
-        <h2>5. Third-party services</h2>
-        <p>Aichive uses only Apple system frameworks (SwiftUI, Foundation, AppKit). It does not integrate any third-party SDKs, analytics, or advertising services.</p>
+<h2>5. What happens when you clean files</h2>
+<p>Nothing is moved until you confirm. Aichive then moves each selected item to the macOS Trash using the system API <code>FileManager.trashItem(at:)</code>. Aichive never deletes anything permanently; you can restore any item from the Trash until you empty it. A database is moved together with its journal files (<code>-wal</code>, <code>-shm</code>, <code>-journal</code>).</p>
+<p>Items rated <em>Do not delete</em> (settings, credentials, MCP configurations, transcripts and the command-line build you are running) cannot be selected and are never moved.</p>
 
-        <h2>6. Children's privacy</h2>
-        <p>Aichive is a general-audience developer tool. It does not knowingly process data from children under 13.</p>
+<h2>6. Third-party services</h2>
+<p>Aichive uses only Apple system frameworks (SwiftUI, Foundation, AppKit). It contains no third-party SDKs, analytics or advertising services.</p>
 
-        <h2>7. Changes</h2>
-        <p>If this policy changes in a future version, the updated date at the top will reflect it. Because no information is stored by us, there is nothing to migrate or delete.</p>
+<h2>7. This website</h2>
+<p>This policy covers the Aichive app. How this website handles visits is described in the <a href="../privacy.html">website privacy policy</a>.</p>
 
-        <h2>8. Contact</h2>
-        <p>Questions about Aichive or this policy: <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a></p>
-    </main>
+<h2>8. Children's privacy</h2>
+<p>Aichive is a general-audience developer tool. It does not knowingly process data from children under 13, and it processes no personal data from anyone.</p>
+
+<h2>9. Changes</h2>
+<p>If a future version changes how Aichive handles data, this page will be updated and the date at the top will change. Because we store no information, there is nothing to migrate or delete.</p>
+
+<h2>10. Contact</h2>
+<p>Questions about Aichive or this policy: <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a></p>
+</main>
 <footer>
   <div class="wrap">
     <div class="fcols">
