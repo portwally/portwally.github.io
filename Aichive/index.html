@@ -1,284 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aichive: reclaim the disk space your AI tools leave behind</title>
+<meta name="description" content="Aichive is a native Mac app that finds the caches, models, logs and session data left behind by 18 AI apps, rates every item Safe, Use caution or Do not delete, and moves what you choose to the Trash.">
+<link rel="icon" type="image/png" href="banner.png">
 <link rel="canonical" href="https://portwally.com/Aichive/">
-    <title>Aichive — Reclaim the disk space your AI tools forgot</title>
-    <meta name="description" content="A native macOS utility that finds and safely removes disk waste left behind by Claude, VS Code, GitHub Copilot, Gemini, Ollama, ChatGPT, Codex, Cursor and LM Studio. Files move to the Trash — nothing is deleted permanently.">
-    <meta name="keywords" content="Aichive, macOS cleaner, disk space, AI cache, Claude, Ollama, VS Code, GitHub Copilot, Gemini, ChatGPT, Codex, Cursor, LM Studio, Mac app, cache cleaner">
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="banner.png">
-    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<meta name="keywords" content="Aichive, Mac cleaner, disk space, AI cache, Claude, ChatGPT, Codex, Copilot, Gemini, Ollama, LM Studio, Hugging Face, Cursor, VS Code, Mac app">
+<meta property="og:title" content="Aichive: reclaim the disk space your AI tools leave behind">
+<meta property="og:description" content="Finds the caches, models, logs and session data of 18 AI apps, rates every item, and moves what you choose to the Trash.">
+<meta property="og:image" content="https://portwally.com/Aichive/img/list-claude.png">
+<script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{--bg:#111114;--bg2:#17171c;--ink:#F2F1EE;--mute:#A9A7A2;--dim:#75736F;--rule:rgba(255,255,255,.09);--accent:#9D8CFF;--safe:#4CC46F;--caution:#F0A23B;--unsafe:#F06363}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;color:var(--ink)}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:.9rem 2rem;background:rgba(17,17,20,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--rule)}
+nav .logo{font-weight:700}
+nav a{color:var(--mute);text-decoration:none;margin-left:1.6rem;font-size:.92rem} nav a:hover{color:var(--ink)}
+.hero{text-align:center;padding:6rem 2rem 0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(110,90,255,.28),transparent 70%)}
+.hero h1{font-size:clamp(2.6rem,5.5vw,4.4rem);line-height:1.05;letter-spacing:-.035em;max-width:16ch;margin:0 auto}
+.hero h1 span{background:linear-gradient(90deg,#9D8CFF,#E58CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{font-size:1.2rem;color:var(--mute);max-width:42rem;margin:1.5rem auto 2rem}
+.badge img{height:48px}
+.hero .meta{color:var(--dim);font-size:.88rem;margin-top:1rem}
+.hero-shot{max-width:1240px;margin:4rem auto 0;padding:0 2rem}
+.hero-shot img,.step img{width:100%;border-radius:12px;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.numbers{max-width:1000px;margin:5rem auto;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:0 2rem}
+.numbers div{padding:0 1rem;border-left:1px solid var(--rule)} .numbers div:first-child{border:0}
+.numbers b{display:block;font-size:2.6rem;letter-spacing:-.03em}
+.numbers span{color:var(--mute);font-size:.95rem}
+.step{max-width:1240px;margin:0 auto;padding:5rem 2rem;border-top:1px solid var(--rule)}
+.stephead{display:flex;gap:1.6rem;align-items:baseline;margin-bottom:2rem}
+.num{font-size:3rem;font-weight:700;color:var(--dim);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.kicker{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:600;color:var(--accent)}
+.stephead h2{font-size:2.1rem;letter-spacing:-.025em;line-height:1.15}
+.cols{columns:2 22rem;column-gap:3.5rem;margin-top:2.2rem;color:var(--mute)}
+.cols p{margin-bottom:.9rem;break-inside:avoid} .cols b{color:var(--ink)}
+.tiers{list-style:none;break-inside:avoid;margin-bottom:1rem}
+.tiers li{padding:.55rem 0;border-bottom:1px solid var(--rule)}
+.tiers b{display:inline-block;min-width:9rem}
+.t-safe{color:var(--safe)!important} .t-caution{color:var(--caution)!important} .t-unsafe{color:var(--unsafe)!important}
+.section{max-width:1240px;margin:0 auto;padding:5rem 2rem;border-top:1px solid var(--rule)}
+.section h2{font-size:2.1rem;letter-spacing:-.025em;margin-bottom:.6rem}
+.section > p{color:var(--mute);max-width:46rem;margin-bottom:2.4rem}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem}
+.appcol h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-bottom:.8rem}
+.appcol ul{list-style:none} .appcol li{padding:.45rem 0;border-bottom:1px solid var(--rule);font-size:1.05rem}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.facts dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-bottom:.4rem}
+.support p{color:var(--mute);max-width:46rem}
+.cta{text-align:center;padding:6rem 2rem;border-top:1px solid var(--rule);background:radial-gradient(ellipse 60% 80% at 50% 100%,rgba(110,90,255,.22),transparent 70%)}
+.cta h2{font-size:2.6rem;letter-spacing:-.03em;margin-bottom:1.6rem}
+.disclaimer{max-width:1240px;margin:0 auto;padding:2.5rem 2rem;font-size:.82rem;color:var(--dim);border-top:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);padding:2.5rem 2rem;text-align:center;font-size:.85rem;color:var(--dim)}
+footer a{color:var(--mute);text-decoration:none;margin:0 .45rem}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem}
+@media(max-width:860px){.apps,.facts{grid-template-columns:1fr 1fr}.numbers{grid-template-columns:1fr;gap:1.5rem}.numbers div{border:0}nav .links{display:none}}
+</style>
 </head>
 <body>
-    <nav>
-        <div class="logo">Aichive</div>
-        <div class="nav-links">
-            <a href="#apps">Apps</a>
-            <a href="#safety">Safety</a>
-            <a href="#how">How it works</a>
-            <a href="#support">Support</a>
-            <a href="privacy.html">Privacy</a>
-        </div>
-    </nav>
+<nav><div class="logo">Aichive</div><div class="links"><a href="#scan">Tour</a><a href="#apps">Apps</a><a href="#support">Support</a><a href="privacy.html">Privacy</a></div></nav>
+<header class="hero">
+  <h1>Your AI tools forgot <span>gigabytes</span>. Aichive finds them.</h1>
+  <p class="lede">Caches, models, logs and session data from 18 AI apps, each rated before you see it, and moved to the Trash only when you say so.</p>
+  <a href="https://apps.apple.com/us/app/aichive/id6763231602" class="badge" ping="/ping"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store"></a>
+  <p class="meta">For macOS 15.6 and later &middot; Apple Silicon and Intel &middot; 8 languages</p>
+  <div class="hero-shot"><img src="img/list-claude.png" alt="Aichive showing 24 GB of Claude data, grouped by rating"></div>
+</header>
+<div class="numbers"><div><b>18</b><span>AI apps scanned</span></div><div><b>3</b><span>safety ratings for every item</span></div><div><b>0</b><span>files deleted permanently</span></div></div>
 
-    <header class="hero">
-        <div class="hero-content">
-            <span class="platform-chip">Native for macOS 15.6+</span>
-            <h1>Reclaim the disk space<br>your <span class="accent">AI tools</span> forgot.</h1>
-            <p class="tagline">One sidebar. Every major AI app. Gigabytes of recoverable cache.</p>
-            <p class="subtitle">Aichive scans the caches, logs, session data and temporary files left behind by Claude, VS Code, GitHub Copilot, Gemini, Ollama, ChatGPT, Codex, Cursor and LM Studio — then moves anything you select to the Trash. Never permanently deleted.</p>
-            <div class="cta-row">
-                <a href="https://apps.apple.com/us/app/aichive/id6763231602" class="app-store-badge" aria-label="Download Aichive on the App Store" ping="/ping">
-                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
-                </a>
-                <a href="#apps" class="btn btn-secondary">See what it cleans</a>
-            </div>
-            <img src="banner.png" alt="Aichive — macOS utility cleaning up AI app caches" class="hero-image">
-        </div>
-    </header>
-
-    <main>
-        <section id="apps" class="apps">
-            <div class="wrap">
-                <span class="section-eyebrow">Coverage</span>
-                <h2 class="section-title">Nine AI apps. One clean sidebar.</h2>
-                <p class="section-lede">Aichive shows each supported app as its own tab with the real app icon and a live size badge. Apps you don't have installed appear dimmed.</p>
-
-                <div class="app-grid">
-                    <div class="app-tile" style="--tile-color: var(--claude);">
-                        <div class="app-icon">C</div>
-                        <div class="app-name">Claude</div>
-                        <div class="app-footprint">CLI · Desktop · Worktrees</div>
-                        <div class="app-detail">Electron caches, VM bundles, session data, stale worktrees and <code>/tmp/claude-*</code> directories.</div>
-                    </div>
-                    <div class="app-tile" style="--tile-color: var(--vscode);">
-                        <div class="app-icon">&lt;/&gt;</div>
-                        <div class="app-name">VS Code</div>
-                        <div class="app-footprint">With Claude Code</div>
-                        <div class="app-detail">Browser cache, cached workers, downloaded extension packages, duplicate old Claude Code extension versions.</div>
-                    </div>
-                    <div class="app-tile" style="--tile-color: var(--copilot);">
-                        <div class="app-icon">✧</div>
-                        <div class="app-name">GitHub Copilot</div>
-                        <div class="app-footprint">VS Code + gh CLI</div>
-                        <div class="app-detail">Extension state, chat history, old github.copilot and github.copilot-chat versions, gh-copilot CLI cache.</div>
-                    </div>
-                    <div class="app-tile" style="--tile-color: var(--gemini);">
-                        <div class="app-icon">★</div>
-                        <div class="app-name">Gemini CLI</div>
-                        <div class="app-footprint">Google AI</div>
-                        <div class="app-detail">Temporary files. Credentials and settings are shown but locked from deletion.</div>
-                    </div>
-                    <div class="app-tile" style="--tile-color: var(--ollama);">
-                        <div class="app-icon">◆</div>
-                        <div class="app-name">Ollama</div>
-                        <div class="app-footprint">Local LLM runner</div>
-                        <div class="app-detail">Manifests, app-support data, logs. Model weights flagged as caution — they re-download.</div>
-                    </div>
-                    <div class="app-tile" style="--tile-color: var(--chatgpt);">
-                        <div class="app-icon">◉</div>
-                        <div class="app-name">ChatGPT</div>
-                        <div class="app-footprint">OpenAI desktop</div>
-                        <div class="app-detail">Electron browser cache, code cache, GPU cache, logs and app cache.</div>
-                    </div>
-                    <div class="app-tile" style="--tile-color: var(--codex);">
-                        <div class="app-icon">&gt;_</div>
-                        <div class="app-name">Codex</div>
-                        <div class="app-footprint">OpenAI CLI</div>
-                        <div class="app-detail">Plugin runtimes, vendor imports, browser-use cache, event logs. Up to 800 MB of regenerable data per install.</div>
-                    </div>
-                    <div class="app-tile" style="--tile-color: var(--cursor);">
-                        <div class="app-icon">▸</div>
-                        <div class="app-name">Cursor</div>
-                        <div class="app-footprint">AI code editor</div>
-                        <div class="app-detail">Same cleanup pattern as VS Code. Session backups and extensions marked caution.</div>
-                    </div>
-                    <div class="app-tile" style="--tile-color: var(--lmstudio);">
-                        <div class="app-icon">▣</div>
-                        <div class="app-name">LM Studio</div>
-                        <div class="app-footprint">Local model studio</div>
-                        <div class="app-detail">Cache, logs and downloaded models. Model files need re-download after cleanup.</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="gallery">
-            <div class="wrap">
-                <span class="section-eyebrow">Inside the app</span>
-                <h2 class="section-title">A native macOS experience, not a web wrapper.</h2>
-                <p class="section-lede">Sidebar navigation, segmented tabs, SF Symbols, traffic-light window controls. Every detail feels like it belongs on your Mac because it is built on SwiftUI.</p>
-
-                <div class="gallery-grid">
-                    <div class="shot">
-                        <figure>
-                            <img src="shot-claude-list.png" alt="Aichive scanning Claude — list view showing 14.19 GB across 45 items" loading="lazy">
-                        </figure>
-                        <div class="shot-caption">
-                            <span class="shot-kicker" style="--shot-color: var(--claude);">List · Claude</span>
-                            <span class="shot-title">14 GB of caches, logs and VM bundles grouped by category.</span>
-                        </div>
-                    </div>
-
-                    <div class="shot">
-                        <figure>
-                            <img src="shot-vscode-list.png" alt="Aichive scanning VS Code — Safe, Use Caution and Do Not Delete sections with extension package sizes" loading="lazy">
-                        </figure>
-                        <div class="shot-caption">
-                            <span class="shot-kicker" style="--shot-color: var(--vscode);">List · VS Code</span>
-                            <span class="shot-title">Old Claude Code extensions flagged automatically as safe to delete.</span>
-                        </div>
-                    </div>
-
-                    <div class="shot">
-                        <figure>
-                            <img src="shot-gemini-list.png" alt="Aichive scanning Gemini CLI — showing safe temp files, caution-flagged accounts and locked OAuth credentials" loading="lazy">
-                        </figure>
-                        <div class="shot-caption">
-                            <span class="shot-kicker" style="--shot-color: var(--gemini);">List · Gemini CLI</span>
-                            <span class="shot-title">OAuth credentials shown but locked — the UI refuses to select them.</span>
-                        </div>
-                    </div>
-
-                    <div class="shot">
-                        <figure>
-                            <img src="shot-claude-chart.png" alt="Aichive storage chart for Claude — horizontal bars showing each item's footprint" loading="lazy">
-                        </figure>
-                        <div class="shot-caption">
-                            <span class="shot-kicker" style="--shot-color: var(--claude);">Chart · Claude</span>
-                            <span class="shot-title">See the hogs at a glance. One 11 GB VM bundle, dozens of small caches.</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="bento">
-            <div class="wrap">
-                <span class="section-eyebrow">Why it's different</span>
-                <h2 class="section-title">Not a sledgehammer. A scalpel.</h2>
-                <p class="section-lede">Generic cleaners don't know the difference between your chat history and a 40 GB cache blob. Aichive does — because every path was audited by hand.</p>
-
-                <div class="bento-grid">
-                    <div class="bento-cell span-3 bento-accent">
-                        <div class="pill-icon">↺</div>
-                        <h3>Trash, never permanent</h3>
-                        <p>Every selected item is moved via <code>FileManager.trashItem</code>. If you change your mind, restore from the Trash like any other file.</p>
-                    </div>
-                    <div class="bento-cell span-3">
-                        <div class="pill-icon">◉</div>
-                        <h3>Audited paths</h3>
-                        <p>Every scan location was verified on a real machine. We know which files are regenerable caches and which hold your settings — and label them accordingly.</p>
-                    </div>
-                    <div class="bento-cell span-2">
-                        <div class="pill-icon">○</div>
-                        <h3>No account. No telemetry.</h3>
-                        <p>Runs entirely on your Mac. Nothing leaves your machine.</p>
-                    </div>
-                    <div class="bento-cell span-2">
-                        <div class="pill-icon">⇅</div>
-                        <h3>Per-app views</h3>
-                        <p>List and chart views for each app. Sort by size. Select what to remove individually.</p>
-                    </div>
-                    <div class="bento-cell span-2">
-                        <div class="pill-icon">⟳</div>
-                        <h3>Smart duplicates</h3>
-                        <p>When you have two versions of Claude Code installed, the older one is flagged as safe to delete automatically.</p>
-                    </div>
-                    <div class="bento-cell span-6">
-                        <div class="pill-icon">✻</div>
-                        <h3>One sidebar. Nine apps. Growing with every update.</h3>
-                        <p>New AI tools arrive all the time. As they become popular, we audit their file layout and add them as a new tab — with the same safety classification you see today. No configuration, no subscriptions.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="safety" class="safety">
-            <div class="wrap">
-                <span class="section-eyebrow">Safety model</span>
-                <h2 class="section-title">Three colors. No ambiguity.</h2>
-                <p class="section-lede">Every scanned path is classified before you see it. The same colors appear throughout the app — green, orange, red — and the UI refuses to let you select the red ones.</p>
-
-                <div class="safety-rows">
-                    <div class="safety-row tier-safe">
-                        <div class="safety-label"><span class="safety-dot"></span>Safe</div>
-                        <div class="safety-body"><strong>Regenerated automatically.</strong> HTTP caches, compiled workers, log files, temp directories, downloaded extension packages. Delete without concern.</div>
-                        <div class="safety-meta">Selectable by default</div>
-                    </div>
-                    <div class="safety-row tier-caution">
-                        <div class="safety-label"><span class="safety-dot"></span>Caution</div>
-                        <div class="safety-body"><strong>Removable, but with consequences.</strong> Model weights require re-download (gigabytes). Extensions need reinstalling. Workspace storage loses chat and search history.</div>
-                        <div class="safety-meta">Selectable, clearly warned</div>
-                    </div>
-                    <div class="safety-row tier-unsafe">
-                        <div class="safety-label"><span class="safety-dot"></span>Do not delete</div>
-                        <div class="safety-body"><strong>Settings, credentials, configuration.</strong> OAuth tokens, user preferences, MCP configs, plugin settings. Shown for visibility but the UI will not let you select them.</div>
-                        <div class="safety-meta">Lock icon, non-selectable</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="how" class="flow">
-            <div class="wrap">
-                <span class="section-eyebrow">Flow</span>
-                <h2 class="section-title">Scan. Review. Trash.</h2>
-                <p class="section-lede">No configuration, no profiles, no preset cleanup recipes. Just three steps you can stop at any time.</p>
-
-                <div class="flow-steps">
-                    <div class="flow-step">
-                        <h3>Pick an app</h3>
-                        <p>The sidebar shows every supported app with its real icon. Tap one — Aichive scans it in the background and shows every discovered item sorted by size.</p>
-                    </div>
-                    <div class="flow-step">
-                        <h3>Review &amp; select</h3>
-                        <p>See each path with its category, safety level, and size. Flip between a grouped list and a horizontal bar chart. Select everything safe with one click, or pick individually.</p>
-                    </div>
-                    <div class="flow-step">
-                        <h3>Move to Trash</h3>
-                        <p>A final confirmation shows exactly how many items and how many megabytes. Aichive moves them to the Trash and re-scans so you can see what's left.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="requirements">
-            <div class="wrap">
-                <span class="section-eyebrow">Requirements</span>
-                <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Runs on modern Macs.</h2>
-                <div class="req-chips">
-                    <div class="req-chip">macOS 15.6 or later</div>
-                    <div class="req-chip">Apple Silicon or Intel</div>
-                    <div class="req-chip">No network required</div>
-                    <div class="req-chip">No account, no tracking</div>
-                </div>
-            </div>
-        </section>
-
-        <section id="support" class="support">
-            <div class="wrap">
-                <span class="section-eyebrow">Support</span>
-                <h2 class="section-title">Questions, bug reports, feature ideas?</h2>
-                <p class="section-lede">Email me directly. I read everything and usually reply within a day.</p>
-                <a href="mailto:walter.tengler@gmail.com?subject=Aichive" class="support-card">
-                    <span class="support-icon">✉</span>
-                    <span class="support-email">walter.tengler@gmail.com</span>
-                </a>
-            </div>
-        </section>
-
-        <section class="disclaimer-strip">
-            <div class="wrap">
-                <p class="disclaimer-text">
-                    <strong>Disclaimer.</strong> Aichive moves selected files to the macOS Trash — never permanent deletion — and every cleanup requires your explicit confirmation. Items flagged <em>Do not delete</em> cannot be selected in the UI. However, no software is guaranteed bug-free, and file layouts used by third-party AI apps can change at any time. Always maintain your own backups. Aichive is provided <em>as is</em> without warranty of any kind; the author accepts no liability for any data loss, loss of work, or other damages resulting from use of this software. Full terms in the <a href="imprint.html">imprint</a>.
-                </p>
-            </div>
-        </section>
-    </main>
-
+<section class="step" id="scan">
+  <div class="stephead"><span class="num">01</span><div><p class="kicker">Scan</p><h2>Every AI app in one sidebar</h2></div></div>
+  <figure><img src="img/list-codex.png" alt="ChatGPT and Codex: 5 GB found, almost all of it plugin runtimes and caches."></figure>
+  <div class="cols"><p>The sidebar lists all 18 supported apps with their real icons. Each installed app is scanned in the background, and its size appears next to its name as soon as the scan is done. Apps you don't have are dimmed.</p><p>Open an app to see every folder and file Aichive found for it, largest first, with its path, a category such as Cache, Logs or VM Bundles, and its size on disk. Sizes are the space actually used, the same figure <code>du</code> reports.</p></div>
+</section>
+<section class="step" id="rate">
+  <div class="stephead"><span class="num">02</span><div><p class="kicker">Rate</p><h2>Three ratings, decided before you see the list</h2></div></div>
+  <figure><img src="img/list-vscode.png" alt="VS Code: downloaded extension packages are safe, an older Claude Code extension needs care."></figure>
+  <div class="cols"><p>Every item arrives already rated, and the list is grouped by rating:</p><ul class="tiers"><li><b class="t-safe">Safe to delete</b> Caches, logs and temporary files that the app rebuilds by itself.</li><li><b class="t-caution">Use caution</b> Removable, but with a cost: models download again, an extension is reinstalled, chat history or recordings are gone.</li><li><b class="t-unsafe">Do not delete</b> Settings, credentials, MCP configurations, transcripts and the CLI build you are running. Shown so you know they exist, but they can't be selected.</li></ul><p>The ratings come from auditing each app's file layout by hand. When two versions of an extension or CLI are installed, the one in use is locked and the older ones are offered for removal.</p></div>
+</section>
+<section class="step" id="chart">
+  <div class="stephead"><span class="num">03</span><div><p class="kicker">See</p><h2>The space at a glance</h2></div></div>
+  <figure><img src="img/chart-claude.png" alt="Storage chart for Claude, colour-coded by rating."></figure>
+  <div class="cols"><p>Switch from the list to the chart to see each item as a bar in its rating's colour. One 11 GB VM bundle next to dozens of small caches is obvious in a second.</p><p>The header shows the total found, the total selected and the number of items, and updates as you select.</p></div>
+</section>
+<section class="step" id="trash">
+  <div class="stephead"><span class="num">04</span><div><p class="kicker">Clean</p><h2>Nothing moves without your confirmation</h2></div></div>
+  <figure><img src="img/confirm-claude.png" alt="The confirmation names the Use caution items and warns that Claude is still running."></figure>
+  <div class="cols"><p>Select all safe items with one click, or pick items one by one. <b>Move to Trash</b> then asks first and says how many items and how much space are involved.</p><p>If the selection includes Use caution items, the confirmation lists each one by name and size, and the button says so. If the app is still running, you are told to quit it first.</p><p>Everything goes to the macOS Trash. Nothing is deleted permanently, so you can put anything back until you empty the Trash. After cleaning, Aichive scans again and shows what is left.</p></div>
+</section>
+<section class="step" id="guide">
+  <div class="stephead"><span class="num">05</span><div><p class="kicker">Learn</p><h2>A guide for every app</h2></div></div>
+  <figure><img src="img/guide-codex.png" alt="Cleanup Guide for ChatGPT and Codex."></figure>
+  <div class="cols"><p>The Cleanup Guide (Shift-Command-?) explains, app by app, what Aichive removes, what it never touches, what to do before cleaning and what to expect afterwards. It is also one click away from every app's toolbar.</p></div>
+</section>
+<section class="step" id="private">
+  <div class="stephead"><span class="num">06</span><div><p class="kicker">Private</p><h2>Everything stays on your Mac</h2></div></div>
+  <figure><img src="img/gate-claude.png" alt="The one-time welcome screen that asks for your home folder."></figure>
+  <div class="cols"><p>Aichive asks once for access to your home folder, and only your real home folder is accepted. It reads file names, sizes and dates, never the contents of a file.</p><p>There is no account, no cloud, no telemetry, no analytics and no advertising, and Aichive needs no network connection.</p></div>
+</section>
+<section class="section" id="apps">
+  <h2>18 AI apps</h2>
+  <p>Each app was audited by hand on a real Mac: which folders are caches that rebuild themselves, which hold your models or history, and which must never be touched. New apps are added as they become popular.</p>
+  <div class="apps"><div class="appcol"><h3>Assistants and agents</h3><ul><li>Claude (Desktop and Code)</li><li>ChatGPT and Codex</li><li>ChatGPT Classic</li><li>ChatGPT Atlas</li><li>Gemini CLI</li><li>GitHub Copilot</li><li>OpenCode</li></ul></div><div class="appcol"><h3>AI editors</h3><ul><li>VS Code</li><li>Cursor</li><li>Antigravity</li><li>Kiro</li><li>Windsurf (Devin Desktop)</li><li>Zed</li></ul></div><div class="appcol"><h3>Local models and voice</h3><ul><li>Ollama</li><li>LM Studio</li><li>Hugging Face</li><li>MacWhisper</li><li>Superwhisper</li></ul></div></div>
+</section>
+<section class="section"><dl class="facts">
+<div><dt>Requires</dt><dd>macOS 15.6 Sequoia or later, Apple Silicon or Intel</dd></div>
+<div><dt>Languages</dt><dd>English, German, French, Spanish, Italian, Portuguese, Chinese (Simplified), Korean</dd></div>
+<div><dt>Network</dt><dd>None needed. No account, no tracking.</dd></div>
+<div><dt>Removal</dt><dd>To the macOS Trash only, after your confirmation</dd></div>
+</dl></section>
+<section class="section support" id="support"><h2>Support</h2><p>Questions, bug reports or an AI app you'd like covered? Write to <a href="mailto:walter.tengler@gmail.com?subject=Aichive">walter.tengler@gmail.com</a>. I read everything and usually reply within a day.</p></section>
+<section class="cta"><h2>Take the space back.</h2><a href="https://apps.apple.com/us/app/aichive/id6763231602" class="badge" ping="/ping"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store"></a></section>
+<p class="disclaimer"><strong>Disclaimer.</strong> Aichive moves selected files to the macOS Trash, never deleting them permanently, and every cleanup requires your explicit confirmation. Items rated <em>Do not delete</em> cannot be selected. However, no software is guaranteed bug-free, and the file layouts of third-party AI apps can change at any time. Always keep your own backups. Aichive is provided <em>as is</em> without warranty of any kind; the author accepts no liability for any data loss, loss of work or other damages resulting from its use. Full terms in the <a href="imprint.html">imprint</a>.</p>
     <footer>
         <div class="footer-wrap">
             <div class="footer-links footer-primary">
