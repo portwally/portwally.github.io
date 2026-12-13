@@ -22,6 +22,17 @@
             <a href="#support">Support</a>
             <a href="privacy.html">Privacy</a>
         </div>
+        <details class="nav-menu">
+            <summary aria-label="Menu"><span class="nav-menu-icon" aria-hidden="true"></span></summary>
+            <div class="nav-menu-panel">
+                <a href="#stores">Stores</a>
+                <a href="#features">Features</a>
+                <a href="#gallery">Screenshots</a>
+                <a href="#how">How it works</a>
+                <a href="#support">Support</a>
+                <a href="privacy.html">Privacy</a>
+            </div>
+        </details>
     </nav>
 
     <header class="hero">
@@ -287,5 +298,11 @@
             </div>
         </div>
     </footer>
+    <script>
+        // Close the phone menu after a link is chosen, or when tapping outside it.
+        const navMenu = document.querySelector('.nav-menu');
+        navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { navMenu.open = false; }));
+        document.addEventListener('click', event => { if (!navMenu.contains(event.target)) navMenu.open = false; });
+    </script>
 </body>
 </html>
