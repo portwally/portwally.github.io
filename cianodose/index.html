@@ -71,6 +71,15 @@ a{color:var(--cyan)}
 .step h3{display:inline;font-size:18px}
 .step p{color:var(--muted);margin-top:10px;font-size:15px}
 
+/* ---------- at a glance ---------- */
+.glance{margin:80px auto 0;text-align:center}
+.glance h2{font-size:30px;letter-spacing:-.01em}
+.glance p{color:var(--muted);margin-top:8px}
+.gallery{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 24px 26px;margin:0 -24px;
+  scrollbar-width:thin;scrollbar-color:rgba(169,225,255,.35) transparent}
+.gallery a{flex:0 0 min(78%,820px);scroll-snap-align:center;border-radius:14px;overflow:hidden;
+  box-shadow:0 0 0 1px var(--line),0 24px 48px rgba(0,0,0,.45)}
+.gallery img{width:100%;height:auto;display:block;aspect-ratio:16/10}
 /* ---------- manual ---------- */
 .manual{display:grid;grid-template-columns:230px 1fr;gap:48px;margin-top:90px;padding-bottom:40px}
 .toc{position:sticky;top:24px;align-self:start;font-size:14px}
@@ -135,6 +144,18 @@ footer .apps a{margin:0 8px;white-space:nowrap}
     <div class="step"><b>1</b><h3>Set up</h3><p>Choose the profile (paper, emulsion, light source) and type the reading from your UVA meter. The time appears at once.</p></div>
     <div class="step"><b>2</b><h3>Expose</h3><p>Start the timer. If the light changes, type the new reading: the rest of the time is worked out from the dose still missing.</p></div>
     <div class="step"><b>3</b><h3>Rate</h3><p>When the print is dry, say whether it is too light, perfect or too dark. The next print gets the right dose.</p></div>
+  </div>
+</section>
+
+<section class="wrap glance">
+  <h2>At a glance</h2>
+  <p>The five screens you use while printing. Swipe or scroll sideways.</p>
+  <div class="gallery">
+    <a href="img/store/01-calculator.jpg"><img src="img/store/01-calculator.jpg" alt="Measure the light. Get the exposure time." loading="lazy" width="1440" height="900"></a>
+    <a href="img/store/02-timer.jpg"><img src="img/store/02-timer.jpg" alt="The timer counts dose, not seconds" loading="lazy" width="1440" height="900"></a>
+    <a href="img/store/03-teststrip.jpg"><img src="img/store/03-teststrip.jpg" alt="Test strips with a signal for every strip" loading="lazy" width="1440" height="900"></a>
+    <a href="img/store/04-rating.jpg"><img src="img/store/04-rating.jpg" alt="Rate the dry print. The next one gets better." loading="lazy" width="1440" height="900"></a>
+    <a href="img/store/05-log.jpg"><img src="img/store/05-log.jpg" alt="Every print in your log, with a photo" loading="lazy" width="1440" height="900"></a>
   </div>
 </section>
 
