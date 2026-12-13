@@ -5,112 +5,190 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://portwally.com/EUEnergyMonitor/de/">
     <title>EU Energy Monitor - Europäische Energiedaten in Echtzeit</title>
-    <meta name="description" content="Verfolgen Sie Stromerzeugung, Anteil erneuerbarer Energien, Strompreise und Gasspeicherstände in ganz Europa in Echtzeit. Kostenlose App für iOS und macOS.">
+    <meta name="description" content="Europas Energie in Echtzeit: Strommix, Strompreise, Gasspeicher, Energieflüsse, Kraftstoffpreise und eine Karte des Stromnetzes. Kostenlose App für iPhone, iPad und Mac.">
     <meta name="keywords" content="EU Energie, Stromerzeugung, erneuerbare Energie, Strompreise, Gasspeicher, Europa, Energiemonitor">
     <meta property="og:title" content="EU Energy Monitor - Europäische Energiedaten in Echtzeit">
     <meta property="og:description" content="Verfolgen Sie Stromerzeugung, Anteil erneuerbarer Energien, Strompreise und Gasspeicherstände in ganz Europa.">
     <meta property="og:image" content="../EUEnergyMonitor-banner.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../home.css">
     <link rel="alternate" hreflang="en" href="../">
     <link rel="alternate" hreflang="de" href="./">
     <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-    <nav>
-        <div class="container">
-            <a href="./" class="logo">
-                <span class="logo-icon">⚡</span>
-                EU Energy Monitor
-            </a>
-            <div class="nav-links">
-                <a href="#features">Funktionen</a>
-                <a href="#data">Datenquellen</a>
-                <a href="privacy.html">Datenschutz</a>
-                <a href="impressum.html">Impressum</a>
-                <div class="lang-switch">
-                    <a href="../">EN</a>
-                    <a href="./" class="active">DE</a>
-                </div>
-            </div>
-        </div>
-    </nav>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./"><b>⚡</b> EU Energy Monitor</a>
+    <div class="links">
+      <a href="#dashboard">Funktionen</a>
+      <a href="#mac">Mac</a>
+      <a href="#sources">Daten</a>
+      <a href="privacy.html">Datenschutz</a>
+      <a class="lang" href="../">EN</a>
+      <a href="./" class="lang active">DE</a>
+    </div>
+  </div>
+</nav>
 
-    <main>
-        <section class="hero">
-            <div class="container">
-                <img src="../EUEnergyMonitor-banner.png" alt="EU Energy Monitor App Screenshots" class="hero-banner">
-                <h1>EU Energy Monitor</h1>
-                <p class="subtitle">Stromerzeugung, Anteil erneuerbarer Energien, Strompreise und Gasspeicherdaten für ganz Europa - in Echtzeit auf Ihrem Gerät.</p>
-                <a href="https://apps.apple.com/us/app/eu-energy-monitor/id6758897025" target="_blank" ping="/ping">
-                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Im App Store laden" class="app-store-badge">
-                </a>
-            </div>
-        </section>
+<header class="hero">
+  <img class="banner" src="../EUEnergyMonitor-banner.png" alt="">
+  <div class="copy">
+    <div class="wrap">
+      <h1>Europas Energie,<br>in Echtzeit.</h1>
+      <p class="lede">Strommix, Strompreise, Gasspeicher, Energieflüsse über Grenzen, Kraftstoffpreise und das Stromnetz selbst, aus offiziellen Quellen, in einer App für iPhone, iPad und Mac.</p>
+      <div class="badges">
+        <a href="https://apps.apple.com/us/app/eu-energy-monitor/id6758897025" target="_blank" ping="/ping"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Laden im App Store"></a>
+        <span>Kostenlos · iPhone, iPad und Mac · 6 Sprachen</span>
+      </div>
+    </div>
+  </div>
+</header>
 
-        <section class="features" id="features">
-            <div class="container">
-                <h2 class="section-title">Alles Wichtige zur europäischen Energieversorgung</h2>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">🌱</div>
-                        <h3>Anteil Erneuerbarer Energien</h3>
-                        <p>Sehen Sie den aktuellen Anteil erneuerbarer Energien am Strommix. Verfolgen Sie Solar-, Wind-, Wasser- und Biomasseproduktion in Echtzeit.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">⚡</div>
-                        <h3>Stromerzeugung</h3>
-                        <p>Detaillierte Aufschlüsselung der Stromproduktion nach Energiequelle. Interaktive Diagramme zeigen 24-Stunden-Erzeugungsmuster.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">💶</div>
-                        <h3>Strompreise</h3>
-                        <p>Day-Ahead Strompreise in EUR/MWh und ct/kWh. Sehen Sie Preistrends und finden Sie die besten Zeiten für energieintensive Aufgaben.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🔥</div>
-                        <h3>Gasspeicherstände</h3>
-                        <p>Überwachen Sie die Füllstände der Erdgasspeicher in ganz Europa. Verfolgen Sie Ein- und Ausspeicherungstrends.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🗺️</div>
-                        <h3>Grenzüberschreitende Stromflüsse</h3>
-                        <p>Visualisieren Sie den Stromaustausch zwischen Ländern. Sehen Sie, wer Strom exportiert und importiert.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🇪🇺</div>
-                        <h3>26 Europäische Länder</h3>
-                        <p>Abdeckung der gesamten EU und darüber hinaus. Von Portugal bis Finnland, von Irland bis Griechenland.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="intro">
+  <div class="wrap">
+    <ul>
+      <li>Offizielle Daten, kein Konto</li>
+      <li>Jeder Bildschirm zeigt, wie aktuell seine Daten sind</li>
+      <li>English, Deutsch, Español, Français, Italiano, Polski</li>
+    </ul>
+  </div>
+</section>
 
-        <section class="data-sources" id="data">
-            <div class="container">
-                <h2 class="section-title">Vertrauenswürdige Datenquellen</h2>
-                <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
-                    Alle Daten stammen von offiziellen europäischen Energieinstitutionen und Transparenzplattformen.
-                </p>
-                <div class="sources-list">
-                    <div class="source-item">
-                        <span>🔌 Energy-Charts.info</span>
-                    </div>
-                    <div class="source-item">
-                        <span>⚡ ENTSO-E Transparenz</span>
-                    </div>
-                    <div class="source-item">
-                        <span>🔥 GIE AGSI+</span>
-                    </div>
-                    <div class="source-item">
-                        <span>🌍 ENTSOG</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
+<main class="wrap">
 
-    <footer>
+  <section class="feature" id="dashboard">
+    <div class="shot"><img src="../images/de/iphone-dashboard.jpg" alt="Dashboard"></div>
+    <div class="text">
+      <div class="kicker">Dashboard</div>
+      <h2>Dein Land auf einen Blick</h2>
+      <p>Öffne die App und du siehst, wo dein Land gerade steht: wie viel Strom erneuerbar ist, was er kostet, wie voll die Gasspeicher sind und wie sauber der Strommix ist.</p>
+      <p>Wähle dein Land einmal in den Einstellungen. Alle anderen Bildschirme starten dann auch dort.</p>
+      <dl>
+        <dt>Erneuerbare</dt><dd>Anteil von Solar, Wind, Wasser und Biomasse am aktuellen Mix</dd>
+        <dt>Preis</dt><dd>Aktueller Day-Ahead-Preis in Cent pro kWh</dd>
+        <dt>CO₂-Intensität</dt><dd>Gramm pro kWh, aus dem Mix mit IPCC-Emissionsfaktoren geschätzt</dd>
+        <dt>Vorräte</dt><dd>Gas- und Ölreserven und wie viele Tage sie beim aktuellen Verbrauch reichen</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="feature flip" id="power">
+    <div class="shot"><img src="../images/de/iphone-power.jpg" alt="Stromerzeugung"></div>
+    <div class="text">
+      <div class="kicker">Strom</div>
+      <h2>Woher der Strom kommt</h2>
+      <p>Der Strom-Bildschirm zeigt die Erzeugung der letzten 24 Stunden nach Quelle, von Kernkraft und Braunkohle bis Offshore-Wind und Solar. Man sieht, wie mittags die Solarenergie steigt und abends Gas die Lücke füllt.</p>
+      <p>Darunter zeigt die Day-Ahead-Preiskurve, wann Strom billig und wann er teuer ist, mit einer Markierung für die aktuelle Stunde.</p>
+      <div class="source"><strong>Quelle:</strong> Energy-Charts (Fraunhofer ISE)</div>
+    </div>
+  </section>
+
+  <section class="feature" id="gas">
+    <div class="shot"><img src="../images/de/iphone-gas.jpg" alt="Gasspeicher"></div>
+    <div class="text">
+      <div class="kicker">Gas</div>
+      <h2>Reicht das Gas für den Winter?</h2>
+      <p>Der Füllstand der Gasspeicher jedes Landes, der Trend der letzten Tage und wie lange das Gas bei der aktuellen Entnahme reicht.</p>
+      <p>Das Diagramm stellt dieses Jahr neben das Vorjahr, mit den EU-Zielen von 90 % und 80 % als gestrichelte Linien. So sieht man sofort, ob die Speicher vorne oder hinten liegen.</p>
+      <div class="source"><strong>Quelle:</strong> GIE AGSI+ (Gas Infrastructure Europe)</div>
+    </div>
+  </section>
+
+  <section class="feature flip" id="flows">
+    <div class="shot"><img src="../images/de/iphone-flows.jpg" alt="Energieflüsse"></div>
+    <div class="text">
+      <div class="kicker">Flüsse</div>
+      <h2>Wer liefert Strom an wen</h2>
+      <p>Eine Karte der grenzüberschreitenden Strom- und Gasflüsse in Europa. Grüne Länder exportieren, rote importieren, und wandernde Punkte zeigen die Richtung auf jeder Leitung.</p>
+      <p>Darunter: die größten Flüsse und die Import- und Exportbilanz jedes Landes.</p>
+      <div class="source"><strong>Quellen:</strong> ENTSO-E (Strom), ENTSOG (Gas)</div>
+    </div>
+  </section>
+
+  <section class="feature" id="reserves">
+    <div class="shot"><img src="../images/de/iphone-reserves.jpg" alt="Energiereserven"></div>
+    <div class="text">
+      <div class="kicker">Reserven</div>
+      <h2>Über 200 Speicherstandorte auf einer Karte</h2>
+      <p>Gasspeicher, Ölterminals und Kohlestandorte in ganz Europa. Nahe Standorte werden gruppiert; tippe auf eine Gruppe zum Vergrößern und auf einen Standort für Betreiber und Live-Daten.</p>
+      <p>Nationale Ölvorräte in Tagen und Kohlevorräte in Tonnen vervollständigen das Bild.</p>
+      <div class="source"><strong>Quellen:</strong> GIE AGSI+, Eurostat</div>
+    </div>
+  </section>
+
+  <section class="feature flip" id="fuel">
+    <div class="shot"><img src="../images/de/iphone-fuel.jpg" alt="Kraftstoffpreise"></div>
+    <div class="text">
+      <div class="kicker">Kraftstoff</div>
+      <h2>Was ein Liter überall in der EU kostet</h2>
+      <p>Preise für Benzin, Diesel, Autogas und Heizöl in allen 27 Mitgliedstaaten, mit Rangliste, Preisverlauf und Steueranteil.</p>
+      <div class="source"><strong>Quelle:</strong> Weekly Oil Bulletin der EU (Europäische Kommission)</div>
+    </div>
+  </section>
+
+  <section class="feature" id="overview">
+    <div class="shot"><img src="../images/de/iphone-euOverview.jpg" alt="EU-Übersicht"></div>
+    <div class="text">
+      <div class="kicker">EU-Übersicht</div>
+      <h2>Alle Mitgliedstaaten nebeneinander</h2>
+      <p>EU-weite Gasspeicher, der durchschnittliche Anteil erneuerbarer Energien und die Kohlevorräte, dazu der Speicherstand jedes Landes als Ring, sodass Ausreißer sofort auffallen.</p>
+    </div>
+  </section>
+
+  <section class="feature flip" id="details">
+    <div class="shot"><img src="../images/de/iphone-euDetails.jpg" alt="Karte EU-Details"></div>
+    <div class="text">
+      <div class="kicker">EU-Details</div>
+      <h2>Das Stromnetz auf dem Globus</h2>
+      <p>Eine interaktive Karte der europäischen Energieinfrastruktur: Hochspannungsleitungen nach Spannung eingefärbt, Umspannwerke, Gas- und Ölpipelines und Schifffahrtsrouten, darüber die Live-Flüsse.</p>
+      <p>Wechsle zwischen Globus und flacher Karte sowie zwischen Straßen-, Dunkel-, Satelliten- und Nachtstil.</p>
+      <div class="source"><strong>Quelle:</strong> OpenStreetMap-Mitwirkende</div>
+    </div>
+  </section>
+
+</main>
+
+<section class="mac" id="mac">
+  <div class="wrap">
+    <div class="kicker">Auf dem Mac</div>
+    <h2>Auch für den großen Bildschirm</h2>
+    <p>Die Mac-App hat alle Funktionen, mit einer Seitenleiste zum Wechseln und Platz für die ganze Karte auf einmal. Kostenlos, ohne Werbung.</p>
+    <img src="../images/de/mac-euDetails.jpg" alt="EU Energy Monitor auf dem Mac">
+    <div class="caption">EU-Details auf dem Mac, mit den Kartenebenen in der Seitenleiste</div>
+  </div>
+</section>
+
+<section class="wrap sources" id="sources">
+  <div>
+    <h2>Woher die Zahlen kommen</h2>
+    <p>Alles in der App stammt von offiziellen europäischen Institutionen und Transparenzplattformen. Nichts wird heimlich hochgerechnet: Schätzungen wie die CO₂-Intensität sind als solche gekennzeichnet, und jeder Bildschirm zeigt, wie alt seine Daten sind.</p>
+  </div>
+  <table>
+    <tr><td>Energy-Charts</td><td>Erzeugung und Preise (Fraunhofer ISE)</td></tr>
+    <tr><td>GIE AGSI+</td><td>Gasspeicher</td></tr>
+    <tr><td>ENTSO-E</td><td>Grenzüberschreitende Stromflüsse</td></tr>
+    <tr><td>ENTSOG</td><td>Grenzüberschreitende Gasflüsse</td></tr>
+    <tr><td>Eurostat</td><td>Öl- und Kohlevorräte</td></tr>
+    <tr><td>Weekly Oil Bulletin der EU</td><td>Kraftstoffpreise</td></tr>
+    <tr><td>OpenStreetMap</td><td>Stromleitungen, Pipelines, Umspannwerke</td></tr>
+  </table>
+</section>
+
+<section class="wrap facts">
+  <div><h3>Sechs Sprachen</h3><p>Deutsch, Englisch, Spanisch, Französisch, Italienisch und Polnisch, mit Zahlen und Daten im gewohnten Format.</p></div>
+  <div><h3>Barrierearm</h3><p>Größere Schrift, VoiceOver und Dunkelmodus werden überall unterstützt.</p></div>
+  <div><h3>Privat</h3><p>Kein Konto nötig. Die iPhone-App zeigt Werbung, und ein Einwilligungsformular lässt dich wählen, wie sie deine Daten nutzen darf. <a href="privacy.html">Datenschutzerklärung</a></p></div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Hol dir EU Energy Monitor</h2>
+    <a href="https://apps.apple.com/us/app/eu-energy-monitor/id6758897025" target="_blank" ping="/ping"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Laden im App Store" style="height:54px"></a>
+  </div>
+</section>
+
+<footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-links">

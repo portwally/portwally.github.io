@@ -5,112 +5,190 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://portwally.com/EUEnergyMonitor/">
     <title>EU Energy Monitor - Real-Time European Energy Data</title>
-    <meta name="description" content="Track real-time power generation, renewable energy share, electricity prices, and gas storage across Europe. Free app for iOS and macOS.">
+    <meta name="description" content="Europe's energy as it happens: power mix, electricity prices, gas storage, cross-border flows, fuel prices and a map of the grid. Free app for iPhone, iPad and Mac.">
     <meta name="keywords" content="EU energy, power generation, renewable energy, electricity prices, gas storage, Europe, energy monitor">
     <meta property="og:title" content="EU Energy Monitor - Real-Time European Energy Data">
     <meta property="og:description" content="Track real-time power generation, renewable energy share, electricity prices, and gas storage across Europe.">
     <meta property="og:image" content="EUEnergyMonitor-banner.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home.css">
     <link rel="alternate" hreflang="de" href="de/">
     <link rel="alternate" hreflang="en" href="./">
     <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-    <nav>
-        <div class="container">
-            <a href="./" class="logo">
-                <span class="logo-icon">⚡</span>
-                EU Energy Monitor
-            </a>
-            <div class="nav-links">
-                <a href="#features">Features</a>
-                <a href="#data">Data Sources</a>
-                <a href="privacy.html">Privacy</a>
-                <a href="impressum.html">Impressum</a>
-                <div class="lang-switch">
-                    <a href="./" class="active">EN</a>
-                    <a href="de/">DE</a>
-                </div>
-            </div>
-        </div>
-    </nav>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./"><b>⚡</b> EU Energy Monitor</a>
+    <div class="links">
+      <a href="#dashboard">Features</a>
+      <a href="#mac">Mac</a>
+      <a href="#sources">Data</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="./" class="lang active">EN</a>
+      <a class="lang" href="de/">DE</a>
+    </div>
+  </div>
+</nav>
 
-    <main>
-        <section class="hero">
-            <div class="container">
-                <img src="EUEnergyMonitor-banner.png" alt="EU Energy Monitor App Screenshots" class="hero-banner">
-                <h1>EU Energy Monitor</h1>
-                <p class="subtitle">Real-time power generation, renewable energy share, electricity prices, and gas storage data for all of Europe - at your fingertips.</p>
-                <a href="https://apps.apple.com/us/app/eu-energy-monitor/id6758897025" target="_blank" ping="/ping">
-                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" class="app-store-badge">
-                </a>
-            </div>
-        </section>
+<header class="hero">
+  <img class="banner" src="EUEnergyMonitor-banner.png" alt="">
+  <div class="copy">
+    <div class="wrap">
+      <h1>Europe's energy,<br>as it happens.</h1>
+      <p class="lede">Power mix, electricity prices, gas storage, cross-border flows, fuel prices and the grid itself, from official sources, in one app for iPhone, iPad and Mac.</p>
+      <div class="badges">
+        <a href="https://apps.apple.com/us/app/eu-energy-monitor/id6758897025" target="_blank" ping="/ping"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store"></a>
+        <span>Free · iPhone, iPad and Mac · 6 languages</span>
+      </div>
+    </div>
+  </div>
+</header>
 
-        <section class="features" id="features">
-            <div class="container">
-                <h2 class="section-title">Everything You Need to Know About European Energy</h2>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">🌱</div>
-                        <h3>Renewable Energy Share</h3>
-                        <p>See the current percentage of renewable energy in the power mix. Track solar, wind, hydro, and biomass production in real-time.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">⚡</div>
-                        <h3>Power Generation</h3>
-                        <p>Detailed breakdown of electricity production by source. Interactive charts showing 24-hour generation patterns.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">💶</div>
-                        <h3>Electricity Prices</h3>
-                        <p>Day-ahead electricity prices in EUR/MWh and ct/kWh. See price trends and find the best times for energy-intensive tasks.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🔥</div>
-                        <h3>Gas Storage Levels</h3>
-                        <p>Monitor natural gas storage fill levels across Europe. Track injection and withdrawal trends.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🗺️</div>
-                        <h3>Cross-Border Flows</h3>
-                        <p>Visualize electricity trade between countries. See who exports and imports power across Europe.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🇪🇺</div>
-                        <h3>26 European Countries</h3>
-                        <p>Coverage across the EU and beyond. From Portugal to Finland, from Ireland to Greece.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="intro">
+  <div class="wrap">
+    <ul>
+      <li>Official data, no account</li>
+      <li>Every screen shows how current its data is</li>
+      <li>English, Deutsch, Español, Français, Italiano, Polski</li>
+    </ul>
+  </div>
+</section>
 
-        <section class="data-sources" id="data">
-            <div class="container">
-                <h2 class="section-title">Trusted Data Sources</h2>
-                <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
-                    All data comes from official European energy institutions and transparency platforms.
-                </p>
-                <div class="sources-list">
-                    <div class="source-item">
-                        <span>🔌 Energy-Charts.info</span>
-                    </div>
-                    <div class="source-item">
-                        <span>⚡ ENTSO-E Transparency</span>
-                    </div>
-                    <div class="source-item">
-                        <span>🔥 GIE AGSI+</span>
-                    </div>
-                    <div class="source-item">
-                        <span>🌍 ENTSOG</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
+<main class="wrap">
 
-    <footer>
+  <section class="feature" id="dashboard">
+    <div class="shot"><img src="images/iphone-dashboard.jpg" alt="Dashboard"></div>
+    <div class="text">
+      <div class="kicker">Dashboard</div>
+      <h2>Your country at a glance</h2>
+      <p>Open the app and you see where your country stands right now: how much of its electricity is renewable, what it costs, how full the gas storage is and how clean the power mix is.</p>
+      <p>Pick your country once in Settings. Every other screen starts there too.</p>
+      <dl>
+        <dt>Renewables</dt><dd>Share of solar, wind, hydro and biomass in the current mix</dd>
+        <dt>Price</dt><dd>Current day-ahead price in cents per kWh</dd>
+        <dt>CO₂ intensity</dt><dd>Grams per kWh, estimated from the mix with IPCC emission factors</dd>
+        <dt>Storage</dt><dd>Gas and oil reserves, and how many days they last at the current rate</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="feature flip" id="power">
+    <div class="shot"><img src="images/iphone-power.jpg" alt="Power generation"></div>
+    <div class="text">
+      <div class="kicker">Power</div>
+      <h2>Where the electricity comes from</h2>
+      <p>The power screen breaks the last 24 hours of generation down by source, from nuclear and lignite to offshore wind and solar. You can watch solar rise at noon and gas fill the evening gap.</p>
+      <p>Below it, the day-ahead price curve shows when power is cheap and when it's expensive, with a marker for the current hour.</p>
+      <div class="source"><strong>Source:</strong> Energy-Charts (Fraunhofer ISE)</div>
+    </div>
+  </section>
+
+  <section class="feature" id="gas">
+    <div class="shot"><img src="images/iphone-gas.jpg" alt="Gas storage"></div>
+    <div class="text">
+      <div class="kicker">Gas</div>
+      <h2>Is there enough gas for winter?</h2>
+      <p>The fill level of every country's gas storage, the trend of the last days and how long it lasts at the current withdrawal rate.</p>
+      <p>The chart puts this year next to last year, with the EU's 90% and 80% targets as dashed lines, so you can see at a glance whether storage is ahead or behind.</p>
+      <div class="source"><strong>Source:</strong> GIE AGSI+ (Gas Infrastructure Europe)</div>
+    </div>
+  </section>
+
+  <section class="feature flip" id="flows">
+    <div class="shot"><img src="images/iphone-flows.jpg" alt="Energy flows"></div>
+    <div class="text">
+      <div class="kicker">Flows</div>
+      <h2>Who sends power to whom</h2>
+      <p>A map of Europe's cross-border electricity and gas flows. Green countries export, red ones import, and moving dots show the direction along each line.</p>
+      <p>Underneath: the largest flows and each country's import and export balance.</p>
+      <div class="source"><strong>Sources:</strong> ENTSO-E (electricity), ENTSOG (gas)</div>
+    </div>
+  </section>
+
+  <section class="feature" id="reserves">
+    <div class="shot"><img src="images/iphone-reserves.jpg" alt="Energy reserves"></div>
+    <div class="text">
+      <div class="kicker">Reserves</div>
+      <h2>More than 200 storage sites on one map</h2>
+      <p>Gas storage facilities, oil terminals and coal sites across Europe. Nearby sites are grouped; tap a group to zoom in, tap a site for its operator and live data.</p>
+      <p>National oil stocks in days of supply and coal stocks in tonnes complete the picture.</p>
+      <div class="source"><strong>Sources:</strong> GIE AGSI+, Eurostat</div>
+    </div>
+  </section>
+
+  <section class="feature flip" id="fuel">
+    <div class="shot"><img src="images/iphone-fuel.jpg" alt="Fuel prices"></div>
+    <div class="text">
+      <div class="kicker">Fuel</div>
+      <h2>What a litre costs, everywhere in the EU</h2>
+      <p>Petrol, diesel, LPG and heating oil prices for all 27 member states, with a ranking, the price history and how much of the price is tax.</p>
+      <div class="source"><strong>Source:</strong> EU Weekly Oil Bulletin (European Commission)</div>
+    </div>
+  </section>
+
+  <section class="feature" id="overview">
+    <div class="shot"><img src="images/iphone-euOverview.jpg" alt="EU overview"></div>
+    <div class="text">
+      <div class="kicker">EU Overview</div>
+      <h2>All member states side by side</h2>
+      <p>EU-wide gas storage, the average renewable share and coal stocks, then every country's storage level as a ring, so the outliers jump out.</p>
+    </div>
+  </section>
+
+  <section class="feature flip" id="details">
+    <div class="shot"><img src="images/iphone-euDetails.jpg" alt="EU Details map"></div>
+    <div class="text">
+      <div class="kicker">EU Details</div>
+      <h2>The grid, on a globe</h2>
+      <p>An interactive map of Europe's energy infrastructure: high-voltage power lines coloured by voltage, substations, gas and oil pipelines and shipping lanes, with the live flows on top.</p>
+      <p>Switch between globe and flat map, and between street, dark, satellite and night styles.</p>
+      <div class="source"><strong>Source:</strong> OpenStreetMap contributors</div>
+    </div>
+  </section>
+
+</main>
+
+<section class="mac" id="mac">
+  <div class="wrap">
+    <div class="kicker">On the Mac</div>
+    <h2>Made for the big screen too</h2>
+    <p>The Mac app has every feature, with a sidebar to move between them and room to see the whole map at once. Free, no ads.</p>
+    <img src="images/mac-euDetails.jpg" alt="EU Energy Monitor on the Mac">
+    <div class="caption">EU Details on the Mac, with the map layer controls in the sidebar</div>
+  </div>
+</section>
+
+<section class="wrap sources" id="sources">
+  <div>
+    <h2>Where the numbers come from</h2>
+    <p>Everything in the app comes from official European institutions and transparency platforms. Nothing is modelled behind your back: estimates like CO₂ intensity are labelled as such, and every screen says how old its data is.</p>
+  </div>
+  <table>
+    <tr><td>Energy-Charts</td><td>Generation and prices (Fraunhofer ISE)</td></tr>
+    <tr><td>GIE AGSI+</td><td>Gas storage</td></tr>
+    <tr><td>ENTSO-E</td><td>Cross-border electricity flows</td></tr>
+    <tr><td>ENTSOG</td><td>Cross-border gas flows</td></tr>
+    <tr><td>Eurostat</td><td>Oil and coal stocks</td></tr>
+    <tr><td>EU Weekly Oil Bulletin</td><td>Fuel prices</td></tr>
+    <tr><td>OpenStreetMap</td><td>Power lines, pipelines, substations</td></tr>
+  </table>
+</section>
+
+<section class="wrap facts">
+  <div><h3>Six languages</h3><p>English, German, Spanish, French, Italian and Polish, with numbers and dates in your local format.</p></div>
+  <div><h3>Accessible</h3><p>Larger text, VoiceOver and dark mode are supported throughout.</p></div>
+  <div><h3>Private</h3><p>No account needed. The iPhone app shows ads, and a consent form lets you choose how they may use your data. <a href="privacy.html">Privacy policy</a></p></div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Get EU Energy Monitor</h2>
+    <a href="https://apps.apple.com/us/app/eu-energy-monitor/id6758897025" target="_blank" ping="/ping"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" style="height:54px"></a>
+  </div>
+</section>
+
+<footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-links">
