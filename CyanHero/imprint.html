@@ -1,153 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Legal Notice - CyanHero</title>
-    <meta name="description" content="Legal Notice / Imprint for CyanHero">
-    <meta name="robots" content="noindex, nofollow">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal Notice - CyanHero</title>
+<meta name="description" content="Legal Notice / Imprint for CyanHero">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../assets/icons/cyanhero.png">
+<link rel="apple-touch-icon" href="../assets/icons/cyanhero.png">
+<script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+:root {
+  --paper: #f4f1e9; --rule: #d6cfbf;
+  --ink: #0f2b57; --text: #2f3a4c; --dim: #6b7280;
+  --blue: #123a73; --blue-deep: #0b2347;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--paper); color: var(--text); line-height: 1.75; -webkit-font-smoothing: antialiased; }
+a { color: var(--ink); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.serif { font-family: 'Newsreader', Georgia, serif; font-weight: 500; letter-spacing: -.015em; }
+.mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+/* Masthead, as on the homepage */
+.mast { border-bottom: 1px solid var(--rule); }
+.mast .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 18px; padding-bottom: 18px; gap: 16px; }
+.mast .name { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.mast .name img { width: 28px; height: 28px; border-radius: 7px; }
+.mast .back { font-size: 14px; color: var(--text); text-decoration: none; }
+.mast .back:hover { color: var(--ink); }
 
-        :root {
-            --primary: #00CED1;
-            --primary-dark: #40E0D0;
-            --bg-dark: #1C1C1E;
-            --bg-darker: #000000;
-            --bg-card: #2C2C2E;
-            --text-primary: #FFFFFF;
-            --text-tertiary: #98989D;
-            --border: #38383A;
-            --shadow: rgba(0, 0, 0, 0.5);
-        }
+/* Title */
+.title { padding: 72px 0 40px; }
+.title .label { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin-bottom: 18px; }
+.title h1 { font-size: clamp(42px, 6vw, 76px); line-height: 1; color: var(--ink); }
+.title .updated { margin-top: 16px; font-size: 13px; color: var(--dim); }
 
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-darker);
-            color: var(--text-primary);
-            line-height: 1.6;
-        }
+/* Text column */
+.doc { max-width: 760px; padding-bottom: 96px; }
+.doc h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 500; letter-spacing: -.01em; font-size: 30px; line-height: 1.15; color: var(--ink); border-top: 1px solid var(--ink); padding-top: 18px; margin: 56px 0 14px; }
+.doc p { margin-bottom: 14px; }
+.doc ul { list-style: none; margin: 6px 0 14px; }
+.doc li { padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.doc li:last-child { border-bottom: 0; }
+.doc strong { color: var(--ink); font-weight: 600; }
+.summary { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 26px 0; margin: 8px 0 8px; }
+.summary h3 { font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 26px; color: var(--ink); margin-bottom: 10px; }
+.summary p { font-size: 17px; margin: 0; }
+.summary + h2 { margin-top: 48px; }
+.doc .closing { margin-top: 56px; }
 
-        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+/* Legal notice details */
+.facts { display: grid; grid-template-columns: 220px 1fr; border-top: 1px solid var(--ink); margin-bottom: 8px; }
+.facts dt, .facts dd { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.facts dt { font-size: 13px; color: var(--ink); letter-spacing: .06em; }
+.facts dd { font-size: 16px; }
 
-        header {
-            background: var(--bg-dark);
-            border-bottom: 1px solid var(--border);
-            text-align: center;
-            padding: 80px 20px 60px;
-        }
+/* Short footer for the legal pages */
+footer { background: var(--blue-deep); color: #9fb2cc; padding: 28px 0; font-size: 13.5px; }
+.fbottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.fbottom a { color: #d6e0ee; text-decoration: none; margin-right: 18px; }
+.fbottom a:hover { color: var(--paper); }
 
-        h1 { font-size: 3em; font-weight: 700; margin-bottom: 15px; }
-        .subtitle { font-size: 1.3em; font-weight: 300; opacity: 0.95; }
-
-        main { padding: 80px 0; }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--primary);
-            text-decoration: none;
-            font-size: 1.05em;
-            font-weight: 500;
-            margin-bottom: 40px;
-        }
-        .back-link::before { content: "\2190"; font-size: 1.3em; }
-        .back-link:hover { color: var(--primary-dark); }
-
-        .content-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 60px;
-            box-shadow: 0 2px 8px var(--shadow);
-        }
-
-        h2 { font-size: 1.6em; font-weight: 700; margin: 40px 0 20px; color: var(--primary); }
-        h2:first-child { margin-top: 0; }
-
-        .info-block { margin-bottom: 25px; }
-        .info-block .label { color: var(--text-tertiary); font-size: 0.9em; margin-bottom: 5px; }
-        .info-block .value { color: var(--text-primary); font-size: 1.1em; }
-        .info-block .value a { color: var(--primary); text-decoration: none; }
-
-        p { color: #EBEBF5; margin-bottom: 15px; line-height: 1.8; }
-
-        footer {
-            background: var(--bg-dark);
-            border-top: 1px solid var(--border);
-            padding: 40px 0;
-            text-align: center;
-            margin-top: 80px;
-        }
-
-        .footer-links { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin: 20px 0; }
-        .footer-links a { color: white; text-decoration: none; opacity: 0.8; }
-        .footer-links a:hover { opacity: 1; }
-        .footer-bottom { padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); opacity: 0.6; margin-top: 20px; }
-
-        @media (max-width: 768px) {
-            h1 { font-size: 2.2em; }
-            header { padding: 60px 20px 40px; }
-            .content-card { padding: 40px 30px; }
-        }
-    </style>
-    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+@media (max-width: 700px) {
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .facts dt { padding-bottom: 0; border-bottom: 0; }
+  .title { padding: 52px 0 28px; }
+  .doc h2 { font-size: 26px; }
+}
+</style>
 </head>
 <body>
-    <header>
-        <h1>Legal Notice</h1>
-        <p class="subtitle">CyanHero</p>
-    </header>
 
-    <main>
-        <div class="container">
-            <a href="index.html" class="back-link">Back to CyanHero</a>
+<div class="mast">
+  <div class="wrap">
+    <a class="name" href="index.html"><img src="../assets/icons/cyanhero.png" alt="" width="28" height="28">CyanHero</a>
+    <a class="back" href="index.html">← Back to CyanHero</a>
+  </div>
+</div>
 
-            <div class="content-card">
-                <h2>Information according to Decreto-Lei 7/2004</h2>
+<header class="title">
+  <div class="wrap">
+    <div class="label">CyanHero</div>
+    <h1 class="serif">Legal Notice</h1>
+  </div>
+</header>
 
-                <div class="info-block">
-                    <p class="label">Name</p>
-                    <p class="value">Walter Tengler</p>
-                </div>
+<main class="wrap">
+  <div class="doc">
+    <h2>Information according to Decreto-Lei 7/2004</h2>
+    <dl class="facts">
+      <dt class="mono">Name</dt><dd>Walter Tengler</dd>
+      <dt class="mono">Address</dt><dd>Rua do Cruzeiro 217<br>4910-253 Moledo<br>Portugal</dd>
+      <dt class="mono">Tax Identification Number (NIF)</dt><dd>241940141</dd>
+      <dt class="mono">Contact</dt><dd><a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a></dd>
+    </dl>
 
-                <div class="info-block">
-                    <p class="label">Address</p>
-                    <p class="value">Rua do Cruzeiro 217<br>4910-253 Moledo<br>Portugal</p>
-                </div>
+    <h2>Disclaimer</h2>
+    <p>The content of this website is for general information purposes only. While we strive to keep the information accurate and up-to-date, we make no representations or warranties of any kind about the completeness, accuracy, or reliability of the information.</p>
+  </div>
+</main>
 
-                <div class="info-block">
-                    <p class="label">Tax Identification Number (NIF)</p>
-                    <p class="value">241940141</p>
-                </div>
-
-                <div class="info-block">
-                    <p class="label">Contact</p>
-                    <p class="value"><a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a></p>
-                </div>
-
-                <h2>Disclaimer</h2>
-                <p>The content of this website is for general information purposes only. While we strive to keep the information accurate and up-to-date, we make no representations or warranties of any kind about the completeness, accuracy, or reliability of the information.</p>
-            </div>
-        </div>
-    </main>
-
-    <footer>
-        <div class="container">
-            <div class="footer-links">
-                <a href="index.html">CyanHero</a>
-                <a href="../RetroGraphicsConverter/">Retro Graphics Converter</a>
-                <a href="privacy.html" rel="nofollow">Privacy Policy</a>
-                <a href="mailto:walter.tengler@gmail.com">Email</a>
-            </div>
-            <div class="footer-bottom">
-                <div>Made with love for alternative process photographers</div>
-                <div style="font-size: 0.85em; opacity: 0.6; margin-top: 10px;">Walter Tengler</div>
-            </div>
-        </div>
-    </footer>
+<footer>
+  <div class="wrap fbottom">
+    <div><a href="index.html">CyanHero</a><a href="privacy.html" rel="nofollow">Privacy Policy</a><a href="mailto:walter.tengler@gmail.com">Contact</a><a href="../">All apps</a></div>
+    <div>Made with ♥ in Portugal · Walter Tengler · 2026</div>
+  </div>
+</footer>
 </body>
 </html>

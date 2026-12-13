@@ -1,335 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - CyanHero</title>
-    <meta name="description" content="CyanHero Privacy Policy - Complete privacy protection with no data collection.">
-    <meta name="robots" content="noindex">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy - CyanHero</title>
+<meta name="description" content="CyanHero Privacy Policy: images are processed on your Mac; only the optional UV Index tool goes online.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../assets/icons/cyanhero.png">
+<link rel="apple-touch-icon" href="../assets/icons/cyanhero.png">
+<script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+:root {
+  --paper: #f4f1e9; --rule: #d6cfbf;
+  --ink: #0f2b57; --text: #2f3a4c; --dim: #6b7280;
+  --blue: #123a73; --blue-deep: #0b2347;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--paper); color: var(--text); line-height: 1.75; -webkit-font-smoothing: antialiased; }
+a { color: var(--ink); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.serif { font-family: 'Newsreader', Georgia, serif; font-weight: 500; letter-spacing: -.015em; }
+.mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+/* Masthead, as on the homepage */
+.mast { border-bottom: 1px solid var(--rule); }
+.mast .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 18px; padding-bottom: 18px; gap: 16px; }
+.mast .name { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.mast .name img { width: 28px; height: 28px; border-radius: 7px; }
+.mast .back { font-size: 14px; color: var(--text); text-decoration: none; }
+.mast .back:hover { color: var(--ink); }
 
-        :root {
-            --primary: #1a5f7a;
-            --primary-dark: #134b5f;
-            --primary-light: #2980b9;
-            --cyan: #1a5f7a;
-            --cyan-light: #3498db;
-            --bg-light: #f8f9fa;
-            --bg-white: #ffffff;
-            --bg-card: #ffffff;
-            --bg-section: #eef4f7;
-            --text-primary: #2c3e50;
-            --text-secondary: #34495e;
-            --text-tertiary: #7f8c8d;
-            --border: #d5e1e8;
-            --shadow: rgba(26, 95, 122, 0.1);
-            --shadow-dark: rgba(0, 0, 0, 0.1);
-        }
+/* Title */
+.title { padding: 72px 0 40px; }
+.title .label { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin-bottom: 18px; }
+.title h1 { font-size: clamp(42px, 6vw, 76px); line-height: 1; color: var(--ink); }
+.title .updated { margin-top: 16px; font-size: 13px; color: var(--dim); }
 
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: var(--bg-light);
-            color: var(--text-primary);
-            line-height: 1.8;
-            -webkit-font-smoothing: antialiased;
-        }
+/* Text column */
+.doc { max-width: 760px; padding-bottom: 96px; }
+.doc h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 500; letter-spacing: -.01em; font-size: 30px; line-height: 1.15; color: var(--ink); border-top: 1px solid var(--ink); padding-top: 18px; margin: 56px 0 14px; }
+.doc p { margin-bottom: 14px; }
+.doc ul { list-style: none; margin: 6px 0 14px; }
+.doc li { padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.doc li:last-child { border-bottom: 0; }
+.doc strong { color: var(--ink); font-weight: 600; }
+.summary { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 26px 0; margin: 8px 0 8px; }
+.summary h3 { font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 26px; color: var(--ink); margin-bottom: 10px; }
+.summary p { font-size: 17px; margin: 0; }
+.summary + h2 { margin-top: 48px; }
+.doc .closing { margin-top: 56px; }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 60px 20px;
-        }
+/* Legal notice details */
+.facts { display: grid; grid-template-columns: 220px 1fr; border-top: 1px solid var(--ink); margin-bottom: 8px; }
+.facts dt, .facts dd { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.facts dt { font-size: 13px; color: var(--ink); letter-spacing: .06em; }
+.facts dd { font-size: 16px; }
 
-        header {
-            background: url('cyanhero-header.png') center center;
-            background-size: cover;
-            padding: 60px 20px;
-            text-align: center;
-            margin-bottom: 0;
-            color: var(--primary);
-        }
+/* Short footer for the legal pages */
+footer { background: var(--blue-deep); color: #9fb2cc; padding: 28px 0; font-size: 13.5px; }
+.fbottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.fbottom a { color: #d6e0ee; text-decoration: none; margin-right: 18px; }
+.fbottom a:hover { color: var(--paper); }
 
-        header .container {
-            padding: 0 20px;
-        }
-
-        h1 {
-            font-size: 3em;
-            font-weight: 700;
-            margin-bottom: 10px;
-            letter-spacing: -0.02em;
-            color: var(--primary);
-            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
-        }
-
-        .app-name {
-            font-size: 1.3em;
-            color: var(--text-secondary);
-            margin-bottom: 20px;
-        }
-
-        .last-updated {
-            font-size: 0.95em;
-            color: var(--text-tertiary);
-            margin-top: 15px;
-        }
-
-        .main-content {
-            background: var(--bg-section);
-            padding: 60px 0;
-        }
-
-        .content {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 50px 40px;
-            margin-bottom: 40px;
-            box-shadow: 0 4px 16px var(--shadow);
-        }
-
-        h2 {
-            font-size: 1.8em;
-            font-weight: 600;
-            margin: 40px 0 20px 0;
-            color: var(--cyan);
-        }
-
-        h2:first-child {
-            margin-top: 0;
-        }
-
-        p {
-            margin-bottom: 20px;
-            color: var(--text-secondary);
-        }
-
-        .highlight-box {
-            background: rgba(26, 95, 122, 0.08);
-            border-left: 4px solid var(--cyan);
-            padding: 25px;
-            margin: 30px 0;
-            border-radius: 8px;
-        }
-
-        .highlight-box h3 {
-            font-size: 1.3em;
-            margin-bottom: 15px;
-            color: var(--cyan);
-        }
-
-        .highlight-box p {
-            color: var(--text-secondary);
-        }
-
-        ul {
-            margin: 20px 0;
-            padding-left: 30px;
-        }
-
-        li {
-            margin-bottom: 12px;
-            color: var(--text-secondary);
-        }
-
-        li strong {
-            color: var(--text-primary);
-        }
-
-        .back-link {
-            display: inline-block;
-            margin-top: 40px;
-            padding: 14px 28px;
-            background: var(--primary);
-            color: white;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px var(--shadow);
-        }
-
-        .back-link:hover {
-            background: var(--primary-light);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px var(--shadow-dark);
-        }
-
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            color: white;
-            background: var(--primary);
-        }
-
-        footer p {
-            color: white;
-            opacity: 0.9;
-        }
-
-        footer .credit {
-            margin-top: 10px;
-            font-size: 0.9em;
-            opacity: 0.7;
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2em;
-            }
-
-            .content {
-                padding: 30px 25px;
-            }
-
-            header {
-                padding: 40px 20px;
-            }
-        }
-    </style>
-    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+@media (max-width: 700px) {
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .facts dt { padding-bottom: 0; border-bottom: 0; }
+  .title { padding: 52px 0 28px; }
+  .doc h2 { font-size: 26px; }
+}
+</style>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <h1>Privacy Policy</h1>
-            <div class="app-name">CyanHero</div>
-            <div class="last-updated">Last Updated: October 2026</div>
+
+<div class="mast">
+  <div class="wrap">
+    <a class="name" href="index.html"><img src="../assets/icons/cyanhero.png" alt="" width="28" height="28">CyanHero</a>
+    <a class="back" href="index.html">← Back to CyanHero</a>
+  </div>
+</div>
+
+<header class="title">
+  <div class="wrap">
+    <div class="label">CyanHero</div>
+    <h1 class="serif">Privacy Policy</h1>
+    <div class="updated">Last Updated: October 2026</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="doc">
+        <div class="summary">
+            <h3>Your Privacy is Guaranteed</h3>
+            <p><strong>CyanHero does not collect or store any of your personal data.</strong> This app is designed with complete privacy protection. All image processing happens entirely on your local computer, and your images never leave your device. The only information that leaves your Mac is the location of a place you choose yourself in the optional UV Index tool, as described under Network Activity below.</p>
         </div>
-    </header>
 
-    <div class="main-content">
-        <div class="container">
-            <div class="content">
-                <div class="highlight-box">
-                    <h3>🔒 Your Privacy is Guaranteed</h3>
-                    <p style="margin-bottom: 0;"><strong>CyanHero does not collect or store any of your personal data.</strong> This app is designed with complete privacy protection. All image processing happens entirely on your local computer, and your images never leave your device. The only information that leaves your Mac is the location of a place you choose yourself in the optional UV Index tool, as described under Network Activity below.</p>
-                </div>
+        <h2>Data Collection</h2>
+        <p><strong>CyanHero collects ZERO data.</strong> Specifically:</p>
+        <ul>
+            <li>No personal information is collected</li>
+            <li>No user analytics or telemetry</li>
+            <li>No tracking of app usage</li>
+            <li>No access to your Mac's location</li>
+            <li>No crash reports or diagnostic data sent to developers</li>
+            <li>No advertising identifiers or cookies</li>
+        </ul>
 
-                <h2>Data Collection</h2>
-                <p><strong>CyanHero collects ZERO data.</strong> Specifically:</p>
-                <ul>
-                    <li>No personal information is collected</li>
-                    <li>No user analytics or telemetry</li>
-                    <li>No tracking of app usage</li>
-                    <li>No access to your Mac's location</li>
-                    <li>No crash reports or diagnostic data sent to developers</li>
-                    <li>No advertising identifiers or cookies</li>
-                </ul>
+        <h2>Image Processing</h2>
+        <p>All image processing operations are performed entirely on your local Mac:</p>
+        <ul>
+            <li><strong>Local Processing:</strong> Images are processed using your Mac's CPU and GPU only</li>
+            <li><strong>No Cloud Services:</strong> Images are never uploaded to any server or cloud service</li>
+            <li><strong>Your Files Stay Yours:</strong> Only you have access to your images and negatives</li>
+            <li><strong>Complete Control:</strong> You choose where files are saved on your computer</li>
+        </ul>
 
-                <h2>Image Processing</h2>
-                <p>All image processing operations are performed entirely on your local Mac:</p>
-                <ul>
-                    <li><strong>Local Processing:</strong> Images are processed using your Mac's CPU and GPU only</li>
-                    <li><strong>No Cloud Services:</strong> Images are never uploaded to any server or cloud service</li>
-                    <li><strong>Your Files Stay Yours:</strong> Only you have access to your images and negatives</li>
-                    <li><strong>Complete Control:</strong> You choose where files are saved on your computer</li>
-                </ul>
+        <h2>File Access</h2>
+        <p>CyanHero only accesses files that you explicitly select:</p>
+        <ul>
+            <li>The app can only read images you choose to import</li>
+            <li>The app can only write files to locations you authorize</li>
+            <li>All file access is sandboxed according to macOS security standards</li>
+            <li>No background file scanning or indexing occurs</li>
+        </ul>
 
-                <h2>File Access</h2>
-                <p>CyanHero only accesses files that you explicitly select:</p>
-                <ul>
-                    <li>The app can only read images you choose to import</li>
-                    <li>The app can only write files to locations you authorize</li>
-                    <li>All file access is sandboxed according to macOS security standards</li>
-                    <li>No background file scanning or indexing occurs</li>
-                </ul>
+        <h2>Network Activity</h2>
+        <p>Making negatives, editing images, curves and printing all work <strong>completely offline</strong>. The app only connects to the internet when you use the optional <strong>UV Index</strong> tool:</p>
+        <ul>
+            <li><strong>UV data:</strong> when you click "Get UV Data", the latitude and longitude of the place you selected are sent to the OpenUV service to retrieve the current UV index and today's forecast</li>
+            <li><strong>Map and place search:</strong> the map, searching for a place, and looking up a place's name and time zone use Apple Maps, which receives your search text or the coordinates of the place you selected</li>
+            <li><strong>You choose the place:</strong> CyanHero never reads your Mac's location. Only the coordinates of a place you search for, click on the map, or type in are sent</li>
+            <li><strong>Nothing personal is sent:</strong> no name, account, device identifier, images, or other personal information is included. As with any internet request, these services can see your IP address</li>
+            <li><strong>Nothing is stored by the developer:</strong> results are kept briefly in the app's memory to avoid repeat requests and are discarded when you quit</li>
+            <li>The app does not check for updates automatically</li>
+        </ul>
 
-                <h2>Network Activity</h2>
-                <p>Making negatives, editing images, curves and printing all work <strong>completely offline</strong>. The app only connects to the internet when you use the optional <strong>UV Index</strong> tool:</p>
-                <ul>
-                    <li><strong>UV data:</strong> when you click "Get UV Data", the latitude and longitude of the place you selected are sent to the OpenUV service to retrieve the current UV index and today's forecast</li>
-                    <li><strong>Map and place search:</strong> the map, searching for a place, and looking up a place's name and time zone use Apple Maps, which receives your search text or the coordinates of the place you selected</li>
-                    <li><strong>You choose the place:</strong> CyanHero never reads your Mac's location. Only the coordinates of a place you search for, click on the map, or type in are sent</li>
-                    <li><strong>Nothing personal is sent:</strong> no name, account, device identifier, images, or other personal information is included. As with any internet request, these services can see your IP address</li>
-                    <li><strong>Nothing is stored by the developer:</strong> results are kept briefly in the app's memory to avoid repeat requests and are discarded when you quit</li>
-                    <li>The app does not check for updates automatically</li>
-                </ul>
+        <h2>Curve Files and Presets</h2>
+        <p>Tone curve files (.acv) are stored and processed locally:</p>
+        <ul>
+            <li>Bundled preset curves are included in the app package</li>
+            <li>Custom curves you load or save remain on your computer only</li>
+            <li>No curve data is shared or synchronized</li>
+        </ul>
 
-                <h2>Curve Files and Presets</h2>
-                <p>Tone curve files (.acv) are stored and processed locally:</p>
-                <ul>
-                    <li>Bundled preset curves are included in the app package</li>
-                    <li>Custom curves you load or save remain on your computer only</li>
-                    <li>No curve data is shared or synchronized</li>
-                </ul>
+        <h2>Print Settings</h2>
+        <p>Print configuration and page layout settings:</p>
+        <ul>
+            <li>Print settings are saved locally using macOS standard preferences</li>
+            <li>These settings are never transmitted outside your device</li>
+            <li>You can clear these settings at any time through macOS settings</li>
+        </ul>
 
-                <h2>Print Settings</h2>
-                <p>Print configuration and page layout settings:</p>
-                <ul>
-                    <li>Print settings are saved locally using macOS standard preferences</li>
-                    <li>These settings are never transmitted outside your device</li>
-                    <li>You can clear these settings at any time through macOS settings</li>
-                </ul>
+        <h2>Third-Party Services</h2>
+        <p>Only the optional UV Index tool uses outside services, and only when you use it:</p>
+        <ul>
+            <li><strong>OpenUV</strong> (<a href="https://www.openuv.io">openuv.io</a>) provides the UV index, forecast and sun times for the coordinates you select</li>
+            <li><strong>Apple Maps</strong> provides the map, place search, and place names and time zones, under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a></li>
+        </ul>
+        <p><strong>CyanHero uses no other third-party services:</strong></p>
+        <ul>
+            <li>No analytics frameworks (e.g., Google Analytics, Mixpanel)</li>
+            <li>No crash reporting services (e.g., Crashlytics, Sentry)</li>
+            <li>No advertising networks or SDKs</li>
+            <li>No social media integrations</li>
+            <li>No cloud storage providers</li>
+        </ul>
 
-                <h2>Third-Party Services</h2>
-                <p>Only the optional UV Index tool uses outside services, and only when you use it:</p>
-                <ul>
-                    <li><strong>OpenUV</strong> (<a href="https://www.openuv.io">openuv.io</a>) provides the UV index, forecast and sun times for the coordinates you select</li>
-                    <li><strong>Apple Maps</strong> provides the map, place search, and place names and time zones, under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a></li>
-                </ul>
-                <p><strong>CyanHero uses no other third-party services:</strong></p>
-                <ul>
-                    <li>No analytics frameworks (e.g., Google Analytics, Mixpanel)</li>
-                    <li>No crash reporting services (e.g., Crashlytics, Sentry)</li>
-                    <li>No advertising networks or SDKs</li>
-                    <li>No social media integrations</li>
-                    <li>No cloud storage providers</li>
-                </ul>
+        <h2>App Store Distribution</h2>
+        <p>If you purchase CyanHero from the Mac App Store:</p>
+        <ul>
+            <li>Apple processes your payment and transaction data according to their privacy policy</li>
+            <li>The developer does not receive any personal payment information</li>
+            <li>CyanHero itself still collects zero data on your device</li>
+        </ul>
 
-                <h2>App Store Distribution</h2>
-                <p>If you purchase CyanHero from the Mac App Store:</p>
-                <ul>
-                    <li>Apple processes your payment and transaction data according to their privacy policy</li>
-                    <li>The developer does not receive any personal payment information</li>
-                    <li>CyanHero itself still collects zero data on your device</li>
-                </ul>
+        <h2>Open Source Transparency</h2>
+        <p>CyanHero's source code is available on GitHub:</p>
+        <ul>
+            <li>You can review the complete source code to verify privacy claims</li>
+            <li>The code is open for security audits and community review</li>
+            <li>No hidden code or obfuscated functionality</li>
+        </ul>
 
-                <h2>Open Source Transparency</h2>
-                <p>CyanHero's source code is available on GitHub:</p>
-                <ul>
-                    <li>You can review the complete source code to verify privacy claims</li>
-                    <li>The code is open for security audits and community review</li>
-                    <li>No hidden code or obfuscated functionality</li>
-                </ul>
+        <h2>Changes to This Policy</h2>
+        <p>Any changes to this privacy policy will be:</p>
+        <ul>
+            <li>Posted on this page with an updated date</li>
+            <li>Announced on the GitHub repository</li>
+            <li>Will never compromise the core principle: zero data collection</li>
+        </ul>
 
-                <h2>Changes to This Policy</h2>
-                <p>Any changes to this privacy policy will be:</p>
-                <ul>
-                    <li>Posted on this page with an updated date</li>
-                    <li>Announced on the GitHub repository</li>
-                    <li>Will never compromise the core principle: zero data collection</li>
-                </ul>
+        <h2>Contact</h2>
+        <p>If you have questions about this privacy policy, you can:</p>
+        <ul>
+            <li>Open an issue on the GitHub repository</li>
+            <li>Contact the developer through the support channels listed on the CyanHero website</li>
+        </ul>
 
-                <h2>Contact</h2>
-                <p>If you have questions about this privacy policy, you can:</p>
-                <ul>
-                    <li>Open an issue on the GitHub repository</li>
-                    <li>Contact the developer through the support channels listed on the CyanHero website</li>
-                </ul>
-
-                <div class="highlight-box">
-                    <h3>Privacy Commitment</h3>
-                    <p style="margin-bottom: 0;">CyanHero is built on a foundation of complete user privacy. Your images, your work, and your creative process are entirely your own. This app exists solely as a tool to help you create beautiful alternative process prints, and it does so without compromising your privacy in any way.</p>
-                </div>
-
-                <a href="index.html" class="back-link">← Back to CyanHero</a>
-            </div>
+        <div class="summary closing">
+            <h3>Privacy Commitment</h3>
+            <p>CyanHero is built on a foundation of complete user privacy. Your images, your work, and your creative process are entirely your own. This app exists solely as a tool to help you create beautiful alternative process prints, and it does so without compromising your privacy in any way.</p>
         </div>
-    </div>
+  </div>
+</main>
 
-    <footer>
-        <div class="container">
-            <p>CyanHero - Created with respect for your privacy</p>
-            <p class="credit">Walter Tengler</p>
-        </div>
-    </footer>
+<footer>
+  <div class="wrap fbottom">
+    <div><a href="index.html">CyanHero</a><a href="imprint.html" rel="nofollow">Legal Notice</a><a href="mailto:walter.tengler@gmail.com">Contact</a><a href="../">All apps</a></div>
+    <div>Made with ♥ in Portugal · Walter Tengler · 2026</div>
+  </div>
+</footer>
 </body>
 </html>
