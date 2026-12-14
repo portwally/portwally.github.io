@@ -1,97 +1,160 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="robots" content="noindex, nofollow">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Terramoto</title>
-    <link rel="stylesheet" href="style.css">
-    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</head>
-<body>
-    <div class="legal-page">
-        <a href="index.html" class="back-link">&larr; Back to Home</a>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Privacy Policy — Terramoto</title>
+<link rel="icon" type="image/png" href="Terramoto%20Banner.png">
+<script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070B14;--deep:#0B1222;--ink:#EEF3FA;--text:#B9C3D3;--dim:#7D899C;--line:rgba(255,255,255,.09);--cyan:#4FD6FF;--orange:#FF8A3D;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1.02rem/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;color:var(--ink);letter-spacing:-.02em;line-height:1.12}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(1.5rem,env(safe-area-inset-left));padding-right:max(1.5rem,env(safe-area-inset-right))}
 
-        <h1>Privacy Policy</h1>
-        <p><strong>Last updated:</strong> February 23, 2026</p>
+/* Nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(7,11,20,.78);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:60px}
+.logo{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:1.08rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.logo::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--cyan);box-shadow:0 0 0 4px rgba(79,214,255,.18)}
+.nav-links{display:flex;align-items:center;gap:1.7rem}
+.nav-links a{text-decoration:none;font-size:.9rem;color:var(--text)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links .cta{color:var(--bg);background:var(--cyan);padding:.42rem .95rem;border-radius:999px;font-weight:600}
+.nav-links .cta:hover{color:var(--bg);background:#86E4FF}
 
-        <h2>1. Introduction</h2>
-        <p>Terramoto ("we", "our", or "the app") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our mobile application.</p>
 
-        <h2>2. Information We Collect</h2>
+/* Legal page */
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.legal{max-width:760px;margin:0 auto;padding:5rem 1.5rem 6rem}
+.legal h1{font-size:clamp(2.4rem,5vw,3.6rem);margin:1rem 0 .8rem}
+.legal .updated{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--dim)}
+.legal .summary{margin:2.5rem 0 1rem;padding:1.4rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:1.12rem;color:var(--ink)}
+.legal h2{font-size:1.35rem;margin:3rem 0 .8rem;display:flex;gap:.9rem;align-items:baseline}
+.legal h2 span{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--cyan);font-weight:500}
+.legal p+p,.legal p+ul,.legal ul+p{margin-top:.9rem}
+.legal ul{list-style:none;border-top:1px solid var(--line)}
+.legal li{padding:.6rem 0;border-bottom:1px solid var(--line)}
+.legal li b{color:var(--ink);font-weight:600}
+.legal a{color:var(--cyan)}
 
-        <h3>2.1 Location Data</h3>
-        <p>If you grant permission, Terramoto may access your device's location to:</p>
-        <ul>
-            <li>Center the map on your current position</li>
-            <li>Calculate distances to simulated earthquake epicenters</li>
-        </ul>
-        <p>Location data is processed locally on your device and is not transmitted to our servers.</p>
+/* Footer (same structure as the other app pages) */
+footer{background:#04070D;border-top:1px solid var(--line);font-size:.85rem;color:var(--dim);padding-block:3rem 1.75rem}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;margin-bottom:2.25rem}
+.fcols h4{color:var(--ink);font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.75rem}
+.fcols p{margin-bottom:1.1rem}
+.fcols a{display:inline-block;color:var(--dim);text-decoration:none;margin:0 .65rem .4rem 0;transition:color .15s}
+.fcols a:hover,.fbottom a:hover{color:var(--ink)}
+.fbottom{border-top:1px solid var(--line);padding-top:1.1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.fbottom a{color:var(--text);text-decoration:none;margin-right:1.1rem}
+.fdisclaimer{margin-top:1.2rem;font-size:.78rem;color:#5E6878;max-width:90ch}
 
-        <h3>2.2 App Settings</h3>
-        <p>Your simulation preferences (time multiplier, visualization settings) are stored locally on your device using Apple's standard storage mechanisms.</p>
+@media (max-width:980px){
+  .nav-links a:not(.cta){display:none}
+  .chapter-head,.row,.row.flip,.row.phone,.row.phone.flip,.support{grid-template-columns:minmax(0,1fr);gap:2rem}
+  .row.flip .shot{order:0}
+  .row{padding:3.5rem 0}
+  .terms{grid-template-columns:minmax(0,1fr)}
+  .facts,.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chapter{padding-top:5rem}
+}
+@media (max-width:560px){
+  .facts,.fcols{grid-template-columns:minmax(0,1fr)}
+  .row.phone .shot img{max-width:260px}
+}
+</style></head>
+<body id="top">
+<nav><div class="wrap">
+  <a class="logo" href="index.html">Terramoto</a>
+  <div class="nav-links"><a href="index.html#simulate">Simulate</a><a href="index.html#observe">Observe</a><a href="index.html#science">Science</a><a href="index.html#support">Support</a><a class="cta" href="https://apps.apple.com/us/app/terramoto/id6759559589" ping="/ping">Download</a></div>
+</div></nav>
 
-        <h2>3. Advertising</h2>
-        <p>Terramoto displays advertisements through Google AdMob. Google AdMob may collect and use certain information to serve personalized ads. This may include:</p>
-        <ul>
-            <li>Device identifiers (such as advertising ID)</li>
-            <li>IP address</li>
-            <li>General location (based on IP address)</li>
-            <li>App usage data</li>
-        </ul>
-        <p>You can opt out of personalized advertising by adjusting your device settings:</p>
-        <ul>
-            <li><strong>iOS:</strong> Settings &rarr; Privacy & Security &rarr; Tracking &rarr; disable "Allow Apps to Request to Track"</li>
-        </ul>
-        <p>For more information about how Google handles data, please visit <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+<main class="legal">
+  <p class="kicker">Terramoto</p>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: 14 December 2026</p>
 
-        <h2>4. Data We Do NOT Collect</h2>
-        <p>Terramoto does not directly collect, store, or transmit:</p>
-        <ul>
-            <li>Personal identification information</li>
-            <li>Account or login information</li>
-            <li>Usage analytics or tracking data</li>
-            <li>Your location to external servers</li>
-            <li>Simulation results or interactions</li>
-        </ul>
+  <p class="summary">Terramoto collects no personal data. It has no accounts, no ads, no analytics and no tracking, and it does not use your location.</p>
 
-        <h2>5. Third-Party Services</h2>
-        <p>Terramoto uses the following services:</p>
-        <ul>
-            <li><strong>Apple Maps:</strong> Map tiles and satellite imagery</li>
-            <li><strong>Google AdMob:</strong> Advertising services</li>
-        </ul>
-        <p>These services may log standard request data according to their own privacy policies.</p>
+  <h2><span>01</span>Who we are</h2>
+  <p>Terramoto is an earthquake and tsunami simulator for iPhone, iPad and Mac, made by Walter Tengler in Portugal. This policy explains what happens to information when you use the app.</p>
 
-        <h2>6. Data Storage</h2>
-        <p>All data is stored locally on your device:</p>
-        <ul>
-            <li>Simulation settings are stored in UserDefaults</li>
-            <li>Elevation and bathymetry data is bundled with the app</li>
-            <li>No simulation data is stored on external servers</li>
-        </ul>
+  <h2><span>02</span>What stays on your device</h2>
+  <p>Everything you do in Terramoto stays on your device:</p>
+  <ul>
+    <li><b>Simulations.</b> Earthquakes and tsunamis are computed entirely on your device's GPU. Nothing about the quakes you create is sent anywhere.</li>
+    <li><b>Settings.</b> Your theme and simulation speed are kept in the app's local settings (UserDefaults).</li>
+    <li><b>Map and city data.</b> Coastlines, ocean depth and the city database are bundled with the app.</li>
+  </ul>
 
-        <h2>7. Simulation Data</h2>
-        <p>The earthquake and tsunami simulations are computed entirely on your device using Metal GPU acceleration. No simulation data is transmitted externally.</p>
+  <h2><span>03</span>What the app downloads</h2>
+  <p>Terramoto needs the internet for two things. In both cases it only downloads public data and sends no personal information:</p>
+  <ul>
+    <li><b>Live earthquakes.</b> The Observe tab downloads the public earthquake feed and event details (ShakeMaps, fault models, focal mechanisms, felt reports, PAGER and aftershock forecasts) from the U.S. Geological Survey at earthquake.usgs.gov.</li>
+    <li><b>Maps.</b> Map tiles and satellite imagery come from Apple Maps.</li>
+  </ul>
+  <p>Like any web server, these services receive the technical details of each request, such as your IP address, and handle them under their own policies: the <a href="https://www.usgs.gov/policies-and-notices">USGS policies and notices</a> and <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
 
-        <h2>8. Children's Privacy</h2>
-        <p>Terramoto does not knowingly collect any personal information from children under 13. The app does not require any personal information to function.</p>
+  <h2><span>04</span>What we do not collect</h2>
+  <ul>
+    <li>No personal information, accounts or logins</li>
+    <li>No location: the app never asks for or reads your position</li>
+    <li>No advertising and no advertising identifiers</li>
+    <li>No analytics, crash reporting or tracking across apps and websites</li>
+  </ul>
+  <p>The app's privacy manifest declares no collected data and no tracking.</p>
 
-        <h2>9. Your Rights</h2>
-        <p>You can:</p>
-        <ul>
-            <li>Deny or revoke location permissions at any time in iOS Settings</li>
-            <li>Opt out of personalized advertising in iOS Settings</li>
-            <li>Delete the app to remove all locally stored data</li>
-        </ul>
+  <h2><span>05</span>Children</h2>
+  <p>Terramoto is suitable for students of any age. Because it collects no personal information, it collects none from children either.</p>
 
-        <h2>10. Changes to This Policy</h2>
-        <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated revision date.</p>
+  <h2><span>06</span>Your choices</h2>
+  <p>Simulations run without an internet connection; only the map tiles and the Observe tab need one. Deleting the app removes all of its local data.</p>
 
-        <h2>11. Contact</h2>
-        <p>If you have questions about this Privacy Policy, please contact:</p>
-        <p>Walter Tengler<br>
-        Email: <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a></p>
+  <h2><span>07</span>Changes</h2>
+  <p>If this policy changes, the new version will be posted on this page with a new date.</p>
+
+  <h2><span>08</span>Contact</h2>
+  <p>Questions about privacy? Write to Walter Tengler at <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a>.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <h4>Mac utilities and creative</h4>
+        <p><a href="../CyanHero/">CyanHero</a><a href="../cianodose/">CianoDose</a><a href="../Aichive/">Aichive</a><a href="../coresdoamor/">Cores do Amor</a><a href="../FCPXClean/">Render Sweep</a><a href="../EasyDup/">EasyDup</a><a href="../ExifEasy/">ExifEasy</a><a href="../File Vortex/">File Vortex</a><a href="../SlimPix/">SlimPix</a><a href="../Scanora/">Scanora</a><a href="../Screen2Store/">Screen2Store</a><a href="../Adsensemonitor/">AdSense Monitor</a><a href="../Wallys Manager/">Wally's Manager</a></p>
+        <h4>Retro on the Mac</h4>
+        <p><a href="../RetroTV/">Retro TV</a><a href="../RetroTube/">Retro Tube</a><a href="../RetroGraphicsConverter/">Retro Graphics</a><a href="../Bitpast/">BitPast</a><a href="../GSRemap/">GS Remap</a><a href="../AppleIIASCIIArt/">1977 ASCII Art</a><a href="../RetroBrowse/">Retro Browse</a><a href="../EmuBuddy/">EmuBuddy</a><a href="../Demos/">IIgs Demos</a></p>
+      </div>
+      <div>
+        <h4>Portugal</h4>
+        <p><a href="../Alerta/">Alerta</a><a href="../Bomba/">Bomba</a><a href="../Comboiotreck/">Comboiotreck</a><a href="../climaviva/">Clima Viva</a><a href="../Fluvio/">Fluvio</a><a href="../Fugiu/">Fugiu!</a><a href="../Pibup/">PIBUP</a><a href="../CertificadoEnergetico/">Certificado Energético</a><a href="../SOSIberico/">SOS Ibérica</a><a href="../Cuida24/">Cuida24</a></p>
+        <h4>Europe and global</h4>
+        <p><a href="../Fire/">Fire</a><a href="../EUEnergyMonitor/">EU Energy Monitor</a><a href="../MissileTag/">Missile Tag</a></p>
+      </div>
+      <div>
+        <h4>Utilities and planning</h4>
+        <p><a href="../Sobrium/">Sobrium</a><a href="../emergengy-reminder/">Emergency Reminder</a></p>
+        <h4>Games</h4>
+        <p><a href="../Flipside/">Flipside</a><a href="../MilkyWaySim/">Milky Way Sim</a></p>
+      </div>
+      <div>
+        <h4>Apple IIgs</h4>
+        <p><a href="../TheCans/">The Cans</a><a href="../64can/">C64Can</a><a href="../petcan/">PETCan</a><a href="../vic20can/">VIC20Can</a><a href="../zx81can/">ZX81Can</a><a href="../128Can/">C128Can</a><a href="../5200can/">5200Can</a><a href="../2600Can/">2600Can</a><a href="../GSLauncher/">GSLauncher</a><a href="../GSCommander/">GS Commander</a><a href="../MegaconvertGS/">MegaconvertGS</a><a href="../Conquer-GS/">Conquer GS</a><a href="../Conquer3/">Conquer 3: Sandstorm</a><a href="../Conquer4/">Conquer 4: Mirage</a><a href="../iron-front/">Iron Front</a><a href="../orbweaver/">Orbweaver</a><a href="../GTApple/">Grand Theft Apple</a><a href="../Terra%20Incognita/">Terra Incognita</a><a href="../Gaivota/">GAIVOTA</a><a href="../Theos/">Theos</a><a href="../TenthSun/">Tenth Sun</a><a href="../Hyperhaul/">Hyperhaul</a><a href="../TileTown/">TileTown</a><a href="../TileTown%202/">TileTown 2</a></p>
+      </div>
     </div>
+    <div class="fbottom">
+      <div><a href="index.html#support">Support</a><a href="privacy.html" rel="nofollow" aria-current="page">Privacy Policy</a><a href="imprint.html" rel="nofollow">Legal Notice</a><a href="../">All apps</a></div>
+      <div>Made in Portugal · Walter Tengler · 2026</div>
+    </div>
+    <p class="fdisclaimer">Terramoto is for educational and entertainment purposes only. It is NOT an emergency warning system and must not be used for disaster planning, evacuation decisions or any life-safety purpose. Earthquake data courtesy of the U.S. Geological Survey.</p>
+  </div>
+</footer>
 </body>
 </html>
