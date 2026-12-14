@@ -1,152 +1,228 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="https://portwally.com/Bomba/abastece.html">
-    <title>Abastece - Precios de Combustible en Chile, Brasil y Argentina</title>
-    <meta name="keywords" content="combustible, bencina, gasolina, nafta, diesel, gasoil, etanol, GLP, GNV, GNC, precios, gasolinera, posto, barato, CNE, ANP, Secretaria de Energia, Chile, Brasil, Argentina, ahorrar">
-    <meta name="description" content="Encuentra donde cargar mas barato en Chile, Brasil y Argentina. Precios oficiales de la CNE, de la ANP y de la Secretaria de Energia argentina, mapa interactivo, modo ruta y sin publicidad invasiva.">
-    <link rel="alternate" hreflang="es" href="abastece.html">
-    <link rel="alternate" hreflang="pt-BR" href="abastece-pt-br.html">
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="banner abastece.png">
-    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<title>Abastece - Precios de combustible en Chile, Brasil y Argentina</title>
+<meta name="keywords" content="combustible, bencina, gasolina, nafta, diésel, gasoil, etanol, GLP, GNV, GNC, precios, gasolinera, posto, barato, CNE, ANP, Secretaría de Energía, Chile, Brasil, Argentina, ahorrar">
+<meta name="description" content="Encuentra dónde cargar más barato en Chile, Brasil y Argentina. Precios oficiales de la CNE, la ANP y la Secretaría de Energía, mapa con precios, lista ordenada, modo ruta y comparación por región.">
+<link rel="alternate" hreflang="es" href="https://portwally.com/Bomba/abastece.html">
+<link rel="alternate" hreflang="pt-BR" href="https://portwally.com/Bomba/abastece-pt-br.html">
+<link rel="icon" type="image/png" href="banner abastece.png">
+<script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{--bg:#FAF8F5;--ink:#1C1C20;--text:#45454D;--dim:#7A7A84;--accent:#E07F00;--line:rgba(28,28,32,.10);
+  --f-ink:#F3F4F7;--f-text:#C4C7D0;--f-dim:#868A96;--f-line:rgba(255,255,255,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+h1,h2,h3{color:var(--ink);line-height:1.2}
+
+/* Header */
+.hero{background:linear-gradient(135deg,#1C1C20 0%,#2D2D35 55%,#F39200 100%);color:#fff}
+nav{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem max(1.25rem,env(safe-area-inset-left))}
+.logo{font-weight:700;font-size:1.1rem;color:#fff;text-decoration:none}
+.nav-links{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.92rem}
+.nav-links a:hover{color:#fff}
+.hero-inner{max-width:1120px;margin:0 auto;padding:2.5rem max(1.25rem,env(safe-area-inset-left)) 4.5rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.hero-banner{width:100%;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.hero h1{color:#fff;font-size:clamp(2.4rem,5vw,3.4rem);letter-spacing:-.02em}
+.tagline{font-size:1.35rem;color:#FFD08A;margin:.5rem 0 1.1rem}
+.hero p.lead{color:rgba(255,255,255,.82);font-size:1.05rem;max-width:34rem}
+.badge{display:inline-block;margin-top:1.8rem}
+.badge img{height:52px}
+
+/* Feature rows */
+main{max-width:1120px;margin:0 auto;padding:0 max(1.25rem,env(safe-area-inset-left))}
+.row{display:grid;grid-template-columns:1fr 280px;gap:4rem;align-items:center;padding:4.5rem 0;border-bottom:1px solid var(--line)}
+.row.flip{grid-template-columns:280px 1fr}
+.row.flip .shot{order:-1}
+.row h2{font-size:1.8rem;letter-spacing:-.01em;margin-bottom:1rem}
+.row p{font-size:1.05rem;max-width:36rem}
+.row p+p{margin-top:.9rem}
+.kicker{display:block;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+.shot{width:280px;border-radius:32px;box-shadow:0 18px 40px rgba(28,28,32,.18)}
+
+/* Plain text sections */
+.text{padding:4rem 0;border-bottom:1px solid var(--line)}
+.text h2{font-size:1.6rem;margin-bottom:1.5rem}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem}
+.cols h3{font-size:1.05rem;margin-bottom:.5rem}
+.cols p{font-size:.97rem}
+.note{margin-top:1.5rem;font-size:.92rem;color:var(--dim);max-width:46rem}
+.disclaimer{padding:2.5rem 0;font-size:.85rem;color:var(--dim);max-width:52rem}
+
+/* Footer (same layout as portwally.com/Screen2Store) */
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;margin-bottom:2.25rem}
+.fcols h4{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.75rem}
+.fcols p{margin-bottom:1.1rem}
+.fcols a{display:inline-block;text-decoration:none;margin:0 .65rem .4rem 0}
+.fbottom{padding-top:1.1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.fbottom a{text-decoration:none;margin-right:1.1rem}
+footer{background:#08090C;border-top:1px solid var(--f-line);font-size:.85rem;color:var(--f-dim);padding-block:3rem 1.75rem}
+.footer-inner{max-width:1240px;margin:0 auto;padding-left:max(1.25rem,env(safe-area-inset-left));padding-right:max(1.25rem,env(safe-area-inset-right))}
+.fcols h4{color:var(--f-ink)} .fcols a{color:var(--f-dim)} .fcols a:hover,.fbottom a:hover{color:var(--f-ink)}
+.fbottom{border-top:1px solid var(--f-line)} .fbottom a{color:var(--f-text)}
+@media (max-width:900px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.fcols{grid-template-columns:minmax(0,1fr)}}
+
+@media (max-width:820px){
+  .hero-inner{grid-template-columns:1fr;gap:2.5rem;padding-bottom:3rem}
+  .nav-links{gap:1rem}
+  .row,.row.flip{grid-template-columns:1fr;gap:2rem;padding:3rem 0}
+  .row.flip .shot{order:0}
+  .shot{width:min(260px,80%);justify-self:center}
+  .cols{grid-template-columns:1fr;gap:1.5rem}
+}
+</style>
 </head>
 <body>
-    <header class="hero" style="background: linear-gradient(135deg, #1C1C20 0%, #2D2D35 50%, #F39200 100%);">
-        <nav>
-            <div class="logo">Abastece</div>
-            <div class="nav-links">
-                <a href="abastece-pt-br.html">Português</a>
-                <a href="#soporte">Soporte</a>
-                <a href="abastece-privacidad.html">Privacidad</a>
-            </div>
-        </nav>
-        <div class="hero-content">
-            <img src="banner abastece.png" alt="Abastece App - Chile, Brasil y Argentina" class="hero-image">
-            <h1>Abastece</h1>
-            <p class="tagline">El mejor precio de combustible cerca de ti</p>
-            <p class="subtitle">Encuentra donde cargar mas barato en Chile, Brasil y Argentina. Datos oficiales de la CNE, la ANP y la Secretaria de Energia, mapa interactivo, modo ruta para tus viajes y sin ninguna publicidad invasiva.</p>
-            <a href="https://apps.apple.com/us/app/abastece/id6761839602" class="app-store-badge" ping="/ping">
-                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Descargar en la App Store">
-            </a>
-        </div>
-    </header>
+<header class="hero">
+  <nav>
+    <a class="logo" href="abastece.html">Abastece</a>
+    <div class="nav-links">
+      <a href="abastece-pt-br.html">Português</a>
+      <a href="#soporte">Soporte</a>
+      <a href="abastece-privacidad.html">Privacidad</a>
+    </div>
+  </nav>
+  <div class="hero-inner">
+    <div>
+      <h1>Abastece</h1>
+      <p class="tagline">El mejor precio de combustible cerca de ti</p>
+      <p class="lead">Encuentra dónde cargar más barato en Chile, Brasil y Argentina, con los precios oficiales de cada país en un mapa, en una lista ordenada y a lo largo de tu ruta.</p>
+      <a href="https://apps.apple.com/us/app/abastece/id6761839602" class="badge">
+        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Descargar en la App Store">
+      </a>
+    </div>
+    <img src="banner abastece.png" alt="Abastece: precios de combustible en Chile, Brasil y Argentina" class="hero-banner">
+  </div>
+</header>
 
-    <main>
-        <section class="features">
-            <h2>Funcionalidades</h2>
-            <div class="feature-grid">
-                <div class="feature">
-                    <div class="feature-icon">⛽</div>
-                    <h3>Precios Actualizados</h3>
-                    <p>Consulta los precios de todas las estaciones de tu zona. En Chile: bencina 93, 95, 97, diesel y GLP. En Brasil: gasolina, etanol, diesel S10, GLP y GNV. En Argentina: nafta super, premium, gasoil grado 2 y 3, y GNC.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">🗺️</div>
-                    <h3>Mapa Interactivo</h3>
-                    <p>Visualiza las estaciones en un mapa con marcadores por colores: verde para los mas baratos, naranja para precio medio y rojo para los mas caros.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">🛣️</div>
-                    <h3>Modo Ruta</h3>
-                    <p>Defines un origen y un destino y la app te muestra los postos mas baratos a lo largo del camino, dentro de un corredor configurable de 2 a 15 km. Ideal para viajes largos.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">📍</div>
-                    <h3>Cerca de Ti</h3>
-                    <p>Deteccion automatica de tu ubicacion para mostrarte solo las estaciones dentro del radio que elijas. Tambien puedes fijar una ubicacion manualmente.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">📊</div>
-                    <h3>Tendencias por Region</h3>
-                    <p>Compara los precios promedio entre regiones (Chile) o estados (Brasil) y entiende el impacto de los impuestos en cada zona del pais.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">🔒</div>
-                    <h3>Privacidad Total</h3>
-                    <p>Abastece funciona en tu dispositivo. No recopilamos datos personales, sin cuenta, sin registro, sin seguimiento.</p>
-                </div>
-            </div>
-        </section>
+<main>
+  <section class="row">
+    <div>
+      <span class="kicker">Mapa</span>
+      <h2>Todos los precios de tu zona de un vistazo</h2>
+      <p>Cada estación aparece en el mapa con su precio actual. Los colores indican al instante dónde conviene cargar: verde para los más baratos, naranja para el precio medio y rojo para los más caros.</p>
+      <p>La app detecta tu ubicación y muestra solo las estaciones dentro del radio que elijas. También puedes fijar una ubicación a mano, y el país se elige automáticamente.</p>
+    </div>
+    <img src="screenshots/abastece-1-map.jpg" alt="Mapa con precios por estación" class="shot" loading="lazy">
+  </section>
 
-        <section class="data-sources">
-            <h2>Fuentes de Datos</h2>
-            <div class="sources">
-                <div class="source">
-                    <h3>Chile — CNE</h3>
-                    <p>Los precios chilenos se obtienen directamente de la API oficial de la Comision Nacional de Energia (CNE), garantizando informacion fiable y actualizada de todas las estaciones de servicio del pais.</p>
-                </div>
-                <div class="source">
-                    <h3>Brasil — ANP</h3>
-                    <p>Los precios brasilenos provienen del Levantamento Semanal de Precos de la Agencia Nacional do Petroleo (ANP), unidos al cadastro oficial de revendedores con coordenadas. Los datos se actualizan cada semana.</p>
-                </div>
-                <div class="source">
-                    <h3>Argentina — Secretaria de Energia</h3>
-                    <p>Los precios argentinos vienen del dataset oficial "Precios en Surtidor" de la Secretaria de Energia (Resolucion 314/2016), publicado en datos.energia.gob.ar. Las estaciones reportan sus precios y los datos se actualizan diariamente.</p>
-                </div>
-            </div>
-        </section>
+  <section class="row flip">
+    <div>
+      <span class="kicker">Lista</span>
+      <h2>Del más barato al más caro</h2>
+      <p>La lista ordena las estaciones por precio o por distancia y resume el precio más bajo, el promedio y el más alto de tu zona.</p>
+      <p>Funciona con todos los combustibles de cada país: bencina 93, 95 y 97, diésel y GLP en Chile; gasolina común y aditivada, etanol, diésel S10 y S500 y GNV en Brasil; nafta súper y premium, gasoil grado 2 y 3 y GNC en Argentina.</p>
+    </div>
+    <img src="screenshots/abastece-2-list.jpg" alt="Lista de estaciones ordenada por precio" class="shot" loading="lazy">
+  </section>
 
-        <section class="requirements">
-            <h2>Requisitos</h2>
-            <ul>
-                <li>iOS 17.0 o posterior</li>
-                <li>iPadOS 17.0 o posterior</li>
-                <li>macOS 14.0 o posterior</li>
-            </ul>
-        </section>
+  <section class="row">
+    <div>
+      <span class="kicker">Detalle</span>
+      <h2>Toda la información de cada estación</h2>
+      <p>Toca una estación para ver su marca, dirección, comuna y región, el precio exacto y la fecha de la última actualización. Desde ahí abres la navegación en Apple Maps o Google Maps.</p>
+    </div>
+    <img src="screenshots/abastece-3-detail.jpg" alt="Ficha de una estación con precio, dirección y fecha" class="shot" loading="lazy">
+  </section>
 
-        <section id="soporte" class="data-sources">
-            <h2>Soporte</h2>
-            <div class="sources">
-                <div class="source">
-                    <h3>Contacto</h3>
-                    <p>Preguntas o comentarios? Envianos un email a <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a></p>
-                </div>
-                <div class="source" id="privacidad">
-                    <h3>Privacidad y Datos</h3>
-                    <p>Abastece no recopila ni transmite ningun dato personal. La ubicacion del dispositivo se usa exclusivamente para mostrar las estaciones cercanas y nunca se almacena ni se comparte. La app no requiere cuenta ni registro.</p>
-                </div>
-            </div>
-        </section>
-    </main>
+  <section class="row flip">
+    <div>
+      <span class="kicker">Modo ruta</span>
+      <h2>Carga barato en el camino</h2>
+      <p>Define un origen y un destino y Abastece muestra las estaciones a lo largo del trayecto, dentro de un corredor que ajustas entre 2 y 15 km. Ideal para viajes largos, como de Santiago a la costa.</p>
+    </div>
+    <img src="screenshots/abastece-5-route.jpg" alt="Ruta de Santiago a Valparaíso con las estaciones del camino" class="shot" loading="lazy">
+  </section>
 
-    <footer>
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="abastece-pt-br.html">Português (Brasil)</a>
-                <a href="#soporte">Soporte</a>
-                <a href="abastece-privacidad.html">Politica de Privacidad</a>
-                <a href="mailto:walter.tengler@gmail.com">Contacto</a>
-            </div>
-            <div class="footer-links" style="margin-top: 15px;">
-                <a href="../Alerta/">Alerta</a>
-                <a href="../Fire/">Fire</a>
-                <a href="../Terramoto/">Terramoto</a>
-                <a href="../TileTown/">TileTown</a>
-                <a href="../Wallys Manager/">Wally's Manager</a>
-                <a href="../Fluvio/">Fluvio</a>
-                <a href="../EUEnergyMonitor/">EU Energy Monitor</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../File Vortex/">File Vortex</a>
-                <a href="../EasyDup/">EasyDup</a>
-                <a href="../ExifEasy/">ExifEasy</a>
-                <a href="../Scanora/">Scanora</a>
-                <a href="../MissileTag/">Missile Tag</a>
-                <a href="../coresdoamor/">Cores do Amor</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="es/">Bomba</a>
-                <a href="../RetroGraphicsConverter/">Retro Graphics</a>
-                <a href="../CyanHero/">CyanHero</a>
-                <a href="../Bitpast/">BitPast</a>
-            </div>
-            <p>&copy; 2026 Walter Tengler. Todos los derechos reservados.</p>
-            <p class="disclaimer">Datos proporcionados por la Comision Nacional de Energia de Chile (CNE), la Agencia Nacional do Petroleo de Brasil (ANP) y la Secretaria de Energia de Argentina. Esta app es solo para fines informativos y no debe utilizarse como unica fuente para decisiones de repostaje.</p>
-        </div>
-    </footer>
+  <section class="row">
+    <div>
+      <span class="kicker">Tendencias</span>
+      <h2>Compara regiones y entiende el precio</h2>
+      <p>Mira el precio promedio de cada región de Chile o de cada estado de Brasil, cuál es el más barato y cuál el más caro.</p>
+      <p>El desglose muestra qué parte del precio son impuestos: IEC e IVA en Chile, ICMS y PIS/COFINS en Brasil.</p>
+    </div>
+    <img src="screenshots/abastece-4-trends.jpg" alt="Comparación de precios promedio por región de Chile" class="shot" loading="lazy">
+  </section>
+
+  <section class="text">
+    <h2>Fuentes de datos</h2>
+    <div class="cols">
+      <div>
+        <h3>Chile: CNE</h3>
+        <p>Los precios se obtienen de la API oficial de la Comisión Nacional de Energía, con todas las estaciones de servicio del país.</p>
+      </div>
+      <div>
+        <h3>Brasil: ANP</h3>
+        <p>Los precios vienen del Levantamento Semanal de Preços de la Agência Nacional do Petróleo, unidos al registro oficial de revendedores. Se actualizan cada semana.</p>
+      </div>
+      <div>
+        <h3>Argentina: Secretaría de Energía</h3>
+        <p>Los precios vienen del conjunto de datos oficial «Precios en surtidor» (Resolución 314/2016), publicado en datos.energia.gob.ar.</p>
+      </div>
+    </div>
+    <p class="note">Si una fuente oficial no responde, la app lo indica claramente y muestra los últimos datos guardados cuando los hay.</p>
+  </section>
+
+  <section class="text" id="soporte">
+    <h2>Soporte</h2>
+    <div class="cols">
+      <div>
+        <h3>Contacto</h3>
+        <p>¿Preguntas o comentarios? Escríbenos a <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a>.</p>
+      </div>
+      <div>
+        <h3>Privacidad</h3>
+        <p>Sin cuenta ni registro. Tu ubicación se usa solo en tu dispositivo para mostrar las estaciones cercanas. Detalles en la <a href="abastece-privacidad.html">política de privacidad</a>.</p>
+      </div>
+      <div>
+        <h3>Requisitos</h3>
+        <p>iPhone y iPad con iOS 18.6 o posterior.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="disclaimer">Datos proporcionados por la Comisión Nacional de Energía de Chile (CNE), la Agência Nacional do Petróleo de Brasil (ANP) y la Secretaría de Energía de Argentina. Esta app es solo para fines informativos; los precios en la estación pueden variar.</p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="fcols">
+                <div>
+                    <h4>Mac utilities and creative</h4>
+                    <p><a href="../CyanHero/">CyanHero</a><a href="../cianodose/">CianoDose</a><a href="../Aichive/">Aichive</a><a href="../coresdoamor/">Cores do Amor</a><a href="../FCPXClean/">Render Sweep</a><a href="../EasyDup/">EasyDup</a><a href="../ExifEasy/">ExifEasy</a><a href="../File Vortex/">File Vortex</a><a href="../SlimPix/">SlimPix</a><a href="../Scanora/">Scanora</a><a href="../Adsensemonitor/">AdSense Monitor</a><a href="../Wallys Manager/">Wally's Manager</a><a href="../Screen2Store/">Screen2Store</a></p>
+                    <h4>Retro on the Mac</h4>
+                    <p><a href="../RetroTV/">Retro TV</a><a href="../RetroTube/">Retro Tube</a><a href="../RetroGraphicsConverter/">Retro Graphics</a><a href="../Bitpast/">BitPast</a><a href="../GSRemap/">GS Remap</a><a href="../AppleIIASCIIArt/">1977 ASCII Art</a><a href="../RetroBrowse/">Retro Browse</a><a href="../EmuBuddy/">EmuBuddy</a><a href="../Demos/">IIgs Demos</a></p>
+                </div>
+                <div>
+                    <h4>Portugal</h4>
+                    <p><a href="../Alerta/">Alerta</a><a href="../Bomba/">Bomba</a><a href="../Comboiotreck/">Comboiotreck</a><a href="../climaviva/">Clima Viva</a><a href="../Fluvio/">Fluvio</a><a href="../Fugiu/">Fugiu!</a><a href="../Pibup/">PIBUP</a><a href="../CertificadoEnergetico/">Certificado Energético</a><a href="../SOSIberico/">SOS Ibérica</a><a href="../Cuida24/">Cuida24</a></p>
+                    <h4>Europe and global</h4>
+                    <p><a href="../Fire/">Fire</a><a href="../EUEnergyMonitor/">EU Energy Monitor</a><a href="../Terramoto/">Terramoto</a><a href="../MissileTag/">Missile Tag</a></p>
+                </div>
+                <div>
+                    <h4>Utilities and planning</h4>
+                    <p><a href="../Sobrium/">Sobrium</a><a href="../emergengy-reminder/">Emergency Reminder</a></p>
+                    <h4>Games</h4>
+                    <p><a href="../Flipside/">Flipside</a><a href="../MilkyWaySim/">Milky Way Sim</a></p>
+                </div>
+                <div>
+                    <h4>Apple IIgs</h4>
+                    <p><a href="../TheCans/">The Cans</a><a href="../64can/">C64Can</a><a href="../petcan/">PETCan</a><a href="../vic20can/">VIC20Can</a><a href="../zx81can/">ZX81Can</a><a href="../128Can/">C128Can</a><a href="../5200can/">5200Can</a><a href="../2600Can/">2600Can</a><a href="../GSLauncher/">GSLauncher</a><a href="../GSCommander/">GS Commander</a><a href="../MegaconvertGS/">MegaconvertGS</a><a href="../Conquer-GS/">Conquer GS</a><a href="../Conquer3/">Conquer 3: Sandstorm</a><a href="../Conquer4/">Conquer 4: Mirage</a><a href="../iron-front/">Iron Front</a><a href="../orbweaver/">Orbweaver</a><a href="../GTApple/">Grand Theft Apple</a><a href="../Terra%20Incognita/">Terra Incognita</a><a href="../Gaivota/">GAIVOTA</a><a href="../Theos/">Theos</a><a href="../TenthSun/">Tenth Sun</a><a href="../Hyperhaul/">Hyperhaul</a><a href="../TileTown/">TileTown</a><a href="../TileTown%202/">TileTown 2</a></p>
+                </div>
+    </div>
+    <div class="fbottom">
+      <div><a href="#soporte">Soporte</a><a href="abastece-privacidad.html" rel="nofollow">Política de privacidad</a><a href="abastece-pt-br.html">Português (Brasil)</a><a href="../">Todas las apps</a></div>
+      <div>Made with ♥ in Portugal · Walter Tengler · 2026</div>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
