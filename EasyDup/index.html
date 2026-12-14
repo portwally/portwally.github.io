@@ -1,553 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasyDup – Find & Remove Duplicate Files on your Mac</title>
+<meta name="description" content="EasyDup finds duplicate files on your Mac by content, keeps the copy you want and moves the rest to the Trash. Fast, safe and private.">
 <link rel="canonical" href="https://portwally.com/EasyDup/">
-    <title>EasyDup - Find & Remove Duplicate Files</title>
-    <meta name="description" content="EasyDup is a powerful macOS app that helps you find and remove duplicate files to free up disk space.">
-    <meta name="keywords" content="duplicate files, duplicate finder, mac app, macos, disk space, file cleaner, remove duplicates, storage optimizer, file manager, SHA256, duplicate detection, free up space, disk cleaner">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-            color: #ffffff;
-            min-height: 100vh;
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header */
-        header {
-            padding: 20px 0;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: rgba(26, 26, 46, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #fff;
-            text-decoration: none;
-        }
-
-        .logo span {
-            color: #4facfe;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: rgba(255, 255, 255, 0.8);
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: #4facfe;
-        }
-
-        .lang-switcher {
-            display: flex;
-            gap: 10px;
-        }
-
-        .lang-switcher button {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: rgba(255, 255, 255, 0.7);
-            padding: 5px 10px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            transition: all 0.3s;
-        }
-
-        .lang-switcher button:hover,
-        .lang-switcher button.active {
-            background: #4facfe;
-            border-color: #4facfe;
-            color: #fff;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 140px 0 80px;
-            text-align: center;
-        }
-
-        .hero-image {
-            width: 100%;
-            max-width: 900px;
-            margin: 0 auto 40px;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-        }
-
-        .hero-image img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, #ffffff 0%, #4facfe 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            color: rgba(255, 255, 255, 0.7);
-            max-width: 600px;
-            margin: 0 auto 40px;
-        }
-
-        .download-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            color: #fff;
-            padding: 16px 32px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: transform 0.3s, box-shadow 0.3s;
-            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.3);
-        }
-
-        .download-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(79, 172, 254, 0.4);
-        }
-
-        .download-btn svg {
-            width: 24px;
-            height: 24px;
-        }
-
-        /* Features Section */
-        .features {
-            padding: 80px 0;
-        }
-
-        .features h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 60px;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .feature-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 30px;
-            transition: transform 0.3s, background 0.3s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .feature-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 20px;
-            font-size: 1.5rem;
-        }
-
-        .feature-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 10px;
-        }
-
-        .feature-card p {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.95rem;
-        }
-
-        /* Screenshots Section */
-        .screenshots {
-            padding: 80px 0;
-        }
-
-        .screenshots h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 60px;
-        }
-
-        .screenshots-grid {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 40px;
-        }
-
-        .screenshot {
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            max-width: 900px;
-            width: 100%;
-        }
-
-        .screenshot img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        /* Footer */
-        footer {
-            padding: 40px 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            text-align: center;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-bottom: 20px;
-        }
-
-        .footer-links a {
-            color: rgba(255, 255, 255, 0.6);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: color 0.3s;
-        }
-
-        .footer-links a:hover {
-            color: #4facfe;
-        }
-
-        .copyright {
-            color: rgba(255, 255, 255, 0.4);
-            font-size: 0.85rem;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .nav-links {
-                display: none;
-            }
-        }
-
-        /* Language content */
-        [data-lang] {
-            display: none;
-        }
-
-        [data-lang="en"] {
-            display: block;
-        }
-
-        span[data-lang="en"],
-        a[data-lang="en"] {
-            display: inline;
-        }
-    </style>
-    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EasyDup – Find & Remove Duplicate Files">
+<meta property="og:description" content="EasyDup finds duplicate files on your Mac by content, keeps the copy you want and moves the rest to the Trash. Fast, safe and private.">
+<meta property="og:url" content="https://portwally.com/EasyDup/">
+<meta property="og:image" content="https://portwally.com/EasyDup/images/results.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#090c1a;--ink:#f2f4fb;--muted:#a3abc2;--line:rgba(255,255,255,.09);--link:#9fb8ff;--accent:#4f9dff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(9,12,26,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink)}
+nav .brand img{width:28px;height:28px}
+nav .links{margin-left:auto;display:flex;gap:24px;font-size:14px}
+nav .links a{color:var(--muted)}nav .links a:hover{color:var(--ink)}
+.lang{display:flex;gap:4px;font-size:13px}.lang button{font:inherit;background:none;border:0;cursor:pointer;color:var(--muted);padding:3px 8px;border-radius:6px}.lang button.on{color:var(--ink);background:rgba(255,255,255,.08)}
+.hero{text-align:center;padding:96px 0 40px;background:radial-gradient(1100px 520px at 50% -10%,rgba(79,157,255,.22),transparent 70%)}
+.hero img.icon{width:112px;height:112px;margin-bottom:24px}
+.hero h1{font-size:64px;line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.hero p.lead{font-size:21px;color:var(--muted);max-width:640px;margin:20px auto 34px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#0b0e1c;font-weight:600;padding:14px 26px;border-radius:12px;font-size:16px}
+.btn svg{width:20px;height:20px}
+.meta{margin-top:14px;font-size:13px;color:var(--muted)}
+.shot{display:block;width:100%;border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+.hero .shot{max-width:1040px;margin:64px auto 0}
+section{padding:110px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+h2{font-size:42px;letter-spacing:-.02em;line-height:1.15;margin-bottom:16px}
+.intro{color:var(--muted);font-size:18px;max-width:640px}
+.step{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center;margin-top:96px}
+.step.flip{grid-template-columns:7fr 5fr}.step.flip .text{order:2}
+.num{font-size:15px;font-weight:700;color:var(--accent);border:1px solid rgba(79,157,255,.45);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;margin-bottom:18px}
+.step h3{font-size:28px;letter-spacing:-.01em;margin-bottom:12px}
+.step p{color:var(--muted);font-size:17px}
+.step ul{list-style:none;margin-top:18px}
+.step li{color:var(--muted);padding:9px 0 9px 22px;border-top:1px solid var(--line);position:relative;font-size:15.5px}
+.step li::before{content:"";position:absolute;left:2px;top:19px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.step .small{max-width:440px;margin:0 auto}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:0 56px;margin-top:56px}
+.features div{padding:26px 0;border-top:1px solid var(--line)}
+.features h4{font-size:17px;margin-bottom:6px}
+.features p{color:var(--muted);font-size:15px}
+.faq{max-width:820px;margin-top:40px}
+.faq details{border-top:1px solid var(--line);padding:20px 0}
+.faq summary{cursor:pointer;font-size:18px;font-weight:600;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{color:var(--muted);margin-top:10px}
+.cta{text-align:center}
+.cta p{color:var(--muted);margin:0 auto 30px;max-width:560px;font-size:18px}
+footer{border-top:1px solid var(--line);padding:46px 0 36px;font-size:13.5px;color:var(--muted);background:#070914}
+footer .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-bottom:36px}
+.fcols p{margin-bottom:18px}
+.fcols h4{color:var(--ink);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.fcols a{color:#7d86a3;display:inline-block;margin:0 10px 6px 0}
+.fcols a:hover{color:var(--ink)}
+.fbottom{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.fbottom a{color:var(--muted);margin-right:18px}
+.fbottom a:hover{color:var(--ink)}
+@media (max-width:900px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.fcols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.hero h1{font-size:44px}.step,.step.flip{grid-template-columns:1fr;gap:32px}.step.flip .text{order:0}.features{grid-template-columns:1fr}nav .links{display:none}}
+</style>
+<script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <nav>
-                <a href="#" class="logo">Easy<span>Dup</span></a>
-                <div class="nav-links">
-                    <a href="#features" data-lang="en">Features</a>
-                    <a href="#features" data-lang="de">Funktionen</a>
-                    <a href="#features" data-lang="pt">Funcionalidades</a>
-                    <a href="#screenshots" data-lang="en">Screenshots</a>
-                    <a href="#screenshots" data-lang="de">Screenshots</a>
-                    <a href="#screenshots" data-lang="pt">Capturas</a>
-                    <a href="privacy.html" rel="nofollow" data-lang="en">Privacy</a>
-                    <a href="privacy.html" rel="nofollow" data-lang="de">Datenschutz</a>
-                    <a href="privacy.html" rel="nofollow" data-lang="pt">Privacidade</a>
-                </div>
-                <div class="lang-switcher">
-                    <button onclick="setLang('en')" class="active">EN</button>
-                    <button onclick="setLang('de')">DE</button>
-                    <button onclick="setLang('pt')">PT</button>
-                </div>
-            </nav>
-        </div>
-    </header>
+<nav><div class="wrap">
+  <a class="brand" href="./"><img src="images/icon.png" alt="">EasyDup</a>
+  <div class="links"><a href="#how" data-i18n="nav_how">How it works</a><a href="#features" data-i18n="nav_features">Features</a><a href="#support" data-i18n="nav_support">Support</a></div>
+  <div class="lang"><button class="on" data-lang="en">EN</button><button data-lang="de">DE</button><button data-lang="pt">PT</button></div>
+</div></nav>
 
-    <main>
-        <section class="hero">
-            <div class="container">
-                <div class="hero-image">
-                    <img src="images/hero.png" alt="EasyDup Hero Image">
-                </div>
-                <h1 data-lang="en">Find & Remove Duplicate Files</h1>
-                <h1 data-lang="de">Duplikate finden & entfernen</h1>
-                <h1 data-lang="pt">Encontre e remova ficheiros duplicados</h1>
+<header class="hero"><div class="wrap">
+  <img class="icon" src="images/icon.png" alt="EasyDup">
+  <h1 data-i18n="h1">Find duplicate files.<br>Get your space back.</h1>
+  <p class="lead" data-i18n="lead">EasyDup compares files by their content, keeps the copy you want and moves the rest to the Trash. Fast, safe and private.</p>
+  <a class="btn" href="https://apps.apple.com/us/app/easydup/id6759220925"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.9 4.5 7.9 3.6 9.4c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.3.8 2.2-1.3 3-2.5c1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.2zM14 5.2c.7-.8 1.1-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></svg><span data-i18n="btn">Download on the Mac App Store</span></a>
+  <p class="meta" data-i18n="meta">For macOS 15 or later &middot; 17 languages &middot; No account, no tracking</p>
+  <img class="shot" src="images/results.jpg" alt="EasyDup showing groups of duplicate files with a photo preview" data-i18n-alt="alt_hero">
+</div></header>
 
-                <p data-lang="en">EasyDup helps you reclaim valuable disk space by finding and removing duplicate files on your Mac. Fast, safe, and easy to use.</p>
-                <p data-lang="de">EasyDup hilft Ihnen, wertvollen Speicherplatz zurückzugewinnen, indem es doppelte Dateien auf Ihrem Mac findet und entfernt. Schnell, sicher und einfach zu bedienen.</p>
-                <p data-lang="pt">O EasyDup ajuda-o a recuperar espaço em disco valioso ao encontrar e remover ficheiros duplicados no seu Mac. Rápido, seguro e fácil de usar.</p>
+<section id="how"><div class="wrap">
+  <div class="eyebrow" data-i18n="how_eyebrow">How it works</div>
+  <h2 data-i18n="how_h2">Four steps to a cleaner Mac</h2>
+  <p class="intro" data-i18n="how_intro">You decide which folders to look at and which copies to keep. EasyDup never deletes anything permanently.</p>
 
-                <a href="https://apps.apple.com/us/app/easydup/id6759220925" class="download-btn" ping="/ping">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-                    </svg>
-                    <span data-lang="en">Download on the App Store</span>
-                    <span data-lang="de">Im App Store laden</span>
-                    <span data-lang="pt">Descarregar na App Store</span>
-                </a>
-            </div>
-        </section>
-
-        <section class="features" id="features">
-            <div class="container">
-                <h2 data-lang="en">Features</h2>
-                <h2 data-lang="de">Funktionen</h2>
-                <h2 data-lang="pt">Funcionalidades</h2>
-
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">🔍</div>
-                        <h3 data-lang="en">Smart Duplicate Detection</h3>
-                        <h3 data-lang="de">Intelligente Duplikaterkennung</h3>
-                        <h3 data-lang="pt">Detecao Inteligente de Duplicados</h3>
-                        <p data-lang="en">Uses SHA256 hashing to accurately identify identical files, regardless of their names.</p>
-                        <p data-lang="de">Verwendet SHA256-Hashing, um identische Dateien unabhängig von ihren Namen genau zu identifizieren.</p>
-                        <p data-lang="pt">Utiliza hashing SHA256 para identificar com precisao ficheiros idênticos, independentemente dos seus nomes.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon">⚡</div>
-                        <h3 data-lang="en">Fast Scanning</h3>
-                        <h3 data-lang="de">Schnelles Scannen</h3>
-                        <h3 data-lang="pt">Análise Rápida</h3>
-                        <p data-lang="en">Quick hash pre-filtering makes scanning large folders fast and efficient.</p>
-                        <p data-lang="de">Schnelle Hash-Vorfilterung macht das Scannen großer Ordner schnell und effizient.</p>
-                        <p data-lang="pt">A pré-filtragem rápida de hash torna a análise de pastas grandes rápida e eficiente.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon">🛡️</div>
-                        <h3 data-lang="en">Safe Scan Mode</h3>
-                        <h3 data-lang="de">Sicherer Scan-Modus</h3>
-                        <h3 data-lang="pt">Modo de Análise Segura</h3>
-                        <p data-lang="en">Automatically skips app bundles, system files, and protected folders to prevent accidental damage.</p>
-                        <p data-lang="de">Überspringt automatisch App-Bundles, Systemdateien und geschützte Ordner, um versehentliche Schäden zu vermeiden.</p>
-                        <p data-lang="pt">Ignora automaticamente pacotes de aplicacoes, ficheiros de sistema e pastas protegidas para evitar danos acidentais.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon">👁️</div>
-                        <h3 data-lang="en">File Preview</h3>
-                        <h3 data-lang="de">Dateivorschau</h3>
-                        <h3 data-lang="pt">Pré-visualizacao de Ficheiros</h3>
-                        <p data-lang="en">Preview files before deleting with built-in QuickLook integration.</p>
-                        <p data-lang="de">Vorschau von Dateien vor dem Löschen mit integrierter QuickLook-Integration.</p>
-                        <p data-lang="pt">Pré-visualize ficheiros antes de eliminar com integracao QuickLook incorporada.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon">🎯</div>
-                        <h3 data-lang="en">Auto-Select</h3>
-                        <h3 data-lang="de">Automatische Auswahl</h3>
-                        <h3 data-lang="pt">Selecao Automática</h3>
-                        <p data-lang="en">Automatically select duplicates while keeping the newest or oldest copy.</p>
-                        <p data-lang="de">Wählt automatisch Duplikate aus und behält die neueste oder älteste Kopie.</p>
-                        <p data-lang="pt">Seleciona automaticamente duplicados mantendo a cópia mais recente ou mais antiga.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon">🗑️</div>
-                        <h3 data-lang="en">Safe Deletion</h3>
-                        <h3 data-lang="de">Sicheres Löschen</h3>
-                        <h3 data-lang="pt">Eliminacao Segura</h3>
-                        <p data-lang="en">Move files to Trash for easy recovery, or delete permanently.</p>
-                        <p data-lang="de">Dateien in den Papierkorb verschieben zur einfachen Wiederherstellung oder endgültig löschen.</p>
-                        <p data-lang="pt">Mova ficheiros para o Lixo para fácil recuperacao, ou elimine permanentemente.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="screenshots" id="screenshots">
-            <div class="container">
-                <h2 data-lang="en">Screenshots</h2>
-                <h2 data-lang="de">Screenshots</h2>
-                <h2 data-lang="pt">Capturas de Ecrã</h2>
-
-                <div class="screenshots-grid">
-                    <div class="screenshot">
-                        <img src="images/screenshot1.png" alt="EasyDup Main Interface">
-                    </div>
-                    <div class="screenshot">
-                        <img src="images/screenshot2.png" alt="EasyDup Settings">
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <div class="footer-links">
-                <a href="privacy.html" rel="nofollow" data-lang="en">Privacy Policy</a>
-                <a href="privacy.html" rel="nofollow" data-lang="de">Datenschutzrichtlinie</a>
-                <a href="privacy.html" rel="nofollow" data-lang="pt">Política de Privacidade</a>
-                <a href="imprint.html" rel="nofollow" data-lang="en">Legal Notice</a>
-                <a href="imprint.html" rel="nofollow" data-lang="de">Impressum</a>
-                <a href="imprint.html" rel="nofollow" data-lang="pt">Aviso Legal</a>
-            </div>
-            <div class="footer-links" style="margin-top: 15px;">
-                <a href="../Alerta/">Alerta</a>
-                <a href="../Fire/">Fire</a>
-                <a href="../Terramoto/">Terramoto</a>
-                <a href="../Wallys Manager/">Wally's Manager</a>
-                <a href="../Fluvio/">Fluvio</a>
-                <a href="../EUEnergyMonitor/">EU Energy Monitor</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../File Vortex/">File Vortex</a>
-                <a href="../ExifEasy/">ExifEasy</a>
-                <a href="../Bomba/">Bomba</a>
-                <a href="../Scanora/">Scanora</a>
-                <a href="../Screen2Store/">Screen2Store</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../coresdoamor/">Cores do Amor</a>
-                                <a href="../RetroBrowse/">Retro Browse</a>
-                <a href="../RetroGraphicsConverter/">Retro Graphics</a>
-                <a href="../CyanHero/">CyanHero</a>
-                <a href="../cianodose/">CianoDose</a>
-                <a href="../Bitpast/">BitPast</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../Adsensemonitor/">AdSense Monitor</a>
-                <a href="../Comboiotreck/">Comboiotreck</a>
-                <a href="../Conquer-GS/">Conquer GS</a>
-                <a href="../CertificadoEnergetico/">Certificado Energético</a>
-                <a href="../climaviva/">Clima Viva</a>
-                <a href="../emergengy-reminder/">Emergency Reminder</a>
-                <a href="../SlimPix/">SlimPix</a>
-                <a href="../Sobrium/">Sobrium</a>
-            </div>
-            <p class="copyright">&copy; 2026 Walter Tengler</p>
-        </div>
-    <div style="margin:12px 0;padding-top:12px;border-top:1px solid rgba(128,128,128,0.2);text-align:center;">
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../Adsensemonitor/" style="color:inherit;text-decoration:none;">AdSense Monitor</a> &middot; <a href="../Aichive/" style="color:inherit;text-decoration:none;">Aichive</a> &middot; <a href="../Alerta/" style="color:inherit;text-decoration:none;">Alerta</a> &middot; <a href="../AppleIIASCIIArt/" style="color:inherit;text-decoration:none;">1977</a> &middot; <a href="../MissileTag/" style="color:inherit;text-decoration:none;">Missile Tag</a> &middot; <a href="../Bitpast/" style="color:inherit;text-decoration:none;">BitPast</a></p>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../Bomba/" style="color:inherit;text-decoration:none;">Bomba</a> &middot; <a href="../CertificadoEnergetico/" style="color:inherit;text-decoration:none;">Certificado Energético</a> &middot; <a href="../Comboiotreck/" style="color:inherit;text-decoration:none;">Comboiotreck</a> &middot; <a href="../Conquer-GS/" style="color:inherit;text-decoration:none;">Conquer GS</a> &middot; <a href="../CyanHero/" style="color:inherit;text-decoration:none;">CyanHero</a> &middot; <a href="../cianodose/" style="color:inherit;text-decoration:none;">CianoDose</a> &middot; <a href="../EUEnergyMonitor/" style="color:inherit;text-decoration:none;">EU Energy Monitor</a> &middot; <a href="../ExifEasy/" style="color:inherit;text-decoration:none;">ExifEasy</a></p>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../FCPXClean/" style="color:inherit;text-decoration:none;">Render Sweep</a> &middot; <a href="../File Vortex/" style="color:inherit;text-decoration:none;">File Vortex</a> &middot; <a href="../Fire/" style="color:inherit;text-decoration:none;">Fire</a> &middot; <a href="../Flipside/" style="color:inherit;text-decoration:none;">Flipside</a> &middot; <a href="../MilkyWaySim/" style="color:inherit;text-decoration:none;">Milky Way Sim</a> &middot; <a href="../Fluvio/" style="color:inherit;text-decoration:none;">Fluvio</a> &middot; <a href="../Fugiu/" style="color:inherit;text-decoration:none;">Fugiu!</a> &middot; <a href="../MegaconvertGS/" style="color:inherit;text-decoration:none;">MegaconvertGS</a></p>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../Pibup/" style="color:inherit;text-decoration:none;">PIBUP</a> &middot; <a href="../RetroGraphicsConverter/" style="color:inherit;text-decoration:none;">Retro Graphics</a> &middot; <a href="../RetroTube/" style="color:inherit;text-decoration:none;">Retro Tube</a> &middot; <a href="../SOSIberico/" style="color:inherit;text-decoration:none;">SOS Ibérica</a></p>
-    <a href="../Cuida24/" style="color:inherit;text-decoration:none;">Cuida24</a></p>
-    <a href="../RetroTV/">Retro TV</a>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../Scanora/" style="color:inherit;text-decoration:none;">Scanora</a> &middot; <a href="../SlimPix/" style="color:inherit;text-decoration:none;">SlimPix</a> &middot; <a href="../Terramoto/" style="color:inherit;text-decoration:none;">Terramoto</a> &middot; <a href="../TileTown/" style="color:inherit;text-decoration:none;">TileTown</a> &middot; <a href="../TileTown%202/" style="color:inherit;text-decoration:none;">TileTown 2</a> &middot; <a href="../climaviva/" style="color:inherit;text-decoration:none;">Clima Viva</a> &middot; <a href="../coresdoamor/" style="color:inherit;text-decoration:none;">Cores do Amor</a></p>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../emergengy-reminder/" style="color:inherit;text-decoration:none;">Emergency Reminder</a> &middot; <a href="../GSRemap/" style="color:inherit;text-decoration:none;">GS Remap</a> &middot; <a href="../GSCommander/" style="color:inherit;text-decoration:none;">GS Commander</a> &middot; <a href="../GSLauncher/" style="color:inherit;text-decoration:none;">GSLauncher</a> &middot; <a href="../Conquer3/" style="color:inherit;text-decoration:none;">Conquer 3: Sandstorm</a> &middot; <a href="../Conquer4/" style="color:inherit;text-decoration:none;">Conquer 4: Mirage</a> &middot; <a href="../EmuBuddy/" style="color:inherit;text-decoration:none;">EmuBuddy</a> &middot; <a href="../Demos/" style="color:inherit;text-decoration:none;">IIgs Demos</a> &middot; <a href="../Hyperhaul/" style="color:inherit;text-decoration:none;">Hyperhaul</a> &middot; <a href="../GTApple/" style="color:inherit;text-decoration:none;">Grand Theft Apple</a> &middot; <a href="../Terra%20Incognita/" style="color:inherit;text-decoration:none;">Terra Incognita</a> &middot; <a href="../Gaivota/" style="color:inherit;text-decoration:none;">GAIVOTA</a> &middot; <a href="../Theos/" style="color:inherit;text-decoration:none;">Theos</a> &middot; <a href="../TenthSun/" style="color:inherit;text-decoration:none;">Tenth Sun</a> &middot; <a href="../64can/" style="color:inherit;text-decoration:none;">C64Can</a> &middot; <a href="../petcan/" style="color:inherit;text-decoration:none;">PETCan</a> &middot; <a href="../vic20can/" style="color:inherit;text-decoration:none;">VIC20Can</a> &middot; <a href="../5200can/" style="color:inherit;text-decoration:none;">5200Can</a> &middot; <a href="../zx81can/" style="color:inherit;text-decoration:none;">ZX81Can</a> &middot; <a href="../128Can/" style="color:inherit;text-decoration:none;">C128Can</a> &middot; <a href="../2600Can/" style="color:inherit;text-decoration:none;">2600Can</a> &middot; <a href="../TheCans/" style="color:inherit;text-decoration:none;">The Cans</a> &middot; <a href="../iron-front/" style="color:inherit;text-decoration:none;">Iron Front</a> &middot; <a href="../orbweaver/" style="color:inherit;text-decoration:none;">Orbweaver</a></p>
+  <div class="step">
+    <div class="text">
+      <div class="num">1</div>
+      <h3 data-i18n="s1_h">Add folders and start the scan</h3>
+      <p data-i18n="s1_p">Click the plus button in the sidebar, or drop folders onto the window. Then click Start Scan.</p>
+      <ul>
+        <li data-i18n="s1_l1">The first folder you add counts as the original location</li>
+        <li data-i18n="s1_l2">Files are compared by content with SHA-256, not by name</li>
+        <li data-i18n="s1_l3">Cloud-only files are skipped, so nothing is downloaded</li>
+      </ul>
     </div>
+    <img class="shot" src="images/results.jpg" alt="Scan results grouped by file" data-i18n-alt="alt_s1" loading="lazy">
+  </div>
 
-    </footer>
+  <div class="step flip">
+    <div class="text">
+      <div class="num">2</div>
+      <h3 data-i18n="s2_h">Review the results</h3>
+      <p data-i18n="s2_p">Each group shows every copy of one file and how much space the extra copies take. Click a file to preview it with Quick Look.</p>
+      <ul>
+        <li data-i18n="s2_l1">Sort by wasted space, number of copies or name</li>
+        <li data-i18n="s2_l2">Filter by images, videos, audio, documents or archives</li>
+        <li data-i18n="s2_l3">Click a folder in the sidebar to show only its duplicates</li>
+      </ul>
+    </div>
+    <img class="shot" src="images/photos.jpg" alt="Results filtered to images, in light appearance" data-i18n-alt="alt_s2" loading="lazy">
+  </div>
 
-    <script>
-        function setLang(lang) {
-            // Update active button
-            document.querySelectorAll('.lang-switcher button').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            event.target.classList.add('active');
+  <div class="step">
+    <div class="text">
+      <div class="num">3</div>
+      <h3 data-i18n="s3_h">Choose what to keep, then clean up</h3>
+      <p data-i18n="s3_p">Use Auto Select to keep the newest copy, the oldest copy or the copies in a folder you choose, or tick files yourself. Then click the Trash button.</p>
+      <ul>
+        <li data-i18n="s3_l1">At least one copy of every file always stays</li>
+        <li data-i18n="s3_l2">Files are moved to the Trash, so you can put them back</li>
+        <li data-i18n="s3_l3">Files that changed since the scan are skipped</li>
+      </ul>
+    </div>
+    <img class="shot" src="images/confirm.jpg" alt="Confirmation before moving duplicates to the Trash" data-i18n-alt="alt_s3" loading="lazy">
+  </div>
 
-            // Hide all language content
-            document.querySelectorAll('[data-lang]').forEach(el => {
-                el.style.display = 'none';
-            });
+  <div class="step flip">
+    <div class="text">
+      <div class="num">4</div>
+      <h3 data-i18n="s4_h">Fine-tune the scan in Settings</h3>
+      <p data-i18n="s4_p">Safe Scan is on by default: it leaves apps, photo and media libraries, developer projects and system folders alone.</p>
+      <ul>
+        <li data-i18n="s4_l1">Set a minimum file size to ignore small files</li>
+        <li data-i18n="s4_l2">Choose which file types to scan and exclude folders</li>
+        <li data-i18n="s4_l3">Light, Dark or System appearance</li>
+      </ul>
+    </div>
+    <img class="shot small" src="images/settings.png" alt="EasyDup settings with Safe Scan" data-i18n-alt="alt_s4" loading="lazy">
+  </div>
+</div></section>
 
-            // Show selected language content
-            document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => {
-                if (el.tagName === 'SPAN' || el.tagName === 'A') {
-                    el.style.display = 'inline';
-                } else {
-                    el.style.display = 'block';
-                }
-            });
+<section id="features"><div class="wrap">
+  <div class="eyebrow" data-i18n="f_eyebrow">Features</div>
+  <h2 data-i18n="f_h2">Built to be safe</h2>
+  <div class="features">
+    <div><h4 data-i18n="f1_h">Content comparison</h4><p data-i18n="f1_p">Quick pre-checks and parallel SHA-256 hashing find exact copies, even with different names.</p></div>
+    <div><h4 data-i18n="f2_h">No double counting</h4><p data-i18n="f2_p">The same file reached through overlapping folders or hard links is listed once.</p></div>
+    <div><h4 data-i18n="f3_h">Trash only</h4><p data-i18n="f3_p">Nothing is deleted permanently. Every file is checked again right before it moves.</p></div>
+    <div><h4 data-i18n="f4_h">Safe Scan</h4><p data-i18n="f4_p">Skips app bundles, libraries, Time Machine backups and trash folders.</p></div>
+    <div><h4 data-i18n="f5_h">Scan summary</h4><p data-i18n="f5_p">See what was scanned, what was found and what was skipped.</p></div>
+    <div><h4 data-i18n="f6_h">Private</h4><p data-i18n="f6_p">Everything happens on your Mac. No account and no internet connection needed.</p></div>
+  </div>
+</div></section>
 
-            // Update HTML lang attribute
-            document.documentElement.lang = lang;
+<section id="support"><div class="wrap">
+  <div class="eyebrow" data-i18n="q_eyebrow">Support</div>
+  <h2 data-i18n="q_h2">Questions</h2>
+  <div class="faq">
+    <details open><summary data-i18n="q1">Can I get deleted files back?</summary><p><span data-i18n="a1">Yes. EasyDup only moves files to the Trash. Open the Trash in the Dock and choose Put Back.</span></p></details>
+    <details><summary data-i18n="q2">Which copy is kept?</summary><p><span data-i18n="a2">You decide. Auto Select can keep the newest, the oldest or the copies in one folder, and EasyDup never selects every copy of a file.</span></p></details>
+    <details><summary data-i18n="q3">Why are some files skipped?</summary><p><span data-i18n="a3">Files that are only in iCloud Drive or another cloud, files EasyDup may not read, and files that change during the scan are skipped and counted in the scan summary.</span></p></details>
+    <details><summary data-i18n="q4">How do I contact you?</summary><p><span data-i18n="a4">Write to</span> <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a>.</p></details>
+  </div>
+</div></section>
 
-            // Store preference
-            localStorage.setItem('easydup-lang', lang);
-        }
+<section class="cta"><div class="wrap">
+  <h2 data-i18n="cta_h2">Free up space today</h2>
+  <p data-i18n="cta_p">EasyDup is available on the Mac App Store.</p>
+  <a class="btn" href="https://apps.apple.com/us/app/easydup/id6759220925"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.9 4.5 7.9 3.6 9.4c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.3.8 2.2-1.3 3-2.5c1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.2zM14 5.2c.7-.8 1.1-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></svg><span data-i18n="btn">Download on the Mac App Store</span></a>
+</div></section>
 
-        // Load saved language preference
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedLang = localStorage.getItem('easydup-lang');
-            if (savedLang) {
-                setLang(savedLang);
-                document.querySelectorAll('.lang-switcher button').forEach(btn => {
-                    btn.classList.remove('active');
-                    if (btn.textContent === savedLang.toUpperCase()) {
-                        btn.classList.add('active');
-                    }
-                });
-            }
-        });
-    </script>
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+                <div>
+                    <h4>Mac utilities and creative</h4>
+                    <p><a href="../Screen2Store/">Screen2Store</a><a href="../CyanHero/">CyanHero</a><a href="../cianodose/">CianoDose</a><a href="../Aichive/">Aichive</a><a href="../coresdoamor/">Cores do Amor</a><a href="../FCPXClean/">Render Sweep</a><a href="../EasyDup/">EasyDup</a><a href="../ExifEasy/">ExifEasy</a><a href="../File Vortex/">File Vortex</a><a href="../SlimPix/">SlimPix</a><a href="../Scanora/">Scanora</a><a href="../Wallys Manager/">Wally's Manager</a></p>
+                    <h4>Retro on the Mac</h4>
+                    <p><a href="../RetroTV/">Retro TV</a><a href="../RetroTube/">Retro Tube</a><a href="../RetroGraphicsConverter/">Retro Graphics</a><a href="../Bitpast/">BitPast</a><a href="../GSRemap/">GS Remap</a><a href="../AppleIIASCIIArt/">1977 ASCII Art</a><a href="../RetroBrowse/">Retro Browse</a><a href="../EmuBuddy/">EmuBuddy</a><a href="../Demos/">IIgs Demos</a></p>
+                </div>
+                <div>
+                    <h4>Portugal</h4>
+                    <p><a href="../Alerta/">Alerta</a><a href="../Bomba/">Bomba</a><a href="../Comboiotreck/">Comboiotreck</a><a href="../climaviva/">Clima Viva</a><a href="../Fluvio/">Fluvio</a><a href="../Fugiu/">Fugiu!</a><a href="../Pibup/">PIBUP</a><a href="../CertificadoEnergetico/">Certificado Energético</a><a href="../SOSIberico/">SOS Ibérica</a><a href="../Cuida24/">Cuida24</a></p>
+                    <h4>Europe and global</h4>
+                    <p><a href="../Fire/">Fire</a><a href="../EUEnergyMonitor/">EU Energy Monitor</a><a href="../Terramoto/">Terramoto</a><a href="../MissileTag/">Missile Tag</a></p>
+                </div>
+                <div>
+                    <h4>Utilities and planning</h4>
+                    <p><a href="../Sobrium/">Sobrium</a><a href="../emergengy-reminder/">Emergency Reminder</a></p>
+                    <h4>Games</h4>
+                    <p><a href="../Flipside/">Flipside</a><a href="../MilkyWaySim/">Milky Way Sim</a></p>
+                </div>
+                <div>
+                    <h4>Apple IIgs</h4>
+                    <p><a href="../TheCans/">The Cans</a><a href="../64can/">C64Can</a><a href="../petcan/">PETCan</a><a href="../vic20can/">VIC20Can</a><a href="../zx81can/">ZX81Can</a><a href="../128Can/">C128Can</a><a href="../5200can/">5200Can</a><a href="../2600Can/">2600Can</a><a href="../GSLauncher/">GSLauncher</a><a href="../GSCommander/">GS Commander</a><a href="../MegaconvertGS/">MegaconvertGS</a><a href="../Conquer-GS/">Conquer GS</a><a href="../Conquer3/">Conquer 3: Sandstorm</a><a href="../Conquer4/">Conquer 4: Mirage</a><a href="../iron-front/">Iron Front</a><a href="../orbweaver/">Orbweaver</a><a href="../GTApple/">Grand Theft Apple</a><a href="../Terra%20Incognita/">Terra Incognita</a><a href="../Gaivota/">GAIVOTA</a><a href="../Theos/">Theos</a><a href="../TenthSun/">Tenth Sun</a><a href="../Hyperhaul/">Hyperhaul</a><a href="../TileTown/">TileTown</a><a href="../TileTown%202/">TileTown 2</a></p>
+                </div>
+            </div>
+    <div class="fbottom">
+      <div><a href="#support" data-i18n="f_support">Support</a><a href="privacy.html" data-i18n="f_privacy">Privacy Policy</a><a href="imprint.html" data-i18n="f_legal">Legal Notice</a><a href="../" data-i18n="f_all">All apps</a></div>
+      <div>Made with &hearts; in Portugal &middot; Walter Tengler &middot; 2026</div>
+    </div>
+  </div>
+</footer>
+<script>
+const T = {"de": {"title": "EasyDup – Doppelte Dateien auf dem Mac finden und entfernen", "desc": "EasyDup findet doppelte Dateien auf Ihrem Mac anhand des Inhalts, behält die gewünschte Kopie und legt den Rest in den Papierkorb. Schnell, sicher und privat.", "nav_how": "So funktioniert’s", "nav_features": "Funktionen", "nav_support": "Support", "h1": "Doppelte Dateien finden.<br>Speicherplatz zurückholen.", "lead": "EasyDup vergleicht Dateien anhand ihres Inhalts, behält die Kopie, die Sie möchten, und legt den Rest in den Papierkorb. Schnell, sicher und privat.", "btn": "Im Mac App Store laden", "meta": "Für macOS 15 oder neuer &middot; 17 Sprachen &middot; Kein Konto, kein Tracking", "alt_hero": "EasyDup zeigt Gruppen doppelter Dateien mit Fotovorschau", "how_eyebrow": "So funktioniert’s", "how_h2": "In vier Schritten zu einem aufgeräumten Mac", "how_intro": "Sie bestimmen, welche Ordner durchsucht und welche Kopien behalten werden. EasyDup löscht nie etwas endgültig.", "s1_h": "Ordner hinzufügen und Scan starten", "s1_p": "Klicken Sie in der Seitenleiste auf das Pluszeichen oder ziehen Sie Ordner ins Fenster. Klicken Sie dann auf „Scan starten“.", "s1_l1": "Der zuerst hinzugefügte Ordner gilt als Ort der Originale", "s1_l2": "Dateien werden per SHA-256 nach Inhalt verglichen, nicht nach Namen", "s1_l3": "Nur in der Cloud gespeicherte Dateien werden übersprungen, es wird nichts geladen", "alt_s1": "Scan-Ergebnisse nach Datei gruppiert", "s2_h": "Ergebnisse prüfen", "s2_p": "Jede Gruppe zeigt alle Kopien einer Datei und wie viel Platz die zusätzlichen Kopien belegen. Klicken Sie auf eine Datei, um sie mit Übersicht anzusehen.", "s2_l1": "Nach verschwendetem Speicher, Anzahl der Kopien oder Name sortieren", "s2_l2": "Nach Bildern, Videos, Audio, Dokumenten oder Archiven filtern", "s2_l3": "Klicken Sie auf einen Ordner in der Seitenleiste, um nur seine Duplikate zu zeigen", "alt_s2": "Ergebnisse auf Bilder gefiltert, im hellen Erscheinungsbild", "s3_h": "Auswählen, was bleibt, dann aufräumen", "s3_p": "Mit der automatischen Auswahl behalten Sie die neueste Kopie, die älteste oder die Kopien in einem Ordner Ihrer Wahl. Oder Sie markieren Dateien selbst. Klicken Sie dann auf den Papierkorb.", "s3_l1": "Mindestens eine Kopie jeder Datei bleibt immer erhalten", "s3_l2": "Dateien landen im Papierkorb und lassen sich zurücklegen", "s3_l3": "Dateien, die sich seit dem Scan geändert haben, werden übersprungen", "alt_s3": "Bestätigung, bevor Duplikate in den Papierkorb gelegt werden", "s4_h": "Den Scan in den Einstellungen anpassen", "s4_p": "Der sichere Scan ist standardmäßig aktiv: Apps, Foto- und Medienbibliotheken, Entwicklerprojekte und Systemordner bleiben unberührt.", "s4_l1": "Mindestgröße festlegen, um kleine Dateien zu ignorieren", "s4_l2": "Dateitypen auswählen und Ordner ausschließen", "s4_l3": "Erscheinungsbild Hell, Dunkel oder System", "alt_s4": "EasyDup-Einstellungen mit sicherem Scan", "f_eyebrow": "Funktionen", "f_h2": "Auf Sicherheit gebaut", "f1_h": "Vergleich nach Inhalt", "f1_p": "Schnelle Vorprüfungen und paralleles SHA-256-Hashing finden exakte Kopien, auch mit anderen Namen.", "f2_h": "Nichts doppelt gezählt", "f2_p": "Dieselbe Datei in überlappenden Ordnern oder über harte Links erscheint nur einmal.", "f3_h": "Nur Papierkorb", "f3_p": "Nichts wird endgültig gelöscht. Jede Datei wird direkt vor dem Verschieben erneut geprüft.", "f4_h": "Sicherer Scan", "f4_p": "Überspringt App-Pakete, Bibliotheken, Time Machine-Backups und Papierkorb-Ordner.", "f5_h": "Scan-Übersicht", "f5_p": "Sehen Sie, was gescannt, gefunden und übersprungen wurde.", "f6_h": "Privat", "f6_p": "Alles geschieht auf Ihrem Mac. Kein Konto und keine Internetverbindung nötig.", "q_eyebrow": "Support", "q_h2": "Fragen", "q1": "Kann ich gelöschte Dateien zurückholen?", "a1": "Ja. EasyDup legt Dateien nur in den Papierkorb. Öffnen Sie den Papierkorb im Dock und wählen Sie „Zurücklegen“.", "q2": "Welche Kopie bleibt erhalten?", "a2": "Das entscheiden Sie. Die automatische Auswahl behält die neueste, die älteste oder die Kopien in einem Ordner, und EasyDup wählt nie alle Kopien einer Datei aus.", "q3": "Warum werden manche Dateien übersprungen?", "a3": "Dateien, die nur in iCloud Drive oder einer anderen Cloud liegen, Dateien ohne Leserechte und Dateien, die sich während des Scans ändern, werden übersprungen und in der Scan-Übersicht gezählt.", "q4": "Wie erreiche ich Sie?", "a4": "Schreiben Sie an", "cta_h2": "Schaffen Sie noch heute Platz", "cta_p": "EasyDup gibt es im Mac App Store.", "f_support": "Support", "f_privacy": "Datenschutz", "f_legal": "Impressum", "f_all": "Alle Apps"}, "pt": {"title": "EasyDup – Encontre e remova ficheiros duplicados no Mac", "desc": "O EasyDup encontra ficheiros duplicados no seu Mac pelo conteúdo, mantém a cópia que escolher e move o resto para o Lixo. Rápido, seguro e privado.", "nav_how": "Como funciona", "nav_features": "Funcionalidades", "nav_support": "Suporte", "h1": "Encontre ficheiros duplicados.<br>Recupere o seu espaço.", "lead": "O EasyDup compara ficheiros pelo conteúdo, mantém a cópia que escolher e move o resto para o Lixo. Rápido, seguro e privado.", "btn": "Descarregar na Mac App Store", "meta": "Para macOS 15 ou posterior &middot; 17 idiomas &middot; Sem conta, sem rastreio", "alt_hero": "O EasyDup mostra grupos de ficheiros duplicados com pré-visualização de uma foto", "how_eyebrow": "Como funciona", "how_h2": "Quatro passos para um Mac mais arrumado", "how_intro": "É o utilizador que decide que pastas analisar e que cópias manter. O EasyDup nunca elimina nada definitivamente.", "s1_h": "Adicione pastas e inicie a análise", "s1_p": "Clique no botão de adição na barra lateral ou arraste pastas para a janela. Depois clique em Iniciar análise.", "s1_l1": "A primeira pasta adicionada conta como local dos originais", "s1_l2": "Os ficheiros são comparados pelo conteúdo com SHA-256, não pelo nome", "s1_l3": "Ficheiros apenas na nuvem são ignorados, por isso nada é descarregado", "alt_s1": "Resultados da análise agrupados por ficheiro", "s2_h": "Reveja os resultados", "s2_p": "Cada grupo mostra todas as cópias de um ficheiro e quanto espaço ocupam as cópias a mais. Clique num ficheiro para o pré-visualizar com a Vista Rápida.", "s2_l1": "Ordene por espaço desperdiçado, número de cópias ou nome", "s2_l2": "Filtre por imagens, vídeos, áudio, documentos ou arquivos", "s2_l3": "Clique numa pasta na barra lateral para ver só os duplicados dela", "alt_s2": "Resultados filtrados por imagens, com aspeto claro", "s3_h": "Escolha o que manter e faça a limpeza", "s3_p": "Use a seleção automática para manter a cópia mais recente, a mais antiga ou as cópias numa pasta à escolha, ou assinale os ficheiros manualmente. Depois clique no botão do Lixo.", "s3_l1": "Fica sempre pelo menos uma cópia de cada ficheiro", "s3_l2": "Os ficheiros vão para o Lixo, por isso pode repô-los", "s3_l3": "Ficheiros alterados desde a análise são ignorados", "alt_s3": "Confirmação antes de mover duplicados para o Lixo", "s4_h": "Ajuste a análise nas Definições", "s4_p": "A análise segura está ativa por omissão: deixa de fora apps, bibliotecas de fotos e multimédia, projetos de programação e pastas do sistema.", "s4_l1": "Defina um tamanho mínimo para ignorar ficheiros pequenos", "s4_l2": "Escolha os tipos de ficheiro a analisar e exclua pastas", "s4_l3": "Aspeto claro, escuro ou do sistema", "alt_s4": "Definições do EasyDup com análise segura", "f_eyebrow": "Funcionalidades", "f_h2": "Feito para ser seguro", "f1_h": "Comparação pelo conteúdo", "f1_p": "Verificações rápidas e hashing SHA-256 em paralelo encontram cópias exatas, mesmo com nomes diferentes.", "f2_h": "Sem contagens a dobrar", "f2_p": "O mesmo ficheiro em pastas sobrepostas ou com ligações físicas aparece só uma vez.", "f3_h": "Só para o Lixo", "f3_p": "Nada é eliminado definitivamente. Cada ficheiro é verificado de novo antes de ser movido.", "f4_h": "Análise segura", "f4_p": "Ignora pacotes de apps, bibliotecas, cópias do Time Machine e pastas de lixo.", "f5_h": "Resumo da análise", "f5_p": "Veja o que foi analisado, encontrado e ignorado.", "f6_h": "Privado", "f6_p": "Tudo acontece no seu Mac. Sem conta e sem ligação à internet.", "q_eyebrow": "Suporte", "q_h2": "Perguntas", "q1": "Posso recuperar ficheiros eliminados?", "a1": "Sim. O EasyDup só move ficheiros para o Lixo. Abra o Lixo na Dock e escolha Repor.", "q2": "Que cópia é mantida?", "a2": "É o utilizador que decide. A seleção automática mantém a mais recente, a mais antiga ou as cópias numa pasta, e o EasyDup nunca seleciona todas as cópias de um ficheiro.", "q3": "Porque são alguns ficheiros ignorados?", "a3": "Ficheiros que estão só no iCloud Drive ou noutra nuvem, ficheiros sem permissão de leitura e ficheiros que mudam durante a análise são ignorados e contados no resumo.", "q4": "Como posso entrar em contacto?", "a4": "Escreva para", "cta_h2": "Liberte espaço hoje", "cta_p": "O EasyDup está disponível na Mac App Store.", "f_support": "Suporte", "f_privacy": "Política de Privacidade", "f_legal": "Aviso Legal", "f_all": "Todas as apps"}, "en": {"title": "EasyDup – Find & Remove Duplicate Files on your Mac", "desc": "EasyDup finds duplicate files on your Mac by content, keeps the copy you want and moves the rest to the Trash. Fast, safe and private.", "nav_how": "How it works", "nav_features": "Features", "nav_support": "Support", "h1": "Find duplicate files.<br>Get your space back.", "lead": "EasyDup compares files by their content, keeps the copy you want and moves the rest to the Trash. Fast, safe and private.", "btn": "Download on the Mac App Store", "meta": "For macOS 15 or later &middot; 17 languages &middot; No account, no tracking", "alt_hero": "EasyDup showing groups of duplicate files with a photo preview", "how_eyebrow": "How it works", "how_h2": "Four steps to a cleaner Mac", "how_intro": "You decide which folders to look at and which copies to keep. EasyDup never deletes anything permanently.", "s1_h": "Add folders and start the scan", "s1_p": "Click the plus button in the sidebar, or drop folders onto the window. Then click Start Scan.", "s1_l1": "The first folder you add counts as the original location", "s1_l2": "Files are compared by content with SHA-256, not by name", "s1_l3": "Cloud-only files are skipped, so nothing is downloaded", "alt_s1": "Scan results grouped by file", "s2_h": "Review the results", "s2_p": "Each group shows every copy of one file and how much space the extra copies take. Click a file to preview it with Quick Look.", "s2_l1": "Sort by wasted space, number of copies or name", "s2_l2": "Filter by images, videos, audio, documents or archives", "s2_l3": "Click a folder in the sidebar to show only its duplicates", "alt_s2": "Results filtered to images, in light appearance", "s3_h": "Choose what to keep, then clean up", "s3_p": "Use Auto Select to keep the newest copy, the oldest copy or the copies in a folder you choose, or tick files yourself. Then click the Trash button.", "s3_l1": "At least one copy of every file always stays", "s3_l2": "Files are moved to the Trash, so you can put them back", "s3_l3": "Files that changed since the scan are skipped", "alt_s3": "Confirmation before moving duplicates to the Trash", "s4_h": "Fine-tune the scan in Settings", "s4_p": "Safe Scan is on by default: it leaves apps, photo and media libraries, developer projects and system folders alone.", "s4_l1": "Set a minimum file size to ignore small files", "s4_l2": "Choose which file types to scan and exclude folders", "s4_l3": "Light, Dark or System appearance", "alt_s4": "EasyDup settings with Safe Scan", "f_eyebrow": "Features", "f_h2": "Built to be safe", "f1_h": "Content comparison", "f1_p": "Quick pre-checks and parallel SHA-256 hashing find exact copies, even with different names.", "f2_h": "No double counting", "f2_p": "The same file reached through overlapping folders or hard links is listed once.", "f3_h": "Trash only", "f3_p": "Nothing is deleted permanently. Every file is checked again right before it moves.", "f4_h": "Safe Scan", "f4_p": "Skips app bundles, libraries, Time Machine backups and trash folders.", "f5_h": "Scan summary", "f5_p": "See what was scanned, what was found and what was skipped.", "f6_h": "Private", "f6_p": "Everything happens on your Mac. No account and no internet connection needed.", "q_eyebrow": "Support", "q_h2": "Questions", "q1": "Can I get deleted files back?", "a1": "Yes. EasyDup only moves files to the Trash. Open the Trash in the Dock and choose Put Back.", "q2": "Which copy is kept?", "a2": "You decide. Auto Select can keep the newest, the oldest or the copies in one folder, and EasyDup never selects every copy of a file.", "q3": "Why are some files skipped?", "a3": "Files that are only in iCloud Drive or another cloud, files EasyDup may not read, and files that change during the scan are skipped and counted in the scan summary.", "q4": "How do I contact you?", "a4": "Write to", "cta_h2": "Free up space today", "cta_p": "EasyDup is available on the Mac App Store.", "f_support": "Support", "f_privacy": "Privacy Policy", "f_legal": "Legal Notice", "f_all": "All apps"}};
+function setLang(lang) {
+  const t = T[lang] || T.en;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t[el.dataset.i18n]; });
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = t[el.dataset.i18nAlt]; });
+  document.title = t.title;
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  try { localStorage.setItem('easydup-lang', lang); } catch (e) {}
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let saved = null;
+try { saved = localStorage.getItem('easydup-lang'); } catch (e) {}
+const initial = saved || (navigator.language || 'en').slice(0, 2);
+if (initial !== 'en' && T[initial]) setLang(initial);
+</script>
 </body>
 </html>
