@@ -1,139 +1,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="https://portwally.com/Fugiu/en/">
-    <title>Fugiu! — The Portuguese Fisherman's Companion</title>
-    <meta name="keywords" content="fishing, fish, sea, waves, tides, moon, solunar, reservoir, seabass, dorado, Portugal, license, coast, Algarve">
-    <meta name="description" content="Real-time sea conditions, solunar activity, legal minimum sizes and catch log in one app. Made in Portugal for Portuguese fishermen.">
-    <link rel="stylesheet" href="../style.css">
-    <link rel="icon" type="image/png" href="../favicon.png">
-    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<title>Fugiu! — The Portuguese angler's guide</title>
+<meta name="keywords" content="fishing, Portugal, tides, tide coefficient, solunar, fish activity, sea conditions, waves, reservoirs, sea bass, gilt-head bream, fishing licence, closed season, minimum size, catch log">
+<meta name="description" content="Fish activity for every hour, tides to the minute, sea conditions for any spot on the map, Portugal's size limits and closed seasons, and your catch log. Made in Portugal.">
+<link rel="alternate" hreflang="pt-PT" href="https://portwally.com/Fugiu/">
+<link rel="alternate" hreflang="en" href="https://portwally.com/Fugiu/en/">
+<link rel="alternate" hreflang="de" href="https://portwally.com/Fugiu/de/">
+<link rel="icon" type="image/png" href="../favicon.png">
+<script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{--bg:#F5F7F9;--ink:#0A1628;--text:#3E4A5A;--dim:#728093;--accent:#0F9488;--accent-2:#2DD4BF;--line:rgba(10,22,40,.10);
+  --f-ink:#F3F4F7;--f-text:#C4C7D0;--f-dim:#868A96;--f-line:rgba(255,255,255,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+h1,h2,h3{color:var(--ink);line-height:1.15}
+
+/* Hero: the banner photo under a deep-ocean wash, with the app beside the pitch */
+.hero{position:relative;color:#fff;background:#0A1628 url("../hero.jpg") center 62%/cover no-repeat;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(100deg,rgba(10,22,40,.94) 0%,rgba(10,22,40,.82) 42%,rgba(10,22,40,.35) 75%,rgba(10,22,40,.15) 100%)}
+nav{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem max(1.25rem,env(safe-area-inset-left))}
+.logo{font-weight:700;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em}
+.nav-links{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.nav-links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:.92rem}
+.nav-links a:hover,.nav-links a[aria-current]{color:#fff}
+.langs{display:flex;gap:.6rem;padding-left:1.25rem;border-left:1px solid rgba(255,255,255,.25)}
+.hero-inner{max-width:1120px;margin:0 auto;padding:3rem max(1.25rem,env(safe-area-inset-left)) 0;display:grid;grid-template-columns:1.15fr 1fr;gap:3rem;align-items:end}
+.hero-copy{padding-bottom:5rem}
+.hero h1{color:#fff;font-size:clamp(3rem,7vw,4.6rem);letter-spacing:-.035em;font-weight:800}
+.tagline{font-size:clamp(1.25rem,2.4vw,1.6rem);color:var(--accent-2);margin:.4rem 0 1.2rem;font-weight:600;letter-spacing:-.01em}
+.lead{color:rgba(255,255,255,.85);font-size:1.08rem;max-width:33rem}
+.badge{display:inline-block;margin-top:2rem}
+.badge img{height:54px}
+.hero-shot{justify-self:center;width:300px;margin-bottom:-4rem;border-radius:36px;box-shadow:0 30px 80px rgba(0,0,0,.55);border:6px solid #0A1628}
+
+/* Quick list of what is inside */
+.inside{background:#fff;border-bottom:1px solid var(--line)}
+.inside ul{max-width:1120px;margin:0 auto;padding:5.5rem max(1.25rem,env(safe-area-inset-left)) 2.75rem;list-style:none;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem 2.5rem}
+.inside li{font-size:.95rem;border-top:2px solid var(--accent);padding-top:.75rem}
+.inside b{display:block;color:var(--ink);font-size:1rem;margin-bottom:.15rem}
+
+/* Feature rows */
+main{max-width:1120px;margin:0 auto;padding:0 max(1.25rem,env(safe-area-inset-left))}
+.row{display:grid;grid-template-columns:1fr 290px;gap:5rem;align-items:center;padding:5rem 0;border-bottom:1px solid var(--line)}
+.row.flip{grid-template-columns:290px 1fr}
+.row.flip .shot{order:-1}
+.row h2{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.02em;margin-bottom:1rem}
+.row p{font-size:1.05rem;max-width:36rem}
+.row p+p{margin-top:.9rem}
+.kicker{display:block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.7rem}
+.shot{width:290px;border-radius:34px;box-shadow:0 22px 50px rgba(10,22,40,.22)}
+.facts{margin-top:1.3rem;list-style:none;max-width:36rem}
+.facts li{padding:.5rem 0;border-top:1px solid var(--line);font-size:.97rem}
+.facts li:last-child{border-bottom:1px solid var(--line)}
+
+/* Plain text sections */
+.text{padding:4.5rem 0;border-bottom:1px solid var(--line)}
+.text h2{font-size:1.6rem;letter-spacing:-.01em;margin-bottom:1.75rem}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem}
+.cols h3{font-size:1.05rem;margin-bottom:.5rem}
+.cols p{font-size:.97rem}
+.cta{padding:4.5rem 0;text-align:center;border-bottom:1px solid var(--line)}
+.cta h2{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.02em}
+.cta p{margin:.6rem auto 0;max-width:34rem}
+.cta .badge{margin-top:1.6rem}
+.disclaimer{padding:2.5rem 0;font-size:.85rem;color:var(--dim);max-width:52rem}
+
+/* Footer (same layout as portwally.com/Screen2Store) */
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;margin-bottom:2.25rem}
+.fcols h4{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.75rem}
+.fcols p{margin-bottom:1.1rem}
+.fcols a{display:inline-block;text-decoration:none;margin:0 .65rem .4rem 0}
+.fbottom{padding-top:1.1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.fbottom a{text-decoration:none;margin-right:1.1rem}
+footer{background:#08090C;border-top:1px solid var(--f-line);font-size:.85rem;color:var(--f-dim);padding-block:3rem 1.75rem}
+.footer-inner{max-width:1240px;margin:0 auto;padding-left:max(1.25rem,env(safe-area-inset-left));padding-right:max(1.25rem,env(safe-area-inset-right))}
+.fcols h4{color:var(--f-ink)} .fcols a{color:var(--f-dim)} .fcols a:hover,.fbottom a:hover{color:var(--f-ink)}
+.fbottom{border-top:1px solid var(--f-line)} .fbottom a{color:var(--f-text)}
+@media (max-width:900px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.inside ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.fcols{grid-template-columns:minmax(0,1fr)}}
+
+@media (max-width:820px){
+  .hero-inner{grid-template-columns:1fr;gap:2.5rem}
+  .hero-copy{padding-bottom:0}
+  .hero-shot{width:min(260px,72%);margin-bottom:-3rem}
+  .nav-links{gap:1rem}
+  .langs{padding-left:1rem}
+  .row,.row.flip{grid-template-columns:1fr;gap:2.25rem;padding:3.5rem 0}
+  .row.flip .shot{order:0}
+  .shot{width:min(270px,80%);justify-self:center}
+  .cols{grid-template-columns:1fr;gap:1.5rem}
+}
+@media (max-width:480px){.inside ul{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-    <header class="hero">
-        <nav>
-            <div class="logo">Fugiu!</div>
-            <div class="nav-links">
-                <a href="privacy.html">Privacy</a>
-                <a href="imprint.html">Imprint</a>
-                <div class="language-selector">
-                    <span>EN</span>
-                    <div class="dropdown">
-                        <a href="../">Portugues</a>
-                        <a href="../de/">Deutsch</a>
-                    </div>
-                </div>
-            </div>
-        </nav>
-        <div class="hero-content">
-            <img src="../Fugiu Banner Hero.png" alt="Fugiu! App" class="hero-image">
-            <h1>Fugiu!</h1>
-            <p class="tagline">The Portuguese fisherman's companion</p>
-            <p class="subtitle">Real-time sea conditions, solunar activity, legal minimum sizes and your personal catch log — all in one app, no ads, no account, no tracking.</p>
-            <a href="https://apps.apple.com/us/app/fugiu/id6762513883" class="app-store-badge" ping="/ping">
-                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
-            </a>
-        </div>
-    </header>
+<header class="hero">
+  <nav>
+    <a class="logo" href="./">Fugiu!</a>
+    <div class="nav-links">
+      <a href="#features">Features</a><a href="#support">Support</a><a href="privacy.html">Privacy</a>
+      <span class="langs"><a href="../" hreflang="pt-PT">Português</a><a href="../en/" aria-current="page" hreflang="en">English</a><a href="../de/" hreflang="de">Deutsch</a></span>
+    </div>
+  </nav>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1>Fugiu!</h1>
+      <p class="tagline">The Portuguese angler's guide</p>
+      <p class="lead">Know when the fish will bite, see the tides to the minute and the sea conditions anywhere on the coast, check whether you can keep your fish and log every catch. One app, made in Portugal.</p>
+      <a href="https://apps.apple.com/us/app/fugiu/id6762513883" class="badge" ping="/ping"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store"></a>
+    </div>
+    <img src="../screenshots/en/home.jpg" alt="Fugiu! home screen with the fish activity" class="hero-shot" width="300" height="652">
+  </div>
+</header>
 
-    <main>
-        <section class="features">
-            <h2>Features</h2>
-            <div class="feature-grid">
-                <div class="feature">
-                    <div class="feature-icon">&#127754;</div>
-                    <h3>Sea Conditions</h3>
-                    <p>Wave height, swell, period, direction and wind for 24 spots along the Portuguese coast, from Caminha to Vila Real de Santo António. 48-hour chart.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">&#128167;</div>
-                    <h3>Reservoirs</h3>
-                    <p>Water level and species for the main Portuguese reservoirs: Alqueva, Castelo de Bode, Montargil, Maranhão and Aguieira. Direct link to SNIRH.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">&#127769;</div>
-                    <h3>Solunar Activity</h3>
-                    <p>Day rating based on moon phase. Best major and minor fishing windows with a live countdown to the next one.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">&#128207;</div>
-                    <h3>Rules &amp; Closed Seasons</h3>
-                    <p>Minimum sizes and closed seasons for dozens of species. Quick checker — know instantly if you can keep that fish.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">&#128276;</div>
-                    <h3>License Reminders</h3>
-                    <p>Notifications 30, 7 and 1 day before your sport, coastal, deep-sea or freshwater licence expires.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">&#127907;</div>
-                    <h3>Catch Log</h3>
-                    <p>Record every fish with photo, size, weight, species and GPS location. Monthly and per-species stats, stored only on your device.</p>
-                </div>
-            </div>
-        </section>
+<section class="inside" id="features">
+  <ul><li><b>Fish activity</b>0 to 3 fish for every hour of the day</li><li><b>Tides</b>High and low water to the minute</li><li><b>Any spot</b>Pick it on the map or by name</li><li><b>Sea conditions</b>Waves, wind and water on the coast</li><li><b>Reservoirs</b>Water level and species</li><li><b>Rules</b>Size limits and closed seasons</li><li><b>Licences</b>Reminders before they expire</li><li><b>Catch log</b>Photos and stats, kept on your phone</li></ul>
+</section>
 
-        <section class="data-sources">
-            <h2>Data Sources</h2>
-            <div class="sources">
-                <div class="source">
-                    <h3>IPMA</h3>
-                    <p>Marine forecasts and station observations from the Portuguese Institute for Sea and Atmosphere.</p>
-                </div>
-                <div class="source">
-                    <h3>Open-Meteo Marine</h3>
-                    <p>Swell, wave and wind data for the Portuguese coast, refreshed hourly.</p>
-                </div>
-                <div class="source">
-                    <h3>SNIRH</h3>
-                    <p>Portugal's National Water Resources Information System — reservoir storage levels.</p>
-                </div>
-            </div>
-        </section>
+<main>
+  <section class="row">
+    <div>
+      <span class="kicker">Fish activity</span>
+      <h2>Know when the fish will bite</h2>
+      <p>Every day gets a rating — Excellent, Good, Fair or Poor — from the moon phase and the solunar cycle. Slide along the timeline to see 0 to 3 fish for any hour, with the reasons beside it.</p><p>It weighs the major and minor solunar windows, sunrise and sunset, a running tide or slack water, rising or falling pressure, the tide coefficient and the midday sun. The ‹ › buttons jump from tide to tide or window to window.</p><ul class="facts"><li>Forecast up to 14 days, with a month calendar</li><li>Temperature, wind and gusts, waves, water, pressure, humidity, rain and UV index for the hour you pick</li></ul>
+    </div>
+    <img src="../screenshots/en/calendar.jpg" alt="Month calendar with a rating for every day" class="shot" width="290" height="630" loading="lazy">
+  </section>
+  <section class="row flip">
+    <div>
+      <span class="kicker">Tides</span>
+      <h2>Tides to the minute, 48 hours ahead</h2>
+      <p>The chart shows the sea level for the next 48 hours, with every high and low water marked to the minute and the next of each highlighted.</p><p>The day's tide coefficient tells you whether it's springs or neaps, and the day's best windows sit right above.</p>
+    </div>
+    <img src="../screenshots/en/tides.jpg" alt="Tide chart with high and low water times" class="shot" width="290" height="630" loading="lazy">
+  </section>
+  <section class="row">
+    <div>
+      <span class="kicker">Place</span>
+      <h2>Pick any fishing spot on the map</h2>
+      <p>Tap the map, choose one of the coastal spots or search a beach, harbour or town by name. Fugiu! uses the nearest wave and tide data point and tells you how far away it is.</p><p>Your place is remembered across the app. Or let GPS pick the spot nearest to you.</p>
+    </div>
+    <img src="../screenshots/en/picker.jpg" alt="Map for choosing a fishing spot" class="shot" width="290" height="630" loading="lazy">
+  </section>
+  <section class="row flip">
+    <div>
+      <span class="kicker">Spot page</span>
+      <h2>Everything about where you'll fish</h2>
+      <p>For every place: region, coordinates and distance from you, with a link to Maps. The day's sun — sunrise, sunset, day length and highest sun — and the range of the forecast tides.</p><p>You also see when the data was updated and where it comes from.</p>
+    </div>
+    <img src="../screenshots/en/spot.jpg" alt="Spot page with sun, tides and coordinates" class="shot" width="290" height="630" loading="lazy">
+  </section>
+  <section class="row">
+    <div>
+      <span class="kicker">Sea conditions</span>
+      <h2>Waves, wind and water along the coast</h2>
+      <p>Wave height, period and direction for 24 spots from Caminha to Vila Real de Santo António, with a chart of the next 48 hours, plus wind and temperature from the nearest weather station.</p><p>The Reservoirs tab shows the water level and species in Alqueva, Castelo de Bode, Montargil, Maranhão and Aguieira, linked to the official SNIRH data.</p>
+    </div>
+    <img src="../screenshots/en/conditions.jpg" alt="Sea conditions at Peniche with a wave chart" class="shot" width="290" height="630" loading="lazy">
+  </section>
+  <section class="row flip">
+    <div>
+      <span class="kicker">Can I keep it?</span>
+      <h2>Know on the spot whether you can keep the fish</h2>
+      <p>Pick the species, enter the size and Fugiu! answers straight away: keep it or put it back. It checks both the legal minimum size and the closed season.</p><p>At the top you see how many species are open today and which are in their closed season.</p>
+    </div>
+    <img src="../screenshots/en/check.jpg" alt="Checker with a 42 cm sea bass" class="shot" width="290" height="630" loading="lazy">
+  </section>
+  <section class="row">
+    <div>
+      <span class="kicker">Species</span>
+      <h2>Size limits and closed seasons for 41 species</h2>
+      <p>Sea and freshwater fish, cephalopods and more, each with a photo, common and scientific name, minimum size and closed seasons. Filter by coastal, deep sea or freshwater, or see everything in a closed-season calendar.</p>
+    </div>
+    <img src="../screenshots/en/species.jpg" alt="Species list with photos and minimum sizes" class="shot" width="290" height="630" loading="lazy">
+  </section>
+  <section class="row flip">
+    <div>
+      <span class="kicker">Catch log</span>
+      <h2>Every fish, on record</h2>
+      <p>Log the species, size, weight, date, GPS location, a photo and whether you released it. See your statistics by month and species.</p><p>Your catches and photos stay on your phone and are never sent to any server.</p>
+    </div>
+    <img src="../screenshots/en/catches.jpg" alt="Catch log with six entries" class="shot" width="290" height="630" loading="lazy">
+  </section>
 
-        <section class="requirements">
-            <h2>Requirements</h2>
-            <ul>
-                <li>iOS 18.0 or later</li>
-                <li>iPadOS 18.0 or later</li>
-            </ul>
-        </section>
+  <section class="text">
+    <h2>Also</h2>
+    <div class="cols"><div><h3>Licences and reminders</h3><p>Keep your recreational fishing licences at hand — coastal, deep sea, shellfish gathering and freshwater — and get a reminder 30, 7 and 1 day before each one expires.</p></div><div><h3>In three languages</h3><p>The app is in Portuguese, English and German and follows your iPhone's language.</p></div><div><h3>No account</h3><p>No sign-up, no account. Open the app and go fishing.</p></div></div>
+  </section>
 
-        <section id="support" class="data-sources">
-            <h2>Support</h2>
-            <div class="sources">
-                <div class="source">
-                    <h3>Contact</h3>
-                    <p>Questions, suggestions or bug reports? Email <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a></p>
-                </div>
-                <div class="source">
-                    <h3>About the app</h3>
-                    <p>Fugiu! is an informational app. Always check official regulation (DGRM, ICNF, IPMA) before fishing. Minimum sizes and closed seasons may be changed by ordinance.</p>
-                </div>
-            </div>
-        </section>
-    </main>
+  <section class="text">
+    <h2>Data sources</h2>
+    <div class="cols"><div><h3>IPMA</h3><p>Sea forecasts and weather station observations from the Portuguese Institute for Sea and Atmosphere.</p></div><div><h3>Open-Meteo</h3><p>Hourly weather, wave and sea-level forecasts, used for the fish activity and the tides.</p></div><div><h3>SNIRH</h3><p>Reservoir storage levels from Portugal's National Water Resources Information System. Sun, moon and solunar windows are calculated on the phone.</p></div></div>
+  </section>
 
-    <footer>
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="#support">Support</a>
-                <a href="privacy.html">Privacy Policy</a>
-                <a href="imprint.html">Legal Notice</a>
-            </div>
-            <div class="footer-links" style="margin-top: 15px;">
-                <a href="../../Alerta/">Alerta</a>
-                <a href="../../Fire/">Fire</a>
-                <a href="../../Terramoto/">Terramoto</a>
-                <a href="../../TileTown/">TileTown</a>
-                <a href="../../Fluvio/">Fluvio</a>
-                <a href="../../Bomba/">Bomba</a>
-            </div>
-            <p>&copy; 2026 Walter Tengler. All rights reserved.</p>
-            <p class="disclaimer">Fugiu! is an informational app. Data from IPMA, Open-Meteo and SNIRH may be delayed and does not replace checking official regulation (DGRM, ICNF).</p>
-        </div>
-    </footer>
+  <section class="text" id="support">
+    <h2>Support</h2>
+    <div class="cols"><div><h3>Contact</h3><p>Questions, ideas or a bug? Write to <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a>.</p></div><div><h3>Privacy</h3><p>No account or sign-up. Your location is used on the phone only. The app is free and shows a small ad; in the EU it asks for your consent first. Details in the <a href="privacy.html">privacy policy</a>.</p></div><div><h3>Requirements</h3><p>iPhone and iPad with iOS 18.0 or later.</p></div></div>
+  </section>
+
+  <section class="cta">
+    <h2>Tight lines</h2>
+    <p>Download Fugiu! for free on the App Store.</p>
+    <a href="https://apps.apple.com/us/app/fugiu/id6762513883" class="badge" ping="/ping"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store"></a>
+  </section>
+
+  <p class="disclaimer">Fugiu! is an information app. Data from IPMA, Open-Meteo and SNIRH may be delayed and does not replace the official regulations (DGRM, ICNF). Size limits and closed seasons can change by decree.</p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="fcols">
+      <div>
+        <h4>Mac utilities and creative</h4>
+        <p><a href="../../CyanHero/">CyanHero</a><a href="../../cianodose/">CianoDose</a><a href="../../Aichive/">Aichive</a><a href="../../coresdoamor/">Cores do Amor</a><a href="../../FCPXClean/">Render Sweep</a><a href="../../EasyDup/">EasyDup</a><a href="../../ExifEasy/">ExifEasy</a><a href="../../File Vortex/">File Vortex</a><a href="../../SlimPix/">SlimPix</a><a href="../../Scanora/">Scanora</a><a href="../../Adsensemonitor/">AdSense Monitor</a><a href="../../Wallys Manager/">Wally's Manager</a><a href="../../Screen2Store/">Screen2Store</a></p>
+        <h4>Retro on the Mac</h4>
+        <p><a href="../../RetroTV/">Retro TV</a><a href="../../RetroTube/">Retro Tube</a><a href="../../RetroGraphicsConverter/">Retro Graphics</a><a href="../../Bitpast/">BitPast</a><a href="../../GSRemap/">GS Remap</a><a href="../../AppleIIASCIIArt/">1977 ASCII Art</a><a href="../../RetroBrowse/">Retro Browse</a><a href="../../EmuBuddy/">EmuBuddy</a><a href="../../Demos/">IIgs Demos</a></p>
+      </div>
+      <div>
+        <h4>Portugal</h4>
+        <p><a href="../../Alerta/">Alerta</a><a href="../../Bomba/">Bomba</a><a href="../../Comboiotreck/">Comboiotreck</a><a href="../../climaviva/">Clima Viva</a><a href="../../Fluvio/">Fluvio</a><a href="../../Pibup/">PIBUP</a><a href="../../CertificadoEnergetico/">Certificado Energético</a><a href="../../SOSIberico/">SOS Ibérica</a><a href="../../Cuida24/">Cuida24</a></p>
+        <h4>Europe and global</h4>
+        <p><a href="../../Fire/">Fire</a><a href="../../EUEnergyMonitor/">EU Energy Monitor</a><a href="../../Terramoto/">Terramoto</a><a href="../../MissileTag/">Missile Tag</a></p>
+      </div>
+      <div>
+        <h4>Utilities and planning</h4>
+        <p><a href="../../Sobrium/">Sobrium</a><a href="../../emergengy-reminder/">Emergency Reminder</a></p>
+        <h4>Games</h4>
+        <p><a href="../../Flipside/">Flipside</a><a href="../../MilkyWaySim/">Milky Way Sim</a></p>
+      </div>
+      <div>
+        <h4>Apple IIgs</h4>
+        <p><a href="../../TheCans/">The Cans</a><a href="../../64can/">C64Can</a><a href="../../petcan/">PETCan</a><a href="../../vic20can/">VIC20Can</a><a href="../../zx81can/">ZX81Can</a><a href="../../128Can/">C128Can</a><a href="../../5200can/">5200Can</a><a href="../../2600Can/">2600Can</a><a href="../../GSLauncher/">GSLauncher</a><a href="../../GSCommander/">GS Commander</a><a href="../../MegaconvertGS/">MegaconvertGS</a><a href="../../Conquer-GS/">Conquer GS</a><a href="../../Conquer3/">Conquer 3: Sandstorm</a><a href="../../Conquer4/">Conquer 4: Mirage</a><a href="../../iron-front/">Iron Front</a><a href="../../orbweaver/">Orbweaver</a><a href="../../GTApple/">Grand Theft Apple</a><a href="../../Terra%20Incognita/">Terra Incognita</a><a href="../../Gaivota/">GAIVOTA</a><a href="../../Theos/">Theos</a><a href="../../TenthSun/">Tenth Sun</a><a href="../../Hyperhaul/">Hyperhaul</a><a href="../../TileTown/">TileTown</a><a href="../../TileTown%202/">TileTown 2</a></p>
+      </div>
+    </div>
+    <div class="fbottom">
+      <div><a href="#support">Support</a><a href="privacy.html" rel="nofollow">Privacy Policy</a><a href="imprint.html" rel="nofollow">Legal Notice</a><a href="../../">All apps</a></div>
+      <div>Made with ♥ in Portugal · Walter Tengler · 2026</div>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

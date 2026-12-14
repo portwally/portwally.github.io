@@ -1,203 +1,252 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="https://portwally.com/Fugiu/">
-    <title>Fugiu! — O guia do pescador português</title>
-    <meta name="keywords" content="pesca, peixe, mar, ondas, marés, lua, solunar, barragem, robalo, dourada, corvina, licença, costa, algarve, defeso, Portugal">
-    <meta name="description" content="Condições do mar, atividade solunar, tamanhos mínimos e diário de capturas numa só app. Feita em Portugal para pescadores portugueses.">
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="favicon.png">
-    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<title>Fugiu! — O guia do pescador português</title>
+<meta name="keywords" content="pesca, peixe, mar, ondas, marés, coeficiente de maré, lua, solunar, barragem, robalo, dourada, corvina, licença de pesca, defeso, tamanho mínimo, diário de capturas, Portugal">
+<meta name="description" content="Atividade do peixe hora a hora, marés ao minuto, condições do mar para qualquer local no mapa, tamanhos mínimos e defesos e o seu diário de capturas. Feita em Portugal.">
+<link rel="alternate" hreflang="pt-PT" href="https://portwally.com/Fugiu/">
+<link rel="alternate" hreflang="en" href="https://portwally.com/Fugiu/en/">
+<link rel="alternate" hreflang="de" href="https://portwally.com/Fugiu/de/">
+<link rel="icon" type="image/png" href="favicon.png">
+<script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{--bg:#F5F7F9;--ink:#0A1628;--text:#3E4A5A;--dim:#728093;--accent:#0F9488;--accent-2:#2DD4BF;--line:rgba(10,22,40,.10);
+  --f-ink:#F3F4F7;--f-text:#C4C7D0;--f-dim:#868A96;--f-line:rgba(255,255,255,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+h1,h2,h3{color:var(--ink);line-height:1.15}
+
+/* Hero: the banner photo under a deep-ocean wash, with the app beside the pitch */
+.hero{position:relative;color:#fff;background:#0A1628 url("hero.jpg") center 62%/cover no-repeat;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(100deg,rgba(10,22,40,.94) 0%,rgba(10,22,40,.82) 42%,rgba(10,22,40,.35) 75%,rgba(10,22,40,.15) 100%)}
+nav{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem max(1.25rem,env(safe-area-inset-left))}
+.logo{font-weight:700;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:-.01em}
+.nav-links{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.nav-links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:.92rem}
+.nav-links a:hover,.nav-links a[aria-current]{color:#fff}
+.langs{display:flex;gap:.6rem;padding-left:1.25rem;border-left:1px solid rgba(255,255,255,.25)}
+.hero-inner{max-width:1120px;margin:0 auto;padding:3rem max(1.25rem,env(safe-area-inset-left)) 0;display:grid;grid-template-columns:1.15fr 1fr;gap:3rem;align-items:end}
+.hero-copy{padding-bottom:5rem}
+.hero h1{color:#fff;font-size:clamp(3rem,7vw,4.6rem);letter-spacing:-.035em;font-weight:800}
+.tagline{font-size:clamp(1.25rem,2.4vw,1.6rem);color:var(--accent-2);margin:.4rem 0 1.2rem;font-weight:600;letter-spacing:-.01em}
+.lead{color:rgba(255,255,255,.85);font-size:1.08rem;max-width:33rem}
+.badge{display:inline-block;margin-top:2rem}
+.badge img{height:54px}
+.hero-shot{justify-self:center;width:300px;margin-bottom:-4rem;border-radius:36px;box-shadow:0 30px 80px rgba(0,0,0,.55);border:6px solid #0A1628}
+
+/* Quick list of what is inside */
+.inside{background:#fff;border-bottom:1px solid var(--line)}
+.inside ul{max-width:1120px;margin:0 auto;padding:5.5rem max(1.25rem,env(safe-area-inset-left)) 2.75rem;list-style:none;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem 2.5rem}
+.inside li{font-size:.95rem;border-top:2px solid var(--accent);padding-top:.75rem}
+.inside b{display:block;color:var(--ink);font-size:1rem;margin-bottom:.15rem}
+
+/* Feature rows */
+main{max-width:1120px;margin:0 auto;padding:0 max(1.25rem,env(safe-area-inset-left))}
+.row{display:grid;grid-template-columns:1fr 290px;gap:5rem;align-items:center;padding:5rem 0;border-bottom:1px solid var(--line)}
+.row.flip{grid-template-columns:290px 1fr}
+.row.flip .shot{order:-1}
+.row h2{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.02em;margin-bottom:1rem}
+.row p{font-size:1.05rem;max-width:36rem}
+.row p+p{margin-top:.9rem}
+.kicker{display:block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.7rem}
+.shot{width:290px;border-radius:34px;box-shadow:0 22px 50px rgba(10,22,40,.22)}
+.facts{margin-top:1.3rem;list-style:none;max-width:36rem}
+.facts li{padding:.5rem 0;border-top:1px solid var(--line);font-size:.97rem}
+.facts li:last-child{border-bottom:1px solid var(--line)}
+
+/* Plain text sections */
+.text{padding:4.5rem 0;border-bottom:1px solid var(--line)}
+.text h2{font-size:1.6rem;letter-spacing:-.01em;margin-bottom:1.75rem}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem}
+.cols h3{font-size:1.05rem;margin-bottom:.5rem}
+.cols p{font-size:.97rem}
+.cta{padding:4.5rem 0;text-align:center;border-bottom:1px solid var(--line)}
+.cta h2{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.02em}
+.cta p{margin:.6rem auto 0;max-width:34rem}
+.cta .badge{margin-top:1.6rem}
+.disclaimer{padding:2.5rem 0;font-size:.85rem;color:var(--dim);max-width:52rem}
+
+/* Footer (same layout as portwally.com/Screen2Store) */
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;margin-bottom:2.25rem}
+.fcols h4{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.75rem}
+.fcols p{margin-bottom:1.1rem}
+.fcols a{display:inline-block;text-decoration:none;margin:0 .65rem .4rem 0}
+.fbottom{padding-top:1.1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.fbottom a{text-decoration:none;margin-right:1.1rem}
+footer{background:#08090C;border-top:1px solid var(--f-line);font-size:.85rem;color:var(--f-dim);padding-block:3rem 1.75rem}
+.footer-inner{max-width:1240px;margin:0 auto;padding-left:max(1.25rem,env(safe-area-inset-left));padding-right:max(1.25rem,env(safe-area-inset-right))}
+.fcols h4{color:var(--f-ink)} .fcols a{color:var(--f-dim)} .fcols a:hover,.fbottom a:hover{color:var(--f-ink)}
+.fbottom{border-top:1px solid var(--f-line)} .fbottom a{color:var(--f-text)}
+@media (max-width:900px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.inside ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.fcols{grid-template-columns:minmax(0,1fr)}}
+
+@media (max-width:820px){
+  .hero-inner{grid-template-columns:1fr;gap:2.5rem}
+  .hero-copy{padding-bottom:0}
+  .hero-shot{width:min(260px,72%);margin-bottom:-3rem}
+  .nav-links{gap:1rem}
+  .langs{padding-left:1rem}
+  .row,.row.flip{grid-template-columns:1fr;gap:2.25rem;padding:3.5rem 0}
+  .row.flip .shot{order:0}
+  .shot{width:min(270px,80%);justify-self:center}
+  .cols{grid-template-columns:1fr;gap:1.5rem}
+}
+@media (max-width:480px){.inside ul{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-    <header class="hero">
-        <nav>
-            <div class="logo">Fugiu!</div>
-            <div class="nav-links">
-                <a href="privacy.html">Privacidade</a>
-                <a href="imprint.html">Aviso Legal</a>
-                <div class="language-selector">
-                    <span>PT</span>
-                    <div class="dropdown">
-                        <a href="en/">English</a>
-                        <a href="de/">Deutsch</a>
-                    </div>
-                </div>
-            </div>
-        </nav>
-        <div class="hero-content">
-            <img src="Fugiu Banner Hero.png" alt="Fugiu! App" class="hero-image">
-            <h1>Fugiu!</h1>
-            <p class="tagline">O guia do pescador português</p>
-            <p class="subtitle">Condições do mar em tempo real, atividade solunar, tamanhos mínimos legais e o seu diário de capturas — tudo numa só app, em português, sem publicidade e sem conta.</p>
-            <a href="https://apps.apple.com/us/app/fugiu/id6762513883" class="app-store-badge" ping="/ping">
-                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Descarregar na App Store">
-            </a>
-        </div>
-    </header>
+<header class="hero">
+  <nav>
+    <a class="logo" href="./">Fugiu!</a>
+    <div class="nav-links">
+      <a href="#funcionalidades">Funcionalidades</a><a href="#suporte">Suporte</a><a href="privacy.html">Privacidade</a>
+      <span class="langs"><a href="" aria-current="page" hreflang="pt-PT">Português</a><a href="en/" hreflang="en">English</a><a href="de/" hreflang="de">Deutsch</a></span>
+    </div>
+  </nav>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1>Fugiu!</h1>
+      <p class="tagline">O guia do pescador português</p>
+      <p class="lead">Saiba quando o peixe vai picar, veja as marés ao minuto e as condições do mar em qualquer ponto da costa, confirme se pode guardar o peixe e registe cada captura. Numa só app, feita em Portugal.</p>
+      <a href="https://apps.apple.com/us/app/fugiu/id6762513883" class="badge" ping="/ping"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Descarregar na App Store"></a>
+    </div>
+    <img src="screenshots/pt/home.jpg" alt="Ecrã inicial do Fugiu! com a atividade do peixe" class="hero-shot" width="300" height="652">
+  </div>
+</header>
 
-    <main>
-        <section class="features">
-            <h2>Funcionalidades</h2>
-            <div class="feature-grid">
-                <div class="feature">
-                    <div class="feature-icon">&#127754;</div>
-                    <h3>Condições do Mar</h3>
-                    <p>Altura das ondas, ondulação, período, direção e vento para 24 pontos da costa portuguesa, de Caminha a Vila Real de Santo António. Gráfico de 48 horas.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">&#128167;</div>
-                    <h3>Barragens</h3>
-                    <p>Nível de água e espécies presentes nas principais albufeiras: Alqueva, Castelo de Bode, Montargil, Maranhão e Aguieira. Ligação direta ao SNIRH.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">&#127769;</div>
-                    <h3>Atividade Solunar</h3>
-                    <p>Classificação do dia com base na fase da lua. Melhores janelas majores e menores com contagem decrescente para a próxima.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">&#128207;</div>
-                    <h3>Regras e Defesos</h3>
-                    <p>Tamanhos mínimos e épocas de defeso para dezenas de espécies. Verificador rápido — saiba logo se pode levar o peixe para casa.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">&#128276;</div>
-                    <h3>Lembretes de Licença</h3>
-                    <p>Notificações 30, 7 e 1 dia antes de as suas licenças desportiva, costeira, alto mar ou de água doce expirarem.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">&#127907;</div>
-                    <h3>Diário de Capturas</h3>
-                    <p>Registe cada peixe com foto, tamanho, peso, espécie e local via GPS. Estatísticas por mês e por espécie, só no seu dispositivo.</p>
-                </div>
-            </div>
-        </section>
+<section class="inside" id="funcionalidades">
+  <ul><li><b>Atividade do peixe</b>0 a 3 peixes para cada hora do dia</li><li><b>Marés</b>Preia-mar e baixa-mar ao minuto</li><li><b>Qualquer local</b>Escolha no mapa ou pelo nome</li><li><b>Condições do mar</b>Ondas, vento e água na costa</li><li><b>Barragens</b>Nível e espécies das albufeiras</li><li><b>Regras</b>Tamanhos mínimos e defesos</li><li><b>Licenças</b>Lembretes antes de expirarem</li><li><b>Diário de capturas</b>Fotos e estatísticas, só no telemóvel</li></ul>
+</section>
 
-        <section class="data-sources">
-            <h2>Fontes de Dados</h2>
-            <div class="sources">
-                <div class="source">
-                    <h3>IPMA</h3>
-                    <p>Previsões marítimas e observações das estações meteorológicas oficiais do Instituto Português do Mar e da Atmosfera.</p>
-                </div>
-                <div class="source">
-                    <h3>Open-Meteo Marine</h3>
-                    <p>Dados de ondulação, ondas e vento para a costa portuguesa com atualização horária.</p>
-                </div>
-                <div class="source">
-                    <h3>SNIRH</h3>
-                    <p>Sistema Nacional de Informação de Recursos Hídricos — níveis de armazenamento das principais barragens.</p>
-                </div>
-            </div>
-        </section>
+<main>
+  <section class="row">
+    <div>
+      <span class="kicker">Atividade</span>
+      <h2>Saiba quando o peixe vai picar</h2>
+      <p>Cada dia recebe uma classificação — Excelente, Bom, Razoável ou Fraco — com base na fase da lua e no ciclo solunar. Deslize pela linha do tempo e veja de 0 a 3 peixes para qualquer hora, com as razões ao lado.</p><p>Contam as janelas solunares maiores e menores, o nascer e o pôr do sol, a maré a correr ou o estofo, a pressão a subir ou a descer, o coeficiente de maré e o sol alto ao meio-dia. Com os botões ‹ › salta de maré em maré ou de janela em janela.</p><ul class="facts"><li>Previsão até 14 dias, com calendário do mês</li><li>Temperatura, vento e rajadas, ondas, água, pressão, humidade, chuva e índice UV para a hora escolhida</li></ul>
+    </div>
+    <img src="screenshots/pt/calendar.jpg" alt="Calendário do mês com a classificação de cada dia" class="shot" width="290" height="630" loading="lazy">
+  </section>
+  <section class="row flip">
+    <div>
+      <span class="kicker">Marés</span>
+      <h2>Marés ao minuto, 48 horas à frente</h2>
+      <p>O gráfico mostra a altura do mar para as próximas 48 horas, com cada preia-mar e baixa-mar marcada à hora e ao minuto, e a próxima de cada uma em destaque.</p><p>O coeficiente de maré do dia diz-lhe se está em marés vivas ou mortas, e as melhores janelas do dia aparecem logo acima.</p>
+    </div>
+    <img src="screenshots/pt/tides.jpg" alt="Gráfico de marés com as horas de preia-mar e baixa-mar" class="shot" width="290" height="630" loading="lazy">
+  </section>
+  <section class="row">
+    <div>
+      <span class="kicker">Local</span>
+      <h2>Escolha qualquer local de pesca no mapa</h2>
+      <p>Toque no mapa, escolha um dos locais da costa ou procure uma praia, um porto ou uma localidade pelo nome. O Fugiu! usa o ponto de dados de ondas e marés mais próximo e diz-lhe de que distância vem.</p><p>O local escolhido fica guardado e vale em toda a app. Ou deixe o GPS escolher o ponto mais perto de si.</p>
+    </div>
+    <img src="screenshots/pt/picker.jpg" alt="Mapa para escolher o local de pesca" class="shot" width="290" height="630" loading="lazy">
+  </section>
+  <section class="row flip">
+    <div>
+      <span class="kicker">Ficha do local</span>
+      <h2>Tudo sobre o sítio onde vai pescar</h2>
+      <p>Para cada local: região, coordenadas e distância até si, com ligação direta para o Mapas. O sol do dia — nascer, pôr, duração do dia e altura máxima — e o intervalo das marés previstas.</p><p>Vê também quando os dados foram atualizados e de onde vêm.</p>
+    </div>
+    <img src="screenshots/pt/spot.jpg" alt="Ficha do local com sol, marés e coordenadas" class="shot" width="290" height="630" loading="lazy">
+  </section>
+  <section class="row">
+    <div>
+      <span class="kicker">Condições do mar</span>
+      <h2>Ondas, vento e água em toda a costa</h2>
+      <p>Altura, período e direção das ondas para 24 pontos de Caminha a Vila Real de Santo António, com um gráfico das próximas 48 horas, e o vento e a temperatura da estação meteorológica mais próxima.</p><p>No separador Barragens: nível de água e espécies presentes no Alqueva, Castelo de Bode, Montargil, Maranhão e Aguieira, com ligação aos dados oficiais do SNIRH.</p>
+    </div>
+    <img src="screenshots/pt/conditions.jpg" alt="Condições do mar em Peniche com gráfico de ondas" class="shot" width="290" height="630" loading="lazy">
+  </section>
+  <section class="row flip">
+    <div>
+      <span class="kicker">Posso guardar?</span>
+      <h2>Saiba na hora se pode levar o peixe</h2>
+      <p>Escolha a espécie, introduza o tamanho e o Fugiu! responde logo: pode guardar ou tem de devolver. Conta com o tamanho mínimo legal e com o defeso.</p><p>No topo vê quantas espécies estão abertas hoje e quais estão em defeso.</p>
+    </div>
+    <img src="screenshots/pt/check.jpg" alt="Verificador com um robalo de 42 cm" class="shot" width="290" height="630" loading="lazy">
+  </section>
+  <section class="row">
+    <div>
+      <span class="kicker">Espécies</span>
+      <h2>Tamanhos mínimos e defesos de 41 espécies</h2>
+      <p>Peixes do mar e de água doce, cefalópodes e outras espécies, cada uma com fotografia, nome comum e científico, tamanho mínimo e épocas de defeso. Filtre por costeiro, alto mar ou água doce, ou veja tudo num calendário de defesos.</p>
+    </div>
+    <img src="screenshots/pt/species.jpg" alt="Lista de espécies com fotografias e tamanhos mínimos" class="shot" width="290" height="630" loading="lazy">
+  </section>
+  <section class="row flip">
+    <div>
+      <span class="kicker">Diário de capturas</span>
+      <h2>Cada peixe, registado</h2>
+      <p>Registe a espécie, o tamanho, o peso, a data, o local por GPS, uma fotografia e se o devolveu. Veja as estatísticas por mês e por espécie.</p><p>As suas capturas e fotografias ficam no seu telemóvel e nunca são enviadas para nenhum servidor.</p>
+    </div>
+    <img src="screenshots/pt/catches.jpg" alt="Diário de capturas com seis registos" class="shot" width="290" height="630" loading="lazy">
+  </section>
 
-        <section class="requirements">
-            <h2>Requisitos</h2>
-            <ul>
-                <li>iOS 18.0 ou posterior</li>
-                <li>iPadOS 18.0 ou posterior</li>
-            </ul>
-        </section>
+  <section class="text">
+    <h2>E ainda</h2>
+    <div class="cols"><div><h3>Licenças e lembretes</h3><p>Tenha à mão as licenças de pesca lúdica — costeira, alto mar, apanha e água doce — e receba um aviso 30, 7 e 1 dia antes de expirarem.</p></div><div><h3>Em três línguas</h3><p>A app está em português, inglês e alemão e segue a língua do seu iPhone.</p></div><div><h3>Sem conta</h3><p>Não precisa de registo nem de conta. Abre a app e está pronto a pescar.</p></div></div>
+  </section>
 
-        <section id="support" class="data-sources">
-            <h2>Suporte</h2>
-            <div class="sources">
-                <div class="source">
-                    <h3>Contacto</h3>
-                    <p>Questões, sugestões ou relatos de bugs? Envie email para <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a></p>
-                </div>
-                <div class="source">
-                    <h3>Sobre a app</h3>
-                    <p>Fugiu! é uma app informativa. Consulte sempre a regulamentação oficial (DGRM, ICNF, IPMA) antes de pescar. Os tamanhos mínimos e defesos podem ser alterados por despacho.</p>
-                </div>
-            </div>
-        </section>
-    </main>
+  <section class="text">
+    <h2>Fontes de dados</h2>
+    <div class="cols"><div><h3>IPMA</h3><p>Previsões marítimas e observações das estações meteorológicas do Instituto Português do Mar e da Atmosfera.</p></div><div><h3>Open-Meteo</h3><p>Previsão do tempo, ondas e nível do mar hora a hora, usada para a atividade do peixe e as marés.</p></div><div><h3>SNIRH</h3><p>Níveis de armazenamento das barragens do Sistema Nacional de Informação de Recursos Hídricos. Sol, lua e janelas solunares são calculados no telemóvel.</p></div></div>
+  </section>
 
-    <footer>
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="#support">Suporte</a>
-                <a href="privacy.html">Política de Privacidade</a>
-                <a href="imprint.html">Aviso Legal</a>
-            </div>
-                        <div class="footer-links" style="margin-top: 15px;">
-                <a href="../Adsensemonitor/">AdSense Monitor</a>
-                <a href="../Aichive/">Aichive</a>
-                <a href="../Alerta/">Alerta</a>
-                <a href="../AppleIIASCIIArt/">1977</a>
-                <a href="../MissileTag/">Missile Tag</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../Bitpast/">BitPast</a>
-                <a href="../Bomba/">Bomba</a>
-                <a href="../CertificadoEnergetico/">Certificado Energético</a>
-                <a href="../Comboiotreck/">Comboiotreck</a>
-                <a href="../Conquer-GS/">Conquer GS</a>
-                <a href="../CyanHero/">CyanHero</a>
-            <a href="../cianodose/">CianoDose</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../EUEnergyMonitor/">EU Energy Monitor</a>
-                <a href="../EasyDup/">EasyDup</a>
-                <a href="../ExifEasy/">ExifEasy</a>
-                <a href="../FCPXClean/">Render Sweep</a>
-                <a href="../File Vortex/">File Vortex</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../Fire/">Fire</a>
-                <a href="../Flipside/">Flipside</a>
-                <a href="../MilkyWaySim/">Milky Way Sim</a>
-                <a href="../Fluvio/">Fluvio</a>
-                <a href="../MegaconvertGS/">MegaconvertGS</a>
-                <a href="../Pibup/">PIBUP</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                                <a href="../RetroBrowse/">Retro Browse</a>
-                <a href="../RetroGraphicsConverter/">Retro Graphics</a>
-                <a href="../RetroTube/">Retro Tube</a>
-                <a href="../RetroTV/">Retro TV</a>
-                <a href="../SOSIberico/">SOS Ibérica</a>
-                <a href="../Cuida24/">Cuida24</a>
-                <a href="../Scanora/">Scanora</a>
-                <a href="../Screen2Store/">Screen2Store</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../SlimPix/">SlimPix</a>
-                <a href="../Sobrium/">Sobrium</a>
-                <a href="../Terramoto/">Terramoto</a>
-                <a href="../TileTown/">TileTown</a>
-                <a href="../TileTown%202/">TileTown 2</a>
-                <a href="../Wallys Manager/">Wally's Manager</a>
-                <a href="../climaviva/">Clima Viva</a>
-                <a href="../coresdoamor/">Cores do Amor</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../emergengy-reminder/">Emergency Reminder</a>
-                <a href="../GSRemap/">GS Remap</a>
-                <a href="../GSCommander/">GS Commander</a>
-                <a href="../GSLauncher/">GSLauncher</a>
-                <a href="../Conquer3/">Conquer 3: Sandstorm</a>
-                <a href="../Conquer4/">Conquer 4: Mirage</a>
-                <a href="../EmuBuddy/">EmuBuddy</a>
-                <a href="../Demos/">IIgs Demos</a>
-                <a href="../Hyperhaul/">Hyperhaul</a>
-                <a href="../GTApple/">Grand Theft Apple</a>
-                <a href="../Terra%20Incognita/">Terra Incognita</a>
-                <a href="../Gaivota/">GAIVOTA</a>
-                <a href="../Theos/">Theos</a>
-                <a href="../TenthSun/">Tenth Sun</a>
-                <a href="../64can/">C64Can</a>
-                <a href="../petcan/">PETCan</a> &middot; <a href="../vic20can/">VIC20Can</a> &middot; <a href="../5200can/">5200Can</a> &middot; <a href="../zx81can/">ZX81Can</a> &middot; <a href="../128Can/">C128Can</a> &middot; <a href="../2600Can/">2600Can</a> &middot; <a href="../TheCans/">The Cans</a>
-                <a href="../iron-front/">Iron Front</a>
-                <a href="../orbweaver/">Orbweaver</a>
-            </div>
+  <section class="text" id="suporte">
+    <h2>Suporte</h2>
+    <div class="cols"><div><h3>Contacto</h3><p>Questões, sugestões ou erros? Escreva para <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a>.</p></div><div><h3>Privacidade</h3><p>Sem conta nem registo. A localização é usada só no telemóvel. A app é gratuita e mostra um pequeno anúncio; na UE pede primeiro o seu consentimento. Detalhes na <a href="privacy.html">política de privacidade</a>.</p></div><div><h3>Requisitos</h3><p>iPhone e iPad com iOS 18.0 ou posterior.</p></div></div>
+  </section>
 
-            <p>&copy; 2026 Walter Tengler. Todos os direitos reservados.</p>
-            <p class="disclaimer">Fugiu! é uma app informativa. Os dados do IPMA, Open-Meteo e SNIRH podem ter atraso e não substituem a consulta da regulamentação oficial (DGRM, ICNF).</p>
-        </div>
-    </footer>
+  <section class="cta">
+    <h2>Boas pescarias</h2>
+    <p>Descarregue o Fugiu! gratuitamente na App Store.</p>
+    <a href="https://apps.apple.com/us/app/fugiu/id6762513883" class="badge" ping="/ping"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Descarregar na App Store"></a>
+  </section>
+
+  <p class="disclaimer">Fugiu! é uma app informativa. Os dados do IPMA, Open-Meteo e SNIRH podem ter atraso e não substituem a regulamentação oficial (DGRM, ICNF). Os tamanhos mínimos e defesos podem ser alterados por despacho.</p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="fcols">
+      <div>
+        <h4>Mac utilities and creative</h4>
+        <p><a href="../CyanHero/">CyanHero</a><a href="../cianodose/">CianoDose</a><a href="../Aichive/">Aichive</a><a href="../coresdoamor/">Cores do Amor</a><a href="../FCPXClean/">Render Sweep</a><a href="../EasyDup/">EasyDup</a><a href="../ExifEasy/">ExifEasy</a><a href="../File Vortex/">File Vortex</a><a href="../SlimPix/">SlimPix</a><a href="../Scanora/">Scanora</a><a href="../Adsensemonitor/">AdSense Monitor</a><a href="../Wallys Manager/">Wally's Manager</a><a href="../Screen2Store/">Screen2Store</a></p>
+        <h4>Retro on the Mac</h4>
+        <p><a href="../RetroTV/">Retro TV</a><a href="../RetroTube/">Retro Tube</a><a href="../RetroGraphicsConverter/">Retro Graphics</a><a href="../Bitpast/">BitPast</a><a href="../GSRemap/">GS Remap</a><a href="../AppleIIASCIIArt/">1977 ASCII Art</a><a href="../RetroBrowse/">Retro Browse</a><a href="../EmuBuddy/">EmuBuddy</a><a href="../Demos/">IIgs Demos</a></p>
+      </div>
+      <div>
+        <h4>Portugal</h4>
+        <p><a href="../Alerta/">Alerta</a><a href="../Bomba/">Bomba</a><a href="../Comboiotreck/">Comboiotreck</a><a href="../climaviva/">Clima Viva</a><a href="../Fluvio/">Fluvio</a><a href="../Pibup/">PIBUP</a><a href="../CertificadoEnergetico/">Certificado Energético</a><a href="../SOSIberico/">SOS Ibérica</a><a href="../Cuida24/">Cuida24</a></p>
+        <h4>Europe and global</h4>
+        <p><a href="../Fire/">Fire</a><a href="../EUEnergyMonitor/">EU Energy Monitor</a><a href="../Terramoto/">Terramoto</a><a href="../MissileTag/">Missile Tag</a></p>
+      </div>
+      <div>
+        <h4>Utilities and planning</h4>
+        <p><a href="../Sobrium/">Sobrium</a><a href="../emergengy-reminder/">Emergency Reminder</a></p>
+        <h4>Games</h4>
+        <p><a href="../Flipside/">Flipside</a><a href="../MilkyWaySim/">Milky Way Sim</a></p>
+      </div>
+      <div>
+        <h4>Apple IIgs</h4>
+        <p><a href="../TheCans/">The Cans</a><a href="../64can/">C64Can</a><a href="../petcan/">PETCan</a><a href="../vic20can/">VIC20Can</a><a href="../zx81can/">ZX81Can</a><a href="../128Can/">C128Can</a><a href="../5200can/">5200Can</a><a href="../2600Can/">2600Can</a><a href="../GSLauncher/">GSLauncher</a><a href="../GSCommander/">GS Commander</a><a href="../MegaconvertGS/">MegaconvertGS</a><a href="../Conquer-GS/">Conquer GS</a><a href="../Conquer3/">Conquer 3: Sandstorm</a><a href="../Conquer4/">Conquer 4: Mirage</a><a href="../iron-front/">Iron Front</a><a href="../orbweaver/">Orbweaver</a><a href="../GTApple/">Grand Theft Apple</a><a href="../Terra%20Incognita/">Terra Incognita</a><a href="../Gaivota/">GAIVOTA</a><a href="../Theos/">Theos</a><a href="../TenthSun/">Tenth Sun</a><a href="../Hyperhaul/">Hyperhaul</a><a href="../TileTown/">TileTown</a><a href="../TileTown%202/">TileTown 2</a></p>
+      </div>
+    </div>
+    <div class="fbottom">
+      <div><a href="#suporte">Suporte</a><a href="privacy.html" rel="nofollow">Política de Privacidade</a><a href="imprint.html" rel="nofollow">Aviso Legal</a><a href="../">Todas as apps</a></div>
+      <div>Made with ♥ in Portugal · Walter Tengler · 2026</div>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
