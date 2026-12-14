@@ -1,236 +1,318 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terramoto — Earthquake and Tsunami Simulator for iPhone, iPad and Mac</title>
 <link rel="canonical" href="https://portwally.com/Terramoto/">
-    <title>Terramoto - Earthquake & Tsunami Physics Simulation</title>
-    <meta name="keywords" content="earthquake simulator, tsunami simulation, physics app, shallow water equations, GPU simulation, educational app, geophysics, wave propagation, Metal compute, iOS app, macOS app">
-    <meta name="description" content="Experience earthquake and tsunami physics with real-time GPU-accelerated fluid dynamics simulation. Watch waves propagate across oceans following actual coastlines.">
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="Terramoto Banner.png">
-    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</head>
-<body>
-    <header class="hero">
-        <nav>
-            <div class="logo">Terramoto</div>
-            <div class="nav-links">
-                <a href="privacy.html">Privacy</a>
-                <a href="imprint.html">Imprint</a>
-            </div>
-        </nav>
-        <div class="hero-content">
-            <img src="Terramoto Banner.png" alt="Terramoto App" class="hero-image">
-            <h1>Terramoto</h1>
-            <p class="tagline">Earthquake & Tsunami Physics Simulation</p>
-            <p class="subtitle">Experience real-time GPU-accelerated tsunami simulation. Watch waves propagate across oceans, reflect off coastlines, and flood coastal areas based on real elevation data.</p>
-            <a href="https://apps.apple.com/us/app/terramoto/id6759559589" class="app-store-badge" ping="/ping">
-                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
-            </a>
-        </div>
-    </header>
+<meta name="description" content="Terramoto simulates earthquakes and tsunamis with real shallow water physics on your iPhone, iPad and Mac. Set a quake anywhere, watch the wave cross the ocean, see which of 11,000 cities shake, and explore live USGS earthquakes with ShakeMaps and fault models.">
+<meta name="keywords" content="earthquake simulator, tsunami simulator, shallow water equations, USGS earthquakes, ShakeMap, Mercalli intensity, geophysics, education, iPhone, iPad, Mac">
+<meta property="og:title" content="Terramoto — Earthquake and Tsunami Simulator">
+<meta property="og:description" content="Real tsunami physics on your iPhone, iPad and Mac, plus live earthquakes from the USGS.">
+<meta property="og:image" content="https://portwally.com/Terramoto/img/mac-pacific.jpg">
+<link rel="icon" type="image/png" href="Terramoto%20Banner.png">
+<script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070B14;--deep:#0B1222;--ink:#EEF3FA;--text:#B9C3D3;--dim:#7D899C;--line:rgba(255,255,255,.09);--cyan:#4FD6FF;--orange:#FF8A3D;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1.02rem/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;color:var(--ink);letter-spacing:-.02em;line-height:1.12}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(1.5rem,env(safe-area-inset-left));padding-right:max(1.5rem,env(safe-area-inset-right))}
 
-    <div class="disclaimer-banner">
-        <strong>Educational Purpose Only</strong>
-        This app is NOT an emergency warning system. Do not use for disaster planning or evacuation decisions. Always rely on official sources like NOAA and local emergency management.
+/* Nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(7,11,20,.78);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:60px}
+.logo{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:1.08rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.logo::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--cyan);box-shadow:0 0 0 4px rgba(79,214,255,.18)}
+.nav-links{display:flex;align-items:center;gap:1.7rem}
+.nav-links a{text-decoration:none;font-size:.9rem;color:var(--text)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links .cta{color:var(--bg);background:var(--cyan);padding:.42rem .95rem;border-radius:999px;font-weight:600}
+.nav-links .cta:hover{color:var(--bg);background:#86E4FF}
+
+/* Hero */
+.hero{padding:5.5rem 0 0;background:radial-gradient(1200px 520px at 70% 0,rgba(79,214,255,.12),transparent 70%)}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.2rem);max-width:13ch;margin:1rem 0 1.4rem}
+.hero .lead{font-size:clamp(1.08rem,1.6vw,1.25rem);max-width:58ch;color:var(--text)}
+.ctas{display:flex;align-items:center;gap:1.6rem;margin:2.2rem 0 3.5rem;flex-wrap:wrap}
+.ctas img{height:48px}
+.ctas .platforms{font-size:.9rem;color:var(--dim)}
+.hero-shot{border-radius:14px 14px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:0;box-shadow:0 -30px 120px rgba(79,214,255,.10)}
+.hero-caption{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.9rem 0 0;font-size:.82rem;color:var(--dim);border-top:1px solid var(--line)}
+
+/* Note */
+.note{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--deep)}
+.note p{padding:1.1rem 0;font-size:.9rem;color:var(--text)}
+.note b{color:var(--orange);font-weight:600;margin-right:.5rem;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem}
+
+/* Chapters */
+.chapter{padding:7rem 0 2rem}
+.chapter-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:3rem;align-items:end;padding-bottom:2.5rem;border-bottom:1px solid var(--line)}
+.chapter-head h2{font-size:clamp(2rem,4vw,3.2rem)}
+.chapter-head p{max-width:56ch}
+
+/* Rows: screenshot + description */
+.row{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:4rem;align-items:center;padding:5rem 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+.row.flip .shot{order:2}
+.row.phone{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+.row.phone.flip{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
+.shot img{border-radius:12px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.row.phone .shot img{max-width:320px;margin:0 auto;border-radius:36px}
+.shot figcaption{margin-top:.9rem;font-size:.8rem;color:var(--dim)}
+.row.phone .shot figcaption{text-align:center}
+.text .num{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--cyan);letter-spacing:.1em}
+.text h3{font-size:clamp(1.55rem,2.6vw,2.15rem);margin:.6rem 0 1.1rem}
+.text p+p{margin-top:.9rem}
+.text b{color:var(--ink);font-weight:600}
+.spec{margin-top:1.6rem;border-top:1px solid var(--line)}
+.spec div{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.spec dt{color:var(--dim)}
+.spec dd{color:var(--ink);text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.84rem}
+
+/* Science */
+.science{background:var(--deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:5rem;padding:6rem 0}
+.science h2{font-size:clamp(2rem,4vw,3.2rem);max-width:18ch}
+.science .intro{max-width:62ch;margin:1.2rem 0 3rem}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4rem}
+.terms div{padding:1.4rem 0;border-top:1px solid var(--line)}
+.terms dt{font-family:"Inter Tight",sans-serif;font-weight:600;color:var(--ink);font-size:1.12rem;margin-bottom:.35rem}
+.terms dd{font-size:.95rem}
+.formula{font-family:"IBM Plex Mono",monospace;color:var(--cyan);white-space:nowrap}
+
+/* Facts + support */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;padding:4.5rem 0;border-bottom:1px solid var(--line)}
+.facts h4{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:.5rem}
+.facts p{color:var(--ink);font-size:.98rem}
+.support{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:3rem;padding:4.5rem 0 6rem}
+.support h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.support a{color:var(--cyan)}
+.support p+p{margin-top:.9rem}
+
+/* Footer (same structure as the other app pages) */
+footer{background:#04070D;border-top:1px solid var(--line);font-size:.85rem;color:var(--dim);padding-block:3rem 1.75rem}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;margin-bottom:2.25rem}
+.fcols h4{color:var(--ink);font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.75rem}
+.fcols p{margin-bottom:1.1rem}
+.fcols a{display:inline-block;color:var(--dim);text-decoration:none;margin:0 .65rem .4rem 0;transition:color .15s}
+.fcols a:hover,.fbottom a:hover{color:var(--ink)}
+.fcols a[aria-current]{color:var(--cyan)}
+.fbottom{border-top:1px solid var(--line);padding-top:1.1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.fbottom a{color:var(--text);text-decoration:none;margin-right:1.1rem}
+.fdisclaimer{margin-top:1.2rem;font-size:.78rem;color:#5E6878;max-width:90ch}
+
+@media (max-width:980px){
+  .nav-links a:not(.cta){display:none}
+  .chapter-head,.row,.row.flip,.row.phone,.row.phone.flip,.support{grid-template-columns:minmax(0,1fr);gap:2rem}
+  .row.flip .shot{order:0}
+  .row{padding:3.5rem 0}
+  .terms{grid-template-columns:minmax(0,1fr)}
+  .facts,.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chapter{padding-top:5rem}
+}
+@media (max-width:560px){
+  .facts,.fcols{grid-template-columns:minmax(0,1fr)}
+  .row.phone .shot img{max-width:260px}
+}
+</style></head>
+<body id="top">
+<nav><div class="wrap">
+  <a class="logo" href="#top">Terramoto</a>
+  <div class="nav-links"><a href="#simulate">Simulate</a><a href="#observe">Observe</a><a href="#science">Science</a><a href="#support">Support</a><a class="cta" href="https://apps.apple.com/us/app/terramoto/id6759559589">Download</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <p class="kicker">Earthquake and tsunami simulator</p>
+  <h1>Watch a tsunami cross the ocean.</h1>
+  <p class="lead">Terramoto runs real shallow water physics on your iPhone, iPad and Mac. Place an earthquake anywhere on Earth, set its magnitude and depth, and watch the wave race across the ocean, slow down at the coast and reach the cities in its path. Then switch to live earthquakes from the USGS and replay any of them.</p>
+  <div class="ctas">
+    <a href="https://apps.apple.com/us/app/terramoto/id6759559589" ping="/ping"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store"></a>
+    <span class="platforms">iPhone, iPad and Mac. In English, Deutsch, Español, Português, Italiano, Français, 中文, 日本語 and 한국어.</span>
+  </div>
+  <figure class="hero-shot"><img src="img/mac-pacific.jpg" alt="Terramoto on the Mac three hours after a magnitude 9.1 earthquake off Japan: the tsunami front has crossed half the North Pacific, with the affected cities listed on the left" width="1600" height="1067"></figure>
+</div></header>
+<div class="wrap"><div class="hero-caption"><span>Magnitude 9.1, 20 km deep, off the coast of Tōhoku, three hours after the rupture.</span><span class="mono">1,200 × 516 grid · 3,000× real time</span></div></div>
+
+<main>
+<section class="chapter" id="simulate"><div class="wrap">
+  <div class="chapter-head">
+    <h2>Simulate</h2>
+    <p>Every simulation starts with one gesture. Terramoto then solves the equations of the ocean on the GPU, step by step, for the whole planet at once. Nothing is pre-recorded: what you see is the water responding to the quake you made.</p>
+  </div>
+
+  <article class="row phone">
+    <figure class="shot"><img src="img/iphone-dial.jpg" alt="The Doom Dial on iPhone with magnitude set to 9.0 and depth to 10 km" loading="lazy" width="660" height="1434"><figcaption>The Doom Dial, set to magnitude 9.0 at 10 km.</figcaption></figure>
+    <div class="text">
+      <p class="num">01</p>
+      <h3>Set the quake, then long-press the map</h3>
+      <p>Open the Doom Dial at the top of the map and choose a <b>magnitude from 1 to 10</b> and a <b>focal depth from 1 to 700 km</b>. Then long-press anywhere on the map, or right-click on the Mac, to place the epicenter.</p>
+      <p>Depth matters as much as size. Only shallow earthquakes, less than 70 km down, lift the seafloor enough to start a tsunami. A deep quake of the same magnitude shakes the land but leaves the ocean calm, just as it does in nature.</p>
+      <p>The reset button next to the dial clears the map for the next experiment.</p>
+      <dl class="spec">
+        <div><dt>Magnitude</dt><dd>1.0 – 10.0</dd></div>
+        <div><dt>Depth</dt><dd>1 – 700 km</dd></div>
+        <div><dt>Tsunami threshold</dt><dd>shallower than 70 km, at sea</dd></div>
+      </dl>
     </div>
+  </article>
 
-    <main>
-        <section class="features">
-            <h2>Features</h2>
-            <div class="feature-grid">
-                <div class="feature">
-                    <div class="feature-icon">🌊</div>
-                    <h3>Real Physics Simulation</h3>
-                    <p>Solves the shallow water equations — the same mathematical framework used by real tsunami warning centers — with an HLL Riemann solver for accurate wave propagation.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">⚡</div>
-                    <h3>GPU Accelerated</h3>
-                    <p>The entire simulation runs on your GPU via Apple Metal compute shaders, enabling real-time wave propagation across thousands of grid cells simultaneously.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">🗺️</div>
-                    <h3>Global Coverage</h3>
-                    <p>Real bathymetry data ensures waves accelerate in deep ocean (~720 km/h) and slow down in shallow coastal waters — just like real tsunamis. Waves cross the International Date Line seamlessly.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">🏙️</div>
-                    <h3>11,000+ Cities</h3>
-                    <p>See which cities would be impacted with Modified Mercalli Intensity estimates based on hypocentral distance, magnitude, and earthquake depth.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">📊</div>
-                    <h3>Well-Balanced Numerics</h3>
-                    <p>Hydrostatic reconstruction (Audusse et al. 2004) ensures a calm ocean stays calm — no fake ripples from bathymetry steps or shoreline boundaries.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">🎓</div>
-                    <h3>Educational</h3>
-                    <p>Understand why shallow earthquakes are more dangerous, how ocean depth affects wave speed, and why some coastlines are more vulnerable to tsunamis.</p>
-                </div>
-            </div>
-        </section>
+  <article class="row flip">
+    <figure class="shot"><img src="img/mac-coast.jpg" alt="A magnitude 9.1 earthquake off Sumatra two hours in: the wave front fans out across the Indian Ocean" loading="lazy" width="1600" height="1067"><figcaption>Magnitude 9.1 off northern Sumatra, two hours after the rupture.</figcaption></figure>
+    <div class="text">
+      <p class="num">02</p>
+      <h3>Waves slow down and grow near the coast</h3>
+      <p>A tsunami's speed depends only on the depth of the water beneath it. Over the deep ocean the front travels at the speed of a jet airliner, around 700 km/h, and is barely a metre high. As the seafloor rises towards land, the wave slows, the water behind it piles up, and the height grows.</p>
+      <p>You can see it on the map: the front bends around shallow banks and islands, wraps along the coastline and bounces back from it. Colour shows the wave height; the brighter the band, the higher the water.</p>
+      <p>The panel in the corner shows the simulated time, the time-lapse speed and the size of the computation grid. Pinch, scroll or use the zoom buttons to follow the wave at any scale while it runs.</p>
+    </div>
+  </article>
 
-        <section class="how-it-works">
-            <h2>How It Works</h2>
-            <div class="steps">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <h3>Tap the Map</h3>
-                    <p>Select any location in the ocean to simulate an earthquake epicenter.</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <h3>Set Magnitude & Depth</h3>
-                    <p>Choose earthquake magnitude (1–10) and focal depth (1–700 km). Only shallow quakes under 70 km generate tsunamis — just like in reality.</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <h3>Watch Simulation</h3>
-                    <p>Observe waves propagate in real-time, reflect off coastlines, and flood coastal areas.</p>
-                </div>
-            </div>
-        </section>
+  <article class="row">
+    <figure class="shot"><img src="img/mac-cities.jpg" alt="A magnitude 8.7 earthquake southwest of Portugal with a list of Portuguese cities, their intensity and tsunami arrival time" loading="lazy" width="1600" height="1067"><figcaption>Magnitude 8.7 southwest of Portugal, close to the source of the 1755 Lisbon earthquake.</figcaption></figure>
+    <div class="text">
+      <p class="num">03</p>
+      <h3>Which cities shake, and when the wave arrives</h3>
+      <p>As soon as the quake starts, the <b>Affected Cities</b> panel fills with the places that will feel it, drawn from a database of <b>11,661 cities</b>. Each row shows the distance to the epicenter and the expected shaking on the <b>Modified Mercalli Intensity</b> scale, from I (not felt) to XII (total destruction).</p>
+      <p>For a tsunami, cities on the coast also get an arrival time. Rows are sorted by when the wave gets there, and the list updates as it does.</p>
+      <p>Intensity comes from the magnitude and the hypocentral distance, the straight-line distance through the Earth to the point where the rupture started. That is why the same quake shakes a city less when it happens deeper.</p>
+      <dl class="spec">
+        <div><dt>Cities</dt><dd>11,661 worldwide</dd></div>
+        <div><dt>Scale</dt><dd>Modified Mercalli, I – XII</dd></div>
+        <div><dt>Shown per city</dt><dd>distance, intensity, arrival</dd></div>
+      </dl>
+    </div>
+  </article>
 
-        <section class="data-sources">
-            <h2>The Science Behind the Simulation</h2>
-            <div class="sources science-grid">
-                <div class="source">
-                    <h3>Shallow Water Equations</h3>
-                    <p>Solves mass conservation and momentum equations in 2D conservative form — computing wave height and velocity at every grid point, every timestep.</p>
-                </div>
-                <div class="source">
-                    <h3>HLL Riemann Solver</h3>
-                    <p>A proven numerical method for computing wave propagation across cell interfaces. Accurately captures shock waves, rarefaction fans, and wave interactions.</p>
-                </div>
-                <div class="source">
-                    <h3>Hydrostatic Reconstruction</h3>
-                    <p>State-of-the-art technique (Audusse et al. 2004) that prevents spurious numerical waves at coastlines. Ensures physically accurate behavior at every shoreline.</p>
-                </div>
-                <div class="source">
-                    <h3>Real Bathymetry</h3>
-                    <p>Uses actual ocean floor elevation data from Natural Earth. Wave speed depends on water depth — waves travel ~720 km/h in deep ocean and slow dramatically near coasts.</p>
-                </div>
-                <div class="source">
-                    <h3>Realistic Wave Physics</h3>
-                    <p>CFL-stable adaptive timestep, Manning friction for seafloor interaction, sponge layer boundaries to absorb outgoing waves, and periodic longitude wrapping for global tsunamis.</p>
-                </div>
-                <div class="source">
-                    <h3>Seismological Accuracy</h3>
-                    <p>Earthquake depth affects surface intensity via hypocentral distance. Only shallow quakes (&lt;70 km) generate tsunamis. Damage estimates use the Modified Mercalli Intensity scale.</p>
-                </div>
-            </div>
-        </section>
+  <article class="row flip">
+    <figure class="shot"><img src="img/mac-land.jpg" alt="A magnitude 7.8 earthquake in southern Türkiye with the list of affected cities, Gaziantep and Kahramanmaraş at intensity VIII" loading="lazy" width="1600" height="1067"><figcaption>Magnitude 7.8 at 10 km in southern Türkiye.</figcaption></figure>
+    <div class="text">
+      <p class="num">04</p>
+      <h3>Earthquakes on land</h3>
+      <p>Not every quake is at sea. Place one on land and Terramoto skips the tsunami and focuses on the ground: the panel lists the nearby cities with how strongly each one shakes, nearest first.</p>
+      <p>This example sits close to the 2023 Kahramanmaraş earthquake. Gaziantep, 37 km away, reaches intensity VIII, severe; cities across the border in Syria still feel very strong shaking.</p>
+      <p>Change the depth and place it again to see how quickly intensities fall when the same energy is released further down.</p>
+    </div>
+  </article>
+</div></section>
 
-        <section class="requirements">
-            <h2>Requirements</h2>
-            <ul>
-                <li>iOS 18.0 or later</li>
-                <li>iPadOS 18.0 or later</li>
-                <li>macOS 15.0 or later</li>
-                <li>Metal GPU support</li>
-            </ul>
-        </section>
+<section class="chapter" id="observe"><div class="wrap">
+  <div class="chapter-head">
+    <h2>Observe</h2>
+    <p>The Observe tab shows what the Earth is actually doing. Terramoto reads the live feed of the U.S. Geological Survey and brings in the scientific products USGS publishes for each significant earthquake.</p>
+  </div>
 
-        <section id="support" class="data-sources">
-            <h2>Support</h2>
-            <div class="sources">
-                <div class="source">
-                    <h3>Contact</h3>
-                    <p>Questions or feedback? Email us at <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a></p>
-                </div>
-                <div class="source">
-                    <h3>FAQ</h3>
-                    <p>Terramoto uses GPU-accelerated physics to simulate wave propagation. The simulation is simplified for educational purposes and should not be used for emergency planning.</p>
-                </div>
-            </div>
-        </section>
-    </main>
+  <article class="row phone flip">
+    <figure class="shot"><img src="img/iphone-observe.jpg" alt="The Observe tab on iPhone: earthquakes of magnitude 4.5 and above from the past 30 days along the western Pacific" loading="lazy" width="660" height="1434"><figcaption>All magnitude 4.5+ earthquakes of the past 30 days.</figcaption></figure>
+    <div class="text">
+      <p class="num">05</p>
+      <h3>Live earthquakes from the USGS</h3>
+      <p>Every recent earthquake appears as a pin, coloured by magnitude from green for small quakes to red for M7 and above. Filter by strength (<b>Significant, M4.5+, M2.5+, M1.0+ or All</b>) and by time (<b>past hour, day, 7 days or 30 days</b>).</p>
+      <p>The feed refreshes itself every five minutes, or at once with the refresh button. Tap a pin, or a row in the list, to open the event.</p>
+      <p>The <b>Layers</b> menu adds plate boundaries, a population density map and a choice of standard, hybrid or satellite base maps, so you can see where earthquakes cluster and who lives nearby.</p>
+      <dl class="spec">
+        <div><dt>Source</dt><dd>USGS Earthquake Hazards Program</dd></div>
+        <div><dt>Filters</dt><dd>5 magnitude bands, 4 time windows</dd></div>
+        <div><dt>Base maps</dt><dd>standard, hybrid, satellite</dd></div>
+      </dl>
+    </div>
+  </article>
 
-    <footer>
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="#support">Support</a>
-                <a href="privacy.html">Privacy Policy</a>
-                <a href="imprint.html">Imprint</a>
-            </div>
-                        <div class="footer-links" style="margin-top: 15px;">
-                <a href="../Adsensemonitor/">AdSense Monitor</a>
-                <a href="../Aichive/">Aichive</a>
-                <a href="../Alerta/">Alerta</a>
-                <a href="../AppleIIASCIIArt/">1977</a>
-                <a href="../MissileTag/">Missile Tag</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../Bitpast/">BitPast</a>
-                <a href="../Bomba/">Bomba</a>
-                <a href="../CertificadoEnergetico/">Certificado Energético</a>
-                <a href="../Comboiotreck/">Comboiotreck</a>
-                <a href="../Conquer-GS/">Conquer GS</a>
-                <a href="../CyanHero/">CyanHero</a>
-            <a href="../cianodose/">CianoDose</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../EUEnergyMonitor/">EU Energy Monitor</a>
-                <a href="../EasyDup/">EasyDup</a>
-                <a href="../ExifEasy/">ExifEasy</a>
-                <a href="../FCPXClean/">Render Sweep</a>
-                <a href="../File Vortex/">File Vortex</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../Fire/">Fire</a>
-                <a href="../Flipside/">Flipside</a>
-                <a href="../MilkyWaySim/">Milky Way Sim</a>
-                <a href="../Fluvio/">Fluvio</a>
-                <a href="../Fugiu/">Fugiu!</a>
-                <a href="../MegaconvertGS/">MegaconvertGS</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../Pibup/">PIBUP</a>
-                                <a href="../RetroBrowse/">Retro Browse</a>
-                <a href="../RetroGraphicsConverter/">Retro Graphics</a>
-                <a href="../RetroTube/">Retro Tube</a>
-                <a href="../RetroTV/">Retro TV</a>
-                <a href="../SOSIberico/">SOS Ibérica</a>
-                <a href="../Cuida24/">Cuida24</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../Scanora/">Scanora</a>
-                <a href="../Screen2Store/">Screen2Store</a>
-                <a href="../SlimPix/">SlimPix</a>
-                <a href="../Sobrium/">Sobrium</a>
-                <a href="../TileTown/">TileTown</a>
-                <a href="../TileTown%202/">TileTown 2</a>
-                <a href="../climaviva/">Clima Viva</a>
-                <a href="../coresdoamor/">Cores do Amor</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../emergengy-reminder/">Emergency Reminder</a>
-                <a href="../GSRemap/">GS Remap</a>
-                <a href="../GSCommander/">GS Commander</a>
-                <a href="../GSLauncher/">GSLauncher</a>
-                <a href="../Conquer3/">Conquer 3: Sandstorm</a>
-                <a href="../Conquer4/">Conquer 4: Mirage</a>
-                <a href="../EmuBuddy/">EmuBuddy</a>
-                <a href="../Demos/">IIgs Demos</a>
-                <a href="../Hyperhaul/">Hyperhaul</a>
-                <a href="../GTApple/">Grand Theft Apple</a>
-                <a href="../Terra%20Incognita/">Terra Incognita</a>
-                <a href="../Gaivota/">GAIVOTA</a>
-                <a href="../Theos/">Theos</a>
-                <a href="../TenthSun/">Tenth Sun</a>
-                <a href="../64can/">C64Can</a>
-                <a href="../petcan/">PETCan</a> &middot; <a href="../vic20can/">VIC20Can</a> &middot; <a href="../5200can/">5200Can</a> &middot; <a href="../zx81can/">ZX81Can</a> &middot; <a href="../128Can/">C128Can</a> &middot; <a href="../2600Can/">2600Can</a> &middot; <a href="../TheCans/">The Cans</a>
-                <a href="../iron-front/">Iron Front</a>
-                <a href="../orbweaver/">Orbweaver</a>
-                <a href="../Wallys Manager/">Wally's Manager</a>
-            </div>
+  <article class="row">
+    <figure class="shot"><img src="img/mac-detail.jpg" alt="The magnitude 7.4 earthquake near Attu Station, Alaska on the Mac, with ShakeMap intensity contours, the fault rupture and the focal mechanism" loading="lazy" width="1600" height="1067"><figcaption>Magnitude 7.4 in the Aleutian Islands, with its ShakeMap, fault model and focal mechanism.</figcaption></figure>
+    <div class="text">
+      <p class="num">06</p>
+      <h3>ShakeMaps and fault models for real quakes</h3>
+      <p>Select a significant earthquake and Terramoto draws what seismologists know about it:</p>
+      <p><b>ShakeMap contours</b> ring the epicenter with the measured and modelled shaking intensity. The <b>finite fault model</b> outlines the part of the fault that slipped. The <b>focal mechanism</b>, the black and white beachball, shows how the fault moved. <b>Did You Feel It?</b> reports place a circle wherever people described the shaking.</p>
+      <p>The detail panel adds the depth, magnitude type, number of felt reports, the <b>PAGER</b> alert level for expected impact and, where USGS publishes one, the <b>aftershock forecast</b>.</p>
+      <p><b>Replay as Simulation</b> sends the quake to the Simulate tab with its real location, magnitude and depth, so you can watch the tsunami it could have caused.</p>
+    </div>
+  </article>
 
-            <p>&copy; 2026 Walter Tengler. All rights reserved.</p>
-            <p class="disclaimer">This app is for educational and entertainment purposes only. Terramoto is NOT an emergency warning system and should NOT be used for disaster planning, evacuation decisions, or any life-safety purposes. For actual tsunami warnings, always rely on official sources such as NOAA and local emergency management agencies.</p>
-        </div>
-    </footer>
+  <article class="row flip">
+    <figure class="shot"><img src="img/mac-bright.jpg" alt="The Bright theme: a magnitude 8.8 earthquake off Chile with the wave spreading across the South Pacific on a light map" loading="lazy" width="1600" height="1067"><figcaption>The Bright theme, magnitude 8.8 off central Chile.</figcaption></figure>
+    <div class="text">
+      <p class="num">07</p>
+      <h3>Dark or Bright, in nine languages</h3>
+      <p>Choose between the dark mission-control look and a light theme that is easier to read in daylight and on a projector in class, or let Terramoto follow your device. The setting lives in the Settings tab, next to the simulation speed.</p>
+      <p>Terramoto speaks English, German, Spanish, Portuguese, Italian, French, Chinese, Japanese and Korean, and follows the language of your device.</p>
+      <p>The same app runs on iPhone, iPad and Mac. On the Mac it uses the space for a side-by-side list and map, with right-click to place quakes and the scroll wheel to zoom.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="science" id="science"><div class="wrap">
+  <p class="kicker">Under the surface</p>
+  <h2>The science behind the simulation</h2>
+  <p class="intro">Terramoto is built on the same equations researchers use to model tsunamis, simplified enough to run in real time on a phone. Here is what happens in each frame.</p>
+  <dl class="terms">
+    <div><dt>Shallow water equations</dt><dd>The ocean is treated as a thin layer of water over the seafloor. For every cell of the grid, Terramoto tracks the water height and its velocity, and updates them from the conservation of mass and momentum.</dd></div>
+    <div><dt>Wave speed from depth</dt><dd>The speed of a long wave is <span class="formula">c = √(g·h)</span>: gravity times water depth. At 4,000 m that is about 720 km/h; at 10 m it drops to 36 km/h, which is why waves pile up at the coast.</dd></div>
+    <div><dt>HLL Riemann solver</dt><dd>Between neighbouring cells, an HLL solver works out how much water and momentum flows across. It handles steep fronts and colliding waves without smearing them out.</dd></div>
+    <div><dt>Hydrostatic reconstruction</dt><dd>A well-balanced scheme (Audusse et al., 2004) keeps a calm ocean perfectly calm, so steps in the seafloor and the shoreline don't create false ripples.</dd></div>
+    <div><dt>Coastlines and ocean depth</dt><dd>Coastlines come from Natural Earth public domain data. Ocean depth is approximated from the coastlines rather than measured bathymetry, so the wave slows over the continental shelf and speeds up over the abyss.</dd></div>
+    <div><dt>Stable and global</dt><dd>An adaptive time step keeps the solver stable, seafloor friction drains energy in shallow water, absorbing borders swallow outgoing waves, and the grid wraps around the date line so a wave can circle the globe.</dd></div>
+    <div><dt>Metal on the GPU</dt><dd>All of it runs as Metal compute shaders. Every cell is updated in parallel, so a global grid of over 600,000 cells advances many times per second.</dd></div>
+    <div><dt>Seismic intensity</dt><dd>Shaking is estimated on the Modified Mercalli scale from magnitude and hypocentral distance. The estimates are illustrative, not forecasts or warnings.</dd></div>
+  </dl>
+</div></section>
+
+<div class="wrap">
+  <div class="facts">
+    <div><h4>iPhone and iPad</h4><p>iOS and iPadOS 18.6 or later</p></div>
+    <div><h4>Mac</h4><p>macOS 15.6 or later</p></div>
+    <div><h4>Live data</h4><p>USGS Earthquake Hazards Program</p></div>
+    <div><h4>Languages</h4><p>9, following your device</p></div>
+  </div>
+
+  <section class="support" id="support">
+    <h2>Support</h2>
+    <div>
+      <p>Questions, ideas or a bug to report? Write to <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a>.</p>
+      <p>Terramoto is a simplified model for learning. It does not account for every real-world factor, and its intensities, waves and arrival times are illustrative. It is not an emergency warning system: for real tsunami alerts, follow official sources such as NOAA, your national warning centre and local emergency management.</p>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <h4>Mac utilities and creative</h4>
+        <p><a href="../CyanHero/">CyanHero</a><a href="../cianodose/">CianoDose</a><a href="../Aichive/">Aichive</a><a href="../coresdoamor/">Cores do Amor</a><a href="../FCPXClean/">Render Sweep</a><a href="../EasyDup/">EasyDup</a><a href="../ExifEasy/">ExifEasy</a><a href="../File Vortex/">File Vortex</a><a href="../SlimPix/">SlimPix</a><a href="../Scanora/">Scanora</a><a href="../Screen2Store/">Screen2Store</a><a href="../Adsensemonitor/">AdSense Monitor</a><a href="../Wallys Manager/">Wally's Manager</a></p>
+        <h4>Retro on the Mac</h4>
+        <p><a href="../RetroTV/">Retro TV</a><a href="../RetroTube/">Retro Tube</a><a href="../RetroGraphicsConverter/">Retro Graphics</a><a href="../Bitpast/">BitPast</a><a href="../GSRemap/">GS Remap</a><a href="../AppleIIASCIIArt/">1977 ASCII Art</a><a href="../RetroBrowse/">Retro Browse</a><a href="../EmuBuddy/">EmuBuddy</a><a href="../Demos/">IIgs Demos</a></p>
+      </div>
+      <div>
+        <h4>Portugal</h4>
+        <p><a href="../Alerta/">Alerta</a><a href="../Bomba/">Bomba</a><a href="../Comboiotreck/">Comboiotreck</a><a href="../climaviva/">Clima Viva</a><a href="../Fluvio/">Fluvio</a><a href="../Fugiu/">Fugiu!</a><a href="../Pibup/">PIBUP</a><a href="../CertificadoEnergetico/">Certificado Energético</a><a href="../SOSIberico/">SOS Ibérica</a><a href="../Cuida24/">Cuida24</a></p>
+        <h4>Europe and global</h4>
+        <p><a href="../Fire/">Fire</a><a href="../EUEnergyMonitor/">EU Energy Monitor</a><a href="../Terramoto/" aria-current="page">Terramoto</a><a href="../MissileTag/">Missile Tag</a></p>
+      </div>
+      <div>
+        <h4>Utilities and planning</h4>
+        <p><a href="../Sobrium/">Sobrium</a><a href="../emergengy-reminder/">Emergency Reminder</a></p>
+        <h4>Games</h4>
+        <p><a href="../Flipside/">Flipside</a><a href="../MilkyWaySim/">Milky Way Sim</a></p>
+      </div>
+      <div>
+        <h4>Apple IIgs</h4>
+        <p><a href="../TheCans/">The Cans</a><a href="../64can/">C64Can</a><a href="../petcan/">PETCan</a><a href="../vic20can/">VIC20Can</a><a href="../zx81can/">ZX81Can</a><a href="../128Can/">C128Can</a><a href="../5200can/">5200Can</a><a href="../2600Can/">2600Can</a><a href="../GSLauncher/">GSLauncher</a><a href="../GSCommander/">GS Commander</a><a href="../MegaconvertGS/">MegaconvertGS</a><a href="../Conquer-GS/">Conquer GS</a><a href="../Conquer3/">Conquer 3: Sandstorm</a><a href="../Conquer4/">Conquer 4: Mirage</a><a href="../iron-front/">Iron Front</a><a href="../orbweaver/">Orbweaver</a><a href="../GTApple/">Grand Theft Apple</a><a href="../Terra%20Incognita/">Terra Incognita</a><a href="../Gaivota/">GAIVOTA</a><a href="../Theos/">Theos</a><a href="../TenthSun/">Tenth Sun</a><a href="../Hyperhaul/">Hyperhaul</a><a href="../TileTown/">TileTown</a><a href="../TileTown%202/">TileTown 2</a></p>
+      </div>
+    </div>
+    <div class="fbottom">
+      <div><a href="#support">Support</a><a href="privacy.html" rel="nofollow">Privacy Policy</a><a href="imprint.html" rel="nofollow">Legal Notice</a><a href="../">All apps</a></div>
+      <div>Made in Portugal · Walter Tengler · 2026</div>
+    </div>
+    <p class="fdisclaimer">Terramoto is for educational and entertainment purposes only. It is NOT an emergency warning system and must not be used for disaster planning, evacuation decisions or any life-safety purpose. Earthquake data courtesy of the U.S. Geological Survey.</p>
+  </div>
+</footer>
 </body>
 </html>
