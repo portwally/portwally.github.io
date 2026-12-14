@@ -1,689 +1,236 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency Reminder – Emergency Supplies Planner for iPhone, iPad and Mac</title>
+<meta name="description" content="Emergency Reminder works out the water, food and supplies your household needs for an emergency, for every person and every pet, and turns it into a shopping list you can tick off.">
+<meta name="keywords" content="emergency supplies, preparedness, emergency kit, checklist, power cut, food storage, water, first aid, prepper">
 <link rel="canonical" href="https://portwally.com/emergengy-reminder/">
-    <title>Emergency Reminder - Emergency Supplies Planner</title>
-    <meta name="description" content="Plan your emergency supplies with ease. Calculate exactly what food, water, and essentials your household needs – including pets.">
-    <meta name="keywords" content="emergency supplies, preparedness, prepper, survival, shopping list, disaster preparedness">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #007AFF;
-            --primary-dark: #0056b3;
-            --background: #000000;
-            --surface: #1c1c1e;
-            --surface-2: #2c2c2e;
-            --text: #ffffff;
-            --text-secondary: #8e8e93;
-            --accent-blue: #007AFF;
-            --accent-orange: #FF9500;
-            --accent-green: #34C759;
-            --accent-red: #FF3B30;
-            --accent-purple: #AF52DE;
-            --accent-pink: #FF2D55;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--background);
-            color: var(--text);
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 80px 0;
-            background: linear-gradient(180deg, #1a1a2e 0%, #000000 100%);
-        }
-
-        .hero-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .hero-text h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 24px;
-            background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-text p {
-            font-size: 1.25rem;
-            color: var(--text-secondary);
-            margin-bottom: 32px;
-            max-width: 500px;
-        }
-
-        .app-store-badge {
-            display: inline-block;
-            transition: transform 0.2s;
-        }
-
-        .app-store-badge:hover {
-            transform: scale(1.05);
-        }
-
-        .app-store-badge img {
-            height: 54px;
-        }
-
-        .hero-image {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .phone-mockup {
-            position: relative;
-            width: 300px;
-            height: 600px;
-            background: var(--surface);
-            border-radius: 40px;
-            padding: 12px;
-            box-shadow: 0 50px 100px rgba(0, 122, 255, 0.15),
-                        0 20px 60px rgba(0, 0, 0, 0.4);
-        }
-
-        .phone-screen {
-            width: 100%;
-            height: 100%;
-            background: var(--background);
-            border-radius: 32px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .phone-notch {
-            width: 120px;
-            height: 28px;
-            background: var(--background);
-            border-radius: 0 0 20px 20px;
-            margin: 0 auto;
-            position: relative;
-            top: -1px;
-        }
-
-        .phone-content {
-            flex: 1;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .phone-title {
-            font-size: 24px;
-            font-weight: 700;
-        }
-
-        .phone-stats {
-            display: flex;
-            gap: 8px;
-            font-size: 12px;
-            color: var(--text-secondary);
-        }
-
-        .phone-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            flex: 1;
-        }
-
-        .phone-card {
-            background: var(--surface);
-            border-radius: 16px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .phone-card-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-        }
-
-        .phone-card-label {
-            font-size: 9px;
-            text-align: center;
-            color: var(--text-secondary);
-        }
-
-        /* Features Section */
-        .features {
-            padding: 120px 0;
-            background: var(--background);
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            font-size: 1.125rem;
-            color: var(--text-secondary);
-            margin-bottom: 64px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 32px;
-        }
-
-        .feature-card {
-            background: var(--surface);
-            border-radius: 24px;
-            padding: 32px;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 122, 255, 0.1);
-        }
-
-        .feature-icon {
-            width: 56px;
-            height: 56px;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
-            margin-bottom: 20px;
-        }
-
-        .feature-card h3 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-
-        .feature-card p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-
-        /* Categories Section */
-        .categories {
-            padding: 120px 0;
-            background: linear-gradient(180deg, var(--background) 0%, #0a0a1a 100%);
-        }
-
-        .categories-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        .category-item {
-            background: var(--surface);
-            border-radius: 20px;
-            padding: 24px;
-            text-align: center;
-            transition: transform 0.3s;
-        }
-
-        .category-item:hover {
-            transform: scale(1.05);
-        }
-
-        .category-icon {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 32px;
-            margin: 0 auto 16px;
-        }
-
-        .category-item h4 {
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        /* Platforms Section */
-        .platforms {
-            padding: 120px 0;
-            background: var(--background);
-        }
-
-        .platforms-content {
-            display: flex;
-            justify-content: center;
-            gap: 80px;
-            align-items: center;
-        }
-
-        .platform-item {
-            text-align: center;
-        }
-
-        .platform-icon {
-            font-size: 64px;
-            margin-bottom: 16px;
-            opacity: 0.9;
-        }
-
-        .platform-item h4 {
-            font-size: 1.25rem;
-            font-weight: 600;
-        }
-
-        /* Footer */
-        footer {
-            padding: 60px 0;
-            background: var(--surface);
-            text-align: center;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 32px;
-            margin-bottom: 24px;
-        }
-
-        .footer-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .footer-links a:hover {
-            color: var(--primary);
-        }
-
-        .copyright {
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-        }
-
-        .lang-switch {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            display: flex;
-            gap: 8px;
-        }
-
-        .lang-switch a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            padding: 8px 12px;
-            border-radius: 8px;
-            background: var(--surface);
-            font-size: 14px;
-        }
-
-        .lang-switch a:hover, .lang-switch a.active {
-            color: var(--primary);
-        }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .features-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .categories-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hero-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .hero-text h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero-text p {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .hero-image {
-                order: -1;
-            }
-
-            .phone-mockup {
-                width: 250px;
-                height: 500px;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .categories-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .platforms-content {
-                flex-direction: column;
-                gap: 40px;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .lang-switch {
-                position: static;
-                justify-content: center;
-                margin-bottom: 20px;
-            }
-        }
-    </style>
-    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="alternate" hreflang="en" href="https://portwally.com/emergengy-reminder/">
+<link rel="alternate" hreflang="pt" href="https://portwally.com/emergengy-reminder/index-pt.html">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#0a0d14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Emergency Reminder – know what to store before you need it">
+<meta property="og:description" content="Water, food and supplies calculated for your family, your pets and your plan for home, car or office.">
+<meta property="og:url" content="https://portwally.com/emergengy-reminder/">
+<meta property="og:image" content="https://portwally.com/emergengy-reminder/img/en-home.webp">
+<meta name="apple-itunes-app" content="app-id=6758532807">
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-    <div class="lang-switch">
-        <a href="index.html" class="active">EN</a>
-        <a href="index-pt.html">PT</a>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/icon.png" alt="" width="30" height="30">Emergency Reminder</a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#categories">Categories</a>
+      <a href="#support">Support</a>
+    </div>
+    <div class="lang"><a class="on" href="index.html">EN</a><a href="index-pt.html" hreflang="pt">PT</a></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Emergency supplies planner</p>
+      <h1>Know what to store <span>before</span> you need it.</h1>
+      <p class="lead">Emergency Reminder works out the water, food and essentials your household needs for the days you choose, for every person and every pet, and turns it into a shopping list you can tick off.</p>
+      <div class="cta">
+        <a class="store" href="https://apps.apple.com/us/app/emergency-reminder/id6758532807" ping="/ping">
+          <svg viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+          <span><small>Download on the</small>App Store</span>
+        </a>
+        <a class="textlink" href="#how">See how it works</a>
+      </div>
+      <p class="fine">Free on iPhone, iPad and Mac. In English, German, Spanish, French, Italian and Portuguese.</p>
+    </div>
+    <div class="shot"><img src="img/en-home.webp" width="720" height="1382" alt="Emergency Reminder main screen: a home plan for 3 people and 1 pet over 14 days, with supply categories such as Water, Proteins and Medical &amp; First Aid"></div>
+  </div>
+</header>
+
+<section class="steps" id="how">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <ol>
+      <li><h3>Pick a place</h3><p>Start a plan for your home, your car or your office. Each comes with a sensible duration you can change.</p></li>
+      <li><h3>Add your household</h3><p>Enter the people by age and diet, and add your pets. The quantities follow automatically.</p></li>
+      <li><h3>Shop and tick off</h3><p>Take the list to the shop, tick items as they go into the trolley, and share it with the rest of the family.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="features">
+  <div class="wrap">
+    <p class="kicker">Features</p>
+    <h2>Calculated for your household, not for an average one.</h2>
+    <p class="intro">A family of four with a vegetarian teenager and a dog needs something different from a single person in a flat. Emergency Reminder starts from who you actually are.</p>
+
+    <div class="feature">
+      <div>
+        <p class="num">01 · PLANS</p>
+        <h3>One plan for each place you might be.</h3>
+        <p>A storm can catch you at home, on the motorway or at your desk. Keep a separate plan for each, so every kit has the right size and the right contents.</p>
+        <ul class="facts">
+          <li>Home: 14 days <span>by default</span></li>
+          <li>Car: 3 days, Office: 1 day <span>by default</span></li>
+          <li>Car and office kits leave out food that needs a kitchen</li>
+          <li>Any duration from 1 to 90 days</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="img/en-newplan.webp" width="720" height="927" alt="New Plan screen with the plan types Home, Car and Office and their default durations" loading="lazy"></div>
     </div>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1>Be Prepared for Any Emergency</h1>
-                    <p>Calculate exactly what food, water, and essentials your household needs. Smart planning for you, your family, and your pets.</p>
-                    <a href="https://apps.apple.com/us/app/emergency-reminder/id6758532807" class="app-store-badge" ping="/ping">
-                        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
-                    </a>
-                </div>
-                <div class="hero-image">
-                    <div class="phone-mockup">
-                        <div class="phone-screen">
-                            <div class="phone-notch"></div>
-                            <div class="phone-content">
-                                <div class="phone-title">Emergency Supplies</div>
-                                <div class="phone-stats">
-                                    <span>2 people</span>
-                                    <span>•</span>
-                                    <span>1 pet</span>
-                                    <span>•</span>
-                                    <span>14 days</span>
-                                </div>
-                                <div class="phone-grid">
-                                    <div class="phone-card">
-                                        <div class="phone-card-icon" style="background: rgba(0, 122, 255, 0.2);">💧</div>
-                                        <div class="phone-card-label">Water</div>
-                                    </div>
-                                    <div class="phone-card">
-                                        <div class="phone-card-icon" style="background: rgba(255, 149, 0, 0.2);">🌾</div>
-                                        <div class="phone-card-label">Grains</div>
-                                    </div>
-                                    <div class="phone-card">
-                                        <div class="phone-card-icon" style="background: rgba(255, 59, 48, 0.2);">🍖</div>
-                                        <div class="phone-card-label">Proteins</div>
-                                    </div>
-                                    <div class="phone-card">
-                                        <div class="phone-card-icon" style="background: rgba(52, 199, 89, 0.2);">🥫</div>
-                                        <div class="phone-card-label">Canned</div>
-                                    </div>
-                                    <div class="phone-card">
-                                        <div class="phone-card-icon" style="background: rgba(90, 200, 250, 0.2);">🥛</div>
-                                        <div class="phone-card-label">Dairy</div>
-                                    </div>
-                                    <div class="phone-card">
-                                        <div class="phone-card-icon" style="background: rgba(255, 204, 0, 0.2);">⚡</div>
-                                        <div class="phone-card-label">Snacks</div>
-                                    </div>
-                                    <div class="phone-card">
-                                        <div class="phone-card-icon" style="background: rgba(255, 45, 85, 0.2);">🏥</div>
-                                        <div class="phone-card-label">Medical</div>
-                                    </div>
-                                    <div class="phone-card">
-                                        <div class="phone-card-icon" style="background: rgba(175, 82, 222, 0.2);">🧴</div>
-                                        <div class="phone-card-label">Hygiene</div>
-                                    </div>
-                                    <div class="phone-card">
-                                        <div class="phone-card-icon" style="background: rgba(142, 142, 147, 0.2);">🔧</div>
-                                        <div class="phone-card-label">Tools</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features">
-        <div class="container">
-            <h2 class="section-title">Smart Emergency Planning</h2>
-            <p class="section-subtitle">Everything you need to prepare your household for emergencies, all in one app.</p>
-
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon" style="background: rgba(0, 122, 255, 0.2);">🧮</div>
-                    <h3>Smart Calculations</h3>
-                    <p>Automatically calculates supplies based on people count, age groups, dietary needs, and duration.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon" style="background: rgba(52, 199, 89, 0.2);">🥗</div>
-                    <h3>Diet Support</h3>
-                    <p>Supports normal, vegetarian, and vegan diets with appropriate food recommendations.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon" style="background: rgba(255, 149, 0, 0.2);">🐾</div>
-                    <h3>Pet Supplies</h3>
-                    <p>Don't forget your furry friends. Calculate food and water for dogs, cats, birds, and more.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon" style="background: rgba(255, 45, 85, 0.2);">✅</div>
-                    <h3>Shopping Checklist</h3>
-                    <p>Track your progress with an interactive checklist. Check off items as you shop.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon" style="background: rgba(175, 82, 222, 0.2);">📄</div>
-                    <h3>PDF Export</h3>
-                    <p>Export your shopping list as a PDF to print or share with family members.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon" style="background: rgba(90, 200, 250, 0.2);">📱</div>
-                    <h3>Multiple Plans</h3>
-                    <p>Create separate plans for home, car, office, or vacation. Be prepared everywhere.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Categories Section -->
-    <section class="categories">
-        <div class="container">
-            <h2 class="section-title">14 Supply Categories</h2>
-            <p class="section-subtitle">Comprehensive coverage of everything you need in an emergency situation.</p>
-
-            <div class="categories-grid">
-                <div class="category-item">
-                    <div class="category-icon" style="background: rgba(0, 122, 255, 0.2);">💧</div>
-                    <h4>Water</h4>
-                </div>
-                <div class="category-item">
-                    <div class="category-icon" style="background: rgba(255, 149, 0, 0.2);">🌾</div>
-                    <h4>Grains</h4>
-                </div>
-                <div class="category-item">
-                    <div class="category-icon" style="background: rgba(255, 59, 48, 0.2);">🍖</div>
-                    <h4>Proteins</h4>
-                </div>
-                <div class="category-item">
-                    <div class="category-icon" style="background: rgba(52, 199, 89, 0.2);">🥫</div>
-                    <h4>Canned Goods</h4>
-                </div>
-                <div class="category-item">
-                    <div class="category-icon" style="background: rgba(90, 200, 250, 0.2);">🥛</div>
-                    <h4>Dairy</h4>
-                </div>
-                <div class="category-item">
-                    <div class="category-icon" style="background: rgba(255, 204, 0, 0.2);">⚡</div>
-                    <h4>Snacks & Energy</h4>
-                </div>
-                <div class="category-item">
-                    <div class="category-icon" style="background: rgba(255, 45, 85, 0.2);">🏥</div>
-                    <h4>Medical</h4>
-                </div>
-                <div class="category-item">
-                    <div class="category-icon" style="background: rgba(175, 82, 222, 0.2);">🧴</div>
-                    <h4>Hygiene</h4>
-                </div>
-                <div class="category-item">
-                    <div class="category-icon" style="background: rgba(142, 142, 147, 0.2);">🔧</div>
-                    <h4>Tools</h4>
-                </div>
-                <div class="category-item">
-                    <div class="category-icon" style="background: rgba(255, 204, 0, 0.2);">🔦</div>
-                    <h4>Lighting</h4>
-                </div>
-                <div class="category-item">
-                    <div class="category-icon" style="background: rgba(88, 86, 214, 0.2);">📻</div>
-                    <h4>Communication</h4>
-                </div>
-                <div class="category-item">
-                    <div class="category-icon" style="background: rgba(162, 132, 94, 0.2);">📁</div>
-                    <h4>Documents</h4>
-                </div>
-                <div class="category-item">
-                    <div class="category-icon" style="background: rgba(255, 149, 0, 0.2);">🔥</div>
-                    <h4>Warmth</h4>
-                </div>
-                <div class="category-item">
-                    <div class="category-icon" style="background: rgba(52, 199, 89, 0.2);">🐕</div>
-                    <h4>Pet Supplies</h4>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Platforms Section -->
-    <section class="platforms">
-        <div class="container">
-            <h2 class="section-title">Available on All Your Devices</h2>
-            <p class="section-subtitle">One app, everywhere you need it.</p>
-
-            <div class="platforms-content">
-                <a href="https://apps.apple.com/us/app/emergency-reminder/id6758532807" class="platform-item" style="text-decoration: none; color: inherit;" ping="/ping">
-                    <div class="platform-icon">📱</div>
-                    <h4>iPhone</h4>
-                </a>
-                <a href="https://apps.apple.com/us/app/emergency-reminder/id6758532807" class="platform-item" style="text-decoration: none; color: inherit;" ping="/ping">
-                    <div class="platform-icon">📱</div>
-                    <h4>iPad</h4>
-                </a>
-                <a href="https://apps.apple.com/us/app/emergency-reminder/id6758532807" class="platform-item" style="text-decoration: none; color: inherit;" ping="/ping">
-                    <div class="platform-icon">💻</div>
-                    <h4>Mac</h4>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-links">
-                <a href="privacy.html">Privacy Policy</a>
-                <a href="mailto:walter.tengler@gmail.com">Contact</a>
-            </div>
-            <div class="footer-links" style="margin-top: 15px;">
-                <a href="../Alerta/">Alerta</a>
-                <a href="../Fire/">Fire</a>
-                <a href="../Terramoto/">Terramoto</a>
-                <a href="../Wallys Manager/">Wally's Manager</a>
-                <a href="../Fluvio/">Fluvio</a>
-                <a href="../EUEnergyMonitor/">EU Energy Monitor</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../File Vortex/">File Vortex</a>
-                <a href="../EasyDup/">EasyDup</a>
-                <a href="../ExifEasy/">ExifEasy</a>
-                <a href="../Bomba/">Bomba</a>
-                <a href="../Scanora/">Scanora</a>
-                <a href="../Screen2Store/">Screen2Store</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../coresdoamor/">Cores do Amor</a>
-                                <a href="../RetroBrowse/">Retro Browse</a>
-                <a href="../RetroGraphicsConverter/">Retro Graphics</a>
-                <a href="../CyanHero/">CyanHero</a>
-                <a href="../cianodose/">CianoDose</a>
-                <a href="../Bitpast/">BitPast</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../Adsensemonitor/">AdSense Monitor</a>
-                <a href="../Comboiotreck/">Comboiotreck</a>
-                <a href="../Conquer-GS/">Conquer GS</a>
-                <a href="../CertificadoEnergetico/">Certificado Energético</a>
-                <a href="../climaviva/">Clima Viva</a>
-                <a href="../SlimPix/">SlimPix</a>
-                <a href="../Sobrium/">Sobrium</a>
-            </div>
-            <p class="copyright">&copy; 2026 Emergency Reminder. All rights reserved.</p>
-        </div>
-    <div style="margin:12px 0;padding-top:12px;border-top:1px solid rgba(128,128,128,0.2);text-align:center;">
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../Adsensemonitor/" style="color:inherit;text-decoration:none;">AdSense Monitor</a> &middot; <a href="../Aichive/" style="color:inherit;text-decoration:none;">Aichive</a> &middot; <a href="../Alerta/" style="color:inherit;text-decoration:none;">Alerta</a> &middot; <a href="../AppleIIASCIIArt/" style="color:inherit;text-decoration:none;">1977</a> &middot; <a href="../MissileTag/" style="color:inherit;text-decoration:none;">Missile Tag</a> &middot; <a href="../Bitpast/" style="color:inherit;text-decoration:none;">BitPast</a></p>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../Bomba/" style="color:inherit;text-decoration:none;">Bomba</a> &middot; <a href="../CertificadoEnergetico/" style="color:inherit;text-decoration:none;">Certificado Energético</a> &middot; <a href="../Comboiotreck/" style="color:inherit;text-decoration:none;">Comboiotreck</a> &middot; <a href="../Conquer-GS/" style="color:inherit;text-decoration:none;">Conquer GS</a> &middot; <a href="../CyanHero/" style="color:inherit;text-decoration:none;">CyanHero</a> &middot; <a href="../cianodose/" style="color:inherit;text-decoration:none;">CianoDose</a> &middot; <a href="../EUEnergyMonitor/" style="color:inherit;text-decoration:none;">EU Energy Monitor</a> &middot; <a href="../EasyDup/" style="color:inherit;text-decoration:none;">EasyDup</a></p>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../ExifEasy/" style="color:inherit;text-decoration:none;">ExifEasy</a> &middot; <a href="../FCPXClean/" style="color:inherit;text-decoration:none;">Render Sweep</a> &middot; <a href="../File Vortex/" style="color:inherit;text-decoration:none;">File Vortex</a> &middot; <a href="../Fire/" style="color:inherit;text-decoration:none;">Fire</a> &middot; <a href="../Flipside/" style="color:inherit;text-decoration:none;">Flipside</a> &middot; <a href="../MilkyWaySim/" style="color:inherit;text-decoration:none;">Milky Way Sim</a> &middot; <a href="../Fluvio/" style="color:inherit;text-decoration:none;">Fluvio</a> &middot; <a href="../Fugiu/" style="color:inherit;text-decoration:none;">Fugiu!</a> &middot; <a href="../MegaconvertGS/" style="color:inherit;text-decoration:none;">MegaconvertGS</a></p>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../Pibup/" style="color:inherit;text-decoration:none;">PIBUP</a> &middot; <a href="../RetroGraphicsConverter/" style="color:inherit;text-decoration:none;">Retro Graphics</a> &middot; <a href="../RetroTube/" style="color:inherit;text-decoration:none;">Retro Tube</a></p>
-    <a href="../RetroTV/">Retro TV</a>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../SOSIberico/" style="color:inherit;text-decoration:none;">SOS Ibérica</a> &middot; <a href="../Cuida24/" style="color:inherit;text-decoration:none;">Cuida24</a> &middot; <a href="../Scanora/" style="color:inherit;text-decoration:none;">Scanora</a> &middot; <a href="../SlimPix/" style="color:inherit;text-decoration:none;">SlimPix</a> &middot; <a href="../Terramoto/" style="color:inherit;text-decoration:none;">Terramoto</a> &middot; <a href="../TileTown/" style="color:inherit;text-decoration:none;">TileTown</a> &middot; <a href="../TileTown%202/" style="color:inherit;text-decoration:none;">TileTown 2</a> &middot; <a href="../climaviva/" style="color:inherit;text-decoration:none;">Clima Viva</a></p>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../coresdoamor/" style="color:inherit;text-decoration:none;">Cores do Amor</a> &middot; <a href="../GSRemap/" style="color:inherit;text-decoration:none;">GS Remap</a> &middot; <a href="../GSCommander/" style="color:inherit;text-decoration:none;">GS Commander</a> &middot; <a href="../GSLauncher/" style="color:inherit;text-decoration:none;">GSLauncher</a> &middot; <a href="../Conquer3/" style="color:inherit;text-decoration:none;">Conquer 3: Sandstorm</a> &middot; <a href="../Conquer4/" style="color:inherit;text-decoration:none;">Conquer 4: Mirage</a> &middot; <a href="../EmuBuddy/" style="color:inherit;text-decoration:none;">EmuBuddy</a> &middot; <a href="../Demos/" style="color:inherit;text-decoration:none;">IIgs Demos</a> &middot; <a href="../Hyperhaul/" style="color:inherit;text-decoration:none;">Hyperhaul</a> &middot; <a href="../GTApple/" style="color:inherit;text-decoration:none;">Grand Theft Apple</a> &middot; <a href="../Terra%20Incognita/" style="color:inherit;text-decoration:none;">Terra Incognita</a> &middot; <a href="../Gaivota/" style="color:inherit;text-decoration:none;">GAIVOTA</a> &middot; <a href="../Theos/" style="color:inherit;text-decoration:none;">Theos</a> &middot; <a href="../TenthSun/" style="color:inherit;text-decoration:none;">Tenth Sun</a> &middot; <a href="../64can/" style="color:inherit;text-decoration:none;">C64Can</a> &middot; <a href="../petcan/" style="color:inherit;text-decoration:none;">PETCan</a> &middot; <a href="../vic20can/" style="color:inherit;text-decoration:none;">VIC20Can</a> &middot; <a href="../5200can/" style="color:inherit;text-decoration:none;">5200Can</a> &middot; <a href="../zx81can/" style="color:inherit;text-decoration:none;">ZX81Can</a> &middot; <a href="../128Can/" style="color:inherit;text-decoration:none;">C128Can</a> &middot; <a href="../2600Can/" style="color:inherit;text-decoration:none;">2600Can</a> &middot; <a href="../TheCans/" style="color:inherit;text-decoration:none;">The Cans</a> &middot; <a href="../iron-front/" style="color:inherit;text-decoration:none;">Iron Front</a> &middot; <a href="../orbweaver/" style="color:inherit;text-decoration:none;">Orbweaver</a></p>
+    <div class="feature flip">
+      <div>
+        <p class="num">02 · PEOPLE</p>
+        <h3>Ages and diets change the numbers.</h3>
+        <p>A toddler drinks less than an adult and a vegan won't eat canned tuna. Add each person once and the plan adjusts the amounts and swaps the foods.</p>
+        <ul class="facts">
+          <li>Baby, child, adult and senior</li>
+          <li>Normal, vegetarian and vegan diets</li>
+          <li>The duration stepper updates every quantity at once</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="img/en-setup.webp" width="720" height="1564" alt="Setup screen with plan type Home, a duration of 14 days and three people with their age group and diet" loading="lazy"></div>
     </div>
 
-    </footer>
+    <div class="feature">
+      <div>
+        <p class="num">03 · PETS</p>
+        <h3>The dog is part of the household too.</h3>
+        <p>Pets need food and water just like everyone else, plus a few things of their own. Add them in the same place and the summary shows what they need for the whole plan.</p>
+        <ul class="facts">
+          <li>Dogs, cats, birds, fish and small animals</li>
+          <li>Food and water worked out per animal and day</li>
+          <li>Carriers, bowls and pet first aid where they make sense</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="img/en-pets.webp" width="720" height="1564" alt="Pet section showing one dog, with 5.6 kg of food and 14 liters of water needed for the plan" loading="lazy"></div>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <p class="num">04 · ITEMS</p>
+        <h3>Every category, item by item.</h3>
+        <p>Open a category to see exactly what to buy and how much of it, in kilograms, liters or pieces. Labels show which diet an item is meant for.</p>
+        <ul class="facts">
+          <li>14 supply categories, from water to documents</li>
+          <li>Countable things like batteries in whole pieces</li>
+          <li>Categories with nothing in them are dimmed</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="img/en-category.webp" width="720" height="1564" alt="Proteins category listing canned meat, canned fish, dried beans, lentils and other items with their amounts" loading="lazy"></div>
+    </div>
+
+    <div class="feature">
+      <div>
+        <p class="num">05 · SHOPPING LIST</p>
+        <h3>A list you can tick off in the shop.</h3>
+        <p>All items of a plan in one list, grouped by category. Tick them as you buy them and the progress bar shows how far along your kit is.</p>
+        <ul class="facts">
+          <li>Progress per plan and per category</li>
+          <li>Essential items are marked with a star</li>
+          <li>Ticks are saved, so you can shop over several trips</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="img/en-list.webp" width="720" height="1564" alt="Shopping list with 78 items, 4 of them ticked off, grouped into Water and Grains &amp; Staples" loading="lazy"></div>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <p class="num">06 · SHARE AND EXPORT</p>
+        <h3>Take the list wherever you shop.</h3>
+        <p>Send the plan to your partner, print it for the fridge, or keep it in the apps you already use. Items you have already ticked are marked in every export.</p>
+        <ul class="facts">
+          <li>PDF and plain text <span>included</span></li>
+          <li>Export to Apple Reminders as checkable items <span>one-time purchase</span></li>
+          <li>Formatted list for Apple Notes <span>one-time purchase</span></li>
+        </ul>
+      </div>
+      <div class="shot"><img src="img/en-export.webp" width="720" height="1564" alt="Export menu with Share PDF, Share Text, Copy as Text, Export to Reminders and Copy for Notes" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="categories">
+  <div class="wrap">
+    <p class="kicker">What it covers</p>
+    <h2>14 supply categories.</h2>
+    <p class="intro">From drinking water to copies of your documents: the things you need when the power, the water or the shops are gone for a while.</p>
+    <ol class="cats">
+      <li>Water</li><li>Grains &amp; Staples</li><li>Proteins</li><li>Canned Goods</li>
+      <li>Dairy &amp; Alternatives</li><li>Snacks &amp; Energy</li><li>Medical &amp; First Aid</li>
+      <li>Hygiene</li><li>Tools</li><li>Lighting</li><li>Communication</li>
+      <li>Documents</li><li>Warmth &amp; Shelter</li><li>Pet Supplies</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="kicker">Private and everywhere</p>
+    <h2>Your plans stay yours.</h2>
+    <div class="split">
+      <div><h3>No account</h3><p>Open the app and start planning. There is nothing to sign up for.</p></div>
+      <div><h3>On your device</h3><p>Plans are stored on your device and, if you use iCloud, sync between your own Apple devices.</p></div>
+      <div><h3>iPhone, iPad and Mac</h3><p>One app for all three, with a native Mac version for planning at your desk.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="closing" id="support">
+  <div class="wrap">
+    <h2>Be ready before the lights go out.</h2>
+    <p>Setting up a plan takes a few minutes. Having the supplies at home when you need them is worth a lot more.</p>
+    <div class="cta">
+      <a class="store" href="https://apps.apple.com/us/app/emergency-reminder/id6758532807" ping="/ping">
+        <svg viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+        <span><small>Download on the</small>App Store</span>
+      </a>
+    </div>
+    <p class="support">Questions, ideas or a missing item? Write to <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+                <div>
+                    <h4>Mac utilities and creative</h4>
+                    <p><a href="../Screen2Store/">Screen2Store</a><a href="../CyanHero/">CyanHero</a><a href="../cianodose/">CianoDose</a><a href="../Aichive/">Aichive</a><a href="../coresdoamor/">Cores do Amor</a><a href="../FCPXClean/">Render Sweep</a><a href="../EasyDup/">EasyDup</a><a href="../ExifEasy/">ExifEasy</a><a href="../File Vortex/">File Vortex</a><a href="../SlimPix/">SlimPix</a><a href="../Scanora/">Scanora</a><a href="../Wallys Manager/">Wally's Manager</a></p>
+                    <h4>Retro on the Mac</h4>
+                    <p><a href="../RetroTV/">Retro TV</a><a href="../RetroTube/">Retro Tube</a><a href="../RetroGraphicsConverter/">Retro Graphics</a><a href="../Bitpast/">BitPast</a><a href="../GSRemap/">GS Remap</a><a href="../AppleIIASCIIArt/">1977 ASCII Art</a><a href="../RetroBrowse/">Retro Browse</a><a href="../EmuBuddy/">EmuBuddy</a><a href="../Demos/">IIgs Demos</a></p>
+                </div>
+                <div>
+                    <h4>Portugal</h4>
+                    <p><a href="../Alerta/">Alerta</a><a href="../Bomba/">Bomba</a><a href="../Comboiotreck/">Comboiotreck</a><a href="../climaviva/">Clima Viva</a><a href="../Fluvio/">Fluvio</a><a href="../Fugiu/">Fugiu!</a><a href="../Pibup/">PIBUP</a><a href="../CertificadoEnergetico/">Certificado Energético</a><a href="../SOSIberico/">SOS Ibérica</a><a href="../Cuida24/">Cuida24</a></p>
+                    <h4>Europe and global</h4>
+                    <p><a href="../Fire/">Fire</a><a href="../EUEnergyMonitor/">EU Energy Monitor</a><a href="../Terramoto/">Terramoto</a><a href="../MissileTag/">Missile Tag</a></p>
+                </div>
+                <div>
+                    <h4>Utilities and planning</h4>
+                    <p><a href="../Sobrium/">Sobrium</a><a href="../Adsensemonitor/">AdSense Monitor</a></p>
+                    <h4>Games</h4>
+                    <p><a href="../Flipside/">Flipside</a><a href="../MilkyWaySim/">Milky Way Sim</a></p>
+                </div>
+                <div>
+                    <h4>Apple IIgs</h4>
+                    <p><a href="../TheCans/">The Cans</a><a href="../64can/">C64Can</a><a href="../petcan/">PETCan</a><a href="../vic20can/">VIC20Can</a><a href="../zx81can/">ZX81Can</a><a href="../128Can/">C128Can</a><a href="../5200can/">5200Can</a><a href="../2600Can/">2600Can</a><a href="../GSLauncher/">GSLauncher</a><a href="../GSCommander/">GS Commander</a><a href="../MegaconvertGS/">MegaconvertGS</a><a href="../Conquer-GS/">Conquer GS</a><a href="../Conquer3/">Conquer 3: Sandstorm</a><a href="../Conquer4/">Conquer 4: Mirage</a><a href="../iron-front/">Iron Front</a><a href="../orbweaver/">Orbweaver</a><a href="../GTApple/">Grand Theft Apple</a><a href="../Terra%20Incognita/">Terra Incognita</a><a href="../Gaivota/">GAIVOTA</a><a href="../Theos/">Theos</a><a href="../TenthSun/">Tenth Sun</a><a href="../Hyperhaul/">Hyperhaul</a><a href="../TileTown/">TileTown</a><a href="../TileTown%202/">TileTown 2</a></p>
+                </div>
+            </div>
+    <div class="fbottom">
+      <div><a href="#support">Support</a><a href="privacy.html">Privacy Policy</a><a href="mailto:walter.tengler@gmail.com">Contact</a><a href="../">All apps</a></div>
+      <div>Made with &hearts; in Portugal &middot; Walter Tengler &middot; 2026</div>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
