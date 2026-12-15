@@ -59,107 +59,185 @@
 
 <main>
 
-<!-- The era timeline (matches what's in the app) -->
+<!-- The era timeline (matches what's in the app); each TV jumps to its row -->
 <section class="timeline-section">
     <h2 data-i18n="timeline.title">Eight televisions, one century</h2>
-    <p class="section-sub" data-i18n="timeline.sub">Each era plays your video through the right signal model and CRT for that decade. Click a TV in the app's bottom timeline to switch.</p>
+    <p class="section-sub" data-i18n="timeline.sub">Each era plays your video through the right signal and the right tube for its decade. Pick a TV to jump to it.</p>
     <div class="timeline-rail">
         <div class="timeline-line"></div>
         <div class="timeline-thumbs">
-            <div class="timeline-thumb">
+            <a class="timeline-thumb" href="#tv-1928">
                 <img src="bezels/mechanical-1928.png" alt="Baird Televisor 1928">
                 <div class="thumb-year">1928</div>
                 <div class="thumb-name" data-i18n="tv.mechanical">Baird Televisor</div>
-            </div>
-            <div class="timeline-thumb">
+            </a>
+            <a class="timeline-thumb" href="#tv-1939">
                 <img src="bezels/bw-1939.png" alt="1939 B&W console TV">
                 <div class="thumb-year">1939</div>
                 <div class="thumb-name" data-i18n="tv.bw">B&amp;W Console</div>
-            </div>
-            <div class="timeline-thumb">
+            </a>
+            <a class="timeline-thumb" href="#tv-1946">
                 <img src="bezels/rca630-1946.png" alt="1946 RCA round-tube tabletop TV">
                 <div class="thumb-year">1946</div>
                 <div class="thumb-name" data-i18n="tv.rca630">RCA Round-Tube</div>
-            </div>
-            <div class="timeline-thumb featured">
+            </a>
+            <a class="timeline-thumb featured" href="#tv-1958">
                 <img src="bezels/predicta-1958.png" alt="Philco Predicta 1958">
                 <div class="thumb-year">1958</div>
                 <div class="thumb-name" data-i18n="tv.predicta">Philco Predicta</div>
-            </div>
-            <div class="timeline-thumb">
+            </a>
+            <a class="timeline-thumb" href="#tv-1965">
                 <img src="bezels/color-console-1965.png" alt="1965 color console TV">
                 <div class="thumb-year">1965</div>
                 <div class="thumb-name" data-i18n="tv.color">Colour Console</div>
-            </div>
-            <div class="timeline-thumb">
+            </a>
+            <a class="timeline-thumb" href="#tv-1972">
                 <img src="bezels/trinitron-1972.png" alt="1972 Sony Trinitron TV">
                 <div class="thumb-year">1972</div>
                 <div class="thumb-name" data-i18n="tv.trinitron">Sony Trinitron</div>
-            </div>
-            <div class="timeline-thumb">
+            </a>
+            <a class="timeline-thumb" href="#tv-1985">
                 <img src="bezels/vhs-1985.png" alt="1985 portable CRT TV">
                 <div class="thumb-year">1985</div>
                 <div class="thumb-name" data-i18n="tv.vhs">VHS-Era CRT</div>
-            </div>
-            <div class="timeline-thumb">
+            </a>
+            <a class="timeline-thumb" href="#tv-2024">
                 <img src="bezels/oled-2024.png" alt="Modern OLED TV">
                 <div class="thumb-year">2024</div>
                 <div class="thumb-name" data-i18n="tv.oled">Modern OLED</div>
-            </div>
+            </a>
         </div>
     </div>
 </section>
 
-<!-- Screenshots -->
-<section class="screenshots-section">
-    <h2 data-i18n="screenshots.title">Screenshots</h2>
-    <p class="section-sub" data-i18n="screenshots.sub">What it looks like in action.</p>
-    <div class="screenshot-grid">
-        <a href="screenshots/shot-1.png" class="screenshot-shot"><img src="screenshots/shot-1.png" alt="Retro TV screenshot 1" loading="lazy"></a>
-        <a href="screenshots/shot-2.png" class="screenshot-shot"><img src="screenshots/shot-2.png" alt="Retro TV screenshot 2" loading="lazy"></a>
-        <a href="screenshots/shot-3.png" class="screenshot-shot"><img src="screenshots/shot-3.png" alt="Retro TV screenshot 3" loading="lazy"></a>
-        <a href="screenshots/shot-4.png" class="screenshot-shot"><img src="screenshots/shot-4.png" alt="Retro TV screenshot 4" loading="lazy"></a>
-        <a href="screenshots/shot-5.png" class="screenshot-shot"><img src="screenshots/shot-5.png" alt="Retro TV screenshot 5" loading="lazy"></a>
-        <a href="screenshots/shot-6.png" class="screenshot-shot"><img src="screenshots/shot-6.png" alt="Retro TV screenshot 6" loading="lazy"></a>
-        <a href="screenshots/shot-7.png" class="screenshot-shot"><img src="screenshots/shot-7.png" alt="Retro TV screenshot 7" loading="lazy"></a>
-        <a href="screenshots/shot-8.png" class="screenshot-shot"><img src="screenshots/shot-8.png" alt="Retro TV screenshot 8" loading="lazy"></a>
-        <a href="screenshots/shot-9.png" class="screenshot-shot"><img src="screenshots/shot-9.png" alt="Retro TV screenshot 9" loading="lazy"></a>
-    </div>
+<!-- One row per TV: screenshot and description -->
+<section class="eras">
+    <article class="era" id="tv-1928">
+        <figure class="era-shot">
+            <img src="screenshots/1928.webp" alt="Retro TV playing Nosferatu (1922) on the Baird Televisor" loading="lazy" width="1600" height="1000">
+            <figcaption><span data-i18n="shot.onscreen">On screen:</span> Nosferatu (1922)</figcaption>
+        </figure>
+        <div class="era-text">
+            <div class="era-year">1928</div>
+            <h3 data-i18n="tv.mechanical">Baird Televisor</h3>
+            <p class="era-lede" data-i18n="era.1928.lede">Thirty lines, spun by a disc</p>
+            <p data-i18n="era.1928.body">Before the picture tube there was the Nipkow disc: a spinning wheel of holes that painted a 30-line image behind a small lens, lit by the orange glow of a neon lamp. Retro TV recreates the coarse scan and the 12.5 frames a second, and the set starts with the disc spinning up until the picture locks.</p>
+        </div>
+    </article>
+    <article class="era flip" id="tv-1939">
+        <figure class="era-shot">
+            <img src="screenshots/1939.webp" alt="Retro TV playing A Star Is Born (1937) on the B&W Console" loading="lazy" width="1600" height="1000">
+            <figcaption><span data-i18n="shot.onscreen">On screen:</span> A Star Is Born (1937)</figcaption>
+        </figure>
+        <div class="era-text">
+            <div class="era-year">1939</div>
+            <h3 data-i18n="tv.bw">B&amp;W Console</h3>
+            <p class="era-lede" data-i18n="era.1939.lede">The first electronic pictures</p>
+            <p data-i18n="era.1939.body">A round tube in a walnut cabinet, from the years when only a few thousand homes had a set. Soft focus, a deep glow around bright areas and a long heater warm-up: a faint dot in the middle that slowly blooms into a full picture.</p>
+        </div>
+    </article>
+    <article class="era" id="tv-1946">
+        <figure class="era-shot">
+            <img src="screenshots/1946.webp" alt="Retro TV playing Detour (1945) on the RCA 630-TS" loading="lazy" width="1600" height="1000">
+            <figcaption><span data-i18n="shot.onscreen">On screen:</span> Detour (1945)</figcaption>
+        </figure>
+        <div class="era-text">
+            <div class="era-year">1946</div>
+            <h3>RCA 630-TS</h3>
+            <p class="era-lede" data-i18n="era.1946.lede">Television for everyone</p>
+            <p data-i18n="era.1946.body">The post-war set that brought TV into living rooms across America, on the 525-line system that lasted for decades. Black and white on a ten-inch round tube, with the soft, warm look of early broadcasts.</p>
+        </div>
+    </article>
+    <article class="era flip" id="tv-1958">
+        <figure class="era-shot">
+            <img src="screenshots/1958.webp" alt="Retro TV playing Plan 9 from Outer Space (1957) on the Philco Predicta" loading="lazy" width="1600" height="1000">
+            <figcaption><span data-i18n="shot.onscreen">On screen:</span> Plan 9 from Outer Space (1957)</figcaption>
+        </figure>
+        <div class="era-text">
+            <div class="era-year">1958</div>
+            <h3 data-i18n="tv.predicta">Philco Predicta</h3>
+            <p class="era-lede" data-i18n="era.1958.lede">Space-age design</p>
+            <p data-i18n="era.1958.body">The swivel screen on a slim stand that looked like the future. The Predicta only ever showed black and white, and so does Retro TV: a mono tube with no colour mask, a quicker warm-up and the crisp picture of a late-fifties set.</p>
+        </div>
+    </article>
+    <article class="era" id="tv-1965">
+        <figure class="era-shot">
+            <img src="screenshots/1965.webp" alt="Retro TV playing Charade (1963) on the Colour Console" loading="lazy" width="1600" height="1000">
+            <figcaption><span data-i18n="shot.onscreen">On screen:</span> Charade (1963)</figcaption>
+        </figure>
+        <div class="era-text">
+            <div class="era-year">1965</div>
+            <h3 data-i18n="tv.color">Colour Console</h3>
+            <p class="era-lede" data-i18n="era.1965.lede">Colour arrives</p>
+            <p data-i18n="era.1965.body">NTSC colour in a wooden console. The tube-era electronics drift in hue and let colour bleed past the edges, just as the real sets did, and every power-on starts with the short colour flash of the degaussing coil.</p>
+        </div>
+    </article>
+    <article class="era flip" id="tv-1972">
+        <figure class="era-shot">
+            <img src="screenshots/1972.webp" alt="Retro TV playing Royal Wedding (1951) on the Sony Trinitron KV-1310" loading="lazy" width="1600" height="1000">
+            <figcaption><span data-i18n="shot.onscreen">On screen:</span> Royal Wedding (1951)</figcaption>
+        </figure>
+        <div class="era-text">
+            <div class="era-year">1972</div>
+            <h3>Sony Trinitron KV-1310</h3>
+            <p class="era-lede" data-i18n="era.1972.lede">Sharper, steadier colour</p>
+            <p data-i18n="era.1972.body">Solid-state electronics tamed the colour drift, and Sony's Trinitron tube made pictures brighter and sharper than anything before it. The set warms up faster, and the colours stay where they belong.</p>
+        </div>
+    </article>
+    <article class="era" id="tv-1985">
+        <figure class="era-shot">
+            <img src="screenshots/1985.webp" alt="Retro TV playing Superman (1941) on the VHS-Era CRT" loading="lazy" width="1600" height="1000">
+            <figcaption><span data-i18n="shot.onscreen">On screen:</span> Superman (1941)</figcaption>
+        </figure>
+        <div class="era-text">
+            <div class="era-year">1985</div>
+            <h3 data-i18n="tv.vhs">VHS-Era CRT</h3>
+            <p class="era-lede" data-i18n="era.1985.lede">The video-rental years</p>
+            <p data-i18n="era.1985.body">A plastic portable fed from a VCR. Smeared colour, soft detail and snow when there is no signal. It switches on almost instantly, with a quick flash of the picture.</p>
+        </div>
+    </article>
+    <article class="era flip" id="tv-2024">
+        <figure class="era-shot">
+            <img src="screenshots/2024.webp" alt="Retro TV playing Earth in 4K, NASA on the Modern OLED" loading="lazy" width="1600" height="1000">
+            <figcaption><span data-i18n="shot.onscreen">On screen:</span> Earth in 4K, NASA</figcaption>
+        </figure>
+        <div class="era-text">
+            <div class="era-year">2024</div>
+            <h3 data-i18n="tv.oled">Modern OLED</h3>
+            <p class="era-lede" data-i18n="era.2024.lede">Today's picture</p>
+            <p data-i18n="era.2024.body">A near-frameless panel with perfect blacks. Your video plays clean, exactly as it was recorded: the end of the journey, and a handy comparison for everything that came before.</p>
+        </div>
+    </article>
 </section>
 
-<!-- Features grid: each feature uses a bezel as its "icon" -->
-<section class="features">
-    <h2 data-i18n="features.title">What it does</h2>
-    <div class="feature-grid">
-        <div class="feature-card">
-            <img class="feature-icon" src="bezels/mechanical-1928.png" alt="">
-            <h3 data-i18n="feat.eras.title">Six eras, signal-accurate</h3>
-            <p data-i18n="feat.eras.body">From the 30-line mechanical scan of 1928 to the near-perfect picture of a 2024 OLED. Each era runs your video through a per-decade signal model (NTSC, VHS chroma, MPEG-2, passthrough) and a CRT display shader with the right scanlines, phosphor mask, beam glow and barrel curvature.</p>
+<!-- Sources and other features -->
+<section class="more">
+    <h2 data-i18n="more.title">Your videos, three ways in</h2>
+    <p class="section-sub" data-i18n="more.sub">A side menu brings everything you want to watch to the set.</p>
+    <article class="era" id="archive">
+        <figure class="era-shot">
+            <img src="screenshots/archive.webp" alt="The Archive tab in Retro TV, searching archive.org for Chaplin films" loading="lazy" width="1600" height="1000">
+            <figcaption><span data-i18n="shot.onscreen">On screen:</span> The Pawnshop (1916)</figcaption>
+        </figure>
+        <div class="era-text">
+            <div class="era-year">Archive.org</div>
+            <h3 data-i18n="archive.title">A century of free films</h3>
+            <p class="era-lede" data-i18n="archive.lede">Search the Internet Archive from inside the app.</p>
+            <p data-i18n="archive.body">Silent comedies, film noir, newsreels and cartoons: thousands of public-domain films stream straight to the TV. Star the ones you like to keep them in Favourites.</p>
         </div>
-        <div class="feature-card">
-            <img class="feature-icon" src="bezels/predicta-1958.png" alt="">
-            <h3 data-i18n="feat.bezels.title">Photographic bezels</h3>
-            <p data-i18n="feat.bezels.body">Each TV is a real photograph or render &mdash; the iconic Philco Predicta, a wood-cabinet console, a 1985 plastic cube, a near-frameless OLED. Your video plays inside the screen face with the correct aspect for each set.</p>
+    </article>
+    <div class="facts">
+        <div>
+            <h3 data-i18n="fact.local.title">Your own movies</h3>
+            <p data-i18n="fact.local.body">Add folders from your Mac and their videos appear in the menu, ready to play on any set.</p>
         </div>
-        <div class="feature-card">
-            <img class="feature-icon" src="bezels/color-console-1965.png" alt="">
-            <h3 data-i18n="feat.timeline.title">Chronological timeline</h3>
-            <p data-i18n="feat.timeline.body">Switch eras by clicking on a TV in a horizontal timeline at the bottom of the window. Markers sit on the years they belong to &mdash; not evenly spaced &mdash; so you see television's actual history.</p>
+        <div>
+            <h3 data-i18n="fact.channels.title">Channel surfing</h3>
+            <p data-i18n="fact.channels.body">Every video becomes a channel. Switch with the keyboard, hear the relay click and see the channel number flash on screen.</p>
         </div>
-        <div class="feature-card">
-            <img class="feature-icon" src="bezels/vhs-1985.png" alt="">
-            <h3 data-i18n="feat.library.title">Three sources, one menu</h3>
-            <p data-i18n="feat.library.body">A side menu lets you scan local folders for movies, search the Internet Archive for vintage public-domain footage, or pick from your saved favourites. Click anything to add it as a channel.</p>
-        </div>
-        <div class="feature-card">
-            <img class="feature-icon" src="bezels/bw-1939.png" alt="">
-            <h3 data-i18n="feat.channels.title">Channel surfing</h3>
-            <p data-i18n="feat.channels.body">Drop in multiple videos and switch between them like real channels. Keyboard shortcuts, transition animation, relay-click sound effect. The channel number flashes briefly on screen.</p>
-        </div>
-        <div class="feature-card">
-            <img class="feature-icon" src="bezels/oled-2024.png" alt="">
-            <h3 data-i18n="feat.native.title">Native Mac, Metal-fast</h3>
-            <p data-i18n="feat.native.body">Built in Swift + SwiftUI, with the CRT pipeline running entirely on the GPU via Metal shaders. 60 fps even on M1, regardless of how heavy the era's effect chain is.</p>
+        <div>
+            <h3 data-i18n="fact.native.title">Native and fast</h3>
+            <p data-i18n="fact.native.body">Swift and SwiftUI, with the whole picture pipeline running on the GPU in Metal. 60 frames a second, even on an M1.</p>
         </div>
     </div>
 </section>
@@ -228,30 +306,43 @@ const translations = {
         'cta.appstore': 'Get on the Mac App Store',
         'meta.platform': 'Mac App Store &middot; macOS 14+ &middot; SwiftUI &middot; Metal',
         'timeline.title': 'Eight televisions, one century',
-        'timeline.sub': 'Each era plays your video through the right signal model and CRT for that decade. Click a TV in the app\'s bottom timeline to switch.',
         'tv.mechanical': 'Baird Televisor',
         'tv.bw': 'B&amp;W Console', 'tv.rca630': 'RCA Round-Tube',
         'tv.predicta': 'Philco Predicta',
         'tv.color': 'Colour Console', 'tv.trinitron': 'Sony Trinitron',
         'tv.vhs': 'VHS-Era CRT',
         'tv.oled': 'Modern OLED',
-        'screenshots.title': 'Screenshots',
-        'screenshots.sub': 'What it looks like in action.',
-        'features.title': 'What it does',
-        'feat.eras.title': 'Six eras, signal-accurate',
-        'feat.eras.body': 'From the 30-line mechanical scan of 1928 to the near-perfect picture of a 2024 OLED. Each era runs your video through a per-decade signal model (NTSC, VHS chroma, MPEG-2, passthrough) and a CRT display shader with the right scanlines, phosphor mask, beam glow and barrel curvature.',
-        'feat.bezels.title': 'Photographic bezels',
-        'feat.bezels.body': 'Each TV is a real photograph or render &mdash; the iconic Philco Predicta, a wood-cabinet console, a 1985 plastic cube, a near-frameless OLED. Your video plays inside the screen face with the correct aspect for each set.',
-        'feat.timeline.title': 'Chronological timeline',
-        'feat.timeline.body': 'Switch eras by clicking on a TV in a horizontal timeline at the bottom of the window. Markers sit on the years they belong to &mdash; not evenly spaced &mdash; so you see television\'s actual history.',
-        'feat.library.title': 'Three sources, one menu',
-        'feat.library.body': 'A side menu lets you scan local folders for movies, search the Internet Archive for vintage public-domain footage, or pick from your saved favourites. Click anything to add it as a channel.',
-        'feat.channels.title': 'Channel surfing',
-        'feat.channels.body': 'Drop in multiple videos and switch between them like real channels. Keyboard shortcuts, transition animation, relay-click sound effect. The channel number flashes briefly on screen.',
-        'feat.native.title': 'Native Mac, Metal-fast',
-        'feat.native.body': 'Built in Swift + SwiftUI, with the CRT pipeline running entirely on the GPU via Metal shaders. 60 fps even on M1, regardless of how heavy the era\'s effect chain is.',
         'cta.closing.title': 'Watch it again, the way you remember it.',
         'contact.title': 'Get in touch', 'contact.sub': "Questions, feedback, bug reports &mdash; drop a line.",
+        "timeline.sub": "Each era plays your video through the right signal and the right tube for its decade. Pick a TV to jump to it.",
+        "shot.onscreen": "On screen:",
+        "era.1928.lede": "Thirty lines, spun by a disc",
+        "era.1928.body": "Before the picture tube there was the Nipkow disc: a spinning wheel of holes that painted a 30-line image behind a small lens, lit by the orange glow of a neon lamp. Retro TV recreates the coarse scan and the 12.5 frames a second, and the set starts with the disc spinning up until the picture locks.",
+        "era.1939.lede": "The first electronic pictures",
+        "era.1939.body": "A round tube in a walnut cabinet, from the years when only a few thousand homes had a set. Soft focus, a deep glow around bright areas and a long heater warm-up: a faint dot in the middle that slowly blooms into a full picture.",
+        "era.1946.lede": "Television for everyone",
+        "era.1946.body": "The post-war set that brought TV into living rooms across America, on the 525-line system that lasted for decades. Black and white on a ten-inch round tube, with the soft, warm look of early broadcasts.",
+        "era.1958.lede": "Space-age design",
+        "era.1958.body": "The swivel screen on a slim stand that looked like the future. The Predicta only ever showed black and white, and so does Retro TV: a mono tube with no colour mask, a quicker warm-up and the crisp picture of a late-fifties set.",
+        "era.1965.lede": "Colour arrives",
+        "era.1965.body": "NTSC colour in a wooden console. The tube-era electronics drift in hue and let colour bleed past the edges, just as the real sets did, and every power-on starts with the short colour flash of the degaussing coil.",
+        "era.1972.lede": "Sharper, steadier colour",
+        "era.1972.body": "Solid-state electronics tamed the colour drift, and Sony's Trinitron tube made pictures brighter and sharper than anything before it. The set warms up faster, and the colours stay where they belong.",
+        "era.1985.lede": "The video-rental years",
+        "era.1985.body": "A plastic portable fed from a VCR. Smeared colour, soft detail and snow when there is no signal. It switches on almost instantly, with a quick flash of the picture.",
+        "era.2024.lede": "Today's picture",
+        "era.2024.body": "A near-frameless panel with perfect blacks. Your video plays clean, exactly as it was recorded: the end of the journey, and a handy comparison for everything that came before.",
+        "more.title": "Your videos, three ways in",
+        "more.sub": "A side menu brings everything you want to watch to the set.",
+        "archive.title": "A century of free films",
+        "archive.lede": "Search the Internet Archive from inside the app.",
+        "archive.body": "Silent comedies, film noir, newsreels and cartoons: thousands of public-domain films stream straight to the TV. Star the ones you like to keep them in Favourites.",
+        "fact.local.title": "Your own movies",
+        "fact.local.body": "Add folders from your Mac and their videos appear in the menu, ready to play on any set.",
+        "fact.channels.title": "Channel surfing",
+        "fact.channels.body": "Every video becomes a channel. Switch with the keyboard, hear the relay click and see the channel number flash on screen.",
+        "fact.native.title": "Native and fast",
+        "fact.native.body": "Swift and SwiftUI, with the whole picture pipeline running on the GPU in Metal. 60 frames a second, even on an M1.",
     },
     'de': {
         'nav.privacy': 'Datenschutz',
@@ -261,30 +352,43 @@ const translations = {
         'cta.appstore': 'Im Mac App Store laden',
         'meta.platform': 'Mac App Store &middot; macOS 14+ &middot; SwiftUI &middot; Metal',
         'timeline.title': 'Acht Fernseher, ein Jahrhundert',
-        'timeline.sub': 'Jede Epoche spielt dein Video durch das passende Signalmodell und den passenden CRT dieses Jahrzehnts. Klick auf einen Fernseher in der unteren Zeitleiste, um zu wechseln.',
         'tv.mechanical': 'Baird Televisor',
         'tv.bw': 'Schwarz-Weiß-Konsole', 'tv.rca630': 'RCA Rundkolben',
         'tv.predicta': 'Philco Predicta',
         'tv.color': 'Farb-Konsole', 'tv.trinitron': 'Sony Trinitron',
         'tv.vhs': 'VHS-Ära CRT',
         'tv.oled': 'Moderner OLED',
-        'screenshots.title': 'Screenshots',
-        'screenshots.sub': 'So sieht es in Aktion aus.',
-        'features.title': 'Was die App kann',
-        'feat.eras.title': 'Sechs Epochen, signaltreu',
-        'feat.eras.body': 'Vom 30-Zeilen-mechanischen Scan von 1928 bis zum nahezu perfekten Bild eines OLED von 2024. Jede Epoche lässt dein Video durch ein jahrzehntspezifisches Signalmodell (NTSC, VHS-Chroma, MPEG-2, Passthrough) und einen CRT-Display-Shader mit passenden Scanlines, Phosphormaske, Strahl-Glühen und Tonnenverzerrung laufen.',
-        'feat.bezels.title': 'Fotografische Gehäuse',
-        'feat.bezels.body': 'Jeder Fernseher ist ein echtes Foto oder Rendering &mdash; der ikonische Philco Predicta, eine Holzkonsole, ein Plastikwürfel von 1985, ein nahezu rahmenloses OLED. Dein Video läuft im Bildschirm mit dem passenden Seitenverhältnis.',
-        'feat.timeline.title': 'Chronologische Zeitleiste',
-        'feat.timeline.body': 'Wechsle die Epoche, indem du auf einen Fernseher in einer horizontalen Zeitleiste am unteren Fensterrand klickst. Die Marker sitzen auf den Jahren, zu denen sie gehören &mdash; nicht gleichmäßig verteilt &mdash; so siehst du die echte Fernsehgeschichte.',
-        'feat.library.title': 'Drei Quellen, ein Menü',
-        'feat.library.body': 'Über ein Seitenmenü kannst du lokale Ordner nach Filmen scannen, im Internet Archive nach gemeinfreiem Vintage-Material suchen oder aus deinen gespeicherten Favoriten auswählen. Klick auf etwas, um es als Kanal hinzuzufügen.',
-        'feat.channels.title': 'Kanäle wechseln',
-        'feat.channels.body': 'Lege mehrere Videos ab und wechsle wie bei echten Kanälen zwischen ihnen. Tastaturkürzel, Übergangsanimation, Relais-Klick-Sound. Die Kanalnummer blinkt kurz auf dem Bildschirm.',
-        'feat.native.title': 'Native Mac-App, Metal-schnell',
-        'feat.native.body': 'In Swift + SwiftUI gebaut, die CRT-Pipeline läuft komplett auf der GPU über Metal-Shader. 60 fps auch auf einem M1, egal wie aufwendig die Effektkette der Epoche ist.',
         'cta.closing.title': 'Schau es dir nochmal an &mdash; so, wie du es in Erinnerung hast.',
         'contact.title': 'Kontakt', 'contact.sub': "Fragen, Feedback, Bug Reports &mdash; schreib mir.",
+        "timeline.sub": "Jede Epoche spielt dein Video mit dem passenden Signal und der passenden Bildröhre ihres Jahrzehnts. Wähle einen Fernseher, um zu ihm zu springen.",
+        "shot.onscreen": "Im Bild:",
+        "era.1928.lede": "Dreißig Zeilen von einer drehenden Scheibe",
+        "era.1928.body": "Vor der Bildröhre gab es die Nipkow-Scheibe: ein drehendes Rad voller Löcher, das hinter einer kleinen Linse ein Bild aus 30 Zeilen zeichnete, beleuchtet vom orangen Schein einer Neonlampe. Retro TV bildet die grobe Abtastung und die 12,5 Bilder pro Sekunde nach, und beim Einschalten läuft die Scheibe erst an, bis das Bild einrastet.",
+        "era.1939.lede": "Die ersten elektronischen Bilder",
+        "era.1939.body": "Eine runde Röhre in einem Nussbaumgehäuse, aus den Jahren, als erst wenige tausend Haushalte einen Fernseher hatten. Weiche Schärfe, ein tiefes Leuchten um helle Stellen und eine lange Aufwärmzeit: ein schwacher Punkt in der Mitte, der langsam zum vollen Bild aufblüht.",
+        "era.1946.lede": "Fernsehen für alle",
+        "era.1946.body": "Das Nachkriegsgerät, das das Fernsehen in die amerikanischen Wohnzimmer brachte, mit der 525-Zeilen-Norm, die jahrzehntelang galt. Schwarz-Weiß auf einer runden Zehn-Zoll-Röhre, mit dem weichen, warmen Look der frühen Sendungen.",
+        "era.1958.lede": "Design aus dem Raumfahrtzeitalter",
+        "era.1958.body": "Der schwenkbare Bildschirm auf schlankem Fuß sah aus wie die Zukunft. Der Predicta zeigte nur Schwarz-Weiß, und so auch Retro TV: eine Schwarz-Weiß-Röhre ohne Farbmaske, eine kürzere Aufwärmzeit und das klare Bild eines Geräts der späten Fünfziger.",
+        "era.1965.lede": "Die Farbe kommt",
+        "era.1965.body": "NTSC-Farbe in einer Holzkonsole. Die Röhrenelektronik lässt den Farbton wandern und die Farben über die Kanten laufen, genau wie bei den echten Geräten, und jedes Einschalten beginnt mit dem kurzen Farbblitz der Entmagnetisierungsspule.",
+        "era.1972.lede": "Schärfere, stabilere Farben",
+        "era.1972.body": "Transistorelektronik zähmte das Farbwandern, und Sonys Trinitron-Röhre machte Bilder heller und schärfer als alles zuvor. Das Gerät wärmt schneller auf, und die Farben bleiben, wo sie hingehören.",
+        "era.1985.lede": "Die Jahre der Videotheken",
+        "era.1985.body": "Ein tragbares Plastikgerät am Videorekorder. Verschmierte Farben, weiche Details und Schnee, wenn kein Signal da ist. Es schaltet sich fast sofort ein, mit einem kurzen Aufblitzen des Bildes.",
+        "era.2024.lede": "Das Bild von heute",
+        "era.2024.body": "Ein fast randloses Panel mit perfektem Schwarz. Dein Video läuft sauber, genau so, wie es aufgenommen wurde: das Ende der Reise und ein praktischer Vergleich mit allem, was davor kam.",
+        "more.title": "Deine Videos, drei Wege",
+        "more.sub": "Ein Seitenmenü bringt alles, was du sehen willst, auf den Fernseher.",
+        "archive.title": "Ein Jahrhundert freier Filme",
+        "archive.lede": "Durchsuche das Internet Archive direkt in der App.",
+        "archive.body": "Stummfilmkomödien, Film noir, Wochenschauen und Zeichentrickfilme: Tausende gemeinfreie Filme laufen direkt auf dem Fernseher. Markiere deine Lieblinge mit einem Stern, um sie in den Favoriten zu behalten.",
+        "fact.local.title": "Deine eigenen Filme",
+        "fact.local.body": "Füge Ordner von deinem Mac hinzu, und ihre Videos erscheinen im Menü, bereit für jeden Fernseher.",
+        "fact.channels.title": "Zappen",
+        "fact.channels.body": "Jedes Video wird zu einem Kanal. Wechsle mit der Tastatur, hör das Relais klicken und sieh die Kanalnummer auf dem Bildschirm aufleuchten.",
+        "fact.native.title": "Nativ und schnell",
+        "fact.native.body": "Swift und SwiftUI, und die ganze Bildverarbeitung läuft auf der GPU in Metal. 60 Bilder pro Sekunde, sogar auf einem M1.",
     },
     'pt-PT': {
         'nav.privacy': 'Privacidade',
@@ -294,30 +398,43 @@ const translations = {
         'cta.appstore': 'Obter na Mac App Store',
         'meta.platform': 'Mac App Store &middot; macOS 14+ &middot; SwiftUI &middot; Metal',
         'timeline.title': 'Oito televisores, um século',
-        'timeline.sub': 'Cada época reproduz o teu vídeo através do modelo de sinal e CRT certos para essa década. Clica num televisor na linha temporal em baixo para mudar.',
         'tv.mechanical': 'Baird Televisor',
         'tv.bw': 'Consola P&amp;B', 'tv.rca630': 'RCA Tubo Redondo',
         'tv.predicta': 'Philco Predicta',
         'tv.color': 'Consola a Cores', 'tv.trinitron': 'Sony Trinitron',
         'tv.vhs': 'CRT Era VHS',
         'tv.oled': 'OLED Moderno',
-        'screenshots.title': 'Capturas de ecrã',
-        'screenshots.sub': 'Eis como funciona na prática.',
-        'features.title': 'O que faz',
-        'feat.eras.title': 'Seis épocas, fiéis ao sinal',
-        'feat.eras.body': 'Da varredura mecânica de 30 linhas de 1928 à imagem quase perfeita de um OLED de 2024. Cada época passa o teu vídeo por um modelo de sinal específico da década (NTSC, croma VHS, MPEG-2, passagem direta) e por um shader de CRT com as linhas de varrimento, máscara de fósforo, brilho do feixe e curvatura de barril certos.',
-        'feat.bezels.title': 'Molduras fotográficas',
-        'feat.bezels.body': 'Cada televisor é uma fotografia ou render real &mdash; o icónico Philco Predicta, uma consola em madeira, um cubo de plástico de 1985, um OLED quase sem moldura. O teu vídeo é reproduzido dentro do ecrã, na proporção certa para cada aparelho.',
-        'feat.timeline.title': 'Linha cronológica',
-        'feat.timeline.body': 'Muda de época clicando num televisor numa linha temporal horizontal na base da janela. Os marcadores ficam nos anos a que pertencem &mdash; não distribuídos uniformemente &mdash; mostrando a história real da televisão.',
-        'feat.library.title': 'Três fontes, um menu',
-        'feat.library.body': 'Um menu lateral permite-te examinar pastas locais à procura de filmes, pesquisar no Internet Archive material vintage de domínio público, ou escolher entre os teus favoritos. Clica em qualquer item para o adicionares como canal.',
-        'feat.channels.title': 'Mudança de canal',
-        'feat.channels.body': 'Solta vários vídeos e muda entre eles como canais reais. Atalhos de teclado, animação de transição, efeito de clique de relé. O número do canal pisca brevemente no ecrã.',
-        'feat.native.title': 'Mac nativo, rápido com Metal',
-        'feat.native.body': 'Construído em Swift + SwiftUI, com a pipeline CRT a correr inteiramente na GPU via shaders Metal. 60 fps mesmo num M1, independentemente da carga dos efeitos da época.',
         'cta.closing.title': 'Vê outra vez, como te lembras dele.',
         'contact.title': 'Contacto', 'contact.sub': "Dúvidas, comentários, relatos de bugs &mdash; escreve-me.",
+        "timeline.sub": "Cada época reproduz o teu vídeo com o sinal e o tubo certos para a sua década. Escolhe um televisor para saltar até ele.",
+        "shot.onscreen": "No ecrã:",
+        "era.1928.lede": "Trinta linhas, desenhadas por um disco",
+        "era.1928.body": "Antes do tubo de imagem havia o disco de Nipkow: uma roda giratória cheia de furos que desenhava uma imagem de 30 linhas atrás de uma pequena lente, iluminada pelo brilho laranja de uma lâmpada de néon. O Retro TV recria o varrimento grosseiro e os 12,5 fotogramas por segundo, e o televisor arranca com o disco a ganhar velocidade até a imagem estabilizar.",
+        "era.1939.lede": "As primeiras imagens eletrónicas",
+        "era.1939.body": "Um tubo redondo num móvel de nogueira, dos anos em que só alguns milhares de casas tinham televisor. Foco suave, um brilho intenso à volta das zonas claras e um aquecimento demorado: um ponto ténue ao centro que se abre lentamente até encher o ecrã.",
+        "era.1946.lede": "Televisão para todos",
+        "era.1946.body": "O televisor do pós-guerra que levou a televisão às salas de estar americanas, com o sistema de 525 linhas que durou décadas. Preto e branco num tubo redondo de dez polegadas, com o aspeto suave e quente das primeiras emissões.",
+        "era.1958.lede": "Design da era espacial",
+        "era.1958.body": "O ecrã giratório sobre um pé esguio que parecia vindo do futuro. O Predicta só mostrava preto e branco, e o Retro TV também: um tubo monocromático sem máscara de cor, um aquecimento mais rápido e a imagem nítida de um televisor do final dos anos cinquenta.",
+        "era.1965.lede": "Chega a cor",
+        "era.1965.body": "Cor NTSC numa consola de madeira. A eletrónica de válvulas faz o tom de cor oscilar e a cor transbordar para lá dos contornos, tal como nos televisores reais, e cada vez que se liga começa com o breve clarão de cor da bobina de desmagnetização.",
+        "era.1972.lede": "Cor mais nítida e estável",
+        "era.1972.body": "A eletrónica de transístores domou a oscilação da cor, e o tubo Trinitron da Sony tornou a imagem mais brilhante e nítida do que tudo o que havia antes. O televisor aquece mais depressa, e as cores ficam no sítio certo.",
+        "era.1985.lede": "Os anos dos videoclubes",
+        "era.1985.body": "Um portátil de plástico ligado a um videogravador. Cor esborratada, detalhe suave e chuvisco quando não há sinal. Liga-se quase de imediato, com um breve clarão da imagem.",
+        "era.2024.lede": "A imagem de hoje",
+        "era.2024.body": "Um painel quase sem moldura, com pretos perfeitos. O teu vídeo passa limpo, tal como foi gravado: o fim da viagem e uma boa comparação com tudo o que veio antes.",
+        "more.title": "Os teus vídeos, três caminhos",
+        "more.sub": "Um menu lateral traz para o televisor tudo o que queres ver.",
+        "archive.title": "Um século de filmes gratuitos",
+        "archive.lede": "Pesquisa o Internet Archive dentro da app.",
+        "archive.body": "Comédias mudas, film noir, atualidades e desenhos animados: milhares de filmes do domínio público passam diretamente no televisor. Marca os teus preferidos com uma estrela para os guardares nos Favoritos.",
+        "fact.local.title": "Os teus próprios filmes",
+        "fact.local.body": "Adiciona pastas do teu Mac e os vídeos aparecem no menu, prontos para qualquer televisor.",
+        "fact.channels.title": "Fazer zapping",
+        "fact.channels.body": "Cada vídeo torna-se um canal. Muda com o teclado, ouve o clique do relé e vê o número do canal aparecer no ecrã.",
+        "fact.native.title": "Nativa e rápida",
+        "fact.native.body": "Swift e SwiftUI, com todo o processamento da imagem na GPU em Metal. 60 fotogramas por segundo, mesmo num M1.",
     },
     'it': {
         'nav.privacy': 'Privacy',
@@ -327,30 +444,43 @@ const translations = {
         'cta.appstore': 'Disponibile sul Mac App Store',
         'meta.platform': 'Mac App Store &middot; macOS 14+ &middot; SwiftUI &middot; Metal',
         'timeline.title': 'Otto televisori, un secolo',
-        'timeline.sub': 'Ogni epoca riproduce il tuo video attraverso il modello di segnale e il CRT giusti per quel decennio. Clicca su un televisore nella linea temporale in basso per cambiare.',
         'tv.mechanical': 'Baird Televisor',
         'tv.bw': 'Console B/N', 'tv.rca630': 'RCA Tubo Rotondo',
         'tv.predicta': 'Philco Predicta',
         'tv.color': 'Console a colori', 'tv.trinitron': 'Sony Trinitron',
         'tv.vhs': 'CRT era VHS',
         'tv.oled': 'OLED moderno',
-        'screenshots.title': 'Screenshot',
-        'screenshots.sub': 'Ecco come si presenta in azione.',
-        'features.title': 'Cosa fa',
-        'feat.eras.title': 'Sei epoche, fedeli al segnale',
-        'feat.eras.body': 'Dalla scansione meccanica a 30 linee del 1928 all\'immagine quasi perfetta di un OLED del 2024. Ogni epoca passa il video attraverso un modello di segnale specifico del decennio (NTSC, croma VHS, MPEG-2, passthrough) e uno shader CRT con scanline, maschera al fosforo, alone del raggio e distorsione a barile corretti.',
-        'feat.bezels.title': 'Cornici fotografiche',
-        'feat.bezels.body': 'Ogni televisore è una fotografia o un render reale &mdash; l\'iconico Philco Predicta, una console in legno, un cubo di plastica del 1985, un OLED quasi senza cornice. Il video viene riprodotto all\'interno dello schermo con l\'aspetto giusto per ciascun apparecchio.',
-        'feat.timeline.title': 'Linea temporale cronologica',
-        'feat.timeline.body': 'Cambia epoca cliccando su un televisore in una linea temporale orizzontale in fondo alla finestra. I marcatori si trovano sugli anni a cui appartengono &mdash; non distribuiti uniformemente &mdash; mostrando la storia reale della televisione.',
-        'feat.library.title': 'Tre fonti, un menu',
-        'feat.library.body': 'Un menu laterale ti permette di scansionare cartelle locali alla ricerca di film, cercare nell\'Internet Archive materiale vintage di pubblico dominio o scegliere tra i tuoi preferiti salvati. Clicca su qualsiasi cosa per aggiungerla come canale.',
-        'feat.channels.title': 'Cambio di canale',
-        'feat.channels.body': 'Trascina più video e passa da uno all\'altro come veri canali. Scorciatoie da tastiera, animazione di transizione, effetto sonoro del relè. Il numero del canale lampeggia brevemente sullo schermo.',
-        'feat.native.title': 'Mac nativo, veloce con Metal',
-        'feat.native.body': 'Costruito in Swift + SwiftUI, con la pipeline CRT che gira interamente sulla GPU tramite shader Metal. 60 fps anche su un M1, indipendentemente da quanto pesante sia la catena di effetti dell\'epoca.',
         'cta.closing.title': 'Guardalo di nuovo, come te lo ricordi.',
         'contact.title': 'Contattami', 'contact.sub': "Domande, feedback, segnalazioni di bug &mdash; scrivimi.",
+        "timeline.sub": "Ogni epoca riproduce il tuo video con il segnale e il tubo giusti per il suo decennio. Scegli un televisore per andarci.",
+        "shot.onscreen": "Sullo schermo:",
+        "era.1928.lede": "Trenta righe, disegnate da un disco",
+        "era.1928.body": "Prima del tubo catodico c'era il disco di Nipkow: una ruota forata che girando disegnava un'immagine di 30 righe dietro una piccola lente, illuminata dal bagliore arancione di una lampada al neon. Retro TV ricrea la scansione grossolana e i 12,5 fotogrammi al secondo, e il televisore si avvia con il disco che prende velocità finché l'immagine non si aggancia.",
+        "era.1939.lede": "Le prime immagini elettroniche",
+        "era.1939.body": "Un tubo rotondo in un mobile di noce, degli anni in cui solo poche migliaia di case avevano un televisore. Messa a fuoco morbida, un alone intenso attorno alle zone chiare e un lungo riscaldamento: un punto debole al centro che lentamente si apre fino a riempire lo schermo.",
+        "era.1946.lede": "La televisione per tutti",
+        "era.1946.body": "Il televisore del dopoguerra che portò la TV nei salotti americani, con lo standard a 525 righe rimasto in uso per decenni. Bianco e nero su un tubo rotondo da dieci pollici, con l'aspetto morbido e caldo delle prime trasmissioni.",
+        "era.1958.lede": "Design dell'era spaziale",
+        "era.1958.body": "Lo schermo girevole su un piede sottile che sembrava venire dal futuro. Il Predicta mostrava solo il bianco e nero, e così Retro TV: un tubo monocromatico senza maschera colore, un riscaldamento più rapido e l'immagine nitida di un televisore di fine anni Cinquanta.",
+        "era.1965.lede": "Arriva il colore",
+        "era.1965.body": "Colore NTSC in una console di legno. L'elettronica a valvole fa slittare la tinta e sbavare il colore oltre i contorni, proprio come nei televisori veri, e ogni accensione comincia con il breve lampo di colore della bobina di smagnetizzazione.",
+        "era.1972.lede": "Colori più nitidi e stabili",
+        "era.1972.body": "L'elettronica a transistor domò lo slittamento del colore, e il tubo Trinitron di Sony rese le immagini più luminose e nitide di qualsiasi cosa precedente. Il televisore si scalda più in fretta, e i colori restano al loro posto.",
+        "era.1985.lede": "Gli anni delle videoteche",
+        "era.1985.body": "Un portatile di plastica collegato a un videoregistratore. Colori sbavati, dettagli morbidi e neve quando manca il segnale. Si accende quasi subito, con un breve lampo dell'immagine.",
+        "era.2024.lede": "L'immagine di oggi",
+        "era.2024.body": "Un pannello quasi senza cornice, con neri perfetti. Il tuo video scorre pulito, esattamente come è stato registrato: la fine del viaggio e un comodo confronto con tutto ciò che è venuto prima.",
+        "more.title": "I tuoi video, tre strade",
+        "more.sub": "Un menu laterale porta sul televisore tutto ciò che vuoi guardare.",
+        "archive.title": "Un secolo di film gratuiti",
+        "archive.lede": "Cerca nell'Internet Archive direttamente dall'app.",
+        "archive.body": "Comiche mute, film noir, cinegiornali e cartoni animati: migliaia di film di pubblico dominio arrivano direttamente sul televisore. Aggiungi una stella a quelli che ti piacciono per tenerli nei Preferiti.",
+        "fact.local.title": "I tuoi film",
+        "fact.local.body": "Aggiungi cartelle dal tuo Mac e i loro video compaiono nel menu, pronti per qualsiasi televisore.",
+        "fact.channels.title": "Fare zapping",
+        "fact.channels.body": "Ogni video diventa un canale. Cambia con la tastiera, senti lo scatto del relè e vedi il numero del canale lampeggiare sullo schermo.",
+        "fact.native.title": "Nativa e veloce",
+        "fact.native.body": "Swift e SwiftUI, con tutta l'elaborazione dell'immagine sulla GPU in Metal. 60 fotogrammi al secondo, anche su un M1.",
     },
     'es': {
         'nav.privacy': 'Privacidad',
@@ -360,30 +490,43 @@ const translations = {
         'cta.appstore': 'Disponible en Mac App Store',
         'meta.platform': 'Mac App Store &middot; macOS 14+ &middot; SwiftUI &middot; Metal',
         'timeline.title': 'Ocho televisores, un siglo',
-        'timeline.sub': 'Cada época reproduce tu vídeo a través del modelo de señal y el CRT correctos para esa década. Haz clic en un televisor en la línea temporal inferior para cambiar.',
         'tv.mechanical': 'Baird Televisor',
         'tv.bw': 'Consola B/N', 'tv.rca630': 'RCA Tubo Redondo',
         'tv.predicta': 'Philco Predicta',
         'tv.color': 'Consola a color', 'tv.trinitron': 'Sony Trinitron',
         'tv.vhs': 'CRT era VHS',
         'tv.oled': 'OLED moderno',
-        'screenshots.title': 'Capturas',
-        'screenshots.sub': 'Así se ve en acción.',
-        'features.title': 'Qué hace',
-        'feat.eras.title': 'Seis épocas, fieles a la señal',
-        'feat.eras.body': 'Desde el barrido mecánico de 30 líneas de 1928 hasta la imagen casi perfecta de un OLED de 2024. Cada época pasa tu vídeo por un modelo de señal específico de la década (NTSC, croma VHS, MPEG-2, passthrough) y un shader CRT con las líneas de barrido, máscara de fósforo, brillo del haz y distorsión de barril correctos.',
-        'feat.bezels.title': 'Marcos fotográficos',
-        'feat.bezels.body': 'Cada televisor es una foto o renderizado real &mdash; el icónico Philco Predicta, una consola de madera, un cubo de plástico de 1985, un OLED casi sin marco. Tu vídeo se reproduce dentro de la pantalla con la proporción correcta para cada aparato.',
-        'feat.timeline.title': 'Línea cronológica',
-        'feat.timeline.body': 'Cambia de época haciendo clic en un televisor en una línea temporal horizontal al pie de la ventana. Los marcadores se sitúan en los años a los que pertenecen &mdash; no a intervalos iguales &mdash; mostrando la historia real de la televisión.',
-        'feat.library.title': 'Tres fuentes, un menú',
-        'feat.library.body': 'Un menú lateral te permite escanear carpetas locales en busca de películas, buscar en Internet Archive material vintage de dominio público o elegir entre tus favoritos guardados. Haz clic en cualquier cosa para añadirla como canal.',
-        'feat.channels.title': 'Cambio de canal',
-        'feat.channels.body': 'Arrastra varios vídeos y cambia entre ellos como canales reales. Atajos de teclado, animación de transición, efecto sonoro del relé. El número del canal parpadea brevemente en pantalla.',
-        'feat.native.title': 'Mac nativo, rápido con Metal',
-        'feat.native.body': 'Construido en Swift + SwiftUI, con la canalización CRT ejecutándose enteramente en la GPU mediante shaders Metal. 60 fps incluso en un M1, independientemente de lo pesada que sea la cadena de efectos de la época.',
         'cta.closing.title': 'Míralo otra vez, como lo recuerdas.',
         'contact.title': 'Contacto', 'contact.sub': "Preguntas, comentarios, informes de errores &mdash; escríbeme.",
+        "timeline.sub": "Cada época reproduce tu vídeo con la señal y el tubo adecuados para su década. Elige un televisor para ir a él.",
+        "shot.onscreen": "En pantalla:",
+        "era.1928.lede": "Treinta líneas, trazadas por un disco",
+        "era.1928.body": "Antes del tubo de imagen existía el disco de Nipkow: una rueda giratoria llena de agujeros que trazaba una imagen de 30 líneas detrás de una pequeña lente, iluminada por el resplandor naranja de una lámpara de neón. Retro TV recrea el barrido tosco y los 12,5 fotogramas por segundo, y el televisor arranca con el disco cogiendo velocidad hasta que la imagen se estabiliza.",
+        "era.1939.lede": "Las primeras imágenes electrónicas",
+        "era.1939.body": "Un tubo redondo en un mueble de nogal, de los años en que solo unos pocos miles de hogares tenían televisor. Enfoque suave, un resplandor intenso alrededor de las zonas claras y un largo calentamiento: un punto tenue en el centro que se abre poco a poco hasta llenar la pantalla.",
+        "era.1946.lede": "Televisión para todos",
+        "era.1946.body": "El televisor de posguerra que llevó la televisión a los salones de Estados Unidos, con el sistema de 525 líneas que duró décadas. Blanco y negro en un tubo redondo de diez pulgadas, con el aspecto suave y cálido de las primeras emisiones.",
+        "era.1958.lede": "Diseño de la era espacial",
+        "era.1958.body": "La pantalla giratoria sobre un pie esbelto que parecía salida del futuro. El Predicta solo mostraba blanco y negro, y Retro TV también: un tubo monocromo sin máscara de color, un calentamiento más rápido y la imagen nítida de un televisor de finales de los cincuenta.",
+        "era.1965.lede": "Llega el color",
+        "era.1965.body": "Color NTSC en una consola de madera. La electrónica de válvulas hace que el tono oscile y que el color se salga de los bordes, igual que en los televisores reales, y cada encendido empieza con el breve destello de color de la bobina de desmagnetización.",
+        "era.1972.lede": "Color más nítido y estable",
+        "era.1972.body": "La electrónica de transistores domó la deriva del color, y el tubo Trinitron de Sony hizo la imagen más brillante y nítida que nada anterior. El televisor se calienta más rápido y los colores se quedan en su sitio.",
+        "era.1985.lede": "Los años de los videoclubes",
+        "era.1985.body": "Un portátil de plástico conectado a un vídeo. Color corrido, detalle suave y nieve cuando no hay señal. Se enciende casi al instante, con un breve destello de la imagen.",
+        "era.2024.lede": "La imagen de hoy",
+        "era.2024.body": "Un panel casi sin marco, con negros perfectos. Tu vídeo se ve limpio, tal como se grabó: el final del viaje y una buena comparación con todo lo anterior.",
+        "more.title": "Tus vídeos, tres caminos",
+        "more.sub": "Un menú lateral lleva al televisor todo lo que quieres ver.",
+        "archive.title": "Un siglo de películas gratuitas",
+        "archive.lede": "Busca en el Internet Archive desde la propia app.",
+        "archive.body": "Comedias mudas, cine negro, noticiarios y dibujos animados: miles de películas de dominio público llegan directamente al televisor. Marca con una estrella las que te gusten para guardarlas en Favoritos.",
+        "fact.local.title": "Tus propias películas",
+        "fact.local.body": "Añade carpetas de tu Mac y sus vídeos aparecen en el menú, listos para cualquier televisor.",
+        "fact.channels.title": "Hacer zapping",
+        "fact.channels.body": "Cada vídeo se convierte en un canal. Cambia con el teclado, oye el clic del relé y ve el número del canal parpadear en pantalla.",
+        "fact.native.title": "Nativa y rápida",
+        "fact.native.body": "Swift y SwiftUI, con todo el procesado de imagen en la GPU con Metal. 60 fotogramas por segundo, incluso en un M1.",
     },
     'fr': {
         'nav.privacy': 'Confidentialité',
@@ -393,30 +536,43 @@ const translations = {
         'cta.appstore': 'Disponible sur le Mac App Store',
         'meta.platform': 'Mac App Store &middot; macOS 14+ &middot; SwiftUI &middot; Metal',
         'timeline.title': 'Huit téléviseurs, un siècle',
-        'timeline.sub': 'Chaque époque lit votre vidéo à travers le modèle de signal et le CRT adaptés à cette décennie. Cliquez sur un téléviseur dans la frise du bas pour changer.',
         'tv.mechanical': 'Baird Televisor',
         'tv.bw': 'Console N&amp;B', 'tv.rca630': 'RCA Tube Rond',
         'tv.predicta': 'Philco Predicta',
         'tv.color': 'Console couleur', 'tv.trinitron': 'Sony Trinitron',
         'tv.vhs': 'CRT ère VHS',
         'tv.oled': 'OLED moderne',
-        'screenshots.title': 'Captures d\'écran',
-        'screenshots.sub': 'Voici à quoi cela ressemble en action.',
-        'features.title': 'Ce qu\'elle fait',
-        'feat.eras.title': 'Six époques, fidèles au signal',
-        'feat.eras.body': 'Du balayage mécanique à 30 lignes de 1928 à l\'image quasi parfaite d\'un OLED de 2024. Chaque époque passe votre vidéo par un modèle de signal propre à la décennie (NTSC, chroma VHS, MPEG-2, direct) et un shader CRT avec les lignes de balayage, le masque de phosphore, le halo de faisceau et la distorsion en barillet justes.',
-        'feat.bezels.title': 'Coques photographiques',
-        'feat.bezels.body': 'Chaque téléviseur est une photo ou un rendu réel &mdash; l\'iconique Philco Predicta, une console en bois, un cube en plastique de 1985, un OLED quasi sans cadre. Votre vidéo s\'affiche dans l\'écran avec le bon format pour chaque appareil.',
-        'feat.timeline.title': 'Frise chronologique',
-        'feat.timeline.body': 'Changez d\'époque en cliquant sur un téléviseur dans une frise horizontale en bas de la fenêtre. Les marqueurs sont placés sur les années auxquelles ils appartiennent &mdash; pas espacés uniformément &mdash; pour montrer l\'histoire réelle de la télévision.',
-        'feat.library.title': 'Trois sources, un menu',
-        'feat.library.body': 'Un menu latéral vous permet de scanner des dossiers locaux à la recherche de films, de chercher dans l\'Internet Archive des images d\'époque libres de droits, ou de choisir parmi vos favoris. Cliquez sur n\'importe quoi pour l\'ajouter comme chaîne.',
-        'feat.channels.title': 'Zapping',
-        'feat.channels.body': 'Déposez plusieurs vidéos et basculez entre elles comme de vraies chaînes. Raccourcis clavier, animation de transition, effet sonore de relais. Le numéro de chaîne clignote brièvement à l\'écran.',
-        'feat.native.title': 'Mac natif, rapide avec Metal',
-        'feat.native.body': 'Construit en Swift + SwiftUI, avec le pipeline CRT entièrement sur le GPU via des shaders Metal. 60 fps même sur un M1, peu importe la lourdeur de la chaîne d\'effets de l\'époque.',
         'cta.closing.title': 'Regardez-la à nouveau, telle que vous vous en souvenez.',
         'contact.title': 'Contact', 'contact.sub': "Questions, retours, signalements de bugs &mdash; écrivez-moi.",
+        "timeline.sub": "Chaque époque lit votre vidéo avec le signal et le tube de sa décennie. Choisissez un téléviseur pour y aller.",
+        "shot.onscreen": "À l'écran :",
+        "era.1928.lede": "Trente lignes, tracées par un disque",
+        "era.1928.body": "Avant le tube cathodique, il y avait le disque de Nipkow : une roue percée de trous qui, en tournant, traçait une image de 30 lignes derrière une petite lentille, éclairée par la lueur orange d'une lampe au néon. Retro TV recrée ce balayage grossier et les 12,5 images par seconde, et le téléviseur démarre avec le disque qui prend de la vitesse jusqu'à ce que l'image se stabilise.",
+        "era.1939.lede": "Les premières images électroniques",
+        "era.1939.body": "Un tube rond dans un meuble en noyer, des années où seuls quelques milliers de foyers avaient un téléviseur. Mise au point douce, un halo profond autour des zones claires et une longue chauffe : un point pâle au centre qui s'ouvre lentement jusqu'à remplir l'écran.",
+        "era.1946.lede": "La télévision pour tous",
+        "era.1946.body": "Le téléviseur d'après-guerre qui a fait entrer la télévision dans les salons américains, avec la norme à 525 lignes restée en usage pendant des décennies. Noir et blanc sur un tube rond de dix pouces, avec l'aspect doux et chaleureux des premières émissions.",
+        "era.1958.lede": "Un design de l'ère spatiale",
+        "era.1958.body": "L'écran pivotant sur un pied élancé qui semblait venir du futur. Le Predicta n'affichait que le noir et blanc, et Retro TV aussi : un tube monochrome sans masque couleur, une chauffe plus rapide et l'image nette d'un téléviseur de la fin des années cinquante.",
+        "era.1965.lede": "La couleur arrive",
+        "era.1965.body": "La couleur NTSC dans une console en bois. L'électronique à lampes fait dériver la teinte et déborder la couleur au-delà des contours, comme sur les vrais appareils, et chaque mise en marche commence par le bref éclair coloré de la bobine de démagnétisation.",
+        "era.1972.lede": "Des couleurs plus nettes et plus stables",
+        "era.1972.body": "L'électronique à transistors a dompté la dérive des couleurs, et le tube Trinitron de Sony a rendu l'image plus lumineuse et plus nette que tout ce qui existait. Le téléviseur chauffe plus vite, et les couleurs restent à leur place.",
+        "era.1985.lede": "Les années vidéoclub",
+        "era.1985.body": "Un portable en plastique branché sur un magnétoscope. Couleurs baveuses, détails doux et neige quand il n'y a pas de signal. Il s'allume presque instantanément, avec un bref éclair de l'image.",
+        "era.2024.lede": "L'image d'aujourd'hui",
+        "era.2024.body": "Une dalle presque sans bordure, aux noirs parfaits. Votre vidéo s'affiche nette, exactement comme elle a été enregistrée : la fin du voyage, et un point de comparaison pratique avec tout ce qui précède.",
+        "more.title": "Vos vidéos, trois chemins",
+        "more.sub": "Un menu latéral amène sur le téléviseur tout ce que vous voulez regarder.",
+        "archive.title": "Un siècle de films gratuits",
+        "archive.lede": "Cherchez dans l'Internet Archive depuis l'app.",
+        "archive.body": "Comédies muettes, films noirs, actualités et dessins animés : des milliers de films du domaine public arrivent directement sur le téléviseur. Ajoutez une étoile à ceux que vous aimez pour les garder dans les Favoris.",
+        "fact.local.title": "Vos propres films",
+        "fact.local.body": "Ajoutez des dossiers de votre Mac et leurs vidéos apparaissent dans le menu, prêtes pour n'importe quel téléviseur.",
+        "fact.channels.title": "Zapper",
+        "fact.channels.body": "Chaque vidéo devient une chaîne. Changez au clavier, entendez le clic du relais et voyez le numéro de chaîne s'afficher à l'écran.",
+        "fact.native.title": "Native et rapide",
+        "fact.native.body": "Swift et SwiftUI, avec tout le traitement de l'image sur le GPU en Metal. 60 images par seconde, même sur un M1.",
     },
 };
 
