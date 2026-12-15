@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WARCON - A Cold War Strategy Game for the Apple IIgs</title>
+<meta name="description" content="WARCON is a Cold War strategy game for the Apple IIgs: four power blocs on a glowing world map, a war that escalates from Condition GREEN to BLACK, and nobody wins. Written in 65816 assembly.">
+<meta name="author" content="Walter Tengler">
+<link rel="canonical" href="https://portwally.com/warcon/">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WARCON - four blocs, one world, nobody wins">
+<meta property="og:description" content="A Cold War strategy game for the Apple IIgs, written in 65816 assembly.">
+<meta property="og:image" content="https://portwally.com/warcon/screens/title.png">
+<meta property="og:url" content="https://portwally.com/warcon/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"WARCON","description":"A Cold War strategy game for the Apple IIgs: four power blocs, a war that escalates from Condition GREEN to BLACK, and nobody wins.","genre":"Strategy","gamePlatform":"Apple IIgs","author":{"@type":"Person","name":"Walter Tengler"},"image":"https://portwally.com/warcon/screens/title.png","url":"https://portwally.com/warcon/"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* WARCON - THE WAR ROOM. The page is the game's own screen: its top
+   bar, its sea, its panel and log. Like the game, the page's palette
+   turns from cool to red as you scroll down through the Conditions.
+   Colours are sampled from the game's screens. */
+:root {
+  --sea: #000022; --bar: #111122; --land: #112222; --coast: #334455; --grid: #002244;
+  --white: #ddeeff; --grey: #667788;
+  --na: #22aaff; --eu: #33ee55; --ea: #ff3322; --as: #ffbb22;
+  --accent: #33ee55;          /* the Condition's colour, changed by scrolling */
+  --tint: #000022;            /* the sea, changed by scrolling */
+  --px: 'Silkscreen', monospace;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+body[data-cond="amber"] { --accent: #ffbb22; --tint: #0a0a1c; }
+body[data-cond="red"]   { --accent: #ff3322; --tint: #1a0010; }
+body[data-cond="black"] { --accent: #ddeeff; --tint: #220000; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  margin: 0; color: var(--white); font: 16px/1.65 var(--mono);
+  background: var(--tint);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transition: background-color 1.2s ease;
+}
+body::after { /* scanlines */
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+}
+img.px { image-rendering: pixelated; display: block; width: 100%; height: auto; }
+a { color: var(--accent); }
+
+/* the top bar, as in the game */
+.topbar {
+  position: sticky; top: 0; z-index: 40; background: var(--bar);
+  border-bottom: 2px solid var(--coast);
+  display: flex; align-items: center; gap: 22px; padding: 10px 22px;
+  font-family: var(--px); font-size: 15px; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--grey); white-space: nowrap; overflow-x: auto; scrollbar-width: none;
+}
+.topbar::-webkit-scrollbar { display: none; }
+.topbar .brand { color: var(--white); font-size: 24px; font-weight: 700; text-decoration: none; }
+.topbar .cond b {
+  color: var(--accent); border: 2px solid var(--accent); padding: 0 8px; margin-left: 6px;
+  transition: color .6s, border-color .6s;
+}
+body[data-cond="black"] .topbar .cond b { background: #000; }
+.topbar .clock { color: var(--white); }
+.topbar .speed { color: var(--as); border: 2px solid var(--as); padding: 0 6px; }
+.topbar nav { margin-left: auto; display: flex; gap: 18px; }
+.topbar nav a { color: var(--grey); text-decoration: none; }
+.topbar nav a:hover { color: var(--white); }
+
+main { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+section { padding: 72px 0 24px; }
+h1, h2, h3 { font-family: var(--px); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+h2 { font-size: 30px; color: var(--accent); transition: color .6s; margin-bottom: 8px; }
+h2::before { content: "> "; color: var(--grey); }
+.lede { color: var(--grey); max-width: 70ch; margin: 0 0 32px; }
+
+/* the hero */
+.hero { padding-top: 48px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: center; }
+.crt {
+  background: #000; padding: 14px; border: 2px solid var(--coast);
+  box-shadow: 0 0 0 6px var(--bar), 0 0 60px rgba(255,51,34,.25);
+  position: relative;
+}
+.crt::after { content: ""; position: absolute; inset: 14px; pointer-events: none;
+  box-shadow: inset 0 0 80px rgba(0,0,0,.7); }
+.hero h1 { font-size: clamp(54px, 8vw, 92px); color: #ee1111; line-height: .95;
+  text-shadow: 0 0 18px rgba(238,17,17,.55); }
+.hero .claim { font-family: var(--px); font-size: 22px; margin: 16px 0 18px; line-height: 1.35; }
+.hero .claim span { display: block; }
+.hero .claim span:nth-child(1) { color: var(--na); }
+.hero .claim span:nth-child(2) { color: var(--eu); }
+.hero .claim span:nth-child(3) { color: var(--ea); }
+.hero p { color: var(--grey); margin: 0 0 24px; }
+.btn {
+  display: inline-block; font-family: var(--px); font-size: 15px; text-transform: uppercase;
+  color: var(--white); background: #223344; border: 2px solid var(--coast);
+  padding: 8px 18px; text-decoration: none; margin: 0 8px 8px 0;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.hot { background: #330011; border-color: var(--ea); color: var(--ea); }
+
+/* teletype log, as the panel's */
+.log {
+  margin-top: 40px; background: var(--bar); border: 2px solid var(--coast);
+  display: grid; grid-template-columns: 1fr 1.4fr; font-family: var(--px); font-size: 15px;
+  text-transform: uppercase;
+}
+.log > div { padding: 14px 18px; }
+.log .left { border-right: 2px solid var(--coast); color: var(--grey); }
+.log .left b { color: var(--white); font-weight: 400; display: block; }
+.log .left .meter { margin-top: 10px; height: 12px; background: #223344; position: relative; }
+.log .left .meter i { position: absolute; inset: 0 auto 0 0; width: 12%; background: var(--accent); transition: width 1.2s, background .6s; }
+.log ol { list-style: none; margin: 0; padding: 0; min-height: 96px; }
+.log li { white-space: nowrap; overflow: hidden; }
+.log li .t { color: var(--as); margin-right: 12px; }
+
+/* conditions */
+.ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 2px solid var(--coast); }
+.rung { padding: 22px 20px 26px; background: rgba(17,17,34,.85); border-right: 2px solid var(--coast); }
+.rung:last-child { border-right: 0; }
+.rung h3 { font-size: 20px; padding: 2px 10px; display: inline-block; border: 2px solid; margin-bottom: 12px; }
+.rung.g h3 { color: #33ee55; } .rung.a h3 { color: #ffbb22; } .rung.r h3 { color: #ff3322; }
+.rung.b h3 { color: #ddeeff; background: #000; }
+.rung .when { font-family: var(--px); font-size: 13px; color: var(--grey); text-transform: uppercase; display: block; margin-bottom: 6px; }
+.rung p { margin: 0; font-size: 15px; }
+
+/* units */
+.units { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.unit { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 16px; background: rgba(17,17,34,.85); border: 2px solid var(--coast); }
+.unit .ico { width: 64px; height: 64px; border: 2px solid var(--na); display: grid; place-items: center; }
+.unit .ico svg { width: 40px; height: 40px; fill: var(--na); shape-rendering: crispEdges; }
+.unit h3 { font-size: 18px; } .unit h3 small { color: var(--as); font-size: 14px; margin-left: 8px; }
+.unit p { margin: 4px 0 0; font-size: 15px; color: #b8c4d4; }
+
+/* moves */
+.moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.move { padding: 22px; border: 2px solid var(--coast); background: rgba(17,17,34,.85); }
+.move .key { font-family: var(--px); color: var(--bar); background: var(--white); padding: 0 8px; margin-right: 8px; }
+.move h3 { font-size: 20px; margin: 0 0 10px; color: var(--accent); transition: color .6s; }
+.move p { margin: 0; font-size: 15px; color: #b8c4d4; }
+
+/* blocs */
+.blocs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+.bloc { padding: 18px; border: 2px solid; background: rgba(0,0,0,.35); font-family: var(--px); text-transform: uppercase; }
+.bloc b { display: block; font-size: 18px; }
+.bloc span { color: var(--grey); font-size: 13px; }
+.temper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.temper div { padding: 16px 18px; border-left: 4px solid var(--accent); background: rgba(17,17,34,.85); }
+.temper b { font-family: var(--px); text-transform: uppercase; font-size: 17px; display: block; }
+.temper p { margin: 4px 0 0; font-size: 15px; color: #b8c4d4; }
+
+/* screens */
+.screens { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.screens figure { margin: 0; }
+.screens figcaption { font-size: 14px; color: var(--grey); margin-top: 8px; }
+
+/* inside & status */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.spec { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--coast); }
+.spec li { padding: 10px 0; border-bottom: 1px dashed var(--coast); font-size: 15px; display: grid; grid-template-columns: 150px 1fr; gap: 12px; }
+.spec li b { font-family: var(--px); font-weight: 400; color: var(--grey); text-transform: uppercase; font-size: 13px; padding-top: 3px; }
+.checks { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+.checks li { padding: 8px 0 8px 36px; position: relative; border-bottom: 1px dashed var(--coast); }
+.checks li::before { content: "[X]"; position: absolute; left: 0; font-family: var(--px); color: var(--eu); }
+.checks li.todo::before { content: "[ ]"; color: var(--as); }
+.soon { margin-top: 22px; padding: 16px 18px; border: 2px dashed var(--as); color: var(--as); font-family: var(--px); text-transform: uppercase; font-size: 15px; }
+
+footer { margin-top: 80px; background: var(--bar); border-top: 2px solid var(--coast); padding: 22px; font-family: var(--px); text-transform: uppercase; font-size: 13px; color: var(--grey); display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; }
+footer a { color: var(--grey); }
+
+@media (max-width: 860px) {
+  .hero, .cols { grid-template-columns: 1fr; }
+  .ladder, .blocs { grid-template-columns: 1fr 1fr; }
+  .rung:nth-child(2) { border-right: 0; } .rung:nth-child(-n+2) { border-bottom: 2px solid var(--coast); }
+  .moves, .temper, .screens { grid-template-columns: 1fr; }
+  .log { grid-template-columns: 1fr; } .log .left { border-right: 0; border-bottom: 2px solid var(--coast); }
+  .topbar nav { display: none; }
+  .topbar { gap: 14px; font-size: 13px; padding: 10px 14px; }
+  .topbar .brand { font-size: 20px; }
+}
+@media (max-width: 520px) {
+  .ladder, .blocs { grid-template-columns: 1fr; }
+  .rung { border-right: 0; border-bottom: 2px solid var(--coast); }
+  .topbar .lost { display: none; }
+}
+</style>
+</head>
+<body data-cond="green">
+
+<header class="topbar">
+  <a class="brand" href="#top">WARCON</a>
+  <span class="cond">Condition<b id="cond">GREEN</b></span>
+  <span class="clock" id="clock">T+00:00:00</span>
+  <span class="speed">1X</span>
+  <span class="lost">Lost 0</span>
+  <nav aria-label="Sections">
+    <a href="#conditions">Conditions</a>
+    <a href="#forces">Forces</a>
+    <a href="#screens">Screens</a>
+    <a href="#inside">Inside</a>
+    <a href="#status">Status</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero" data-cond="green">
+  <div class="crt"><img class="px" src="screens/black-strikes.png" width="960" height="600" alt="Condition BLACK: missiles strike North American cities"></div>
+  <div>
+    <h1>WARCON</h1>
+    <p class="claim"><span>Four blocs.</span><span>One world.</span><span>Nobody wins.</span></p>
+    <p>A Cold War strategy game for the Apple IIgs, written in 65816 assembly. Take command of a power bloc, place your forces on a glowing world map, and watch the world slide from Condition GREEN to BLACK. The score is how many of your people are still alive.</p>
+    <a class="btn hot" href="#conditions">Read the briefing</a>
+    <a class="btn" href="#screens">See it</a>
+    <a class="btn" href="#status">Status</a>
+  </div>
+</section>
+
+<div class="log" aria-hidden="true">
+  <div class="left"><b>Nothing chosen</b>Scroll down to escalate
+    <div class="meter"><i id="tension"></i></div>
+    <span style="font-size:12px">Tension</span></div>
+  <div><ol id="log"></ol></div>
+</div>
+
+<section id="conditions" data-cond="amber">
+  <h2>Four Conditions</h2>
+  <p class="lede">There is no fixed clock. The war gets worse step by step, and each Condition unlocks more of your arsenal. A shared tension meter, raised by every incursion, every unit lost and every broken deal, decides how fast.</p>
+  <div class="ladder">
+    <div class="rung g"><h3>Green</h3><span class="when">Peace, for now</span><p>Place your forces in secret: six silos, four radars, three airfields and the command centre on your own land, two fleets in your own waters.</p></div>
+    <div class="rung a"><h3>Amber</h3><span class="when">The clock starts</span><p>Fleets sail and fighters fly. Radar rings lift the fog of war. Every unit inside another bloc's land or waters raises the tension.</p></div>
+    <div class="rung r"><h3>Red</h3><span class="when">Tension 50</span><p>Shooting starts: ships and fighters fire at anything in reach. Silos switch to launch. Submarines dive.</p></div>
+    <div class="rung b"><h3>Black</h3><span class="when">Tension 100</span><p>Strategic launches. Missiles arc across the map and cities burn. Ten minutes later it is over, and the dead are counted.</p></div>
+  </div>
+</section>
+
+<section id="forces" data-cond="amber">
+  <h2>Your forces</h2>
+  <p class="lede">Sixteen units a bloc. Every launch gives your bases away.</p>
+  <div class="units">
+    <div class="unit"><div class="ico"><svg viewBox="0 0 8 8"><path d="M3 0h2v1h1v4h1v2h1v1H0V7h1V5h1V1h1z"/></svg></div><div><h3>Silo <small>x6</small></h3><p>In DEFEND, 15 interceptors fire by themselves at missiles coming down near it. In LAUNCH, 8 missiles. Switching takes a minute.</p></div></div>
+    <div class="unit"><div class="ico"><svg viewBox="0 0 8 8"><path d="M2 0h4v1h1v1h1v4H7v1H6v1H2V7H1V6H0V2h1V1h1zm0 2v4h4V2zm1 1h2v2H3z"/></svg></div><div><h3>Radar <small>x4</small></h3><p>Lifts the fog of war in a ring and warns of launches. Enemy units appear only where you can see them.</p></div></div>
+    <div class="unit"><div class="ico"><svg viewBox="0 0 8 8"><path d="M3 0h2v3h3v2H5v2h1v1H2V7h1V5H0V3h3z"/></svg></div><div><h3>Airfield <small>x3</small></h3><p>Five fighters to intercept bombers and scout, and three bombers, each with one warhead, slow and recallable.</p></div></div>
+    <div class="unit"><div class="ico"><svg viewBox="0 0 8 8"><path d="M3 0h2v2h3v1H5v3h2v1H5v1H3V7H1V6h2V3H0V2h3z"/></svg></div><div><h3>Fleet <small>x2</small></h3><p>A carrier group fights and hunts submarines, or a submarine group stays hidden until it fires its four missiles.</p></div></div>
+    <div class="unit"><div class="ico"><svg viewBox="0 0 8 8"><path d="M3 0h2v2h1v1h2v2H6v1H5v2H3V6H2V5H0V3h2V2h1z"/></svg></div><div><h3>Command <small>x1</small></h3><p>Hide it well. Lose it, and the dead hand fires every missile you have left at whoever destroyed it.</p></div></div>
+  </div>
+</section>
+
+<section id="moves" data-cond="red">
+  <h2>Three hard choices</h2>
+  <p class="lede">Beyond the buttons for silos, aircraft and fleets, three decisions shape every war.</p>
+  <div class="moves">
+    <div class="move"><h3><span class="key">H</span>Hotline</h3><p>In AMBER and RED, propose a stand-down. Each bloc agrees or refuses by its temper. A deal cools the tension, until a hawk breaks it.</p></div>
+    <div class="move"><h3><span class="key">E</span>Evacuate</h3><p>Once a war: empty your cities and halve the dead from every blast, but your silos reload their interceptors at half speed for three minutes.</p></div>
+    <div class="move"><h3><span class="key">!</span>Dead hand</h3><p>Destroy a bloc's command centre and its silos fire by themselves, one missile every two seconds, at your biggest cities. Striking first is not free.</p></div>
+  </div>
+</section>
+
+<section id="blocs" data-cond="red">
+  <h2>The other side</h2>
+  <p class="lede">Choose your bloc and which others play. Each AI bloc has its own temper and its own foe, perhaps you. Set the AI to EASY, NORMAL or HARD.</p>
+  <div class="blocs">
+    <div class="bloc" style="border-color:var(--na);color:var(--na)"><b>North America</b><span>Bloc 1</span></div>
+    <div class="bloc" style="border-color:var(--eu);color:var(--eu)"><b>Europe</b><span>Bloc 2</span></div>
+    <div class="bloc" style="border-color:var(--ea);color:var(--ea)"><b>Eurasia</b><span>Bloc 3</span></div>
+    <div class="bloc" style="border-color:var(--as);color:var(--as)"><b>East Asia</b><span>Bloc 4</span></div>
+  </div>
+  <div class="temper">
+    <div><b>Hawk</b><p>Sails into its foe's waters from AMBER, fires first in BLACK, and may break its deal.</p></div>
+    <div><b>Opportunist</b><p>Pushes in too, but bides its time in BLACK. Its deals don't always hold.</p></div>
+    <div><b>Cautious</b><p>Keeps its fleets home, keeps its word, and is the last to fire.</p></div>
+  </div>
+</section>
+
+<section id="screens" data-cond="black">
+  <h2>Screens</h2>
+  <p class="lede">Super Hi-Res, 320 by 200. As the Conditions rise the whole map turns from cool blue to blood red.</p>
+  <div class="screens">
+    <figure><img class="px" src="screens/black-strikes.png" width="960" height="600" alt="Condition BLACK: missiles strike North American cities"><figcaption>Condition BLACK, eight minutes in: Los Angeles and San Francisco are hit.</figcaption></figure>
+    <figure><img class="px" src="screens/black-map.png" width="960" height="600" alt="The map in Condition BLACK, tinted red"><figcaption>The same war in its darkest palette, with the countdown to each Condition in the log.</figcaption></figure>
+    <figure><img class="px" src="screens/new-war.png" width="960" height="600" alt="The new war's menu over the map"><figcaption>The new war's menu: choose your bloc and who else plays.</figcaption></figure>
+    <figure><img class="px" src="screens/title.png" width="640" height="400" alt="The title screen"><figcaption>The title screen, with its own tune on the Ensoniq.</figcaption></figure>
+  </div>
+</section>
+
+<section id="inside" data-cond="black">
+  <div class="cols">
+    <div>
+      <h2>Inside</h2>
+      <ul class="spec">
+        <li><b>Code</b>65816 assembly, Merlin 32. No toolbox: the mouse is read straight from the ADB.</li>
+        <li><b>Screen</b>Super Hi-Res, three palettes on one screen: the top bar, the map, the panel.</li>
+        <li><b>Effects</b>Explosions and the Condition's mood made by rewriting the palette, at no cost to the frame.</li>
+        <li><b>Sound</b>A drone and pad score on the Ensoniq that darkens with each Condition; sirens, launches, distant thuds.</li>
+        <li><b>A war</b>About 18 game minutes after placing, at 1X, 2X, 4X or 8X.</li>
+        <li><b>Tested</b>Scripted tests and AI-against-AI wars in MAME.</li>
+      </ul>
+    </div>
+    <div id="status">
+      <h2>Status</h2>
+      <ul class="checks">
+        <li>All four Conditions, every unit, the hotline, evacuation and the dead hand</li>
+        <li>Three AI tempers and three levels</li>
+        <li>Title, music, sound and the pause menu</li>
+        <li>Tested in MAME, war after war</li>
+        <li class="todo">Testing on a real Apple IIgs</li>
+        <li class="todo">The disk image and the manual</li>
+      </ul>
+      <div class="soon">In development. The disk comes after testing on real hardware.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>&copy; 2026 Walter Tengler</span>
+  <span>Apple IIgs, 65816, Super Hi-Res</span>
+  <a href="../">More from portwally.com</a>
+</footer>
+
+<script>
+// The page escalates as you scroll: each section names its Condition.
+const conds = { green: 'GREEN', amber: 'AMBER', red: 'RED', black: 'BLACK' };
+const tens = { green: 8, amber: 38, red: 72, black: 100 };
+const logLines = {
+  green: ['Condition GREEN', 'Place your silos', 'Click on your own land'],
+  amber: ['Condition AMBER', 'Radar contact: fleet', 'Incursion: Europe'],
+  red:   ['Condition RED', 'Carrier group lost', 'Hotline refused'],
+  black: ['Condition BLACK', 'Launch detected', 'Los Angeles -6.5M']
+};
+let secs = 0, cur = '';
+const log = document.getElementById('log');
+function stamp() { const m = String(Math.floor(secs / 60)).padStart(2, '0'), s = String(secs % 60).padStart(2, '0'); return m + ':' + s; }
+function say(text) {
+  const li = document.createElement('li');
+  li.innerHTML = '<span class="t">' + stamp() + '</span>';
+  log.appendChild(li); while (log.children.length > 4) log.removeChild(log.firstChild);
+  let i = 0; const t = setInterval(() => { li.append(text[i++] || ''); if (i >= text.length) clearInterval(t); }, 28);
+}
+function setCond(c) {
+  if (c === cur) return; cur = c;
+  document.body.dataset.cond = c;
+  document.getElementById('cond').textContent = conds[c];
+  document.getElementById('tension').style.width = tens[c] + '%';
+  logLines[c].forEach((l, i) => setTimeout(() => say(l), i * 700));
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setCond(e.target.dataset.cond); }), { rootMargin: '-45% 0px -45% 0px' });
+document.querySelectorAll('[data-cond]').forEach(s => s !== document.body && io.observe(s));
+setInterval(() => { secs++; const h = Math.floor(secs / 3600), m = Math.floor(secs / 60) % 60, s = secs % 60;
+  document.getElementById('clock').textContent = 'T+' + [h, m, s].map(n => String(n).padStart(2, '0')).join(':'); }, 1000);
+setCond('green');
+</script>
+</body>
+</html>
