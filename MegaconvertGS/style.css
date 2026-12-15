@@ -302,7 +302,15 @@ legend { padding: 0 8px; color: var(--gold); }
 }
 .foot p + p { margin-top: 12px; }
 .foot .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
-.foot .links.apps { gap: 4px 16px; font-size: 16px; }
+/* the other apps in grouped columns (kept in sync with /index.html by the Check cross-links workflow) */
+.fcols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 28px; margin-top: 18px; text-align: left; font-size: 16px; }
+.fcols h3 { font-size: 18px; font-weight: normal; text-transform: uppercase; border-bottom: 2px solid var(--paper); padding-bottom: 1px; margin: 10px 0 8px; }
+.fcols p { margin: 0 0 12px; }
+.fcols a { display: inline-block; margin: 0 14px 4px 0; text-decoration: none; }
+.fbottom { margin-top: 10px; padding-top: 12px; border-top: 2px solid var(--paper); text-align: left; }
+.fbottom a { text-decoration: none; }
+@media (max-width: 1140px) { .fcols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .fcols { grid-template-columns: minmax(0, 1fr); } }
 .foot a { color: var(--paper); }
 .foot a:hover { color: var(--gold); }
 
