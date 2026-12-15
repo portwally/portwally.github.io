@@ -175,8 +175,13 @@ h2::before { content: "> "; color: var(--grey); }
 .checks li.todo::before { content: "[ ]"; color: var(--as); }
 .soon { margin-top: 22px; padding: 16px 18px; border: 2px dashed var(--as); color: var(--as); font-family: var(--px); text-transform: uppercase; font-size: 15px; }
 
-footer { margin-top: 80px; background: var(--bar); border-top: 2px solid var(--coast); padding: 22px; font-family: var(--px); text-transform: uppercase; font-size: 13px; color: var(--grey); display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; }
+footer { margin-top: 80px; background: var(--bar); border-top: 2px solid var(--coast); padding: 22px; font-size: 13px; color: var(--grey); }
+footer .ft-row { font-family: var(--px); text-transform: uppercase; display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; }
+footer .crosslinks { max-width: 1120px; margin: 18px auto 0; border-top: 1px dashed var(--coast); padding-top: 12px; line-height: 1.9; }
+footer .crosslinks p { margin: 0 0 6px; }
+footer .crosslinks b { font-family: var(--px); font-weight: 400; text-transform: uppercase; color: var(--white); margin-right: 6px; }
 footer a { color: var(--grey); }
+footer a:hover { color: var(--accent); }
 
 @media (max-width: 860px) {
   .hero, .cols { grid-template-columns: 1fr; }
@@ -324,9 +329,16 @@ footer a { color: var(--grey); }
 </main>
 
 <footer>
-  <span>&copy; 2026 Walter Tengler</span>
-  <span>Apple IIgs, 65816, Super Hi-Res</span>
-  <a href="../">More from portwally.com</a>
+  <div class="ft-row">
+    <span>&copy; 2026 Walter Tengler</span>
+    <span>Apple IIgs, 65816, Super Hi-Res</span>
+    <a href="../">More from portwally.com</a>
+  </div>
+  <div class="crosslinks">
+              <p><b>Apple IIgs:</b> <a href="../Conquer3/">Conquer 3</a> &middot; <a href="../Conquer4/">Conquer 4</a> &middot; <a href="../Conquer-GS/">Conquer GS</a> &middot; <a href="../GTApple/">Grand Theft Apple</a> &middot; <a href="../Terra%20Incognita/">Terra Incognita</a> &middot; <a href="../Gaivota/">GAIVOTA</a> &middot; <a href="../Theos/">Theos</a> &middot; <a href="../TenthSun/">Tenth Sun</a> &middot; <a href="../64can/">C64Can</a> &middot; <a href="../petcan/">PETCan</a> &middot; <a href="../vic20can/">VIC20Can</a> &middot; <a href="../5200can/">5200Can</a> &middot; <a href="../zx81can/">ZX81Can</a> &middot; <a href="../128Can/">C128Can</a> &middot; <a href="../2600Can/">2600Can</a> &middot; <a href="../TheCans/">The Cans</a> &middot; <a href="../iron-front/">Iron Front</a> &middot; <a href="../orbweaver/">Orbweaver</a> &middot; <a href="../Hyperhaul/">Hyperhaul</a> &middot; <a href="../GSCommander/">GS Commander</a> &middot; <a href="../GSLauncher/">GSLauncher</a> &middot; <a href="../MegaconvertGS/">MegaconvertGS</a> &middot; <a href="../TileTown/">TileTown</a> &middot; <a href="../TileTown%202/">TileTown 2</a></p>
+              <p><b>Apple II tools for the Mac:</b> <a href="../EmuBuddy/">EmuBuddy</a> &middot; <a href="../Demos/">IIgs Demos</a> &middot; <a href="../GSRemap/">GS Remap</a> &middot; <a href="../RetroBrowse/">RetroBrowse</a> &middot; <a href="../AppleIIASCIIArt/">1977 ASCII Art</a></p>
+              <p><b>More retro:</b> <a href="../RetroGraphicsConverter/">Retro Graphics Converter</a> &middot; <a href="../Bitpast/">BitPast</a> &middot; <a href="../RetroTube/">Retro Tube</a> &middot; <a href="../RetroTV/">Retro TV</a> &middot; <a href="../Retro%20Computing/">1977: all retro tools</a></p>
+          </div>
 </footer>
 
 <script>
