@@ -522,38 +522,59 @@ section h2 {
 
 /* ── Footer ── */
 footer {
-    text-align: center;
-    padding: 40px 20px;
+    padding: 48px 32px 28px;
     border-top: 1px solid var(--wood-3);
     color: var(--cream-dim);
     font-family: 'Helvetica Neue', sans-serif;
-    font-size: 0.82em;
+    font-size: 0.85em;
 }
-footer .footer-content {
-    max-width: 900px;
+footer .footer-inner {
+    max-width: 1160px;
     margin: 0 auto;
 }
-footer .footer-links {
+/* App links in four columns of headed groups, as on the other app pages. */
+footer .fcols {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    margin-bottom: 36px;
+}
+footer .fcols h4 {
+    color: var(--cream);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+}
+footer .fcols p { margin: 0 0 18px; }
+footer .fcols a {
+    display: inline-block;
+    margin: 0 10px 6px 0;
+}
+footer .fbottom {
+    border-top: 1px solid var(--wood-3);
+    padding-top: 18px;
     display: flex;
+    justify-content: space-between;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 18px;
+    gap: 12px;
 }
-footer .footer-links a {
-    color: var(--cream-dim);
-    text-decoration: none;
-}
-footer .footer-links a:hover { color: var(--amber); }
-footer .footer-content > p {
-    margin-top: 22px;
-    opacity: 0.6;
-    font-size: 0.95em;
-}
+footer .fbottom a { display: inline-block; white-space: nowrap; margin: 0 18px 6px 0; color: var(--cream); }
+footer .fbottom > div:last-child { opacity: 0.6; }
 footer a {
     color: var(--cream-dim);
     text-decoration: none;
+    transition: color 0.15s;
 }
-footer a:hover { color: var(--amber); }
+footer a:hover, footer .fbottom a:hover { color: var(--amber); }
+@media (max-width: 900px) {
+    footer .fcols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    footer { padding: 40px 20px 24px; }
+    footer .fcols { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* ── Responsive ── */
 @media (max-width: 700px) {
