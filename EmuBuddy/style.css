@@ -210,6 +210,15 @@ td:first-child code { background: none; border: 0; padding: 0; font-weight: bold
 footer { max-width: 1000px; margin: 0 auto; color: #fff; text-align: center; font-size: 18px; }
 footer a { color: #fff; }
 footer a:hover { background: #fff; color: var(--blue); }
+/* the other apps in grouped columns (kept in sync with /index.html by the Check cross-links workflow) */
+.fcols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 28px; margin-top: 22px; text-align: left; font-size: 16px; }
+.fcols h3 { font-family: var(--screen); font-size: 17px; font-weight: normal; text-transform: uppercase; border-bottom: 2px solid #fff; padding-bottom: 2px; margin: 10px 0 8px; }
+.fcols p { margin: 0 0 12px; }
+.fcols a { display: inline-block; margin: 0 14px 4px 0; text-decoration: none; }
+.fbottom { margin: 10px 0 28px; padding-top: 12px; border-top: 2px solid #fff; text-align: left; }
+.fbottom a { text-decoration: none; }
+@media (max-width: 1000px) { .fcols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .fcols { grid-template-columns: minmax(0, 1fr); } }
 
 @media (max-width: 760px) {
     body { font-size: 19px; }
