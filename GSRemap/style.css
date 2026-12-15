@@ -160,9 +160,18 @@ a { color: inherit; }
 .dimmed { color: var(--dim); }
 
 footer.window .body { text-align: center; }
-footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
-/* Cross-links to the other apps (kept in sync with /index.html by the Check cross-links workflow) */
-footer .links.apps { gap: 4px 16px; font-size: 0.9em; }
+/* Cross-links to the other apps in grouped columns, as on the other app pages (kept in sync
+   with /index.html by the Check cross-links workflow) */
+.fcols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 28px; margin-top: 22px; text-align: left; }
+.fcols h3 { font-size: 20px; font-weight: normal; text-transform: uppercase; border-bottom: 2px solid var(--ink); padding-bottom: 1px; margin: 10px 0 8px; }
+.fcols p { margin: 0 0 12px; }
+.fcols a, .fbottom a { text-decoration: none; }
+.fcols a { display: inline-block; margin: 0 14px 4px 0; }
+.fcols a:hover, .fcols a:focus-visible, .fbottom a:hover, .fbottom a:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
+.fbottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-top: 10px; padding-top: 12px; border-top: 2px solid var(--ink); text-align: left; }
+/* four columns only when the longest heading fits on one line */
+@media (max-width: 1140px) { .fcols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .fcols { grid-template-columns: minmax(0, 1fr); } }
 
 @media (max-width: 860px) {
     body { font-size: 22px; padding-top: 96px; }
