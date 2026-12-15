@@ -264,11 +264,18 @@
 
         footer.site { padding: 70px 0 50px; border-top: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.75); }
         footer.site p { font-size: 13px; color: rgba(255,255,255,0.45); }
-        .more { margin: 18px 0; font-size: 13px; line-height: 2; }
-        .more a { color: rgba(255,255,255,0.55); text-decoration: none; white-space: nowrap; }
-        .more a:hover { color: var(--a1); }
-        .more a + a::before { content: "·"; color: rgba(255,255,255,0.25); margin: 0 8px; }
-        [data-look="amber"] footer.site p, [data-look="amber"] .more a { color: rgba(255,200,90,0.55); }
+        .fcols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-bottom: 34px; }
+        .fcols h4 { font-family: var(--head); text-transform: uppercase; letter-spacing: 0.1em; font-size: 13px; font-weight: 600; color: var(--a4); margin: 0 0 10px; }
+        .fcols p { margin: 0 0 22px; line-height: 1.9; }
+        .fcols a, .fbottom a { color: rgba(255,255,255,0.55); text-decoration: none; }
+        .fcols a { display: inline-block; margin: 0 14px 0 0; white-space: nowrap; }
+        .fcols a:hover, .fbottom a:hover { color: var(--a1); }
+        .fbottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: rgba(255,255,255,0.45); }
+        .fbottom a { margin-right: 18px; }
+        [data-look="amber"] footer.site p, [data-look="amber"] .fcols a, [data-look="amber"] .fbottom a, [data-look="amber"] .fbottom { color: rgba(255,200,90,0.55); }
+        [data-look="amber"] .fbottom { border-color: rgba(255,176,0,0.25); }
+        @media (max-width: 900px) { .fcols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .fcols { grid-template-columns: minmax(0, 1fr); } }
 
         .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.9s, transform 0.9s; }
         .reveal.seen { opacity: 1; transform: none; }
@@ -583,67 +590,34 @@
 
     <footer class="site">
         <div class="wrap">
-            <p><a href="../" style="color:inherit">&larr; All apps by Walter Tengler</a> &nbsp;·&nbsp; <a href="privacy.html" rel="nofollow" style="color:inherit">Privacy Policy</a></p>
-            <p class="more">
-                <a href="../Screen2Store/">Screen2Store</a>
-                <a href="../RetroTV/">Retro TV</a>
-                <a href="../RetroTube/">Retro Tube</a>
-                <a href="../RetroGraphicsConverter/">Retro Graphics Converter</a>
-                <a href="../Bitpast/">BitPast</a>
-                <a href="../GSRemap/">GS Remap</a>
-                <a href="../AppleIIASCIIArt/">1977</a>
-                <a href="../RetroBrowse/">RetroBrowse</a>
-                <a href="../CyanHero/">CyanHero</a>
-                <a href="../cianodose/">CianoDose</a>
-                <a href="../Aichive/">Aichive</a>
-                <a href="../FCPXClean/">Render Sweep</a>
-                <a href="../EasyDup/">EasyDup</a>
-                <a href="../ExifEasy/">ExifEasy</a>
-                <a href="../File%20Vortex/">File Vortex</a>
-                <a href="../SlimPix/">SlimPix</a>
-                <a href="../coresdoamor/">Cores do Amor</a>
-                <a href="../Scanora/">Scanora</a>
-                <a href="../Adsensemonitor/">AdSense Monitor</a>
-                <a href="../Wallys%20Manager/">Wally&rsquo;s Manager</a>
-                <a href="../MegaconvertGS/">MegaconvertGS</a>
-                <a href="../Conquer-GS/">Conquer GS</a>
-                <a href="../GSCommander/">GS Commander</a>
-                <a href="../EmuBuddy/">EmuBuddy</a>
-                <a href="../TileTown/">TileTown</a>
-                <a href="../TileTown%202/">TileTown 2</a>
-                <a href="../GSLauncher/">GSLauncher</a>
-                <a href="../Conquer3/">Conquer 3: Sandstorm</a>
-                <a href="../Conquer4/">Conquer 4: Mirage</a>
-                <a href="../Hyperhaul/">Hyperhaul</a>
-                <a href="../TenthSun/">Tenth Sun</a>
-                <a href="../64can/">C64Can</a>
-                <a href="../petcan/">PETCan</a> &middot; <a href="../vic20can/">VIC20Can</a> &middot; <a href="../5200can/">5200Can</a> &middot; <a href="../zx81can/">ZX81Can</a> &middot; <a href="../128Can/">C128Can</a> &middot; <a href="../2600Can/">2600Can</a> &middot; <a href="../TheCans/">The Cans</a>
-                <a href="../iron-front/">Iron Front</a>
-                <a href="../orbweaver/">Orbweaver</a>
-                <a href="../GTApple/">Grand Theft Apple</a>
-                <a href="../Terra%20Incognita/">Terra Incognita</a>
-                <a href="../Gaivota/">GAIVOTA</a>
-                <a href="../Theos/">Theos</a>
-                <a href="../Demos/">IIgs Demos</a>
-                <a href="../Alerta/">Alerta</a>
-                <a href="../Bomba/">Bomba</a>
-                <a href="../Comboiotreck/">Comboio Treck</a>
-                <a href="../climaviva/">Clima Viva</a>
-                <a href="../Fluvio/">Fluvio</a>
-                <a href="../Fugiu/">Fugiu!</a>
-                <a href="../Pibup/">PIBUP</a>
-                <a href="../CertificadoEnergetico/">Certificado Energético</a>
-                <a href="../SOSIberico/">SOS Ibérica</a>
-                <a href="../Cuida24/">Cuida24</a>
-                <a href="../Fire/">Fire — EU Fires</a>
-                <a href="../EUEnergyMonitor/">EU Energy Monitor</a>
-                <a href="../Terramoto/">Terramoto</a>
-                <a href="../MissileTag/">Missile Tag</a>
-                <a href="../Sobrium/">Sobrium</a>
-                <a href="../emergengy-reminder/">Emergency Reminder</a>
-                <a href="../Flipside/">Flipside</a>
-            </p>
-            <p>&copy; 2026 Walter Tengler (Portwally)</p>
+            <nav class="fcols" aria-label="More apps">
+                <div>
+                    <h4>Mac utilities and creative</h4>
+                    <p><a href="../Screen2Store/">Screen2Store</a><a href="../CyanHero/">CyanHero</a><a href="../cianodose/">CianoDose</a><a href="../Aichive/">Aichive</a><a href="../coresdoamor/">Cores do Amor</a><a href="../FCPXClean/">Render Sweep</a><a href="../EasyDup/">EasyDup</a><a href="../ExifEasy/">ExifEasy</a><a href="../File%20Vortex/">File Vortex</a><a href="../SlimPix/">SlimPix</a><a href="../Scanora/">Scanora</a><a href="../Adsensemonitor/">AdSense Monitor</a><a href="../Wallys%20Manager/">Wally&rsquo;s Manager</a></p>
+                    <h4>Retro on the Mac</h4>
+                    <p><a href="../RetroTV/">Retro TV</a><a href="../RetroTube/">Retro Tube</a><a href="../RetroGraphicsConverter/">Retro Graphics</a><a href="../Bitpast/">BitPast</a><a href="../GSRemap/">GS Remap</a><a href="../AppleIIASCIIArt/">1977 ASCII Art</a><a href="../RetroBrowse/">Retro Browse</a><a href="../EmuBuddy/">EmuBuddy</a><a href="../Demos/">IIgs Demos</a></p>
+                </div>
+                <div>
+                    <h4>Portugal</h4>
+                    <p><a href="../Alerta/">Alerta</a><a href="../Bomba/">Bomba</a><a href="../Comboiotreck/">Comboiotreck</a><a href="../climaviva/">Clima Viva</a><a href="../Fluvio/">Fluvio</a><a href="../Fugiu/">Fugiu!</a><a href="../Pibup/">PIBUP</a><a href="../CertificadoEnergetico/">Certificado Energético</a><a href="../SOSIberico/">SOS Ibérica</a><a href="../Cuida24/">Cuida24</a></p>
+                    <h4>Europe and global</h4>
+                    <p><a href="../Fire/">Fire</a><a href="../EUEnergyMonitor/">EU Energy Monitor</a><a href="../Terramoto/">Terramoto</a><a href="../MissileTag/">Missile Tag</a></p>
+                </div>
+                <div>
+                    <h4>Utilities and planning</h4>
+                    <p><a href="../Sobrium/">Sobrium</a><a href="../emergengy-reminder/">Emergency Reminder</a></p>
+                    <h4>Games</h4>
+                    <p><a href="../Flipside/">Flipside</a></p>
+                </div>
+                <div>
+                    <h4>Apple IIgs</h4>
+                    <p><a href="../TheCans/">The Cans</a><a href="../64can/">C64Can</a><a href="../petcan/">PETCan</a><a href="../vic20can/">VIC20Can</a><a href="../zx81can/">ZX81Can</a><a href="../128Can/">C128Can</a><a href="../5200can/">5200Can</a><a href="../2600Can/">2600Can</a><a href="../GSLauncher/">GSLauncher</a><a href="../GSCommander/">GS Commander</a><a href="../MegaconvertGS/">MegaconvertGS</a><a href="../Conquer-GS/">Conquer GS</a><a href="../Conquer3/">Conquer 3: Sandstorm</a><a href="../Conquer4/">Conquer 4: Mirage</a><a href="../iron-front/">Iron Front</a><a href="../orbweaver/">Orbweaver</a><a href="../GTApple/">Grand Theft Apple</a><a href="../Terra%20Incognita/">Terra Incognita</a><a href="../Gaivota/">GAIVOTA</a><a href="../Theos/">Theos</a><a href="../TenthSun/">Tenth Sun</a><a href="../Hyperhaul/">Hyperhaul</a><a href="../TileTown/">TileTown</a><a href="../TileTown%202/">TileTown 2</a></p>
+                </div>
+            </nav>
+            <div class="fbottom">
+                <div><a href="../">&larr; All apps by Walter Tengler</a><a href="privacy.html" rel="nofollow">Privacy Policy</a></div>
+                <div>&copy; 2026 Walter Tengler (Portwally)</div>
+            </div>
         </div>
     </footer>
 
