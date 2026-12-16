@@ -339,6 +339,31 @@ h1 {
 }
 .foot .footer-links a:hover { background: var(--red); border-color: var(--red); color: var(--paper); }
 .foot p { margin: 8px 0 0; color: var(--ink-soft); }
+/* the index of every app, in columns like the footer of the app pages */
+.fcols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 4px 0 26px; }
+.fgroup { --spot: var(--ink); margin-bottom: 18px; }
+.fgroup.c-mac { --spot: var(--c-mac); }
+.fgroup.c-pt { --spot: var(--c-pt); }
+.fgroup.c-eu { --spot: var(--c-eu); }
+.fgroup.c-util { --spot: var(--c-util); }
+.fgroup.c-game { --spot: var(--c-game); }
+.fgroup.c-iigs { --spot: var(--c-iigs); }
+.fgroup h4 {
+    margin: 0 0 8px;
+    border-top: 4px solid var(--spot);
+    padding-top: 6px;
+    font-family: var(--head);
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+.fgroup p { margin: 0; font-family: var(--head); font-size: 14px; line-height: 1.45; }
+.fgroup a { display: inline-block; margin: 0 12px 4px 0; color: var(--ink-soft); text-decoration: none; }
+.fgroup a:hover { color: var(--red); text-decoration: underline; }
+.foot .footer-links { border-top: 1px solid var(--rule); padding-top: 14px; }
+@media (max-width: 900px) { .fcols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .fcols { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 .note { font-size: 13.5px; color: var(--ink-soft); font-style: italic; margin: 0 0 14px; }
 .footer {
     display: flex;
