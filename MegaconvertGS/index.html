@@ -66,11 +66,11 @@
     <main>
         <section class="panel" id="try">
             <h2><span>Try a conversion</span></h2>
-            <p class="intro">These are real results from MegaconvertGS, made in an emulated IIgs. Pick a picture, then a conversion.</p>
+            <p class="intro">These are real results from MegaconvertGS 1.6.1, made in an emulated IIgs. Pick a picture, then a conversion.</p>
             <div class="lab">
                 <figure class="viewer">
-                    <img id="labImage" src="img/examples/butterfly.png" width="640" height="400" alt="A butterfly on a flower, the original Super Hi-Res picture">
-                    <figcaption id="labCaption">The original Super Hi-Res picture: 320 mode, 16 colours on each line.</figcaption>
+                    <img id="labImage" src="img/examples/macaw.png" width="640" height="400" alt="A macaw, the original photo">
+                    <figcaption id="labCaption">The original photo: true colour, 320 x 200.</figcaption>
                 </figure>
                 <div class="controls">
                     <fieldset>
@@ -83,6 +83,7 @@
                     </fieldset>
                 </div>
             </div>
+            <p class="small">Photos from Unsplash: macaw by Kaitlin Dowis, Nyhavn by LePei Visual, Burano by Katy Cao.</p>
         </section>
 
         <section class="panel" id="features">
@@ -211,26 +212,25 @@
 
     <script>
     // Each picture's conversions, all made by MegaconvertGS in an emulated IIgs.
+    const MODES = [
+            ["", "Original", "The original photo: true colour, 320 x 200."],
+            ["-320", "320 mode", "Remapped to 320 mode: 16 colours on each line, the calculated palette, pattern dither."],
+            ["-640", "640 mode", "640 x 200 in 4 colours: the calculated palette, pattern dither."],
+            ["-640-dither", "640 dither", "640 dither mode: pairs of 640 mode pixels mixed into more colours."],
+            ["-multipalette", "Multipalette", "Remapped to multipalette: a palette of its own for every line."],
+            ["-greys", "Greys", "320 mode in 16 greys, pattern dither."],
+            ["-greys-diffusion", "Grey diffusion", "320 mode in 16 greys with error diffusion."],
+            ["-emboss", "Emboss", "The Emboss filter, then remapped to 320 mode."],
+            ["-find-edges", "Find edges", "The Find edges filter, then remapped to 320 mode."],
+            ["-solarize", "Solarize", "The Solarize filter, then remapped to 320 mode."],
+            ["-halftone", "Mono halftone", "A monochrome image made with halftone."],
+            ["-mono-diffusion", "Mono diffusion", "A monochrome image with error diffusion."]];
     const LAB = {
-        butterfly: { name: "Butterfly", what: "A butterfly on a flower", modes: [
-            ["butterfly", "Original", "The original Super Hi-Res picture: 320 mode, 16 colours on each line."],
-            ["butterfly-640", "640 mode", "640 x 200 in 4 colours: the calculated palette, pattern dither."],
-            ["butterfly-640-dither", "640 dither", "640 dither mode: pairs of 640 mode pixels mixed into more colours."],
-            ["butterfly-greys", "Greys", "320 mode in 16 greys, pattern dither."],
-            ["butterfly-halftone", "Halftone", "A monochrome image made with halftone, shown as a screen."],
-            ["butterfly-emboss", "Emboss", "The Emboss filter, then remapped to 320 mode."],
-            ["butterfly-find-edges", "Find edges", "The Find edges filter, then remapped to 320 mode."]]},
-        owl: { name: "Owl", what: "An owl's face", modes: [
-            ["owl", "Original", "The original Super Hi-Res picture."],
-            ["owl-mono-diffusion", "Mono diffusion", "A monochrome image with error diffusion."],
-            ["owl-mono-halftone", "Mono halftone", "A monochrome image with halftone."],
-            ["owl-greys-diffusion", "Grey diffusion", "320 mode in 16 greys with error diffusion."]]},
-        eagle: { name: "Eagle", what: "An eagle at sunset", modes: [
-            ["eagle", "Original", "The original Super Hi-Res picture."],
-            ["eagle-emboss", "Emboss", "The Emboss filter, then remapped."],
-            ["eagle-solarize", "Solarize", "The Solarize filter, then remapped."],
-            ["eagle-multipalette", "Multipalette", "Remapped to multipalette: a palette of its own for every line."]]}
+        macaw: { name: "Macaw", what: "A macaw" },
+        harbour: { name: "Nyhavn", what: "Colourful houses on the Nyhavn harbour in Copenhagen" },
+        burano: { name: "Burano", what: "Colourful houses on Burano, Venice" }
     };
+    for (const p in LAB) LAB[p].modes = MODES.map(([suffix, label, text]) => [p + suffix, label, text]);
     const img = document.getElementById("labImage"), cap = document.getElementById("labCaption");
     const picBox = document.getElementById("pictures"), modeBox = document.getElementById("modes");
     function radio(box, group, value, label, checked, onPick) {
@@ -253,7 +253,7 @@
         show(pic, 0);
     }
     Object.keys(LAB).forEach((p, i) => radio(picBox, "pic", p, LAB[p].name, i === 0, () => pick(p)));
-    pick("butterfly");
+    pick("macaw");
     
     /* the box: drag it round (or the arrow keys, or the buttons); it sways a little while idle */
     (function () {
