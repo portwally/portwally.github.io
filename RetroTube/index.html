@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://portwally.com/RetroTube/">
     <title>Retro Tube &mdash; Watch videos through 1980s computer graphics</title>
     <meta name="keywords" content="Retro Tube, retro video player, Apple II, Commodore 64, Game Boy, NES, MSX, CGA, EGA, BBC Micro, Amstrad CPC, VIC-20, Macintosh, CRT TV, NTSC, PAL, CRT filter, scanlines, dithering, rotary knobs, macOS app, Internet Archive, bookmarks, local library, retro UI">
-    <meta name="description" content="A native macOS app that plays modern videos through real-time retro computer graphics filters &mdash; Apple II, C64, Mac, Game Boy, NES, a generic 80s CRT TV and more &mdash; with authentic dithering, scanlines, CRT glow, a local-movies library, saved bookmarks, and per-system tunings.">
+    <meta name="description" content="A native macOS app that plays modern videos through real-time retro computer graphics filters &mdash; Apple II, C64, Mac, Game Boy, NES, a generic 80s CRT TV and more &mdash; with authentic dithering, scanlines, CRT glow, a local-movies library, live camera and screen input, and export to MP4, GIF or a bootable Apple II disk.">
     <meta property="og:title" content="Retro Tube &mdash; Watch videos through 1980s computer graphics">
     <meta property="og:description" content="Ever wondered how a modern movie would look on your old Apple II, C64, Mac, Game Boy or 80s CRT TV? Stream from the Internet Archive, scan your own folders, or paste a URL &mdash; rendered live through thirteen retro graphics systems.">
     <meta property="og:image" content="banner.png">
@@ -25,7 +25,7 @@
         <img src="banner.png" alt="A wall of vintage CRT monitors and televisions glowing with chunky retro pixel art" class="hero-image">
         <h1>RETRO TUBE</h1>
         <p class="tagline">Ever wondered how modern movies would look on your old computer?</p>
-        <p class="subtitle">A native macOS app that streams Internet Archive videos, scans your own movie folders, or plays any URL &mdash; rendered live through real-time Apple II, Commodore 64, Game Boy, NES, MSX, VIC-20, Tandy CoCo, EGA, CGA, BBC Micro, Amstrad CPC, original Macintosh and a generic 80s CRT TV. With authentic Floyd&ndash;Steinberg dithering, an Apple II HGR encoder with NTSC chroma blur, NTSC and PAL broadcast resolutions, rotary knobs for scanlines, glow, brightness, colour and dither, six retro UI skins, saved bookmarks, and tunings remembered per system.</p>
+        <p class="subtitle">A native macOS app that streams Internet Archive videos, scans your own movie folders, plays any URL, or takes your camera or screen live &mdash; rendered live through real-time Apple II, Commodore 64, Game Boy, NES, MSX, VIC-20, Tandy CoCo, EGA, CGA, BBC Micro, Amstrad CPC, original Macintosh and a generic 80s CRT TV. With authentic Floyd&ndash;Steinberg dithering, an Apple II HGR encoder with NTSC chroma blur, NTSC and PAL broadcast resolutions, rotary knobs for scanlines, glow, brightness, colour and dither, six retro UI skins, saved bookmarks, and tunings remembered per system. Export to MP4, animated GIF or a bootable Apple&nbsp;II disk with Apple&nbsp;IIgs sound. In nine languages.</p>
         <a href="https://apps.apple.com/us/app/retrotube/id6766117789" class="cta" target="_blank" ping="/ping">Get on the Mac App Store</a>
         <p class="meta">Mac App Store &middot; macOS 14+ &middot; SwiftUI</p>
     </div>
@@ -67,8 +67,28 @@
         </div>
     </section>
 
-    <!-- The rest of the features as a text list -->
+    <!-- New in 2.0 and 2.1 -->
     <section>
+        <div class="wrap">
+            <p class="kicker">New in 2.0 and 2.1</p>
+            <h2>Live, compare, export anywhere</h2>
+            <p class="lede">Point it at your camera, compare against the source, and take the result to GIF or a real Apple&nbsp;II.</p>
+            <div class="flist">
+                <div><h3>Live Camera &amp; Screen</h3><p>The Live button turns your camera (built-in, external or Continuity Camera) or any window, app or display into the picture. Every retro mode, the compare view and snapshots work live.</p></div>
+                <div><h3>Before / After Compare</h3><p>Press Compare (or C) to see the untouched source left of a draggable divider and the retro picture on the right.</p></div>
+                <div><h3>Animated GIF Export</h3><p>Looping GIFs at 12.5&nbsp;fps with crisp integer-scaled pixels, ready to post. Save Frame as PNG and Copy Frame grab a single still at 1080&nbsp;px.</p></div>
+                <div><h3>Apple II Disk Image</h3><p>Bake a clip into a bootable 32&nbsp;MB ProDOS disk (.2mg or .hdv) in LORES, DLORES, HGR or DHGR that plays on real hardware or in any emulator.</p></div>
+                <div><h3>Apple IIgs Sound</h3><p>Apple&nbsp;II disks can carry the soundtrack: a IIgs plays it on the Ensoniq chip at 8&nbsp;kHz in sync with the picture. A //e or //c plays the same disk silently.</p></div>
+                <div><h3>Export Ranges</h3><p>Mark the start and end with I and O while playing. MP4, GIF and disk exports use the range, and run in the background while you keep watching.</p></div>
+                <div><h3>Presets &amp; Resume</h3><p>Save named knob settings per computer, and every video reopens where you left off, with a Start Over button.</p></div>
+                <div><h3>Keyboard &amp; Full Screen</h3><p>Shortcuts for playback, volume, compare and switching computers or modes. Video-only full screen hides the sidebar and fades the controls away.</p></div>
+                <div><h3>Nine Languages</h3><p>English, German, French, Spanish, Italian, Portuguese, Japanese, Korean and Simplified Chinese, including the Help window.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The rest of the features as a text list -->
+    <section class="alt">
         <div class="wrap">
             <p class="kicker">And more</p>
             <h2>Everything else</h2>
@@ -81,24 +101,25 @@
                 <div><h3>Drag &amp; Drop</h3><p>Drop any movie file from Finder or any video URL from your browser&rsquo;s address bar straight onto the window to start playing.</p></div>
                 <div><h3>Loop &middot; List &middot; Shuffle</h3><p>Three playback-mode buttons next to play/pause: replay the current video, advance through whichever sidebar list is showing, or jump to a random one when each ends.</p></div>
                 <div><h3>Export to MP4</h3><p>Bake any video through the chosen retro filter and export it as a standard H.264 MP4 with the original audio preserved.</p></div>
-            </div>
-        </div>
-    </section>
-
-    <section class="alt">
-        <div class="wrap">
-            <p class="kicker">How it works</p>
-            <h2>Four steps</h2>
-            <div class="steps" style="margin-top:2.5rem">
-                <div><h3>Pick a source</h3><p>Search the Internet Archive, scan a local folder, paste any video URL, or just drop a file onto the window.</p></div>
-                <div><h3>Choose a computer</h3><p>Apple II, C64, Mac, Game Boy, NES, CRT TV &mdash; or any of the thirteen supported systems and their graphics modes.</p></div>
-                <div><h3>Watch live</h3><p>Every frame is downscaled to the system&rsquo;s native resolution, dithered into its palette, and upscaled with crisp pixels and your chosen CRT effects.</p></div>
-                <div><h3>Export if you want</h3><p>Click Export to bake the filter into an MP4 file you can share, with the original soundtrack untouched.</p></div>
+                <div><h3>Endless Search</h3><p>Archive.org results keep loading as you scroll, and local files show poster-frame thumbnails.</p></div>
             </div>
         </div>
     </section>
 
     <section>
+        <div class="wrap">
+            <p class="kicker">How it works</p>
+            <h2>Four steps</h2>
+            <div class="steps" style="margin-top:2.5rem">
+                <div><h3>Pick a source</h3><p>Search the Internet Archive, scan a local folder, paste any video URL, drop a file onto the window, or go live with your camera or screen.</p></div>
+                <div><h3>Choose a computer</h3><p>Apple II, C64, Mac, Game Boy, NES, CRT TV &mdash; or any of the thirteen supported systems and their graphics modes.</p></div>
+                <div><h3>Watch live</h3><p>Every frame is downscaled to the system&rsquo;s native resolution, dithered into its palette, and upscaled with crisp pixels and your chosen CRT effects.</p></div>
+                <div><h3>Export if you want</h3><p>Export an MP4 with the original soundtrack, a looping GIF, a PNG still, or a bootable Apple&nbsp;II disk.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="alt">
         <div class="wrap">
             <p class="kicker">See it in action</p>
             <h2>Same video, different machines</h2>
@@ -111,7 +132,7 @@
         </div>
     </section>
 
-    <section class="alt">
+    <section>
         <div class="wrap">
             <p class="kicker">Specifications</p>
             <h2>All thirteen systems</h2>
@@ -126,11 +147,11 @@
                         <tr><td>Game Boy</td><td>DMG (4 shades of green)</td></tr>
                         <tr><td>NES</td><td>54-colour palette</td></tr>
                         <tr><td>MSX</td><td>Screen 2 &middot; Screen 3</td></tr>
-                        <tr><td>Tandy CoCo</td><td>Color &middot; Hires</td></tr>
-                        <tr><td>PC EGA</td><td>16-colour, 640&times;350</td></tr>
-                        <tr><td>PC CGA</td><td>4-colour palette 1</td></tr>
+                        <tr><td>Tandy CoCo</td><td>PMODE 3 &middot; PMODE 4</td></tr>
+                        <tr><td>PC EGA</td><td>320&times;200 &middot; 640&times;350 (16 colours)</td></tr>
+                        <tr><td>PC CGA</td><td>Cyan &middot; Red/Yellow palettes</td></tr>
                         <tr><td>BBC Micro</td><td>Mode 1 &middot; Mode 2</td></tr>
-                        <tr><td>Amstrad CPC</td><td>Mode 0 &middot; Mode 1</td></tr>
+                        <tr><td>Amstrad CPC</td><td>Mode 0 &middot; Mode 1 &middot; Mode 2</td></tr>
                         <tr><td>Macintosh</td><td>B&amp;W (1&#8209;bit) &middot; 8&#8209;bit (256&nbsp;colours)</td></tr>
                         <tr><td>CRT TV</td><td>4:3 / 16:9 &middot; NTSC / PAL &middot; B&amp;W toggle</td></tr>
                     </table>
@@ -138,21 +159,23 @@
                 <div>
                     <h3>Six retro UI skins</h3>
                     <table>
-                        <tr><td>System</td><td>Native macOS appearance</td></tr>
-                        <tr><td>Apple II</td><td>40-col &middot; 80-col (PrintChar 21 / PR Number 3)</td></tr>
-                        <tr><td>Apple IIgs</td><td>Shaston 320 &middot; Shaston 640</td></tr>
+                        <tr><td>Apple II 40-col</td><td>PrintChar 21</td></tr>
+                        <tr><td>Apple II 80-col</td><td>PR Number 3</td></tr>
+                        <tr><td>Apple IIgs 320</td><td>Shaston 320</td></tr>
+                        <tr><td>Apple IIgs 640</td><td>Shaston 640</td></tr>
                         <tr><td>Commodore 64</td><td>Pet&nbsp;Me&nbsp;64 character ROM</td></tr>
                         <tr><td>Game Boy DMG</td><td>4 shades of olive green</td></tr>
                     </table>
+                    <p style="margin-top:.8rem;color:var(--text-muted);font-size:.9rem">Plus the native macOS look.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="support">
+    <section id="support" class="alt">
         <div class="wrap">
             <div class="info">
-                <div><h3>Requirements</h3><ul><li>macOS 14 (Sonoma) or later</li><li>Apple Silicon or Intel</li></ul></div>
+                <div><h3>Requirements</h3><ul><li>macOS 14 (Sonoma) or later</li><li>Apple Silicon or Intel</li><li>Camera or screen access only for Live</li></ul></div>
                 <div><h3>Contact</h3><p>Questions? Email <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a></p></div>
                 <div><h3>Internet Archive</h3><p>Search results come from the public <a href="https://archive.org" target="_blank">Internet Archive</a>. All videos remain the property of their respective rights-holders.</p></div>
             </div>
