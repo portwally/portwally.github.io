@@ -75,7 +75,7 @@
                 <p>These are real results from GS Remap. Pick a picture, then a conversion.</p>
                 <div class="lab">
                     <figure class="viewer">
-                        <img id="labImage" src="img/examples/dawn.png" width="640" height="480" alt="A field with a fence, the original picture">
+                        <img id="labImage" src="img/examples/macaw.png" width="640" height="480" alt="A macaw, the original picture">
                         <figcaption id="labCaption" class="caption"></figcaption>
                     </figure>
                     <div class="controls">
@@ -89,6 +89,7 @@
                         </fieldset>
                     </div>
                 </div>
+                <p class="caption">Photos from Unsplash: macaw by Kaitlin Dowis, Nyhavn by LePei Visual, Burano by Katy Cao.</p>
             </div>
         </section>
 
@@ -377,11 +378,11 @@
             ["-mono-diffusion", "Mono diffusion", "A monochrome image with error diffusion."]
         ];
         var PICS = {
-            dawn: { name: "Dawn", what: "A field with a fence", size: "320 x 240" },
-            lane: { name: "Lane", what: "Trees at sunset", size: "320 x 240" },
-            brook: { name: "Brook", what: "A brook between mossy stones", size: "320 x 200" }
+            macaw: { name: "Macaw", what: "A macaw", size: "320 x 240" },
+            harbour: { name: "Nyhavn", what: "Colorful houses on the Nyhavn harbor in Copenhagen", size: "320 x 240" },
+            burano: { name: "Burano", what: "Colorful houses on Burano, Venice", size: "320 x 240" }
         };
-        var DIMS = {"dawn":[640,480],"dawn-320":[640,480],"dawn-320-diffusion":[640,480],"dawn-greys":[640,480],"dawn-640":[640,480],"dawn-640-dither":[640,480],"dawn-multipalette":[640,480],"dawn-emboss":[640,480],"dawn-find-edges":[640,480],"dawn-solarize":[640,480],"dawn-halftone":[640,480],"dawn-mono-diffusion":[640,480],"lane":[640,480],"lane-320":[640,480],"lane-320-diffusion":[640,480],"lane-greys":[640,480],"lane-640":[640,480],"lane-640-dither":[640,480],"lane-multipalette":[640,480],"lane-emboss":[640,480],"lane-find-edges":[640,480],"lane-solarize":[640,480],"lane-halftone":[640,480],"lane-mono-diffusion":[640,480],"brook":[640,400],"brook-320":[640,400],"brook-320-diffusion":[640,400],"brook-greys":[640,400],"brook-640":[640,400],"brook-640-dither":[640,400],"brook-multipalette":[640,400],"brook-emboss":[640,400],"brook-find-edges":[640,400],"brook-solarize":[640,400],"brook-halftone":[640,400],"brook-mono-diffusion":[640,400]};
+        var DIMS = {"macaw":[640,480],"macaw-320":[640,480],"macaw-320-diffusion":[640,480],"macaw-greys":[640,480],"macaw-640":[640,480],"macaw-640-dither":[640,480],"macaw-multipalette":[640,480],"macaw-emboss":[640,480],"macaw-find-edges":[640,480],"macaw-solarize":[640,480],"macaw-halftone":[640,480],"macaw-mono-diffusion":[640,480],"harbour":[640,480],"harbour-320":[640,480],"harbour-320-diffusion":[640,480],"harbour-greys":[640,480],"harbour-640":[640,480],"harbour-640-dither":[640,480],"harbour-multipalette":[640,480],"harbour-emboss":[640,480],"harbour-find-edges":[640,480],"harbour-solarize":[640,480],"harbour-halftone":[640,480],"harbour-mono-diffusion":[640,480],"burano":[640,480],"burano-320":[640,480],"burano-320-diffusion":[640,480],"burano-greys":[640,480],"burano-640":[640,480],"burano-640-dither":[640,480],"burano-multipalette":[640,480],"burano-emboss":[640,480],"burano-find-edges":[640,480],"burano-solarize":[640,480],"burano-halftone":[640,480],"burano-mono-diffusion":[640,480]};
         var img = document.getElementById("labImage"), cap = document.getElementById("labCaption");
         var picBox = document.getElementById("pictures-radios"), modeBox = document.getElementById("modes");
         function radio(box, group, value, label, checked, onPick) {
@@ -410,7 +411,7 @@
             show(pic, 0);
         }
         Object.keys(PICS).forEach(function (p, i) { radio(picBox, "pic", p, PICS[p].name, i === 0, function () { pick(p); }); });
-        pick("dawn");
+        pick("macaw");
     })();
     </script>
 </body>
