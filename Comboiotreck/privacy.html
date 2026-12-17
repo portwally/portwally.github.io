@@ -1,344 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Comboio Treck</title>
-    <meta name="description" content="Privacy Policy for Comboio Treck - Live Train Tracking App for Portugal">
-    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="canonical" href="https://portwally.com/Comboiotreck/privacy.html">
+    <title>Política de Privacidade - Comboio Treck</title>
+    <meta name="keywords" content="comboios, CP, Renfe, horários, atrasos, mapa, estações, Alfa Pendular, Intercidades, AVE, Alvia, Portugal, Espanha, iPhone, app">
+    <meta name="description" content="O Comboio Treck é uma app gratuita para iPhone e iPad, feita por Walter Tengler. Esta política explica que dados a app usa, para quê e quem os recebe. Em resumo: a app não tem contas, não envia a sua localização para lado nenhum e eu não recolho dados pessoais. A publicidade, fornecida pela Google, ">
+    <meta name="author" content="Walter Tengler">
+    <meta name="robots" content="noindex">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Comboio Treck">
+    <meta property="og:title" content="Política de Privacidade - Comboio Treck">
+    <meta property="og:description" content="O Comboio Treck é uma app gratuita para iPhone e iPad, feita por Walter Tengler. Esta política explica que dados a app usa, para quê e quem os recebe. Em resumo: a app não tem contas, não envia a sua localização para lado nenhum e eu não recolho dados pessoais. A publicidade, fornecida pela Google, ">
+    <meta property="og:url" content="https://portwally.com/Comboiotreck/privacy.html">
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:image" content="https://portwally.com/Comboiotreck/banner.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0f2e22">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #0a1a10 0%, #0d2818 50%, #1a3a2a 100%);
-            color: #ffffff; min-height: 100vh; line-height: 1.6;
-        }
-        .container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
-        header { padding: 20px 0; position: fixed; top: 0; left: 0; right: 0; background: rgba(10, 26, 16, 0.95); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-        .logo { font-size: 1.5rem; font-weight: 700; color: #fff; text-decoration: none; }
-        .logo span { color: #e63946; }
-        .nav-links { display: flex; gap: 30px; align-items: center; }
-        .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.95rem; transition: color 0.3s; }
-        .nav-links a:hover { color: #4ecca3; }
-        .lang-switcher { display: flex; gap: 10px; }
-        .lang-switcher button { background: transparent; border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.7); padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 0.85rem; transition: all 0.3s; }
-        .lang-switcher button:hover, .lang-switcher button.active { background: #4ecca3; border-color: #4ecca3; color: #fff; }
-        .content { padding: 120px 0 60px; }
-        .content h1 { font-size: 2.5rem; margin-bottom: 10px; background: linear-gradient(135deg, #ffffff 0%, #4ecca3 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        .last-updated { color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-bottom: 40px; }
-        .policy-content { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 40px; }
-        .policy-content h2 { font-size: 1.5rem; margin-top: 30px; margin-bottom: 15px; color: #4ecca3; }
-        .policy-content h2:first-child { margin-top: 0; }
-        .policy-content p { color: rgba(255,255,255,0.8); margin-bottom: 15px; }
-        .policy-content ul { color: rgba(255,255,255,0.8); margin-left: 25px; margin-bottom: 15px; }
-        .policy-content li { margin-bottom: 8px; }
-        footer { padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; }
-        .footer-links { display: flex; justify-content: center; gap: 30px; margin-bottom: 20px; flex-wrap: wrap; }
-        .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
-        .footer-links a:hover { color: #4ecca3; }
-        .copyright { color: rgba(255,255,255,0.4); font-size: 0.85rem; }
-        [data-lang] { display: none; }
-        [data-lang="en"] { display: block; }
-        span[data-lang="en"], a[data-lang="en"] { display: inline; }
-        @media (max-width: 768px) { .content h1 { font-size: 2rem; } .policy-content { padding: 25px; } .nav-links { display: none; } }
-    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
+    <link rel="stylesheet" href="site.css">
+    <link rel="icon" type="image/png" href="screenshots/web/icon.png">
+    <link rel="alternate" hreflang="pt" href="privacy.html">
+    <link rel="alternate" hreflang="en" href="privacy-en.html">
+    <link rel="alternate" hreflang="de" href="privacy-de.html">
+    <link rel="alternate" hreflang="es" href="privacy-es.html">
     <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-    <header>
+    <header class="wrap top">
+        <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f2e22"/><path d="M10 7h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3Z" fill="#f4f1e8"/><path d="M9.5 11h13v4h-13z" fill="#0f2e22"/><circle cx="11.5" cy="18.5" r="1.4" fill="#e8a317"/><circle cx="20.5" cy="18.5" r="1.4" fill="#e8a317"/><path d="M11 22l-2.5 4M21 22l2.5 4" stroke="#f4f1e8" stroke-width="1.6" stroke-linecap="round"/></svg>Comboio Treck</a>
         <nav>
-            <a href="index.html" class="logo">Comboio <span>Treck</span></a>
-            <div class="nav-links">
-                <a href="index.html" data-lang="en">Home</a>
-                <a href="index.html" data-lang="de">Startseite</a>
-                <a href="index.html" data-lang="pt">Inicio</a>
-                <a href="index.html" data-lang="es">Inicio</a>
-            </div>
-            <div class="lang-switcher">
-                <button onclick="setLang('en')" class="active">EN</button>
-                <button onclick="setLang('de')">DE</button>
-                <button onclick="setLang('pt')">PT</button>
-                <button onclick="setLang('es')">ES</button>
-            </div>
+            <a href="index.html#line">A app</a>
+            <a href="index.html#live">Tempo real</a>
+            <a href="index.html#sources">Fontes</a>
+            <a href="index.html#support">Suporte</a>
+            <a href="privacy.html">Privacidade</a>
+            <span class="lang"><strong>PT</strong> · <a href="privacy-en.html" hreflang="en">EN</a> · <a href="privacy-de.html" hreflang="de">DE</a> · <a href="privacy-es.html" hreflang="es">ES</a></span>
         </nav>
     </header>
 
-    <main class="content">
-        <div class="container">
-            <h1 data-lang="en">Privacy Policy</h1>
-            <h1 data-lang="de">Datenschutzrichtlinie</h1>
-            <h1 data-lang="pt">Politica de Privacidade</h1>
-            <h1 data-lang="es">Política de Privacidad</h1>
-
-            <p class="last-updated" data-lang="en">Last updated: March 23, 2026</p>
-            <p class="last-updated" data-lang="de">Zuletzt aktualisiert: 23. Marz 2026</p>
-            <p class="last-updated" data-lang="pt">Ultima atualizacao: 23 de marco de 2026</p>
-            <p class="last-updated" data-lang="es">Última actualización: 23 de marzo de 2026</p>
-
-            <!-- English -->
-            <div class="policy-content" data-lang="en">
-                <h2>Introduction</h2>
-                <p>Comboio Treck ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how our iOS application handles your information.</p>
-
-                <h2>Information We Collect</h2>
-                <p><strong>We do not collect any personal information.</strong></p>
-                <p>Comboio Treck is designed with privacy in mind. The app:</p>
-                <ul>
-                    <li>Does not collect personal data</li>
-                    <li>Does not track your usage</li>
-                    <li>Does not send any personal data to external servers</li>
-                    <li>Does not require account registration</li>
-                </ul>
-
-                <h2>Data Sources</h2>
-                <p>Comboio Treck fetches publicly available train data from:</p>
-                <ul>
-                    <li>Comboios de Portugal (CP) - Portuguese national railway operator</li>
-                    <li>OpenStreetMap - Railway network geometry data</li>
-                </ul>
-                <p>This data is publicly available and does not include personal information.</p>
-
-                <h2>Location Services</h2>
-                <p>The app may request access to your location to:</p>
-                <ul>
-                    <li>Detect which train you are currently on (In-Train Mode)</li>
-                    <li>Show nearby train stations</li>
-                    <li>Display your position on the map</li>
-                </ul>
-                <p>This location data:</p>
-                <ul>
-                    <li>Is processed locally on your device</li>
-                    <li>Is never transmitted to external servers</li>
-                    <li>Is not stored or logged</li>
-                    <li>Can be disabled in your device settings</li>
-                </ul>
-
-                <h2>Data Storage</h2>
-                <p>Station data is cached locally on your device for faster loading. This data never leaves your device and can be cleared by deleting the app.</p>
-
-                <h2>Third-Party Services</h2>
-                <p>Comboio Treck does not integrate with any third-party analytics, advertising, or tracking services.</p>
-
-                <h2>Children's Privacy</h2>
-                <p>Comboio Treck does not collect any personal information from anyone, including children under 13 years of age.</p>
-
-                <h2>Changes to This Policy</h2>
-                <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date.</p>
-
-                <h2>Contact Us</h2>
-                <p>If you have any questions about this Privacy Policy, please contact us at:</p>
-                <p>Email: walter.tengler@gmail.com</p>
-            </div>
-
-            <!-- German -->
-            <div class="policy-content" data-lang="de">
-                <h2>Einleitung</h2>
-                <p>Comboio Treck ("wir", "unser" oder "uns") ist dem Schutz Ihrer Privatsphare verpflichtet. Diese Datenschutzrichtlinie erklart, wie unsere iOS-Anwendung mit Ihren Informationen umgeht.</p>
-
-                <h2>Informationen, die wir sammeln</h2>
-                <p><strong>Wir sammeln keine personlichen Informationen.</strong></p>
-                <p>Comboio Treck wurde mit Datenschutz im Sinn entwickelt. Die App:</p>
-                <ul>
-                    <li>Sammelt keine personlichen Daten</li>
-                    <li>Verfolgt Ihre Nutzung nicht</li>
-                    <li>Sendet keine personlichen Daten an externe Server</li>
-                    <li>Erfordert keine Kontoregistrierung</li>
-                </ul>
-
-                <h2>Datenquellen</h2>
-                <p>Comboio Treck ruft offentlich verfugbare Zugdaten ab von:</p>
-                <ul>
-                    <li>Comboios de Portugal (CP) - Portugiesischer nationaler Eisenbahnbetreiber</li>
-                    <li>OpenStreetMap - Eisenbahnnetz-Geometriedaten</li>
-                </ul>
-                <p>Diese Daten sind offentlich verfugbar und enthalten keine personlichen Informationen.</p>
-
-                <h2>Standortdienste</h2>
-                <p>Die App kann Zugriff auf Ihren Standort anfordern, um:</p>
-                <ul>
-                    <li>Zu erkennen, in welchem Zug Sie sich befinden (Im-Zug-Modus)</li>
-                    <li>Nahegelegene Bahnhofe anzuzeigen</li>
-                    <li>Ihre Position auf der Karte anzuzeigen</li>
-                </ul>
-                <p>Diese Standortdaten:</p>
-                <ul>
-                    <li>Werden lokal auf Ihrem Gerat verarbeitet</li>
-                    <li>Werden niemals an externe Server ubertragen</li>
-                    <li>Werden nicht gespeichert oder protokolliert</li>
-                    <li>Konnen in Ihren Gerateeinstellungen deaktiviert werden</li>
-                </ul>
-
-                <h2>Datenspeicherung</h2>
-                <p>Stationsdaten werden lokal auf Ihrem Gerat zwischengespeichert. Diese Daten verlassen niemals Ihr Gerat und konnen durch Loschen der App entfernt werden.</p>
-
-                <h2>Drittanbieter-Dienste</h2>
-                <p>Comboio Treck integriert keine Analyse-, Werbe- oder Tracking-Dienste von Drittanbietern.</p>
-
-                <h2>Datenschutz fur Kinder</h2>
-                <p>Comboio Treck sammelt keine personlichen Informationen von niemandem, einschliesslich Kindern unter 13 Jahren.</p>
-
-                <h2>Anderungen dieser Richtlinie</h2>
-                <p>Wir konnen diese Datenschutzrichtlinie von Zeit zu Zeit aktualisieren. Wir werden Sie uber Anderungen informieren, indem wir die neue Datenschutzrichtlinie auf dieser Seite veroffentlichen.</p>
-
-                <h2>Kontaktieren Sie uns</h2>
-                <p>Wenn Sie Fragen zu dieser Datenschutzrichtlinie haben, kontaktieren Sie uns bitte unter:</p>
-                <p>E-Mail: walter.tengler@gmail.com</p>
-            </div>
-
-            <!-- Portuguese -->
-            <div class="policy-content" data-lang="pt">
-                <h2>Introducao</h2>
-                <p>O Comboio Treck ("nos", "nosso" ou "nos") esta comprometido em proteger a sua privacidade. Esta Politica de Privacidade explica como a nossa aplicacao iOS trata as suas informacoes.</p>
-
-                <h2>Informacoes que recolhemos</h2>
-                <p><strong>Nao recolhemos quaisquer informacoes pessoais.</strong></p>
-                <p>O Comboio Treck foi concebido com a privacidade em mente. A aplicacao:</p>
-                <ul>
-                    <li>Nao recolhe dados pessoais</li>
-                    <li>Nao rastreia a sua utilizacao</li>
-                    <li>Nao envia quaisquer dados pessoais para servidores externos</li>
-                    <li>Nao requer registo de conta</li>
-                </ul>
-
-                <h2>Fontes de dados</h2>
-                <p>O Comboio Treck obtem dados de comboios publicamente disponiveis de:</p>
-                <ul>
-                    <li>Comboios de Portugal (CP) - Operador ferroviario nacional portugues</li>
-                    <li>OpenStreetMap - Dados de geometria da rede ferroviaria</li>
-                </ul>
-                <p>Estes dados sao publicamente disponiveis e nao incluem informacoes pessoais.</p>
-
-                <h2>Servicos de localizacao</h2>
-                <p>A aplicacao pode solicitar acesso a sua localizacao para:</p>
-                <ul>
-                    <li>Detetar em que comboio se encontra (Modo a Bordo)</li>
-                    <li>Mostrar estacoes de comboio proximas</li>
-                    <li>Mostrar a sua posicao no mapa</li>
-                </ul>
-                <p>Estes dados de localizacao:</p>
-                <ul>
-                    <li>Sao processados localmente no seu dispositivo</li>
-                    <li>Nunca sao transmitidos para servidores externos</li>
-                    <li>Nao sao armazenados ou registados</li>
-                    <li>Podem ser desativados nas configuracoes do seu dispositivo</li>
-                </ul>
-
-                <h2>Armazenamento de dados</h2>
-                <p>Os dados das estacoes sao armazenados localmente no seu dispositivo para carregamento mais rapido. Estes dados nunca saem do seu dispositivo e podem ser eliminados ao apagar a aplicacao.</p>
-
-                <h2>Servicos de terceiros</h2>
-                <p>O Comboio Treck nao integra quaisquer servicos de analise, publicidade ou rastreamento de terceiros.</p>
-
-                <h2>Privacidade de criancas</h2>
-                <p>O Comboio Treck nao recolhe quaisquer informacoes pessoais de ninguem, incluindo criancas com menos de 13 anos de idade.</p>
-
-                <h2>Alteracoes a esta politica</h2>
-                <p>Podemos atualizar esta Politica de Privacidade periodicamente. Iremos notifica-lo de quaisquer alteracoes publicando a nova Politica de Privacidade nesta pagina.</p>
-
-                <h2>Contacte-nos</h2>
-                <p>Se tiver alguma questao sobre esta Politica de Privacidade, por favor contacte-nos em:</p>
-                <p>Email: walter.tengler@gmail.com</p>
-            </div>
-
-            <!-- Spanish -->
-            <div class="policy-content" data-lang="es">
-                <h2>Introducción</h2>
-                <p>Comboio Treck ("nosotros", "nuestro" o "nos") se compromete a proteger tu privacidad. Esta Política de Privacidad explica cómo nuestra aplicación iOS maneja tu información.</p>
-
-                <h2>Información que recopilamos</h2>
-                <p><strong>No recopilamos ninguna información personal.</strong></p>
-                <p>Comboio Treck ha sido diseñada con la privacidad en mente. La app:</p>
-                <ul>
-                    <li>No recopila datos personales</li>
-                    <li>No rastrea tu uso</li>
-                    <li>No envía datos personales a servidores externos</li>
-                    <li>No requiere registro de cuenta</li>
-                </ul>
-
-                <h2>Fuentes de datos</h2>
-                <p>Comboio Treck obtiene datos de trenes disponibles públicamente de:</p>
-                <ul>
-                    <li>Comboios de Portugal (CP) - Operador ferroviario nacional portugués</li>
-                    <li>Renfe - Operador ferroviario nacional español</li>
-                    <li>OpenStreetMap - Datos de geometría de la red ferroviaria</li>
-                </ul>
-                <p>Estos datos son públicos y no incluyen información personal.</p>
-
-                <h2>Servicios de ubicación</h2>
-                <p>La app puede solicitar acceso a tu ubicación para:</p>
-                <ul>
-                    <li>Detectar en qué tren te encuentras (Modo a Bordo)</li>
-                    <li>Mostrar estaciones de tren cercanas</li>
-                    <li>Mostrar tu posición en el mapa</li>
-                </ul>
-                <p>Estos datos de ubicación:</p>
-                <ul>
-                    <li>Se procesan localmente en tu dispositivo</li>
-                    <li>Nunca se transmiten a servidores externos</li>
-                    <li>No se almacenan ni se registran</li>
-                    <li>Pueden desactivarse en los ajustes de tu dispositivo</li>
-                </ul>
-
-                <h2>Almacenamiento de datos</h2>
-                <p>Los datos de las estaciones se guardan localmente en tu dispositivo para una carga más rápida. Estos datos nunca salen de tu dispositivo y pueden eliminarse al borrar la app.</p>
-
-                <h2>Servicios de terceros</h2>
-                <p>Comboio Treck no integra servicios de analítica, publicidad ni seguimiento de terceros.</p>
-
-                <h2>Privacidad de los menores</h2>
-                <p>Comboio Treck no recopila información personal de nadie, incluidos menores de 13 años.</p>
-
-                <h2>Cambios en esta política</h2>
-                <p>Podemos actualizar esta Política de Privacidade de vez en cuando. Te notificaremos sobre cualquier cambio publicando la nueva Política de Privacidad en esta página.</p>
-
-                <h2>Contáctanos</h2>
-                <p>Si tienes alguna pregunta sobre esta Política de Privacidad, contáctanos en:</p>
-                <p>Email: walter.tengler@gmail.com</p>
-            </div>
-        </div>
+    <main class="wrap legal">
+        <h1>Política de Privacidade</h1>
+        <p class="updated">Última atualização: 17 de dezembro de 2026</p>
+        <p class="lede">O Comboio Treck é uma app gratuita para iPhone e iPad, feita por Walter Tengler. Esta política explica que dados a app usa, para quê e quem os recebe. Em resumo: a app não tem contas, não envia a sua localização para lado nenhum e eu não recolho dados pessoais. A publicidade, fornecida pela Google, é a única exceção, e é explicada abaixo.</p>
+            <section>
+                <h2>Quem é o responsável</h2>
+                <p>Walter Tengler, contacto: <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a>. Mais dados no <a href="imprint.html">Aviso Legal</a>.</p>
+            </section>
+            <section>
+                <h2>Localização</h2>
+                <p>Se o permitir, a app usa a localização do seu dispositivo para:</p><ul><li>mostrar a sua posição no mapa e as estações perto de si;</li><li>reconhecer o comboio em que viaja (modo A Bordo);</li><li>durante uma viagem reconhecida, manter atualizada a Live Activity no ecrã bloqueado. Só nesse caso a localização é usada em segundo plano, e termina quando a viagem acaba.</li></ul><p>A localização é processada apenas no seu dispositivo. Não é enviada para nenhum servidor, nem para mim, e não é guardada. Pode desativá-la a qualquer momento nas Definições do iPhone.</p>
+            </section>
+            <section>
+                <h2>Dados de comboios</h2>
+                <p>Para mostrar comboios e horários, a app descarrega dados públicos destes serviços:</p><ul><li>CP - Comboios de Portugal (publico.cp.pt): horário oficial;</li><li>Renfe (renfe.com): horários, posições e atrasos dos comboios espanhóis;</li><li>Comboios Live (comboios.ruicosta.pt): dados em tempo real dos comboios portugueses.</li></ul><p>Como em qualquer ligação à internet, estes servidores recebem o endereço IP do seu dispositivo e o nome da app. A app não lhes envia mais nada: nem a localização, nem identificadores, nem as suas estações favoritas.</p>
+            </section>
+            <section>
+                <h2>Dados guardados no dispositivo</h2>
+                <p>As suas estações favoritas e recentes, os filtros do mapa e uma cópia do horário e das estações ficam guardados apenas no seu dispositivo, partilhados entre a app e o widget. São apagados quando apaga a app.</p>
+            </section>
+            <section>
+                <h2>Publicidade (Google AdMob)</h2>
+                <p>Um pequeno banner publicitário mantém a app gratuita. Os anúncios são fornecidos pela Google através do Google AdMob.</p><p>No Espaço Económico Europeu, no Reino Unido e na Suíça, a app mostra primeiro o formulário de consentimento da Google. Pode aceitar anúncios personalizados, recusá-los ou escolher finalidades, e mudar a escolha mais tarde no botão de privacidade do ecrã Procurar.</p><p>Para mostrar e medir anúncios, a Google pode recolher dados como o endereço IP, o modelo e a versão do dispositivo, interações com os anúncios e, conforme o seu consentimento, identificadores de publicidade. A app não pede permissão para o seguir noutras apps e sites.</p><p>A Google trata estes dados como responsável própria. Mais informação: <a href="https://policies.google.com/privacy">Política de Privacidade da Google</a> e <a href="https://policies.google.com/technologies/partner-sites">como a Google usa dados de sites e apps parceiros</a>.</p>
+            </section>
+            <section>
+                <h2>O que a app não faz</h2>
+                <ul><li>Não tem contas nem registo.</li><li>Não usa ferramentas de análise ou de rastreio próprias.</li><li>Não vende nem partilha dados pessoais, e eu não recebo dados pessoais seus.</li></ul>
+            </section>
+            <section>
+                <h2>Os seus direitos</h2>
+                <p>Como não guardo dados pessoais seus, não há dados meus para consultar ou apagar. Pode mudar o consentimento para anúncios na app, desativar a localização nas Definições e apagar todos os dados locais apagando a app. Quanto aos dados tratados pela Google, pode exercer os seus direitos junto da Google. Tem também o direito de apresentar reclamação à autoridade de proteção de dados, em Portugal a CNPD.</p>
+            </section>
+            <section>
+                <h2>Crianças</h2>
+                <p>A app não se destina especificamente a crianças e não recolhe conscientemente dados de crianças.</p>
+            </section>
+            <section>
+                <h2>Este site</h2>
+                <p>Ao visitar portwally.com aplica-se a <a href="../privacy.html">política de privacidade do site</a>.</p>
+            </section>
+            <section>
+                <h2>Alterações</h2>
+                <p>Se esta política mudar, a nova versão é publicada nesta página com nova data.</p>
+            </section>
+            <section>
+                <h2>Contacto</h2>
+                <p>Questões sobre privacidade: <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a>.</p>
+            </section>
     </main>
 
     <footer>
-        <div class="container">
-            <div class="footer-links">
-                <a href="index.html" data-lang="en">Home</a>
-                <a href="index.html" data-lang="de">Startseite</a>
-                <a href="index.html" data-lang="pt">Inicio</a>
-                <a href="index.html" data-lang="es">Inicio</a>
-                <a href="imprint.html" rel="nofollow" data-lang="en">Legal Notice</a>
-                <a href="imprint.html" rel="nofollow" data-lang="de">Impressum</a>
-                <a href="imprint.html" rel="nofollow" data-lang="pt">Aviso Legal</a>
-                <a href="imprint.html" rel="nofollow" data-lang="es">Aviso Legal</a>
+        <div class="wrap">
+            <nav class="fcols" aria-label="Todas as apps">
+                <div>
+                    <h4>Utilitários e criatividade no Mac</h4>
+                    <p><a href="../CyanHero/">CyanHero</a><a href="../cianodose/">CianoDose</a><a href="../Aichive/">Aichive</a><a href="../coresdoamor/">Cores do Amor</a><a href="../FCPXClean/">Render Sweep</a><a href="../EasyDup/">EasyDup</a><a href="../ExifEasy/">ExifEasy</a><a href="../File Vortex/">File Vortex</a><a href="../SlimPix/">SlimPix</a><a href="../Scanora/">Scanora</a><a href="../Adsensemonitor/">AdSense Monitor</a><a href="../Wallys Manager/">Wally&#x27;s Manager</a><a href="../Screen2Store/">Screen2Store</a></p>
+                    <h4>Retro no Mac</h4>
+                    <p><a href="../RetroTV/">Retro TV</a><a href="../RetroTube/">Retro Tube</a><a href="../RetroGraphicsConverter/">Retro Graphics</a><a href="../Bitpast/">BitPast</a><a href="../GSRemap/">GS Remap</a><a href="../AppleIIASCIIArt/">1977 ASCII Art</a><a href="../RetroBrowse/">Retro Browse</a><a href="../EmuBuddy/">EmuBuddy</a><a href="../Demos/">IIgs Demos</a></p>
+                </div>
+                <div>
+                    <h4>Portugal</h4>
+                    <p><a href="../Alerta/">Alerta</a><a href="../Bomba/">Bomba</a><a href="../climaviva/">Clima Viva</a><a href="../Fluvio/">Fluvio</a><a href="../Fugiu/">Fugiu!</a><a href="../Pibup/">PIBUP</a><a href="../CertificadoEnergetico/">Certificado Energético</a><a href="../SOSIberico/">SOS Ibérica</a><a href="../Cuida24/">Cuida24</a></p>
+                    <h4>Europa e mundo</h4>
+                    <p><a href="../Fire/">Fire</a><a href="../EUEnergyMonitor/">EU Energy Monitor</a><a href="../Terramoto/">Terramoto</a><a href="../Bomba/abastece.html">Abastece</a><a href="../MissileTag/">Missile Tag</a></p>
+                </div>
+                <div>
+                    <h4>Utilidades e planeamento</h4>
+                    <p><a href="../Sobrium/">Sobrium</a><a href="../emergengy-reminder/">Emergency Reminder</a></p>
+                    <h4>Jogos</h4>
+                    <p><a href="../Flipside/">Flipside</a><a href="../MilkyWaySim/">Milky Way Sim</a></p>
+                </div>
+                <div>
+                    <h4>Apple IIgs</h4>
+                    <p><a href="../TheCans/">The Cans</a><a href="../64can/">C64Can</a><a href="../petcan/">PETCan</a><a href="../vic20can/">VIC20Can</a><a href="../zx81can/">ZX81Can</a><a href="../128Can/">C128Can</a><a href="../5200can/">5200Can</a><a href="../2600Can/">2600Can</a><a href="../GSLauncher/">GSLauncher</a><a href="../GSCommander/">GS Commander</a><a href="../MegaconvertGS/">MegaconvertGS</a><a href="../Conquer-GS/">Conquer GS</a><a href="../Conquer3/">Conquer 3: Sandstorm</a><a href="../Conquer4/">Conquer 4: Mirage</a><a href="../warcon/">WARCON</a><a href="../iron-front/">Iron Front</a><a href="../orbweaver/">Orbweaver</a><a href="../GTApple/">Grand Theft Apple</a><a href="../Terra%20Incognita/">Terra Incognita</a><a href="../Gaivota/">GAIVOTA</a><a href="../Theos/">Theos</a><a href="../TenthSun/">Tenth Sun</a><a href="../Hyperhaul/">Hyperhaul</a><a href="../TileTown/">TileTown</a><a href="../TileTown%202/">TileTown 2</a></p>
+                </div>
+            </nav>
+            <div class="fbottom">
+                <div><a href="index.html#support">Suporte</a><a href="privacy.html">Política de Privacidade</a><a href="imprint.html">Aviso Legal</a><a href="../">Todas as apps</a></div>
+                <div>© 2026 Walter Tengler. Todos os direitos reservados.</div>
             </div>
-            <p class="copyright">&copy; 2026 Walter Tengler</p>
+            <p class="disclaimer">Dados da CP, da Renfe, do Comboios Live / javou.pt e do OpenStreetMap. As informações podem conter erros e servem apenas de orientação.</p>
         </div>
     </footer>
-
-    <script>
-        function setLang(lang) {
-            document.querySelectorAll('.lang-switcher button').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-            document.querySelectorAll('[data-lang]').forEach(el => el.style.display = 'none');
-            document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => {
-                el.style.display = (el.tagName === 'SPAN' || el.tagName === 'A') ? 'inline' : 'block';
-            });
-            document.documentElement.lang = lang;
-            localStorage.setItem('comboiotreck-lang', lang);
-        }
-        document.addEventListener('DOMContentLoaded', () => {
-            const saved = localStorage.getItem('comboiotreck-lang');
-            if (saved) {
-                setLang(saved);
-                document.querySelectorAll('.lang-switcher button').forEach(btn => {
-                    btn.classList.remove('active');
-                    if (btn.textContent === saved.toUpperCase()) btn.classList.add('active');
-                });
-            }
-        });
-    </script>
 </body>
 </html>

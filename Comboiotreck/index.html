@@ -1,614 +1,213 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="canonical" href="https://portwally.com/Comboiotreck/">
-    <title>Comboio Treck - Live Train Tracking for Portugal</title>
-    <meta name="description" content="Track every train in Portugal and Spain in real time. See live GPS positions of CP and Renfe trains on a map, check station timetables, and get notified of delays.">
-    <meta name="keywords" content="comboios portugal, CP, Renfe, train tracking, live trains, portugal railway, spain railway, alfa pendular, AVE, intercidades, alvia, regional, train map, horarios comboios, trenes espana, atraso comboio, GPS train, estaciones, iOS, app">
+    <title>Comboio Treck - Comboios de Portugal e Espanha num mapa</title>
+    <meta name="keywords" content="comboios, CP, Renfe, horários, atrasos, mapa, estações, Alfa Pendular, Intercidades, AVE, Alvia, Portugal, Espanha, iPhone, app">
+    <meta name="description" content="Os comboios de Portugal e Espanha num só mapa: horários de mais de 1400 estações, comboios diretos de A para B, modo A Bordo e widget. App gratuita para iPhone e iPad.">
     <meta name="author" content="Walter Tengler">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Comboio Treck">
+    <meta property="og:title" content="Comboio Treck - Comboios de Portugal e Espanha num mapa">
+    <meta property="og:description" content="Os comboios de Portugal e Espanha num só mapa: horários de mais de 1400 estações, comboios diretos de A para B, modo A Bordo e widget. App gratuita para iPhone e iPad.">
+    <meta property="og:url" content="https://portwally.com/Comboiotreck/index.html">
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:image" content="https://portwally.com/Comboiotreck/banner.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0f2e22">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #0a1a10 0%, #0d2818 50%, #1a3a2a 100%);
-            color: #ffffff;
-            min-height: 100vh;
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header */
-        header {
-            padding: 20px 0;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: rgba(10, 26, 16, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #fff;
-            text-decoration: none;
-        }
-
-        .logo span {
-            color: #e63946;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: rgba(255, 255, 255, 0.8);
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: #4ecca3;
-        }
-
-        .lang-switcher {
-            display: flex;
-            gap: 10px;
-        }
-
-        .lang-switcher button {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: rgba(255, 255, 255, 0.7);
-            padding: 5px 10px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            transition: all 0.3s;
-        }
-
-        .lang-switcher button:hover,
-        .lang-switcher button.active {
-            background: #4ecca3;
-            border-color: #4ecca3;
-            color: #fff;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 140px 0 80px;
-            text-align: center;
-        }
-
-        .hero-image {
-            width: 100%;
-            max-width: 960px;
-            margin: 0 auto 40px;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 30px 60px rgba(78, 204, 163, 0.15);
-        }
-
-        .hero-image img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, #ffffff 0%, #4ecca3 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            color: rgba(255, 255, 255, 0.7);
-            max-width: 650px;
-            margin: 0 auto 40px;
-        }
-
-        .download-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: linear-gradient(135deg, #4ecca3 0%, #2d8a6e 100%);
-            color: #fff;
-            padding: 16px 32px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: transform 0.3s, box-shadow 0.3s;
-            box-shadow: 0 10px 30px rgba(78, 204, 163, 0.3);
-        }
-
-        .download-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(78, 204, 163, 0.4);
-        }
-
-        .download-btn svg {
-            width: 24px;
-            height: 24px;
-        }
-
-        /* Stats Bar */
-        .stats {
-            padding: 40px 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            text-align: center;
-        }
-
-        .stat-item .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #4ecca3;
-        }
-
-        .stat-item .stat-label {
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.5);
-            margin-top: 4px;
-        }
-
-        /* Features Section */
-        .features {
-            padding: 80px 0;
-        }
-
-        .features h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 60px;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .feature-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 30px;
-            transition: transform 0.3s, background 0.3s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .feature-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #4ecca3 0%, #2d8a6e 100%);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 20px;
-            font-size: 1.5rem;
-        }
-
-        .feature-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 10px;
-        }
-
-        .feature-card p {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.95rem;
-        }
-
-        /* Footer */
-        footer {
-            padding: 40px 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            text-align: center;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: rgba(255, 255, 255, 0.6);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: color 0.3s;
-        }
-
-        .footer-links a:hover {
-            color: #4ecca3;
-        }
-
-        .copyright {
-            color: rgba(255, 255, 255, 0.4);
-            font-size: 0.85rem;
-        }
-
-        .copyright a {
-            color: rgba(255, 255, 255, 0.4);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .copyright a:hover {
-            color: #4ecca3;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 30px;
-            }
-
-            .stat-item .stat-number {
-                font-size: 2rem;
-            }
-        }
-
-        /* Language content */
-        [data-lang] {
-            display: none;
-        }
-
-        [data-lang="en"] {
-            display: block;
-        }
-
-        span[data-lang="en"],
-        a[data-lang="en"] {
-            display: inline;
-        }
-    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
+    <link rel="stylesheet" href="site.css">
+    <link rel="icon" type="image/png" href="screenshots/web/icon.png">
+    <link rel="alternate" hreflang="pt" href="index.html">
+    <link rel="alternate" hreflang="en" href="en.html">
+    <link rel="alternate" hreflang="de" href="de.html">
+    <link rel="alternate" hreflang="es" href="es.html">
     <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <nav>
-                <a href="#" class="logo">Comboio <span>Treck</span></a>
-                <div class="nav-links">
-                    <a href="#features" data-lang="en">Features</a>
-                    <a href="#features" data-lang="de">Funktionen</a>
-                    <a href="#features" data-lang="pt">Funcionalidades</a>
-                    <a href="#features" data-lang="es">Funciones</a>
-                    <a href="privacy.html" rel="nofollow" data-lang="en">Privacy</a>
-                    <a href="privacy.html" rel="nofollow" data-lang="de">Datenschutz</a>
-                    <a href="privacy.html" rel="nofollow" data-lang="pt">Privacidade</a>
-                    <a href="privacy.html" rel="nofollow" data-lang="es">Privacidad</a>
-                </div>
-                <div class="lang-switcher">
-                    <button onclick="setLang('en')" class="active">EN</button>
-                    <button onclick="setLang('de')">DE</button>
-                    <button onclick="setLang('pt')">PT</button>
-                    <button onclick="setLang('es')">ES</button>
-                </div>
-            </nav>
-        </div>
+    <header class="wrap top">
+        <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f2e22"/><path d="M10 7h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3Z" fill="#f4f1e8"/><path d="M9.5 11h13v4h-13z" fill="#0f2e22"/><circle cx="11.5" cy="18.5" r="1.4" fill="#e8a317"/><circle cx="20.5" cy="18.5" r="1.4" fill="#e8a317"/><path d="M11 22l-2.5 4M21 22l2.5 4" stroke="#f4f1e8" stroke-width="1.6" stroke-linecap="round"/></svg>Comboio Treck</a>
+        <nav>
+            <a href="index.html#line">A app</a>
+            <a href="index.html#live">Tempo real</a>
+            <a href="index.html#sources">Fontes</a>
+            <a href="index.html#support">Suporte</a>
+            <a href="privacy.html">Privacidade</a>
+            <span class="lang"><strong>PT</strong> · <a href="en.html" hreflang="en">EN</a> · <a href="de.html" hreflang="de">DE</a> · <a href="es.html" hreflang="es">ES</a></span>
+        </nav>
     </header>
 
     <main>
-        <section class="hero">
-            <div class="container">
-                <div class="hero-image">
-                    <img src="banner.png" alt="Comboio Treck - Live Train Tracking for Portugal">
+        <section class="wrap hero">
+            <div>
+                <p class="status">CP e Renfe · Portugal e Espanha</p>
+                <h1>Os comboios de Portugal e Espanha, num só mapa.</h1>
+                <p class="lede">Veja onde andam os comboios, consulte os horários de mais de 1400 estações, encontre comboios diretos de A para B e siga a sua viagem paragem a paragem.</p>
+                <a class="badge" href="https://apps.apple.com/pt/app/comboio-treck/id6761027481" ping="/ping"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Descarregar na App Store" width="150" height="50"></a>
+                <p class="meta">Gratuito · iPhone e iPad · português, inglês, espanhol e alemão</p>
+            </div>
+            <div class="phone"><img src="screenshots/web/pt/map.jpg" alt="Mapa do Comboio Treck com os comboios em circulação em Portugal e Espanha" width="782" height="1700"></div>
+        </section>
+
+        <section class="sec" id="line">
+            <div class="wrap">
+                <h2>Uma viagem pela app</h2>
+                <p class="intro">Cada ecrã responde a uma pergunta de quem vai apanhar um comboio.</p>
+                <div class="route">
+            <article class="stop">
+                <div class="mark" aria-hidden="true"><span>01</span></div>
+                <div class="text">
+                    <h3>Onde está o meu comboio?</h3>
+                    <p>Toque num comboio no mapa e veja a rota completa: as estações por onde já passou, onde está agora e a que horas chega a cada paragem.</p>
+                    <ul><li>Atraso por paragem, quando há dados em tempo real</li><li>A linha da rota desenhada no mapa</li><li>Tipo de comboio e acessibilidade</li></ul>
                 </div>
-                <h1 data-lang="en">Every Train in Portugal & Spain. Live.</h1>
-                <h1 data-lang="de">Jeder Zug in Portugal & Spanien. Live.</h1>
-                <h1 data-lang="pt">Todos os Comboios de Portugal e Espanha. Ao Vivo.</h1>
-                <h1 data-lang="es">Todos los Trenes de Portugal y España. En Vivo.</h1>
-
-                <p data-lang="en">Track every CP and Renfe train in real time on a live map. See exact GPS positions across the entire Iberian Peninsula, check station timetables, and know exactly when your next train arrives.</p>
-                <p data-lang="de">Verfolgen Sie jeden CP- und Renfe-Zug in Echtzeit auf einer Live-Karte. Sehen Sie exakte GPS-Positionen auf der gesamten Iberischen Halbinsel, Fahrplane und wissen Sie genau, wann Ihr nachster Zug ankommt.</p>
-                <p data-lang="pt">Acompanhe todos os comboios da CP e da Renfe em tempo real num mapa. Veja posicoes GPS exatas em toda a Peninsula Iberica, consulte horarios e saiba exatamente quando chega o proximo comboio.</p>
-                <p data-lang="es">Sigue en tiempo real todos los trenes de CP y Renfe en un mapa en vivo. Consulta posiciones GPS exactas en toda la Península Ibérica, horarios de estaciones y sabe exactamente cuándo llega tu próximo tren.</p>
-
-                <a href="https://apps.apple.com/us/app/comboio-treck/id6761027481" class="download-btn" ping="/ping">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-                    </svg>
-                    <span data-lang="en">Download on the App Store</span>
-                    <span data-lang="de">Im App Store laden</span>
-                    <span data-lang="pt">Descarregar na App Store</span>
-                    <span data-lang="es">Descargar en el App Store</span>
-                </a>
+                <div class="phone"><img src="screenshots/web/pt/train.jpg" alt="Onde está o meu comboio?" width="782" height="1700" loading="lazy"></div>
+            </article>
+            <article class="stop">
+                <div class="mark" aria-hidden="true"><span>02</span></div>
+                <div class="text">
+                    <h3>O que parte daqui?</h3>
+                    <p>O quadro de cada estação, com partidas e chegadas, origem e destino, linha e tipo de comboio. O próximo comboio aparece primeiro, com a contagem decrescente.</p>
+                    <ul><li>Partidas, Chegadas ou Todos</li><li>Os comboios que já passaram hoje</li><li>Guarde a estação nas favoritas com a estrela</li></ul>
+                </div>
+                <div class="phone"><img src="screenshots/web/pt/station.jpg" alt="O que parte daqui?" width="782" height="1700" loading="lazy"></div>
+            </article>
+            <article class="stop">
+                <div class="mark" aria-hidden="true"><span>03</span></div>
+                <div class="text">
+                    <h3>Como chego lá?</h3>
+                    <p>Escolha duas estações e veja os comboios diretos que estão a circular ou vão partir, com horas, duração e, quando é conhecida, a linha de partida.</p>
+                    <ul><li>Em Portugal, o resto do dia segundo o horário da CP</li><li>Também pode procurar pelo número do comboio</li></ul>
+                </div>
+                <div class="phone"><img src="screenshots/web/pt/planner.jpg" alt="Como chego lá?" width="782" height="1700" loading="lazy"></div>
+            </article>
+            <article class="stop">
+                <div class="mark" aria-hidden="true"><span>04</span></div>
+                <div class="text">
+                    <h3>Qual é a próxima paragem?</h3>
+                    <p>Já dentro do comboio, a app pode reconhecê-lo pela sua localização e mostra a próxima paragem e a hora de chegada prevista.</p>
+                    <ul><li>A viagem no ecrã bloqueado e na Dynamic Island</li><li>A localização em segundo plano só é usada durante a viagem</li></ul>
+                </div>
+                <div class="phone"><img src="screenshots/web/pt/onboard.jpg" alt="Qual é a próxima paragem?" width="782" height="1700" loading="lazy"></div>
+            </article>
+            <article class="stop">
+                <div class="mark" aria-hidden="true"><span>05</span></div>
+                <div class="text">
+                    <h3>Por onde passa a linha?</h3>
+                    <p>Ao aproximar o mapa, aparecem as linhas ferroviárias e as estações. Cada tipo de comboio tem a sua cor, e os filtros escondem o que não lhe interessa.</p>
+                    <ul><li>Linhas do OpenStreetMap</li><li>Um ponto de interrogação marca as posições estimadas</li></ul>
+                </div>
+                <div class="phone"><img src="screenshots/web/pt/lines.jpg" alt="Por onde passa a linha?" width="782" height="1700" loading="lazy"></div>
+            </article>
+            <article class="stop">
+                <div class="mark" aria-hidden="true"><span>06</span></div>
+                <div class="text">
+                    <h3>Onde fica a estação mais próxima?</h3>
+                    <p>Pesquise qualquer estação, com ou sem acentos, veja as que estão perto de si e tenha as favoritas sempre no topo.</p>
+                    <ul><li>As favoritas também aparecem no widget</li><li>Estações vistas recentemente</li></ul>
+                </div>
+                <div class="phone"><img src="screenshots/web/pt/search.jpg" alt="Onde fica a estação mais próxima?" width="782" height="1700" loading="lazy"></div>
+            </article>
+            <article class="stop">
+                <div class="mark" aria-hidden="true"><span>07</span></div>
+                <div class="text">
+                    <h3>De onde vêm os dados?</h3>
+                    <p>Toque na linha por baixo do número de comboios para ver todas as fontes, com ligações para cada uma.</p>
+                    <ul><li>A app diz sempre quando mostra horários previstos</li></ul>
+                </div>
+                <div class="phone"><img src="screenshots/web/pt/sources.jpg" alt="De onde vêm os dados?" width="782" height="1700" loading="lazy"></div>
+            </article>
+                </div>
             </div>
         </section>
 
-        <section class="stats">
-            <div class="container">
-                <div class="stats-grid">
-                    <div class="stat-item">
-                        <div class="stat-number" data-lang="en">1,200+</div>
-                        <div class="stat-number" data-lang="de">1.200+</div>
-                        <div class="stat-number" data-lang="pt">1.200+</div>
-                        <div class="stat-number" data-lang="es">1.200+</div>
-                        <div class="stat-label" data-lang="en">Stations</div>
-                        <div class="stat-label" data-lang="de">Bahnhofe</div>
-                        <div class="stat-label" data-lang="pt">Estacoes</div>
-                        <div class="stat-label" data-lang="es">Estaciones</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number" data-lang="en">200+</div>
-                        <div class="stat-number" data-lang="de">200+</div>
-                        <div class="stat-number" data-lang="pt">200+</div>
-                        <div class="stat-number" data-lang="es">200+</div>
-                        <div class="stat-label" data-lang="en">Live Trains</div>
-                        <div class="stat-label" data-lang="de">Live-Zuge</div>
-                        <div class="stat-label" data-lang="pt">Comboios ao Vivo</div>
-                        <div class="stat-label" data-lang="es">Trenes en Vivo</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number" data-lang="en">30s</div>
-                        <div class="stat-number" data-lang="de">30s</div>
-                        <div class="stat-number" data-lang="pt">30s</div>
-                        <div class="stat-number" data-lang="es">30s</div>
-                        <div class="stat-label" data-lang="en">Update Interval</div>
-                        <div class="stat-label" data-lang="de">Aktualisierung</div>
-                        <div class="stat-label" data-lang="pt">Intervalo de Atualizacao</div>
-                        <div class="stat-label" data-lang="es">Intervalo de Actualización</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number" data-lang="en">GPS</div>
-                        <div class="stat-number" data-lang="de">GPS</div>
-                        <div class="stat-number" data-lang="pt">GPS</div>
-                        <div class="stat-number" data-lang="es">GPS</div>
-                        <div class="stat-label" data-lang="en">Real Positions</div>
-                        <div class="stat-label" data-lang="de">Echte Positionen</div>
-                        <div class="stat-label" data-lang="pt">Posicoes Reais</div>
-                        <div class="stat-label" data-lang="es">Posiciones Reales</div>
-                    </div>
+        <section class="sec band" id="live">
+            <div class="wrap split">
+                <div>
+                    <h2>O que é tempo real, e o que não é</h2>
+                    <p class="intro">O Comboio Treck mostra sempre a melhor informação disponível e diz-lhe qual é.</p>
+                </div>
+                <div>
+                    <dl class="facts">
+                <div><dt>Espanha</dt><dd>Posição, atraso e linha dos comboios da Renfe incluídos no seu serviço em tempo real.</dd></div>
+                <div><dt>Portugal</dt><dd>Atrasos e linhas sempre que os dados em tempo real estão disponíveis. Quando não estão, a app mostra o horário oficial da CP, com a indicação <em>horários previstos, sem atrasos em tempo real</em>.</dd></div>
+                <div><dt>No mapa</dt><dd>Quando um comboio não envia a sua posição, a app calcula-a a partir do horário e marca-a com um ponto de interrogação.</dd></div>
+                    </dl>
+                    <p class="note">Em dias de greve ou de perturbações, o horário previsto pode mostrar comboios que não circulam. Confirme sempre junto do operador.</p>
                 </div>
             </div>
         </section>
 
-        <section class="features" id="features">
-            <div class="container">
-                <h2 data-lang="en">Features</h2>
-                <h2 data-lang="de">Funktionen</h2>
-                <h2 data-lang="pt">Funcionalidades</h2>
-                <h2 data-lang="es">Funciones</h2>
+        <section class="sec" id="also">
+            <div class="wrap split">
+                <div><h2>E ainda</h2></div>
+                <dl class="facts">
+                <div><dt>Widget</dt><dd>As próximas partidas da sua estação favorita no ecrã principal ou no ecrã bloqueado.</dd></div>
+                <div><dt>Live Activity</dt><dd>A próxima paragem e a contagem decrescente no ecrã bloqueado durante a viagem.</dd></div>
+                <div><dt>Sem conta</dt><dd>Nada de registos. Um pequeno banner publicitário mantém a app gratuita.</dd></div>
+                </dl>
+            </div>
+        </section>
 
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">🗺️</div>
-                        <h3 data-lang="en">Live Train Map</h3>
-                        <h3 data-lang="de">Live-Zugkarte</h3>
-                        <h3 data-lang="pt">Mapa de Comboios ao Vivo</h3>
-                        <h3 data-lang="es">Mapa de Trenes en Vivo</h3>
-                        <p data-lang="en">See every active CP and Renfe train on an interactive map with real GPS coordinates. From Alfa Pendular to AVE, Intercidades to Alvia — all color-coded by service type.</p>
-                        <p data-lang="de">Sehen Sie jeden aktiven CP- und Renfe-Zug auf einer interaktiven Karte mit echten GPS-Koordinaten. Von Alfa Pendular bis AVE, Intercidades bis Alvia — farbkodiert nach Zugtyp.</p>
-                        <p data-lang="pt">Veja todos os comboios CP e Renfe ativos num mapa interativo com coordenadas GPS reais. Do Alfa Pendular ao AVE, Intercidades ao Alvia — todos diferenciados por cor.</p>
-                        <p data-lang="es">Observa todos los trenes activos de CP y Renfe en un mapa interactivo con coordenadas GPS reales. Desde Alfa Pendular a AVE, Intercidades a Alvia — todos diferenciados por color según el tipo de servicio.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon">🚆</div>
-                        <h3 data-lang="en">Train Route Details</h3>
-                        <h3 data-lang="de">Zugstrecken-Details</h3>
-                        <h3 data-lang="pt">Detalhes da Rota</h3>
-                        <h3 data-lang="es">Detalles de la Ruta</h3>
-                        <p data-lang="en">Tap any train to see its complete route with a visual timeline. Know which stations it passed, where it is now, and when it arrives at each upcoming stop.</p>
-                        <p data-lang="de">Tippen Sie auf einen Zug, um seine komplette Route mit Zeitleiste zu sehen. Wissen Sie, welche Stationen er passiert hat, wo er jetzt ist und wann er ankommt.</p>
-                        <p data-lang="pt">Toque num comboio para ver a rota completa com cronologia visual. Saiba que estacoes ja passou, onde esta agora e quando chega a cada paragem.</p>
-                        <p data-lang="es">Toca cualquier tren para ver su ruta completa con una cronología visual. Descubre qué estaciones ha pasado, dónde está ahora y cuándo llega a cada próxima parada.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon">🕐</div>
-                        <h3 data-lang="en">Station Timetables</h3>
-                        <h3 data-lang="de">Bahnhof-Fahrplane</h3>
-                        <h3 data-lang="pt">Horarios das Estacoes</h3>
-                        <h3 data-lang="es">Horarios de Estaciones</h3>
-                        <p data-lang="en">Search any of 1,200+ stations across Portugal and Spain. See every train passing through today with real-time delays, arrival and departure times, and origin-destination info.</p>
-                        <p data-lang="de">Suchen Sie einen von uber 1.200 Bahnhofen in Portugal und Spanien. Sehen Sie alle Zuge des Tages mit Echtzeit-Verspatungen, Ankunfts- und Abfahrtszeiten.</p>
-                        <p data-lang="pt">Pesquise qualquer uma de mais de 1.200 estacoes em Portugal e Espanha. Veja todos os comboios do dia com atrasos em tempo real, horarios de chegada e partida.</p>
-                        <p data-lang="es">Busca entre más de 1.200 estaciones en Portugal y España. Consulta todos los trenes del día con retrasos en tiempo real, horarios de llegada y salida, y datos de origen-destino.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon">📍</div>
-                        <h3 data-lang="en">In-Train Mode</h3>
-                        <h3 data-lang="de">Im-Zug-Modus</h3>
-                        <h3 data-lang="pt">Modo a Bordo</h3>
-                        <h3 data-lang="es">Modo a Bordo</h3>
-                        <p data-lang="en">Board a train and the app automatically detects which one you're on. See your next stop, estimated arrival, and the full journey ahead — hands-free.</p>
-                        <p data-lang="de">Steigen Sie ein und die App erkennt automatisch Ihren Zug. Sehen Sie die nachste Haltestelle, geschatzte Ankunft und die gesamte Reise — freisprechend.</p>
-                        <p data-lang="pt">Embarque num comboio e a app deteta automaticamente qual e. Veja a proxima paragem, hora de chegada e toda a viagem — sem tocar no telemovel.</p>
-                        <p data-lang="es">Sube a un tren y la app detecta automáticamente en cuál vas. Consulta tu próxima parada, la hora estimada de llegada y todo el recorrido — sin usar las manos.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon">⏱️</div>
-                        <h3 data-lang="en">Live Delay Tracking</h3>
-                        <h3 data-lang="de">Echtzeit-Verspatungen</h3>
-                        <h3 data-lang="pt">Atrasos em Tempo Real</h3>
-                        <h3 data-lang="es">Retrasos en Tiempo Real</h3>
-                        <p data-lang="en">Know exactly how late your train is — per stop. Delay data is shown in minutes for every station along the route, updated every 30 seconds.</p>
-                        <p data-lang="de">Wissen Sie genau, wie spat Ihr Zug ist — pro Halt. Verspatungsdaten werden in Minuten fur jede Station angezeigt, alle 30 Sekunden aktualisiert.</p>
-                        <p data-lang="pt">Saiba exatamente o atraso do seu comboio — por paragem. Os atrasos sao mostrados em minutos para cada estacao, atualizados a cada 30 segundos.</p>
-                        <p data-lang="es">Conoce con precisión cuánto se retrasa tu tren — en cada parada. Los retrasos se muestran en minutos para cada estación de la ruta, actualizados cada 30 segundos.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon">🛤️</div>
-                        <h3 data-lang="en">Railway Network</h3>
-                        <h3 data-lang="de">Schienennetz</h3>
-                        <h3 data-lang="pt">Rede Ferroviaria</h3>
-                        <h3 data-lang="es">Red Ferroviaria</h3>
-                        <p data-lang="en">The entire Iberian rail network drawn on the map from OpenStreetMap data. Zoom in to see tracks, stations, and trains running across Portugal and Spain.</p>
-                        <p data-lang="de">Das gesamte iberische Schienennetz auf der Karte mit OpenStreetMap-Daten. Zoomen Sie hinein, um Gleise, Stationen und fahrende Zuge in Portugal und Spanien zu sehen.</p>
-                        <p data-lang="pt">Toda a rede ferroviaria iberica desenhada no mapa com dados do OpenStreetMap. Aproxime para ver as linhas, estacoes e os comboios em circulacao em Portugal e Espanha.</p>
-                        <p data-lang="es">Toda la red ferroviaria ibérica dibujada en el mapa con datos de OpenStreetMap. Amplía para ver las vías, estaciones y trenes en circulación por Portugal y España.</p>
-                    </div>
+        <section class="sec ruled" id="sources">
+            <div class="wrap split">
+                <div>
+                    <h2>Fontes de dados</h2>
+                    <p class="intro">O Comboio Treck é independente e não é afiliado, patrocinado nem autorizado pela CP, pela Renfe ou por qualquer outra entidade.</p>
                 </div>
+                <dl class="facts">
+                <div><dt>Comboios Live / javou.pt</dt><dd>Dados em tempo real dos comboios portugueses, quando disponíveis.</dd></div>
+                <div><dt>CP - Comboios de Portugal</dt><dd>Horário oficial, publicado diariamente.</dd></div>
+                <div><dt>Renfe</dt><dd>Horários, posições e atrasos dos comboios espanhóis.</dd></div>
+                <div><dt>OpenStreetMap</dt><dd>As linhas ferroviárias no mapa (© colaboradores do OpenStreetMap, licença ODbL).</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <section class="sec ruled" id="support">
+            <div class="wrap split">
+                <div><h2>Requisitos</h2><ul class="plain"><li>iPhone com iOS 18.6 ou posterior</li><li>iPad com iPadOS 18.6 ou posterior</li></ul><a class="badge" href="https://apps.apple.com/pt/app/comboio-treck/id6761027481" ping="/ping"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Descarregar na App Store" width="150" height="50"></a></div>
+                <div><h2>Suporte</h2><p>Questões ou sugestões? Escreva para <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a>.</p><p>Encontrou um comboio errado ou uma estação em falta? Diga qual e a que horas, e eu verifico.</p></div>
             </div>
         </section>
     </main>
 
     <footer>
-        <div class="container">
-            <div class="footer-links">
-                <a href="privacy.html" rel="nofollow" data-lang="en">Privacy Policy</a>
-                <a href="privacy.html" rel="nofollow" data-lang="de">Datenschutzrichtlinie</a>
-                <a href="privacy.html" rel="nofollow" data-lang="pt">Politica de Privacidade</a>
-                <a href="privacy.html" rel="nofollow" data-lang="es">Política de Privacidad</a>
-                <a href="imprint.html" rel="nofollow" data-lang="en">Legal Notice</a>
-                <a href="imprint.html" rel="nofollow" data-lang="de">Impressum</a>
-                <a href="imprint.html" rel="nofollow" data-lang="pt">Aviso Legal</a>
-                <a href="imprint.html" rel="nofollow" data-lang="es">Aviso Legal</a>
+        <div class="wrap">
+            <nav class="fcols" aria-label="Todas as apps">
+                <div>
+                    <h4>Utilitários e criatividade no Mac</h4>
+                    <p><a href="../CyanHero/">CyanHero</a><a href="../cianodose/">CianoDose</a><a href="../Aichive/">Aichive</a><a href="../coresdoamor/">Cores do Amor</a><a href="../FCPXClean/">Render Sweep</a><a href="../EasyDup/">EasyDup</a><a href="../ExifEasy/">ExifEasy</a><a href="../File Vortex/">File Vortex</a><a href="../SlimPix/">SlimPix</a><a href="../Scanora/">Scanora</a><a href="../Adsensemonitor/">AdSense Monitor</a><a href="../Wallys Manager/">Wally&#x27;s Manager</a><a href="../Screen2Store/">Screen2Store</a></p>
+                    <h4>Retro no Mac</h4>
+                    <p><a href="../RetroTV/">Retro TV</a><a href="../RetroTube/">Retro Tube</a><a href="../RetroGraphicsConverter/">Retro Graphics</a><a href="../Bitpast/">BitPast</a><a href="../GSRemap/">GS Remap</a><a href="../AppleIIASCIIArt/">1977 ASCII Art</a><a href="../RetroBrowse/">Retro Browse</a><a href="../EmuBuddy/">EmuBuddy</a><a href="../Demos/">IIgs Demos</a></p>
+                </div>
+                <div>
+                    <h4>Portugal</h4>
+                    <p><a href="../Alerta/">Alerta</a><a href="../Bomba/">Bomba</a><a href="../climaviva/">Clima Viva</a><a href="../Fluvio/">Fluvio</a><a href="../Fugiu/">Fugiu!</a><a href="../Pibup/">PIBUP</a><a href="../CertificadoEnergetico/">Certificado Energético</a><a href="../SOSIberico/">SOS Ibérica</a><a href="../Cuida24/">Cuida24</a></p>
+                    <h4>Europa e mundo</h4>
+                    <p><a href="../Fire/">Fire</a><a href="../EUEnergyMonitor/">EU Energy Monitor</a><a href="../Terramoto/">Terramoto</a><a href="../Bomba/abastece.html">Abastece</a><a href="../MissileTag/">Missile Tag</a></p>
+                </div>
+                <div>
+                    <h4>Utilidades e planeamento</h4>
+                    <p><a href="../Sobrium/">Sobrium</a><a href="../emergengy-reminder/">Emergency Reminder</a></p>
+                    <h4>Jogos</h4>
+                    <p><a href="../Flipside/">Flipside</a><a href="../MilkyWaySim/">Milky Way Sim</a></p>
+                </div>
+                <div>
+                    <h4>Apple IIgs</h4>
+                    <p><a href="../TheCans/">The Cans</a><a href="../64can/">C64Can</a><a href="../petcan/">PETCan</a><a href="../vic20can/">VIC20Can</a><a href="../zx81can/">ZX81Can</a><a href="../128Can/">C128Can</a><a href="../5200can/">5200Can</a><a href="../2600Can/">2600Can</a><a href="../GSLauncher/">GSLauncher</a><a href="../GSCommander/">GS Commander</a><a href="../MegaconvertGS/">MegaconvertGS</a><a href="../Conquer-GS/">Conquer GS</a><a href="../Conquer3/">Conquer 3: Sandstorm</a><a href="../Conquer4/">Conquer 4: Mirage</a><a href="../warcon/">WARCON</a><a href="../iron-front/">Iron Front</a><a href="../orbweaver/">Orbweaver</a><a href="../GTApple/">Grand Theft Apple</a><a href="../Terra%20Incognita/">Terra Incognita</a><a href="../Gaivota/">GAIVOTA</a><a href="../Theos/">Theos</a><a href="../TenthSun/">Tenth Sun</a><a href="../Hyperhaul/">Hyperhaul</a><a href="../TileTown/">TileTown</a><a href="../TileTown%202/">TileTown 2</a></p>
+                </div>
+            </nav>
+            <div class="fbottom">
+                <div><a href="index.html#support">Suporte</a><a href="privacy.html">Política de Privacidade</a><a href="imprint.html">Aviso Legal</a><a href="../">Todas as apps</a></div>
+                <div>© 2026 Walter Tengler. Todos os direitos reservados.</div>
             </div>
-            <div class="footer-links" style="margin-top: 15px;">
-                <a href="../Fluvio/">Fluvio</a>
-                <a href="../Alerta/">Alerta</a>
-                <a href="../Fire/">Fire</a>
-                <a href="../Terramoto/">Terramoto</a>
-                <a href="../Wallys Manager/">Wally's Manager</a>
-                <a href="../EUEnergyMonitor/">EU Energy Monitor</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../File Vortex/">File Vortex</a>
-                <a href="../EasyDup/">EasyDup</a>
-                <a href="../ExifEasy/">ExifEasy</a>
-                <a href="../Bomba/">Bomba</a>
-                <a href="../Scanora/">Scanora</a>
-                <a href="../Screen2Store/">Screen2Store</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../coresdoamor/">Cores do Amor</a>
-                <a href="../SlimPix/">SlimPix</a>
-                <a href="../Sobrium/">Sobrium</a>
-                                <a href="../RetroBrowse/">Retro Browse</a>
-                <a href="../RetroGraphicsConverter/">Retro Graphics</a>
-                <a href="../Conquer-GS/">Conquer GS</a>
-                <a href="../CyanHero/">CyanHero</a>
-                <a href="../cianodose/">CianoDose</a>
-                <a href="../Bitpast/">BitPast</a>
-            </div>
-            <div class="footer-links" style="margin-top: 10px;">
-                <a href="../Adsensemonitor/">AdSense Monitor</a>
-                <a href="../CertificadoEnergetico/">Certificado Energético</a>
-                <a href="../climaviva/">Clima Viva</a>
-                <a href="../emergengy-reminder/">Emergency Reminder</a>
-            </div>
-            <p class="copyright" style="margin-top: 20px;">
-                <span data-lang="en">Train data provided by Comboios de Portugal (CP) and Renfe.</span>
-                <span data-lang="de">Zugdaten bereitgestellt von Comboios de Portugal (CP) und Renfe.</span>
-                <span data-lang="pt">Dados de comboios fornecidos pela Comboios de Portugal (CP) e Renfe.</span>
-                <span data-lang="es">Datos de trenes proporcionados por Comboios de Portugal (CP) y Renfe.</span>
-            </p>
-            <p class="copyright" style="margin-top: 10px;">&copy; 2026 Walter Tengler &middot; <a href="mailto:walter.tengler@gmail.com" rel="nofollow">Contact</a></p>
+            <p class="disclaimer">Dados da CP, da Renfe, do Comboios Live / javou.pt e do OpenStreetMap. As informações podem conter erros e servem apenas de orientação.</p>
         </div>
-    <div style="margin:12px 0;padding-top:12px;border-top:1px solid rgba(128,128,128,0.2);text-align:center;">
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../Adsensemonitor/" style="color:inherit;text-decoration:none;">AdSense Monitor</a> &middot; <a href="../Aichive/" style="color:inherit;text-decoration:none;">Aichive</a> &middot; <a href="../Alerta/" style="color:inherit;text-decoration:none;">Alerta</a> &middot; <a href="../AppleIIASCIIArt/" style="color:inherit;text-decoration:none;">1977</a> &middot; <a href="../MissileTag/" style="color:inherit;text-decoration:none;">Missile Tag</a> &middot; <a href="../Bitpast/" style="color:inherit;text-decoration:none;">BitPast</a></p>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../Bomba/" style="color:inherit;text-decoration:none;">Bomba</a> &middot; <a href="../CertificadoEnergetico/" style="color:inherit;text-decoration:none;">Certificado Energético</a> &middot; <a href="../Conquer-GS/" style="color:inherit;text-decoration:none;">Conquer GS</a> &middot; <a href="../CyanHero/" style="color:inherit;text-decoration:none;">CyanHero</a> &middot; <a href="../cianodose/" style="color:inherit;text-decoration:none;">CianoDose</a> &middot; <a href="../EUEnergyMonitor/" style="color:inherit;text-decoration:none;">EU Energy Monitor</a> &middot; <a href="../EasyDup/" style="color:inherit;text-decoration:none;">EasyDup</a> &middot; <a href="../ExifEasy/" style="color:inherit;text-decoration:none;">ExifEasy</a></p>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../FCPXClean/" style="color:inherit;text-decoration:none;">Render Sweep</a> &middot; <a href="../File Vortex/" style="color:inherit;text-decoration:none;">File Vortex</a> &middot; <a href="../Fire/" style="color:inherit;text-decoration:none;">Fire</a> &middot; <a href="../Flipside/" style="color:inherit;text-decoration:none;">Flipside</a> &middot; <a href="../MilkyWaySim/" style="color:inherit;text-decoration:none;">Milky Way Sim</a> &middot; <a href="../Fluvio/" style="color:inherit;text-decoration:none;">Fluvio</a> &middot; <a href="../Fugiu/" style="color:inherit;text-decoration:none;">Fugiu!</a> &middot; <a href="../MegaconvertGS/" style="color:inherit;text-decoration:none;">MegaconvertGS</a></p>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../Pibup/" style="color:inherit;text-decoration:none;">PIBUP</a> &middot; <a href="../RetroGraphicsConverter/" style="color:inherit;text-decoration:none;">Retro Graphics</a> &middot; <a href="../RetroTube/" style="color:inherit;text-decoration:none;">Retro Tube</a> &middot; <a href="../SOSIberico/" style="color:inherit;text-decoration:none;">SOS Ibérica</a></p>
-    <a href="../Cuida24/" style="color:inherit;text-decoration:none;">Cuida24</a></p>
-    <a href="../RetroTV/">Retro TV</a>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../Scanora/" style="color:inherit;text-decoration:none;">Scanora</a> &middot; <a href="../SlimPix/" style="color:inherit;text-decoration:none;">SlimPix</a> &middot; <a href="../Terramoto/" style="color:inherit;text-decoration:none;">Terramoto</a> &middot; <a href="../TileTown/" style="color:inherit;text-decoration:none;">TileTown</a> &middot; <a href="../TileTown%202/" style="color:inherit;text-decoration:none;">TileTown 2</a> &middot; <a href="../climaviva/" style="color:inherit;text-decoration:none;">Clima Viva</a> &middot; <a href="../coresdoamor/" style="color:inherit;text-decoration:none;">Cores do Amor</a></p>
-    <p style="margin:3px 0;font-size:0.8em;"><a href="../emergengy-reminder/" style="color:inherit;text-decoration:none;">Emergency Reminder</a> &middot; <a href="../GSRemap/" style="color:inherit;text-decoration:none;">GS Remap</a> &middot; <a href="../GSCommander/" style="color:inherit;text-decoration:none;">GS Commander</a> &middot; <a href="../GSLauncher/" style="color:inherit;text-decoration:none;">GSLauncher</a> &middot; <a href="../Conquer3/" style="color:inherit;text-decoration:none;">Conquer 3: Sandstorm</a> &middot; <a href="../Conquer4/" style="color:inherit;text-decoration:none;">Conquer 4: Mirage</a> &middot; <a href="../warcon/" style="color:inherit;text-decoration:none;">WARCON</a> &middot; <a href="../EmuBuddy/" style="color:inherit;text-decoration:none;">EmuBuddy</a> &middot; <a href="../Demos/" style="color:inherit;text-decoration:none;">IIgs Demos</a> &middot; <a href="../Hyperhaul/" style="color:inherit;text-decoration:none;">Hyperhaul</a> &middot; <a href="../GTApple/" style="color:inherit;text-decoration:none;">Grand Theft Apple</a> &middot; <a href="../Terra%20Incognita/" style="color:inherit;text-decoration:none;">Terra Incognita</a> &middot; <a href="../Gaivota/" style="color:inherit;text-decoration:none;">GAIVOTA</a> &middot; <a href="../Theos/" style="color:inherit;text-decoration:none;">Theos</a> &middot; <a href="../TenthSun/" style="color:inherit;text-decoration:none;">Tenth Sun</a> &middot; <a href="../64can/" style="color:inherit;text-decoration:none;">C64Can</a> &middot; <a href="../petcan/" style="color:inherit;text-decoration:none;">PETCan</a> &middot; <a href="../vic20can/" style="color:inherit;text-decoration:none;">VIC20Can</a> &middot; <a href="../5200can/" style="color:inherit;text-decoration:none;">5200Can</a> &middot; <a href="../zx81can/" style="color:inherit;text-decoration:none;">ZX81Can</a> &middot; <a href="../128Can/" style="color:inherit;text-decoration:none;">C128Can</a> &middot; <a href="../2600Can/" style="color:inherit;text-decoration:none;">2600Can</a> &middot; <a href="../TheCans/" style="color:inherit;text-decoration:none;">The Cans</a> &middot; <a href="../iron-front/" style="color:inherit;text-decoration:none;">Iron Front</a> &middot; <a href="../orbweaver/" style="color:inherit;text-decoration:none;">Orbweaver</a></p>
-    </div>
-
     </footer>
-
-    <script>
-        function setLang(lang) {
-            document.querySelectorAll('.lang-switcher button').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            event.target.classList.add('active');
-
-            document.querySelectorAll('[data-lang]').forEach(el => {
-                el.style.display = 'none';
-            });
-
-            document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => {
-                if (el.tagName === 'SPAN' || el.tagName === 'A') {
-                    el.style.display = 'inline';
-                } else {
-                    el.style.display = 'block';
-                }
-            });
-
-            document.documentElement.lang = lang;
-            localStorage.setItem('comboiotreck-lang', lang);
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedLang = localStorage.getItem('comboiotreck-lang');
-            if (savedLang) {
-                setLang(savedLang);
-                document.querySelectorAll('.lang-switcher button').forEach(btn => {
-                    btn.classList.remove('active');
-                    if (btn.textContent === savedLang.toUpperCase()) {
-                        btn.classList.add('active');
-                    }
-                });
-            }
-        });
-    </script>
 </body>
 </html>
