@@ -2,129 +2,207 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="canonical" href="https://portwally.com/Fire/fr/">
-    <title>Fire - Suivi des Feux de Forêt en Temps Réel</title>
-    <meta name="keywords" content="traqueur feux de forêt, app incendies, NASA FIRMS, détection feux, données satellite feux, feux Europe, alertes incendies, notifications push, indice météo feux, EFFIS, iOS app, macOS app">
-    <meta name="description" content="Suivez les feux de forêt actifs en Europe avec les données satellitaires de la NASA en temps réel. Recevez des notifications push pour les feux près de vous.">
-    <link rel="stylesheet" href="../style.css">
+    <title>Fire — Les feux de forêt en Europe, en direct par satellite</title>
+    <meta name="keywords" content="carte des incendies, feux de forêt, alerte incendie, NASA FIRMS, VIIRS, Copernicus EFFIS, indice forêt météo, Portugal, ANEPC, Europe, fumée, app iPhone, app Android">
+    <meta name="description" content="Suivez les feux de forêt dans toute l&#x27;Europe en temps réel grâce aux satellites de la NASA, à Copernicus EFFIS et à la Protection civile portugaise. Recevez une alerte quand un incendie est détecté près de chez vous.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Fire">
+    <meta property="og:title" content="Fire — Les feux de forêt en Europe, en direct par satellite">
+    <meta property="og:description" content="Suivez les feux de forêt dans toute l&#x27;Europe en temps réel grâce aux satellites de la NASA, à Copernicus EFFIS et à la Protection civile portugaise. Recevez une alerte quand un incendie est détecté près de chez vous.">
+    <meta property="og:url" content="https://portwally.com/Fire/fr/">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:image" content="https://portwally.com/Fire/Fire%20Hero%20image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#1d1712">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Public+Sans:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="../site.css">
+    <link rel="icon" type="image/png" href="../Fire Hero image.png">
+    <link rel="alternate" hreflang="en" href="https://portwally.com/Fire/">
+    <link rel="alternate" hreflang="de" href="https://portwally.com/Fire/de/">
+    <link rel="alternate" hreflang="es" href="https://portwally.com/Fire/es/">
+    <link rel="alternate" hreflang="fr" href="https://portwally.com/Fire/fr/">
+    <link rel="alternate" hreflang="it" href="https://portwally.com/Fire/it/">
+    <link rel="alternate" hreflang="pt" href="https://portwally.com/Fire/pt/">
+    <link rel="alternate" hreflang="el" href="https://portwally.com/Fire/el/">
+    <link rel="alternate" hreflang="x-default" href="https://portwally.com/Fire/">
     <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-    <header class="hero">
+    <div class="tape" role="presentation"></div>
+    <header class="wrap top">
+        <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#d9342b"/></linearGradient></defs><path d="M16 2c1.2 5.2 6.6 7.6 8.6 12.6 2.6 6.4-1.6 15.4-8.6 15.4S4.8 23.6 7 17.4c1-2.8 2.8-4.4 3.4-7.4 1.6 1.6 2.2 3.4 2.2 5.4C14.8 12 16.4 7.6 16 2z" fill="url(#fg)"/><path d="M16 17c.6 2.2 3.4 3.4 3.4 6.2a3.4 3.4 0 0 1-6.8 0c0-1.6.8-2.6 1.6-3.6.4 1 .9 1.4 1.4 1.6-.4-1.6-.2-3 .4-4.2z" fill="#fff"/></svg>Fire</a>
         <nav>
-            <div class="logo">Fire</div>
-            <div class="nav-links">
-                <a href="privacy.html">Confidentialité</a>
-                <a href="imprint.html">Mentions Légales</a>
-                <div class="language-selector">
-                    <span>FR</span>
-                    <div class="dropdown">
-                        <a href="../">English</a>
-                        <a href="../de/">Deutsch</a>
-                        <a href="../es/">Español</a>
-                        <a href="../it/">Italiano</a>
-                        <a href="../pt/">Português</a>
-                        <a href="../el/">Ελληνικά</a>
-                    </div>
-                </div>
-            </div>
+            <a href="#screens">Écrans</a>
+            <a href="#settings">Paramètres</a>
+            <a href="privacy.html">Confidentialité</a>
+            <a href="#support">Assistance</a>
+            <span class="lang"><a href="../" hreflang="en">EN</a> · <a href="../de/" hreflang="de">DE</a> · <a href="../es/" hreflang="es">ES</a> · <strong>FR</strong> · <a href="../it/" hreflang="it">IT</a> · <a href="../pt/" hreflang="pt">PT</a> · <a href="../el/" hreflang="el">EL</a></span>
         </nav>
-        <div class="hero-content">
-            <img src="../Fire Hero image.png" alt="Fire App" class="hero-image">
-            <h1>Fire</h1>
-            <p class="tagline">Suivi des Feux de Forêt en Temps Réel</p>
-            <p class="subtitle">Suivez les feux de forêt actifs en Europe avec les données satellitaires de la NASA. Recevez des alertes instantanées lorsque des feux sont détectés près de vous.</p>
-            <div class="store-badges">
-                <a href="https://apps.apple.com/us/app/eu-fires/id6758920580" class="app-store-badge" ping="/ping">
-                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Télécharger sur l'App Store">
-                </a>
-                <a href="https://play.google.com/store/apps/details?id=com.waltertengler.fire" class="google-play-badge" ping="/ping">
-                    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/fr_badge_web_generic.png" alt="Disponible sur Google Play">
-                </a>
-            </div>
-        </div>
     </header>
 
     <main>
-        <section class="features">
-            <h2>Fonctionnalités</h2>
-            <div class="feature-grid">
-                <div class="feature">
-                    <div class="feature-icon">🗺️</div>
-                    <h3>Carte Interactive</h3>
-                    <p>Visualisez les foyers d'incendie sur une carte interactive avec les modes standard, satellite et superposition NASA VIIRS.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">🔔</div>
-                    <h3>Notifications Push</h3>
-                    <p>Recevez des alertes lorsque des feux sont détectés près de votre position. Configurez le rayon d'alerte et les seuils d'intensité.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">📊</div>
-                    <h3>Statistiques</h3>
-                    <p>Consultez les statistiques des feux incluant la distribution d'intensité, les feux par pays et les données de détection satellite.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">🛰️</div>
-                    <h3>Données NASA FIRMS</h3>
-                    <p>Données de feux en temps réel des capteurs VIIRS de la NASA sur les satellites NOAA-20 et Suomi-NPP.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">🌡️</div>
-                    <h3>Indice Forêt Météo</h3>
-                    <p>Superposition de prévision de danger d'incendie EFFIS Copernicus avec l'échelle officielle à 6 classes.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">🌍</div>
-                    <h3>7 Langues</h3>
-                    <p>Disponible en anglais, allemand, espagnol, français, italien, portugais et grec.</p>
-                </div>
+        <section class="wrap hero">
+            <div>
+                <span class="status"><i></i>NASA FIRMS · Copernicus EFFIS · ANEPC</span>
+                <h1>Les feux de forêt de toute l'Europe, sur votre téléphone.</h1>
+                <p class="lede">Fire affiche chaque incendie détecté par les satellites de la NASA, les incendies officiels de la Protection civile portugaise et le danger d'incendie de chaque région. Quand un feu se déclare près de vous, ou près d'un lieu qui compte pour vous, vous êtes alerté.</p>
+                <div class="badges">
+                <a href="https://apps.apple.com/us/app/eu-fires/id6758920580" ping="/ping"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Télécharger dans l'App Store" width="144" height="48"></a>
+                <a href="https://play.google.com/store/apps/details?id=com.waltertengler.fire" class="play" ping="/ping"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/fr_badge_web_generic.png" alt="Disponible sur Google Play" width="181" height="70"></a>
+            </div>
+                <p class="meta">Gratuit · iPhone, iPad, Mac et Android · 20 langues</p>
+            </div>
+            <div class="phone"><img src="../screenshots/web/fr/europe.jpg" alt="Carte de l&#x27;Europe dans Fire avec les incendies actifs et le danger d&#x27;incendie" width="782" height="1700"></div>
+        </section>
+
+        <section class="steps">
+            <ol class="wrap">
+                <li><div class="n">Étape 1</div><h3>Choisissez votre zone</h3><p>Un rayon de 5 à 300 km autour de vous, et les lieux de votre choix, comme une maison de vacances.</p></li>
+                <li><div class="n">Étape 2</div><h3>Les satellites veillent</h3><p>Les satellites VIIRS de la NASA observent l'Europe plusieurs fois par jour. Au Portugal, les données officielles de la Protection civile s'y ajoutent.</p></li>
+                <li><div class="n">Étape 3</div><h3>Recevez l'alerte</h3><p>Une notification avec le pays, la source et la distance de l'incendie, même quand l'app est fermée.</p></li>
+            </ol>
+        </section>
+
+        <section class="sec" id="screens">
+            <div class="wrap">
+            <h2>Les écrans de l'app</h2>
+            <p class="intro">D'un seul foyer au continent entier : ce que voient les satellites, à quel point la météo est dangereuse et où un feu peut aller.</p>
+            <div class="screens">
+                <figure><div class="phone"><img src="../screenshots/web/fr/fire.jpg" alt="Chaque détection en détail" width="782" height="1700" loading="lazy"></div><h3>Chaque détection en détail</h3><p>Où, quel satellite et quel instrument l'ont vue, quand et avec quelle intensité. Les incendies au Portugal indiquent aussi pompiers, véhicules et moyens aériens.</p></figure>
+                <figure><div class="phone"><img src="../screenshots/web/fr/spread.jpg" alt="Où un feu peut aller" width="782" height="1700" loading="lazy"></div><h3>Où un feu peut aller</h3><p>Une prévision de propagation à 1, 3 et 6 heures selon le vent actuel, avec des flèches de vent sur toute la carte.</p></figure>
+                <figure><div class="phone"><img src="../screenshots/web/fr/fwi.jpg" alt="Le danger d&#x27;incendie dans chaque région" width="782" height="1700" loading="lazy"></div><h3>Le danger d'incendie dans chaque région</h3><p>L'indice forêt météo de Copernicus EFFIS sur la carte, selon l'échelle officielle à six classes, de faible à extrême.</p></figure>
+                <figure><div class="phone"><img src="../screenshots/web/fr/satellite.jpg" alt="De vraies images satellite" width="782" height="1700" loading="lazy"></div><h3>De vraies images satellite</h3><p>Passez de la carte au satellite et à la vue nuages de la NASA pour voir panaches de fumée, cicatrices de brûlis et météo.</p></figure>
+                <figure><div class="phone"><img src="../screenshots/web/fr/report.jpg" alt="Signalez un incendie" width="782" height="1700" loading="lazy"></div><h3>Signalez un incendie</h3><p>Choisissez le type, ajoutez une photo et quelques mots. Les autres peuvent confirmer votre signalement ou le marquer comme faux.</p></figure>
+                <figure><div class="phone"><img src="../screenshots/web/fr/stats.jpg" alt="Statistiques par pays" width="782" height="1700" loading="lazy"></div><h3>Statistiques par pays</h3><p>Incendies actifs, intensité et puissance du feu pour toute l'Europe ou un seul pays, avec le Portugal en détail.</p></figure>
+                <figure><div class="phone"><img src="../screenshots/web/fr/settings.jpg" alt="Des alertes quand un feu est proche" width="782" height="1700" loading="lazy"></div><h3>Des alertes quand un feu est proche</h3><p>Activez les alertes incendie, réglez votre rayon et ajoutez les lieux à surveiller.</p></figure>
+                <figure><div class="phone"><img src="../screenshots/web/fr/europe.jpg" alt="Toute l&#x27;Europe sur une carte" width="782" height="1700" loading="lazy"></div><h3>Toute l'Europe sur une carte</h3><p>Chaque foyer vu par les satellites, regroupé quand vous dézoomez. Touchez un bouton à droite pour voir à quoi il sert.</p></figure>
+            </div>
             </div>
         </section>
 
-        <section class="data-sources">
-            <h2>Sources de Données</h2>
-            <div class="sources">
-                <div class="source">
-                    <h3>NASA FIRMS</h3>
-                    <p>Le Fire Information for Resource Management System fournit des données de feux actifs en temps quasi réel à partir des capteurs VIIRS et MODIS.</p>
+        <section class="sec setsec" id="settings">
+            <div class="wrap">
+            <h2>Les paramètres, un par un</h2>
+            <p class="intro">Fire ne vous alerte que pour la zone que vous choisissez. Voici chaque option de l'écran Paramètres et ce qu'elle fait.</p>
+            <nav class="toc" aria-label="Sections des paramètres"><a href="#compte">Compte et Cercle de sécurité</a><a href="#notifications">Notifications</a><a href="#lieux">Mes Lieux et légende de la carte</a><a href="#rayon">Préférences d'alerte</a><a href="#commandes">Commandes de la carte</a><a href="#propagation">Prévision de propagation du feu</a><a href="#apropos">À propos</a></nav>
+            <article class="set" id="compte">
+                <div class="card"><img src="../screenshots/web/fr/set-account.jpg" alt="Paramètres de Fire: Compte et Cercle de sécurité" loading="lazy"></div>
+                <div>
+                    <h3><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Compte et Cercle de sécurité</h3>
+                    <p class="lead">Pas besoin de compte pour voir les incendies ni pour recevoir des alertes.</p>
+                    <dl><div><dt>Se connecter</dt><dd>Avec Apple ou Google. Nécessaire pour signaler un incendie ; les signalements exacts font grandir votre réputation.</dd></div><div><dt>Cercle de sécurité</dt><dd>Partagez votre position avec famille et amis, voyez-les sur la carte et sachez quand l'un d'eux est près d'un incendie.</dd></div></dl>
                 </div>
-                <div class="source">
-                    <h3>EFFIS Copernicus</h3>
-                    <p>Le Système Européen d'Information sur les Feux de Forêt fournit les prévisions de danger d'incendie et l'Indice Forêt Météo.</p>
+            </article>
+            <article class="set" id="notifications">
+                <div class="card"><img src="../screenshots/web/fr/set-notifications.jpg" alt="Paramètres de Fire: Notifications" loading="lazy"></div>
+                <div>
+                    <h3><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4Zm4 4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Notifications</h3>
+                    <p class="lead">Des alertes pilotées par le serveur pour les incendies près de chez vous. Votre point de surveillance et le rayon choisi sont envoyés à notre serveur pour recevoir une notification même quand l'app est fermée.</p>
+                    <dl><div><dt>Alertes incendie</dt><dd>L'interrupteur principal. Au Portugal, les alertes viennent des données officielles de l'ANEPC ; ailleurs, des détections satellite de la NASA, qui doivent apparaître deux fois avant l'envoi d'une alerte.</dd></div><div><dt>Autorisation</dt><dd>Indique si votre téléphone autorise Fire à envoyer des notifications, avec un raccourci pour l'activer.</dd></div></dl>
                 </div>
+            </article>
+            <article class="set" id="lieux">
+                <div class="card"><img src="../screenshots/web/fr/set-places.jpg" alt="Paramètres de Fire: Mes Lieux et légende de la carte" loading="lazy"></div>
+                <div>
+                    <h3><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="11" r="2" fill="currentColor"/></svg></span>Mes Lieux et légende de la carte</h3>
+                    <p class="lead">Surveillez votre domicile même pendant vos vacances.</p>
+                    <dl><div><dt>Mes Lieux</dt><dd>Ajoutez d'autres lieux que votre position, comme la maison de vos parents ou une maison de vacances, chacun avec son rayon. Vous recevez des alertes pour eux où que vous soyez.</dd></div><div><dt>Légende de la carte</dt><dd>Ce que signifient chaque couleur et chaque symbole de la carte.</dd></div></dl>
+                </div>
+            </article>
+            <article class="set" id="rayon">
+                <div class="card"><img src="../screenshots/web/fr/set-radius.jpg" alt="Paramètres de Fire: Préférences d&#x27;alerte" loading="lazy"></div>
+                <div>
+                    <h3><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></span>Préférences d'alerte</h3>
+                    <p class="lead">Les notifications se déclenchent pour les incendies dans ce rayon autour de votre point de surveillance.</p>
+                    <dl><div><dt>Rayon d'alerte<small>5 à 300 km</small></dt><dd>Le cercle autour de votre point de surveillance, par pas de 5 km.</dd></div><div><dt>Mettre à jour ma position automatiquement</dt><dd>Le point de surveillance vous suit dès que vous vous déplacez de plus de 2 km.</dd></div><div><dt>Son d'alerte</dt><dd>Choisissez le son des notifications de Fire.</dd></div></dl>
+                </div>
+            </article>
+            <article class="set" id="commandes">
+                <div class="card"><img src="../screenshots/web/fr/set-controls.jpg" alt="Paramètres de Fire: Commandes de la carte" loading="lazy"></div>
+                <div>
+                    <h3><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="8" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="16" r="1.5" fill="currentColor"/></svg></span>Commandes de la carte</h3>
+                    <p class="lead">Aide-mémoire pour les boutons situés sur le bord droit de la carte.</p>
+                    <dl><div><dt>Ma position</dt><dd>Centre la carte sur l'endroit où vous êtes.</dd></div><div><dt>Rayon d'alerte</dt><dd>Affiche ou masque le cercle de votre zone d'alerte.</dd></div><div><dt>Prévision de propagation</dt><dd>Projette comment chaque feu peut se propager dans les prochaines heures, selon le vent et la météo.</dd></div><div><dt>Couche de vent</dt><dd>Direction et vitesse du vent en temps réel sur la carte.</dd></div><div><dt>Risque incendie IPMA<small>Portugal</small></dt><dd>La carte quotidienne officielle du risque incendie de l'IPMA.</dd></div><div><dt>Surface brûlée</dt><dd>Les terrains déjà brûlés lors d'incendies récents.</dd></div><div><dt>Actualiser</dt><dd>Télécharge à nouveau toutes les données d'incendies, tout de suite.</dd></div><div><dt>Signaler un incendie</dt><dd>Envoyez un signalement pour un incendie que vous voyez.</dd></div></dl>
+                </div>
+            </article>
+            <article class="set" id="propagation">
+                <div class="card"><img src="../screenshots/web/fr/set-spread.jpg" alt="Paramètres de Fire: Prévision de propagation du feu" loading="lazy"></div>
+                <div>
+                    <h3><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="13" cy="12" rx="8" ry="5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="12" r="1.8" fill="currentColor"/></svg></span>Prévision de propagation du feu</h3>
+                    <p class="lead">Comment la prévision de la carte est calculée.</p>
+                    <dl><div><dt>Modèle de propagation elliptique</dt><dd>Fondé sur la recherche publiée sur les feux de forêt (Alexander 1985, Anderson 1983). Le feu avance le plus vite sous le vent (front), plus lentement sur les flancs et le plus lentement contre le vent.</dd></div><div><dt>Forme de l'ellipse</dt><dd>Plus le vent est fort, plus l'ellipse s'allonge : presque ronde par temps calme, une longue goutte par vent fort.</dd></div><div><dt>Données météo</dt><dd>Vent, humidité et humidité du sol viennent en direct d'Open-Meteo. C'est une estimation : le relief et la végétation comptent aussi.</dd></div></dl>
+                </div>
+            </article>
+            <article class="set" id="apropos">
+                <div class="card"><img src="../screenshots/web/fr/set-about.jpg" alt="Paramètres de Fire: À propos" loading="lazy"></div>
+                <div>
+                    <h3><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11v6M12 7.5v.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>À propos</h3>
+                    <p class="lead">D'où viennent les données.</p>
+                    <dl><div><dt>Version</dt><dd>La version installée de l'app.</dd></div><div><dt>Sources de données</dt><dd>Des liens vers NASA FIRMS, Copernicus EFFIS, l'ANEPC et Open-Meteo.</dd></div></dl>
+                </div>
+            </article>
             </div>
         </section>
 
-        <section class="requirements">
-            <h2>Configuration Requise</h2>
-            <ul>
-                <li>iOS 18.0 ou ultérieur</li>
-                <li>iPadOS 18.0 ou ultérieur</li>
-                <li>macOS 15.0 ou ultérieur</li>
-                <li>Android 8.0 ou ultérieur</li>
-            </ul>
+        <section class="sec band">
+            <div class="wrap">
+            <h2>D'où viennent les données</h2>
+            <p class="intro">Des sources scientifiques et officielles publiques, consultées automatiquement.</p>
+            <div class="grid">
+                <div><b>NASA FIRMS</b><p>Les incendies actifs vus par les capteurs VIIRS des satellites NOAA-20 et NOAA-21, en général environ 3 heures après chaque passage.</p></div>
+                <div><b>Copernicus EFFIS</b><p>Le Système européen d'information sur les feux de forêt : l'indice forêt météo et les surfaces brûlées.</p></div>
+                <div><b>ANEPC</b><p>L'Autorité nationale des urgences et de la protection civile du Portugal : les incendies officiels avec pompiers, véhicules et moyens aériens.</p></div>
+                <div><b>IPMA</b><p>L'Institut portugais de la mer et de l'atmosphère : la carte quotidienne du risque incendie au Portugal.</p></div>
+                <div><b>Open-Meteo</b><p>Vent, humidité et humidité du sol en direct pour la prévision de propagation et la couche de vent.</p></div>
+                <div><b>Communauté</b><p>Les signalements d'incendie des utilisateurs, que d'autres peuvent confirmer ou marquer comme faux.</p></div>
+            </div>
+            <p class="notice">Fire est fournie à titre d'information et ne remplace pas les canaux officiels. En cas d'urgence, appelez le <strong>112</strong>.</p>
+            </div>
+        </section>
+
+        <section class="sec" id="support">
+            <div class="wrap two">
+                <div><h2>Configuration requise</h2><ul><li>iOS 18.6 ou ultérieur</li><li>iPadOS 18.6 ou ultérieur</li><li>macOS 15.6 ou ultérieur</li><li>Android 8.0 ou ultérieur</li></ul></div>
+                <div><h2>Assistance</h2><p>Une question, une remarque ? Écrivez à <a href="mailto:walter.tengler@gmail.com">walter.tengler@gmail.com</a>.</p><p>Pas besoin de compte pour voir les incendies ou recevoir des alertes. Votre position ne quitte l'appareil que lorsque les alertes sont activées.</p></div>
+            </div>
         </section>
     </main>
 
     <footer>
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="privacy.html">Politique de Confidentialité</a>
-                <a href="imprint.html">Mentions Légales</a>
+        <div class="wrap">
+            <nav class="fcols" aria-label="Toutes les apps">
+                <div>
+                    <h4>Utilitaires et création sur Mac</h4>
+                    <p><a href="../../CyanHero/">CyanHero</a><a href="../../cianodose/">CianoDose</a><a href="../../Aichive/">Aichive</a><a href="../../coresdoamor/">Cores do Amor</a><a href="../../FCPXClean/">Render Sweep</a><a href="../../EasyDup/">EasyDup</a><a href="../../ExifEasy/">ExifEasy</a><a href="../../File%20Vortex/">File Vortex</a><a href="../../SlimPix/">SlimPix</a><a href="../../Scanora/">Scanora</a><a href="../../Adsensemonitor/">AdSense Monitor</a><a href="../../Wallys%20Manager/">Wally&#x27;s Manager</a><a href="../../Screen2Store/">Screen2Store</a></p>
+                    <h4>Rétro sur Mac</h4>
+                    <p><a href="../../RetroTV/">Retro TV</a><a href="../../RetroTube/">Retro Tube</a><a href="../../RetroGraphicsConverter/">Retro Graphics</a><a href="../../Bitpast/">BitPast</a><a href="../../GSRemap/">GS Remap</a><a href="../../AppleIIASCIIArt/">1977 ASCII Art</a><a href="../../RetroBrowse/">Retro Browse</a><a href="../../EmuBuddy/">EmuBuddy</a><a href="../../Demos/">IIgs Demos</a></p>
+                </div>
+                <div>
+                    <h4>Portugal</h4>
+                    <p><a href="../../Alerta/">Alerta</a><a href="../../Bomba/">Bomba</a><a href="../../Comboiotreck/">Comboiotreck</a><a href="../../climaviva/">Clima Viva</a><a href="../../Fluvio/">Fluvio</a><a href="../../Fugiu/">Fugiu!</a><a href="../../Pibup/">PIBUP</a><a href="../../CertificadoEnergetico/">Certificado Energético</a><a href="../../SOSIberico/">SOS Ibérica</a><a href="../../Cuida24/">Cuida24</a></p>
+                    <h4>Europe et monde</h4>
+                    <p><a href="../../EUEnergyMonitor/">EU Energy Monitor</a><a href="../../Terramoto/">Terramoto</a><a href="../../Bomba/abastece.html">Abastece</a><a href="../../MissileTag/">Missile Tag</a></p>
+                </div>
+                <div>
+                    <h4>Outils et planification</h4>
+                    <p><a href="../../Sobrium/">Sobrium</a><a href="../../emergengy-reminder/">Emergency Reminder</a></p>
+                    <h4>Jeux</h4>
+                    <p><a href="../../Flipside/">Flipside</a><a href="../../MilkyWaySim/">Milky Way Sim</a></p>
+                </div>
+                <div>
+                    <h4>Apple IIgs</h4>
+                    <p><a href="../../TheCans/">The Cans</a><a href="../../64can/">C64Can</a><a href="../../petcan/">PETCan</a><a href="../../vic20can/">VIC20Can</a><a href="../../zx81can/">ZX81Can</a><a href="../../128Can/">C128Can</a><a href="../../5200can/">5200Can</a><a href="../../2600Can/">2600Can</a><a href="../../GSLauncher/">GSLauncher</a><a href="../../GSCommander/">GS Commander</a><a href="../../MegaconvertGS/">MegaconvertGS</a><a href="../../Conquer-GS/">Conquer GS</a><a href="../../Conquer3/">Conquer 3: Sandstorm</a><a href="../../Conquer4/">Conquer 4: Mirage</a><a href="../../warcon/">WARCON</a><a href="../../iron-front/">Iron Front</a><a href="../../orbweaver/">Orbweaver</a><a href="../../GTApple/">Grand Theft Apple</a><a href="../../Terra%20Incognita/">Terra Incognita</a><a href="../../Gaivota/">GAIVOTA</a><a href="../../Theos/">Theos</a><a href="../../TenthSun/">Tenth Sun</a><a href="../../Hyperhaul/">Hyperhaul</a><a href="../../TileTown/">TileTown</a><a href="../../TileTown%202/">TileTown 2</a></p>
+                </div>
+            </nav>
+            <div class="fbottom">
+                <div><a href="#support">Assistance</a><a href="privacy.html">Politique de confidentialité</a><a href="imprint.html">Mentions légales</a><a href="../../">Toutes les apps</a></div>
+                <div>© 2026 Walter Tengler. Tous droits réservés.</div>
             </div>
-            <div class="footer-links" style="margin-top: 15px;">
-                <a href="../../index.html">Retro Graphics Converter</a>
-                <a href="../../Bitpast/">BitPast</a>
-                <a href="../../CyanHero/">CyanHero</a>
-                <a href="../../coresdoamor/">Cores do Amor</a>
-                <a href="../../EasyDup/">EasyDup</a>
-                <a href="../../ExifEasy/">ExifEasy</a>
-                <a href="../../File Vortex/">File Vortex</a>
-            </div>
-            <p>&copy; 2026 Walter Tengler. Tous droits réservés.</p>
-            <p class="disclaimer">Les données de feux sont fournies par NASA FIRMS et EFFIS Copernicus. Cette application est uniquement à des fins d'information et ne doit pas être utilisée comme seule source pour les décisions d'urgence.</p>
+            <p class="disclaimer">Données fournies par NASA FIRMS, Copernicus EFFIS, l'ANEPC, l'IPMA et Open-Meteo. Cette app est fournie à titre d'information et ne doit pas être la seule source pour des décisions d'urgence.</p>
         </div>
     </footer>
 </body>
