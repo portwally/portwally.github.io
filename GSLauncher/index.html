@@ -88,6 +88,10 @@
         <p class="dropcap">The Finder is good at finding things, but most days you want the same handful of programs: the file manager, the picture converter, the game you cannot leave alone. To get to them you open a disk, open a folder, open another folder and double-click. GSLauncher puts them in one window instead. Click an icon, and the program starts. Quit the program, and you are back at the launcher, ready for the next one.</p>
         <p>It can be the first thing you see when the computer starts. Set it as the startup application and GS/OS opens it in place of the Finder; the Finder is one menu item away. Nothing about your programs has to change, and nothing is copied: a slot only remembers where the program is.</p>
 
+        <h2>New in 1.3</h2>
+        <p><b>Icons in Find Apps.</b> The list of programs Find Apps has found shows each one with its small Finder icon and the name its slot will have, beside its path (Fig.&nbsp;3). <b>Show Numbers.</b> A new item in the View menu hides the key numbers in the slots, for a tidier window; the keys still work. <b>A faster start.</b> GSLauncher reads each disk&rsquo;s Icons folder once for all its slots, so the icons of a full page load in less than half the time. <b>A full page fits.</b> With more than 15 slots the window shows six narrower ones in a row, so all 18 are on the screen.</p>
+        <p>And some fixes: Remove Missing Slots removes every missing slot at once; the slots file is written beside the old one first, so a full or locked disk never loses it; names can no longer break the file; and a file holding more than GSLauncher can keep is saved as <i>Launcher.Old</i> before it is written again.</p>
+
         <h2>Click, and it starts</h2>
         <p>Each slot shows the program&rsquo;s own icon, taken from the Finder&rsquo;s icon files in the program&rsquo;s folder or on its disk, so it looks the way it does in the Finder. A program with no icon gets a plain one. Under the icon is its name, and under that a line you can choose: the date of the file, when you last started the program from the launcher, or how many times you have started it.</p>
         <p>GS/OS applications and ProDOS 8 programs both work, and both come back to the launcher when they quit. The first nine slots of a page can be started from the keyboard too: press <kbd>1</kbd> for the first, <kbd>2</kbd> for the second, and so on. If a program has been moved or deleted, its icon is dimmed and says &ldquo;not found&rdquo; instead of failing when you click.</p>
@@ -103,12 +107,12 @@
             </figure>
             <figure>
                 <div class="monitor"><div class="glass">
-                    <img src="img/find2.png" width="640" height="400" alt="The Find Apps window listing the applications found, each with a check box, and a scroll bar beside the list" loading="lazy">
+                    <img src="img/find2.png" width="640" height="400" alt="The Find Apps window listing the applications found, each with a check box, its small icon, its name and its path, and a scroll bar beside the list" loading="lazy">
                 </div></div>
-                <figcaption><b>Fig. 3</b> Step two: the programs it found, each with a check box.</figcaption>
+                <figcaption><b>Fig. 3</b> Step two: the programs it found, each with its icon and name.</figcaption>
             </figure>
         </div>
-        <p>It lists every GS/OS application and ProDOS 8 program it finds, with its path, and a scroll bar takes you through a long list. Check the ones you want and click <i>Add Selected</i>. The System folder and ProDOS itself are left out, and a program already in the launcher is not added twice. You can do all this again at any time with Find Apps in the File menu.</p>
+        <p>It lists every GS/OS application and ProDOS 8 program it finds, with its small Finder icon, the name its slot will have and its path, and a scroll bar takes you through a long list. Check the ones you want and click <i>Add Selected</i>. The System folder and ProDOS itself are left out, and a program already in the launcher is not added twice. You can do all this again at any time with Find Apps in the File menu.</p>
 
         <h2>Slots, your way</h2>
         <p>Add App asks for a program in the usual file dialog. To change what you have, choose Edit Slots: a click now picks a slot, with a frame round it, instead of starting it. Then Change Slot gives it another program, Rename Slot changes the name under the icon, Remove Slot takes it out, and Move Left and Move Right change the order. Choose Edit Slots again, or press <kbd>Escape</kbd>, to go back to starting programs.</p>
@@ -129,7 +133,7 @@
         <p>Remove Missing Slots tidies up after you have moved or deleted programs: it removes every slot on the page whose program is gone.</p>
 
         <h2>Pages</h2>
-        <p>One window is plenty for ten programs, but not for forty. The Page menu adds pages: up to four, each with its own name and up to eighteen slots. As soon as there is a second page, tabs appear across the top of the window. Click a tab, or press <kbd>Tab</kbd>, to change page. Rename Page changes a name, Remove Page removes the page and its slots (never the programs themselves), and Move Slot to Next Page sends the picked slot to the next page.</p>
+        <p>One window is plenty for ten programs, but not for forty. The Page menu adds pages: up to four, each with its own name and up to eighteen slots. A page with more than fifteen slots shows six narrower ones in a row, so all eighteen fit. As soon as there is a second page, tabs appear across the top of the window. Click a tab, or press <kbd>Tab</kbd>, to change page. Rename Page changes a name, Remove Page removes the page and its slots (never the programs themselves), and Move Slot to Next Page sends the picked slot to the next page.</p>
         <figure>
             <div class="monitor"><div class="glass">
                 <img src="img/pages.png" width="640" height="400" alt="GSLauncher with two tabs, Tools and Games, the Tools page shown with three programs and how many times each was started" loading="lazy">
@@ -138,7 +142,7 @@
         </figure>
 
         <h2>How often, and when</h2>
-        <p>Every time you start a program from the launcher, GSLauncher counts it and notes the time. The View menu chooses what the line under each name shows: <i>Show File Date</i>, <i>Show Last Used</i> or <i>Show Launch Count</i>. It remembers your choice. The date of the file is handy if you write programs yourself: it shows at a glance that the new build has arrived.</p>
+        <p>Every time you start a program from the launcher, GSLauncher counts it and notes the time. The View menu chooses what the line under each name shows: <i>Show File Date</i>, <i>Show Last Used</i> or <i>Show Launch Count</i>. It remembers your choice. <i>Show Numbers</i> hides or shows the key numbers in the slots. The date of the file is handy if you write programs yourself: it shows at a glance that the new build has arrived.</p>
 
         <h2>Start it with the computer</h2>
         <p>Open the Control Panel, choose Set Start, then Select Application, and pick GSLauncher. From then on GS/OS starts GSLauncher when the machine starts. Quit to Finder in the File menu goes to the Finder whenever you want it.</p>
@@ -173,6 +177,7 @@
             <h3>Launcher.Slots</h3>
             <table>
                 <tr><td><kbd>@view=2</kbd></td><td>What the third line shows: 0 file date, 1 last used, 2 launch count</td></tr>
+                <tr><td><kbd>@numbers=1</kbd></td><td>Show Numbers: 1 the key numbers show, 0 they don&rsquo;t</td></tr>
                 <tr><td><kbd>[Tools]</kbd></td><td>A page; the slots below it belong to it</td></tr>
                 <tr><td><kbd>Name=*:Folder:Program</kbd></td><td>A slot: its name, and the path of the program</td></tr>
                 <tr><td><kbd>|42|10 Nov 09:56</kbd></td><td>After the path: launches, and the last time (written by GSLauncher)</td></tr>
