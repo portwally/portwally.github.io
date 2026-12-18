@@ -393,13 +393,13 @@ dialog.lb button{font:600 15px var(--fh);letter-spacing:.1em;text-transform:uppe
     <header class="strip">
       <a class="back" href="../"><span aria-hidden="true">&larr;</span> All apps</a>
       <nav aria-label="On this page">
-        <a href="#box">The box</a><a href="#fig1">Fig. 1</a><a href="#notes">Notes</a><a href="#schedules">Schedules</a><a href="#sheets">Detail sheets</a><a href="#spec">Specification</a><a href="#index">Drawing index</a>
+        <a href="#box">The box</a><a href="#fig1">Fig. 1</a><a href="#update">Rev 1.1</a><a href="#notes">Notes</a><a href="#schedules">Schedules</a><a href="#sheets">Detail sheets</a><a href="#spec">Specification</a><a href="#index">Drawing index</a>
       </nav>
     </header>
 
     <main id="main">
     <div class="mast zone" data-zone="A">
-      <p class="kicker">City Planning Office &middot; Apple IIgs &middot; Dwg TT-001 &middot; Rev 1</p>
+      <p class="kicker">City Planning Office &middot; Apple IIgs &middot; Dwg TT-001 &middot; Rev 1.1</p>
       <h1><span class="word">TileTown</span><svg class="delta" viewBox="0 0 100 90" aria-hidden="true"><polygon points="50,5 96,86 4,86" fill="none" stroke="#ff8f7d" stroke-width="6" stroke-linejoin="round"/><text x="50" y="79" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="56" fill="#ff8f7d">1</text></svg></h1>
       <div class="mast-grid">
         <div>
@@ -412,7 +412,7 @@ dialog.lb button{font:600 15px var(--fh);letter-spacing:.1em;text-transform:uppe
           </div>
           <div class="dlbtn">
             <a class="btn" href="TileTown.zip" download ping="/ping">Download TileTown <span aria-hidden="true">&darr;</span></a>
-            <span class="dsz">800K ProDOS disk, zipped, 93&nbsp;KB</span>
+            <span class="dsz">800K ProDOS disk, zipped, 100&nbsp;KB</span>
           </div>
           <p>Write it to a 3.5" floppy, put it on your IIgs's hard disk, or boot it in an emulator. Want buildings that stand up from the map? See <a href="../TileTown%202/">TileTown 2</a>.</p>
         </div>
@@ -485,9 +485,45 @@ dialog.lb button{font:600 15px var(--fh);letter-spacing:.1em;text-transform:uppe
       </figure>
     </section>
 
-    <!-- ===== General notes ===== -->
-    <section class="zone" data-zone="C" id="notes" aria-labelledby="h-notes">
+    <!-- ===== Revision 1.1 ===== -->
+    <section class="zone" data-zone="C" id="update" aria-labelledby="h-upd">
       <div class="dt"><div class="bub" aria-hidden="true"><b>2</b><i>TT</i></div>
+        <div class="dt-t"><h2 id="h-upd">Revision 1.1</h2><p>The December 2026 update &middot; free, like the rest</p></div></div>
+      <p class="intro">A skyline, a waterfront that moves, seven landmarks to earn, and a builder's preview with Undo. Load your old cities: they carry straight over.</p>
+      <div class="pair">
+        <figure>
+          <div class="mount"><div class="pic"><img src="screens/skyline-before.png" width="960" height="640" loading="lazy" alt="A downtown before the update: blocks of single-lot offices and flats by the sea."></div></div>
+          <figcaption class="cap"><b>Fig. 2</b> - Downtown, before</figcaption>
+        </figure>
+        <div class="swap" aria-hidden="true">
+          <kbd class="key">1.1</kbd>
+          <svg viewBox="0 0 64 18"><g fill="none" stroke="#eaf4ff" stroke-width="1.5"><path d="M4 9h54m-6-5 6 5-6 5"/></g></svg>
+          <span class="pencil">the same blocks</span>
+        </div>
+        <figure>
+          <div class="mount"><div class="pic"><img src="screens/skyline-after.png" width="960" height="640" loading="lazy" alt="The same downtown after the update: glass skyscrapers and apartment towers rising over two lots each."></div></div>
+          <figcaption class="cap"><b>Fig. 3</b> - Downtown, after: skyscrapers and apartment towers</figcaption>
+        </figure>
+      </div>
+      <ol class="notes" style="margin-top:28px">
+        <li><b>A skyline.</b> At the top level two office lots can join into one of three skyscrapers, two home lots into one of two apartment towers. Homes, shops and factories now have four designs at every size.</li>
+        <li><b>A waterfront in motion.</b> A crane works on every lot that's going up, smoke rises from the big factories, light plays on the water and the runway lights chase. Pause freezes it all.</li>
+        <li><b>Seven landmarks to earn:</b> a Mayor's House at 500 people, then a town hall, library, museum, university, monument and the Grand Tower at 50,000. They're free and raise the land value around them. City &gt; Rewards, or press R.</li>
+        <li><b>Look before you build.</b> A green frame means the tool can build there, red means it can't. Hold the button to see a road, a zone or a demolition before it's paid for; drag to stretch it, and the status line adds up the bill. Esc cancels.</li>
+        <li><b>Undo:</b> U or Z takes back the last build or demolition, money and all.</li>
+        <li><b>Fast is faster:</b> two whole simulation steps every turn.</li>
+      </ol>
+      <ul class="gal" style="margin-top:30px">
+        <li><a href="screens/waterfront.gif" data-lb><div class="mount"><div class="pic"><img src="screens/waterfront.gif" width="960" height="640" loading="lazy" alt="An animated harbour town: a crane on a lot under construction, factory smoke, glinting water and blinking runway lights."></div></div><p class="cap"><b>U-01</b> - The waterfront, moving</p></a></li>
+        <li><a href="screens/rewards.png" data-lb><div class="mount"><div class="pic"><img src="screens/rewards.png" width="960" height="640" loading="lazy" alt="The City rewards screen: seven landmarks with the population each needs, some built, some ready to place, some locked."></div></div><p class="cap"><b>U-02</b> - City rewards: grow, then place a landmark</p></a></li>
+        <li><a href="screens/landmarks.png" data-lb><div class="mount"><div class="pic"><img src="screens/landmarks.png" width="960" height="640" loading="lazy" alt="A district with all seven landmarks among office towers: the Mayor's House, town hall, library, museum, university, monument and Grand Tower."></div></div><p class="cap"><b>U-03</b> - All seven landmarks in one district</p></a></li>
+        <li><a href="screens/construction.png" data-lb><div class="mount"><div class="pic"><img src="screens/construction.png" width="960" height="640" loading="lazy" alt="A road being dragged across a river as a bridge, a green frame under the pointer, the status line showing the total, $210, and Esc to cancel."></div></div><p class="cap"><b>U-04</b> - The preview: a bridge, $210 all told</p></a></li>
+      </ul>
+    </section>
+
+    <!-- ===== General notes ===== -->
+    <section class="zone" data-zone="D" id="notes" aria-labelledby="h-notes">
+      <div class="dt"><div class="bub" aria-hidden="true"><b>3</b><i>TT</i></div>
         <div class="dt-t"><h2 id="h-notes">General notes</h2><p>What the mayor's job takes</p></div></div>
       <div class="prose">
         <p>Houses go up. Shops open. Cars fill the streets. Then factories bring jobs, and smoke. Busy roads bring customers, and jams. Cheap land breeds crime, so you build a police station. Taxes pay for it all - <b>but raise them too far and people stop coming.</b></p>
@@ -513,8 +549,8 @@ dialog.lb button{font:600 15px var(--fh);letter-spacing:.1em;text-transform:uppe
     </section>
 
     <!-- ===== Schedules ===== -->
-    <section class="zone" data-zone="D" id="schedules" aria-labelledby="h-sched">
-      <div class="dt"><div class="bub" aria-hidden="true"><b>3</b><i>TT</i></div>
+    <section class="zone" data-zone="E" id="schedules" aria-labelledby="h-sched">
+      <div class="dt"><div class="bub" aria-hidden="true"><b>4</b><i>TT</i></div>
         <div class="dt-t"><h2 id="h-sched">Schedules</h2><p>Rates, goals and levels, as set in the game</p></div></div>
       <div class="sched">
         <div>
@@ -589,8 +625,8 @@ dialog.lb button{font:600 15px var(--fh);letter-spacing:.1em;text-transform:uppe
     </section>
 
     <!-- ===== Detail sheets (gallery) ===== -->
-    <section class="zone" data-zone="E" id="sheets" aria-labelledby="h-sheets">
-      <div class="dt"><div class="bub" aria-hidden="true"><b>4</b><i>TT</i></div>
+    <section class="zone" data-zone="F" id="sheets" aria-labelledby="h-sheets">
+      <div class="dt"><div class="bub" aria-hidden="true"><b>5</b><i>TT</i></div>
         <div class="dt-t"><h2 id="h-sheets">Detail sheets</h2><p>Screens from the game &middot; click to enlarge</p></div></div>
       <ul class="gal">
         <li><a href="screens/tornado.png" data-lb><div class="mount"><div class="pic"><img src="screens/tornado.png" width="960" height="640" loading="lazy" alt="A tornado tearing through a town, wrecking what it passes."></div></div><p class="cap"><b>D-01</b> - Tornado! It wrecks whatever it passes</p></a></li>
@@ -603,8 +639,8 @@ dialog.lb button{font:600 15px var(--fh);letter-spacing:.1em;text-transform:uppe
     </section>
 
     <!-- ===== Specification ===== -->
-    <section class="zone" data-zone="F" id="spec" aria-labelledby="h-spec">
-      <div class="dt"><div class="bub" aria-hidden="true"><b>5</b><i>TT</i></div>
+    <section class="zone" data-zone="G" id="spec" aria-labelledby="h-spec">
+      <div class="dt"><div class="bub" aria-hidden="true"><b>6</b><i>TT</i></div>
         <div class="dt-t"><h2 id="h-spec">Specification</h2><p>What you need to run TileTown</p></div></div>
       <div class="spec-wrap">
         <div>
@@ -632,7 +668,7 @@ dialog.lb button{font:600 15px var(--fh);letter-spacing:.1em;text-transform:uppe
           </div>
           <div class="dlbtn">
             <a class="btn" href="TileTown.zip" download ping="/ping">Download TileTown <span aria-hidden="true">&darr;</span></a>
-            <span class="dsz">Free &middot; 800K ProDOS disk, zipped, 93&nbsp;KB</span>
+            <span class="dsz">Free &middot; 800K ProDOS disk, zipped, 100&nbsp;KB</span>
           </div>
           <p class="spec-note">The sequel, <a href="../TileTown%202/">TileTown 2</a>, draws the city in 3D and needs an 8&nbsp;MB IIgs with an accelerator.</p>
         </div>
@@ -646,8 +682,8 @@ dialog.lb button{font:600 15px var(--fh);letter-spacing:.1em;text-transform:uppe
     </section>
 
     <!-- ===== Drawing index ===== -->
-    <section class="zone" data-zone="G" id="index" aria-labelledby="h-idx">
-      <div class="dt"><div class="bub" aria-hidden="true"><b>6</b><i>TT</i></div>
+    <section class="zone" data-zone="H" id="index" aria-labelledby="h-idx">
+      <div class="dt"><div class="bub" aria-hidden="true"><b>7</b><i>TT</i></div>
         <div class="dt-t"><h2 id="h-idx">Drawing index</h2><p>Related drawings &middot; more Apple IIgs software by Walter Tengler</p></div></div>
       <ul class="idx">
         <li class="feat"><a class="dwg" href="../TileTown%202/"><span class="ico"><img src="../assets/icons/tiletown2.png" alt="" width="64" height="64" loading="lazy"></span><span><span class="no">Dwg 01 &middot; Rev 2</span><span class="t">TileTown 2</span><span class="d">The isometric sequel, for an 8 MB IIgs with an accelerator - try the free demo</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
@@ -666,7 +702,7 @@ dialog.lb button{font:600 15px var(--fh);letter-spacing:.1em;text-transform:uppe
     </section>
     </main>
 
-    <footer class="zone" data-zone="H" aria-label="Title block">
+    <footer class="zone" data-zone="I" aria-label="Title block">
       <div class="tb">
         <div class="proj"><small>Project</small><span>TileTown</span></div>
         <div><small>Drawing</small><span>City plan</span></div>
