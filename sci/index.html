@@ -8,9 +8,9 @@
 <link rel="alternate" hreflang="de" href="https://portwally.com/sci/de/">
 <link rel="alternate" hreflang="es" href="https://portwally.com/sci/es/">
 <link rel="alternate" hreflang="x-default" href="https://portwally.com/sci/">
-<meta name="description" content="Interactive maps and models built from open data: storm Kristin (2026), the Pedrógão Grande fires (2017), the OCEANOS ocean circulation simulator, the Iberian Peninsula in statistics and the Maré tsunami simulation.">
-<meta property="og:title" content="Science · Five figures from open data">
-<meta property="og:description" content="A storm, a wildfire, the ocean's overturning circulation, the Iberian Peninsula in numbers and a tsunami scenario, as interactive figures.">
+<meta name="description" content="Interactive maps and models built from open data: storm Kristin (2026), the Pedrógão Grande fires (2017), the OCEANOS ocean circulation simulator, the Iberian Peninsula in statistics, the Maré tsunami simulation and Portugal in Prices, on prices before and after the euro.">
+<meta property="og:title" content="Science · Six figures from open data">
+<meta property="og:description" content="A storm, a wildfire, the ocean's overturning circulation, the Iberian Peninsula in numbers, a tsunami scenario and prices before and after the euro, as interactive figures.">
 <meta property="og:image" content="https://portwally.com/sci/img/kristin.jpg">
 <meta property="og:url" content="https://portwally.com/sci/">
 <meta property="og:locale" content="en_GB">
@@ -83,14 +83,14 @@ td a{color:var(--link);text-decoration:none;font-weight:600}
 <div class="run"><span>portwally · Open Data Notebooks</span><span class="r"><span>Vol. 1 · 2026 · portwally.com/sci</span><span class="lang"><b>EN</b> <a href="pt/" hreflang="pt-PT" lang="pt-PT">PT</a> <a href="de/" hreflang="de" lang="de">DE</a> <a href="es/" hreflang="es" lang="es">ES</a></span></span></div>
 
 <div class="type">Collection · Interactive figures</div>
-<h1>Five figures from open data: a storm, a wildfire, the ocean's overturning circulation, the Iberian Peninsula in numbers, and a tsunami on the Portuguese coast</h1>
+<h1>Six figures from open data: a storm, a wildfire, the ocean's overturning circulation, the Iberian Peninsula in numbers, a tsunami on the Portuguese coast, and prices before and after the euro</h1>
 <div class="auth">Walter Tengler<sup>1</sup></div>
 <div class="aff"><sup>1</sup>portwally.com, Portugal</div>
 <div class="dates">Collection opened 2026 · Updated as projects are added · Each figure below is interactive: open it to explore</div>
 
 <section class="abstract"><h2>Abstract</h2>
-<p>This collection gathers interactive maps and models built entirely from open data. Two are reconstructions of single events in Portugal: the windstorm and floods of January–April 2026 (<a class="cite" href="#s2">§2</a>) and the Pedrógão Grande fires of 17 June 2017 (<a class="cite" href="#s3">§3</a>). One is an educational simulator of the Atlantic Meridional Overturning Circulation (<a class="cite" href="#s4">§4</a>). One renders official statistics of Portugal and Spain as a hexagonal strategy-game map (<a class="cite" href="#s5">§5</a>). The last floods the Portuguese coast in 3D with a hypothetical tsunami (<a class="cite" href="#s6">§6</a>). Every figure lists its sources; Table 1 summarises data and methods.</p>
-<p class="kw"><b>Keywords</b> · storm reconstruction · wildfire spread · AMOC · reduced-order model · official statistics · story maps · tsunami · shallow-water model</p>
+<p>This collection gathers interactive maps and models built entirely from open data. Two are reconstructions of single events in Portugal: the windstorm and floods of January–April 2026 (<a class="cite" href="#s2">§2</a>) and the Pedrógão Grande fires of 17 June 2017 (<a class="cite" href="#s3">§3</a>). One is an educational simulator of the Atlantic Meridional Overturning Circulation (<a class="cite" href="#s4">§4</a>). One renders official statistics of Portugal and Spain as a hexagonal strategy-game map (<a class="cite" href="#s5">§5</a>). One floods the Portuguese coast in 3D with a hypothetical tsunami (<a class="cite" href="#s6">§6</a>). The last asks whether prices in Portugal jumped when the euro arrived (<a class="cite" href="#s7">§7</a>). Every figure lists its sources; Table 1 summarises data and methods.</p>
+<p class="kw"><b>Keywords</b> · storm reconstruction · wildfire spread · AMOC · reduced-order model · official statistics · story maps · tsunami · shallow-water model · consumer prices</p>
 </section>
 
 <div class="cols">
@@ -126,6 +126,11 @@ td a{color:var(--link);text-decoration:none;font-weight:600}
     <figcaption><b>Figure 5.</b> A simulated wave reaching the Lisbon waterfront at Cais das Colunas after a magnitude 8.5 earthquake south-west of Cape São Vicente. The camera can fly the whole mainland coast, about 812 km from the Minho to the Guadiana, as well as the Azores and Madeira.<br><a class="open" href="../tsunami/">Open interactive figure →</a></figcaption></figure>
   <p>An illustrative model, not a hazard forecast. A shallow-water solver carries the wave across the Atlantic on a 4 km grid; a second one floods low ground along the coast at 50 m; near Lisbon, Porto and Moledo a finer flow (6–13 m cells) runs around mapped buildings, which can fail under the load. Epicentre and magnitude can be changed; travel times are compressed.</p>
   <p class="data"><i>Data:</i> AWS Terrain Tiles <a class="cite" href="#r13">[13]</a>, OpenStreetMap <a class="cite" href="#r12">[12]</a>, Microsoft Global ML Building Footprints <a class="cite" href="#r14">[14]</a>, Natural Earth <a class="cite" href="#r15">[15]</a>.</p>
+  <h3 id="s7"><a href="../pt-prices/"><span class="no">7</span>Portugal in Prices: did prices jump when the euro arrived?</a></h3>
+  <figure><div class="pic"><a href="../pt-prices/"><img src="img/pt-prices.jpg" alt="Portugal in Prices: price changes by category around January 2002, with cards for restaurants, food, electricity and all items" width="1000" height="632" loading="lazy"></a></div>
+    <figcaption><b>Figure 6.</b> Price changes by category in the month the euro arrived, January 2002, against the average of the five preceding years. Further tabs compare then and now, a shopping basket, price history since 1974, Europe, gas and fuels, and spending.<br><a class="open" href="../pt-prices/">Open interactive figure →</a></figcaption></figure>
+  <p>Everyday prices before and after the changeover, from national consumer price indices and recorded shop prices: a café in Belém, bakery price lists, milk, cheese, rice and eggs. Escudo prices are converted at €1 = 200.482 PTE without adjusting for inflation; timing alone cannot establish what the euro caused.</p>
+  <p class="data"><i>Data:</i> Pordata <a class="cite" href="#r16">[16]</a>, Eurostat HICP <a class="cite" href="#r17">[17]</a>, AdC, GPP <a class="cite" href="#r18">[18]</a>.</p>
 </div>
 
 <div class="tbl"><div class="cap"><b>Table 1.</b> The projects at a glance.</div>
@@ -137,6 +142,7 @@ td a{color:var(--link);text-decoration:none;font-weight:600}
 <tr><td>4</td><td><a href="../oceanos/">OCEANOS</a></td><td>Ocean circulation</td><td>1850 → future</td><td>Reduced-order model</td><td>EN</td></tr>
 <tr><td>5</td><td><a href="../civ/">Península Ibérica</a></td><td>Regional statistics</td><td>Latest available</td><td>Hex-grid data map</td><td>EN, PT</td></tr>
 <tr><td>6</td><td><a href="../tsunami/">Maré</a></td><td>Tsunami (hypothetical)</td><td>Scenario, 6 min</td><td>Shallow-water flow, 3D</td><td>EN</td></tr>
+<tr><td>7</td><td><a href="../pt-prices/">Portugal in Prices</a></td><td>Consumer prices</td><td>1974–2025</td><td>Price indices and recorded prices</td><td>EN, PT, DE</td></tr>
 </tbody></table></div></div>
 
 <section class="refs"><h2>References</h2><ol>
@@ -155,6 +161,9 @@ td a{color:var(--link);text-decoration:none;font-weight:600}
 <li id="r13">AWS Terrain Tiles (Mapzen / Tilezen), Terrarium format. Registry of Open Data on AWS; source credits at github.com/tilezen/joerd.</li>
 <li id="r14">Microsoft Global ML Building Footprints, Portugal and Spain. CDLA-Permissive-2.0.</li>
 <li id="r15">Natural Earth, 1:10m land and boundary layers. Public domain.</li>
+<li id="r16">Pordata, Base de Dados de Portugal Contemporâneo: average retail prices, minimum wage and monthly earnings.</li>
+<li id="r17">Eurostat, Harmonised Index of Consumer Prices (HICP), Portugal, via FRED (Federal Reserve Bank of St. Louis).</li>
+<li id="r18">Autoridade da Concorrência and Gabinete de Planeamento, Políticas e Administração Geral (GPP): retail price records.</li>
 </ol></section>
 
 <div class="foot"><span>Full source lists and licences are inside each project.</span><a href="../">portwally.com</a></div>
