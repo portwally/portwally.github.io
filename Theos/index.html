@@ -265,7 +265,7 @@ dialog.lb button:hover{background:var(--gold)}
   <header class="strip">
     <a class="back" href="../"><span aria-hidden="true">&larr;</span> All apps</a>
     <nav aria-label="On this page">
-      <a href="#game">The game</a><a href="#people">Your people</a><a href="#powers">Powers</a><a href="#titans">The Titans</a><a href="#worlds">Worlds</a><a href="#screens">Screens</a><a href="#need">What you need</a>
+      <a href="#game">The game</a><a href="#people">Your people</a><a href="#powers">Powers</a><a href="#titans">The Titans</a><a href="#olympus">Olympus</a><a href="#worlds">Worlds</a><a href="#screens">Screens</a><a href="#need">What you need</a>
     </nav>
   </header>
 
@@ -301,7 +301,7 @@ dialog.lb button:hover{background:var(--gold)}
       <li><figure class="shot"><a href="screens/settlement.png?v=2" data-lb><img src="screens/settlement.png?v=2" width="960" height="720" loading="lazy" alt="Four white homes among tilled fields by the sea, walkers along the shore."><span class="cap" hidden>Four homes that had room to grow</span></a></figure>
         <h3>They settle and grow</h3><p>Walkers look for flat, empty land and pitch a tent. With room around it a tent becomes a hut, a farmhouse, a villa, a temple, at last a citadel. Full homes send out new walkers, and every home gives you mana.</p></li>
       <li><figure class="shot"><a href="screens/gather.png?v=2" data-lb><img src="screens/gather.png?v=2" width="960" height="720" loading="lazy" alt="Tents among tilled fields, your walkers gathering at the Sacred Flame."><span class="cap" hidden>Gathered: the Oracle by the Sacred Flame</span></a></figure>
-        <h3>Gather and march</h3><p>Light the Sacred Flame and your people gather round their Oracle. Give the order to march, and a band of 32 or more lays siege to the Titans' homes. The world is yours when no Titan is left on it.</p></li>
+        <h3>Gather and march</h3><p>Light the Sacred Flame and your people gather round their Oracle. Give the order to march, and a band of 32 or more lays siege to the Titans' homes. The world is yours when you have done what it asks of you, or when no Titan is left on it.</p></li>
     </ol>
   </section>
 
@@ -325,6 +325,8 @@ dialog.lb button:hover{background:var(--gold)}
           <li>The first walker to reach the Sacred Flame is your Oracle; those who come after join its band.</li>
           <li>A marching band of 32 or more takes an enemy home that holds no more than half as many people.</li>
           <li>No one builds within three squares of the other tribe's homes.</li>
+          <li>A band shows its size: a second figure from 10 people, shields at 32, a standard at 64, crested helmets at 128.</li>
+          <li>A growing people enters new ages: the Bronze Age at 100, when homes grow faster; the Age of Heroes at 500, with stronger attacks; the Age of Olympus at 1,500, with more mana.</li>
         </ul>
         <figure class="cast">
           <div role="img" aria-label="Four figures from the game: a walker in blue, the Oracle with a staff, the Hero with shield and crest, and the Sacred Flame on its tripod."><img class="px f" src="img/w00.png?v=2" width="72" height="66" alt=""><img class="px f" src="img/w01.png?v=2" width="72" height="66" alt=""><img class="px f" src="img/w02.png?v=2" width="72" height="66" alt=""><img class="px f" src="img/flame.png?v=2" width="72" height="66" alt=""></div>
@@ -350,6 +352,7 @@ dialog.lb button:hover{background:var(--gold)}
         <p class="intro">Across the world a second people settles, in red, and a second god shapes the land.</p>
         <p>He levels the ground round his homes, a corner at a time. He lights his own Sacred Flame by the home nearest to yours, gathers a band, and marches: when they set out, you hear their horn. What mana he doesn't spend on the land he saves for one power after another, and casts each where it hurts most.</p>
         <p>Every world's tablet tells you what kind of god you face. A <b>mild</b> god thinks slowly, and in the first eight worlds starts no war at all until you take a home of his. A <b>fierce</b> god is at your border in three minutes and casts a power every 50 seconds, if he has the mana.</p>
+        <p>He is one of six rivals, too. A <b>Builder</b> is slow to march, a <b>Conqueror</b> raids early, a <b>Guardian</b> strikes back; the <b>Destroyer</b> favours earthquakes and fire, the <b>Floodbringer</b> high seas, the <b>Trickster</b> bogs and thunderbolts. Beat his people down far enough and he offers to yield: press <kbd>Y</kbd>, and the world is yours.</p>
         <figure class="cast">
           <div role="img" aria-label="The Titans' figures: a walker, an Oracle with a staff and a Hero with a shield, all in red, and one of their temples, dark stone under a red roof."><img class="px f" src="img/w10.png?v=2" width="72" height="66" alt=""><img class="px f" src="img/w11.png?v=2" width="72" height="66" alt=""><img class="px f" src="img/w12.png?v=2" width="72" height="66" alt=""><img class="px" src="img/h17.png?v=2" width="80" height="88" alt=""></div>
           <figcaption class="cap"><b>Theirs.</b> Walker, Oracle and Hero in red, and a temple of the Titans.</figcaption>
@@ -362,10 +365,37 @@ dialog.lb button:hover{background:var(--gold)}
     </div>
   </section>
 
+  <!-- ===== Olympus ===== -->
+  <section class="tablet" id="olympus" aria-labelledby="h-olympus">
+    <div class="th"><span class="gr" aria-hidden="true">&Epsilon;</span><div><h2 id="h-olympus">Gifts of Olympus</h2><p>A patron, the Atlas, and a world that lives</p></div></div>
+    <div class="two" style="margin-top:0">
+      <div>
+        <p class="intro">One of the gods of Olympus stands behind you. Choose your patron on the world's tablet before you begin:</p>
+        <ul class="facts">
+          <li><b>Zeus</b>: 700 mana back after each Thunderbolt.</li>
+          <li><b>Poseidon</b>: shaping the land costs 2 mana instead of 3.</li>
+          <li><b>Athena</b>: your people build faster.</li>
+          <li><b>Ares</b>: stronger blows when they attack.</li>
+          <li><b>Demeter</b>: your homes grow faster.</li>
+          <li><b>Apollo</b>: more mana from shrines and temples.</li>
+          <li><b>Hephaestus</b>: stronger walls.</li>
+        </ul>
+      </div>
+      <div>
+        <figure><a class="shot" style="display:block" href="screens/atlas.png?v=1" data-lb><img src="screens/atlas.png?v=1" width="960" height="720" loading="lazy" alt="The Atlas of world 1, Argos: a map of the world with your home in blue and the Titans' in red, the rival a Builder, slow to march, and the powers of this world."><span class="cap" hidden>The Atlas</span></a>
+          <figcaption class="cap" style="margin-top:7px"><b>The Atlas.</b> The world before you begin: its coasts, both peoples' starting places, your powers and your rival.</figcaption></figure>
+        <p style="margin-top:16px">Save a world from the pause menu and load it again from the main menu, just as you left it. In a game, the panel's top line brings the news (a battle, a siege, a power cast) and <kbd>E</kbd> takes you there; <kbd>I</kbd> shows what a click on the land would move, and which homes it puts at risk.</p>
+      </div>
+    </div>
+    <h3>A living world</h3>
+    <p>Each world opens at noon in spring. Days pass in a little over two minutes, windows glow at dusk and the moon lights the hills; every two days the season turns. Showers cross Arcadia, sea breezes and gulls the Aegean, snow Thrace, embers and ash Tartarus. Farmers cut the grain, sheep graze, smoke rises from the roofs, wild animals roam the clearings and the shore, and now and then Pegasus, a hippocampus, a griffin or a fire drake passes by. Each landscape builds its homes in its own way, and a citadel crowns its town with the landscape's wonder. None of it changes the game: it is there to look at.</p>
+  </section>
+
   <!-- ===== the worlds ===== -->
   <section class="tablet" id="worlds" aria-labelledby="h-worlds">
-    <div class="th"><span class="gr" aria-hidden="true">&Epsilon;</span><div><h2 id="h-worlds">A conquest of 128 worlds</h2><p>Each made by the game from its number, each with a name of its own</p></div></div>
+    <div class="th"><span class="gr" aria-hidden="true">&Zeta;</span><div><h2 id="h-worlds">A conquest of 128 worlds</h2><p>Each made by the game from its number, each with a name of its own</p></div></div>
     <p class="intro">Every column below is a step: eight worlds, then the Titans grow stronger. Win a world in under 30 minutes and you skip one; in under 20, two; in under 12, three. How far you have come is kept on the disk.</p>
+    <p>The worlds are told in eight chapters of sixteen, from <i>Birth of Man</i> to <i>War of the Titans</i>, and each sets a task: reach 2,000 people, hold three citadels, outlast the floods, take the Titans' capital, and more. Defeating the Titans always wins too. At the end a tablet sums up the world, and its statistics page weighs the two peoples row by row.</p>
     <div class="ladder-wrap" tabindex="0" role="group" aria-label="The 128 worlds in sixteen steps, coloured by landscape">
       <div class="ladder-in">
         <div class="gods" aria-hidden="true"><span>A mild god</span><span>Steady</span><span>Bold</span><span>Fierce</span></div>
@@ -384,20 +414,20 @@ dialog.lb button:hover{background:var(--gold)}
       </div>
       <div>
         <h3>Sound and music</h3>
-        <p>Sixteen sound effects and six tunes on the IIgs's Ensoniq sound chip: lyre, reed pipe, pan flute and frame drum, in the old modes. Thunder rolls over the title screen, and the Titans' horn warns you when they march.</p>
+        <p>Sound effects and seven tunes on the IIgs's Ensoniq sound chip: lyre, reed pipe, pan flute and frame drum, in the old modes, with a theme for each landscape. Each landscape has its own sounds as well: birdsong, surf, wind, volcanic vents. Thunder rolls over the title screen, and the Titans' horn warns you when they march.</p>
       </div>
     </div>
   </section>
 
   <!-- ===== screens ===== -->
   <section class="tablet" id="screens" aria-labelledby="h-screens">
-    <div class="th"><span class="gr" aria-hidden="true">&Zeta;</span><div><h2 id="h-screens">Screens</h2><p>From the game, as a IIgs monitor shows them &middot; click to enlarge</p></div></div>
-    <ul class="gal"><li><a href="screens/game.png?v=2" data-lb><img src="screens/game.png?v=2" width="960" height="720" loading="lazy" alt="Four white homes on tilled fields by the sea, walkers around them, and the panel below: the minimap, the nine powers, the mana bar and the orders."><span class="cap">A few minutes in: homes, fields, walkers</span></a></li><li><a href="screens/gather.png?v=2" data-lb><img src="screens/gather.png?v=2" width="960" height="720" loading="lazy" alt="Tents among tilled fields, your walkers gathering at the Sacred Flame."><span class="cap">Gathered: the Oracle by the Sacred Flame</span></a></li><li><a href="screens/siege.png?v=2" data-lb><img src="screens/siege.png?v=2" width="960" height="720" loading="lazy" alt="Titan tents among fields in a valley, a blue band beside one of them."><span class="cap">A siege</span></a></li><li><a href="screens/earthquake.png?v=2" data-lb><img src="screens/earthquake.png?v=2" width="960" height="720" loading="lazy" alt="Broken, uneven green ground where the earthquake struck, walkers scattered."><span class="cap">After an earthquake</span></a></li><li><a href="screens/volcano.png?v=2" data-lb><img src="screens/volcano.png?v=2" width="960" height="720" loading="lazy" alt="A grey mountain with boulders rising out of green land."><span class="cap">A volcano where homes stood</span></a></li><li><a href="screens/hero.png?v=2" data-lb><img src="screens/hero.png?v=2" width="960" height="720" loading="lazy" alt="Red Titan walkers on their fields, and your Hero with his shield coming at them."><span class="cap">The Hero among the Titans' tents</span></a></li><li><a href="screens/bog.png?v=2" data-lb><img src="screens/bog.png?v=2" width="960" height="720" loading="lazy" alt="Dark marsh squares among the fields."><span class="cap">A bog by a home</span></a></li><li><a href="screens/deluge.png?v=2" data-lb><img src="screens/deluge.png?v=2" width="960" height="720" loading="lazy" alt="Only hilltops left above a wide sea."><span class="cap">After two deluges</span></a></li><li><a href="screens/tablet.png?v=2" data-lb><img src="screens/tablet.png?v=2" width="960" height="720" loading="lazy" alt="A marble tablet: World 1 of 128, Argos, Birth of Man, landscape Arcadia, your plain wide, the enemy god mild, your powers 3 of 9, with Begin, Atlas, Back and Change patron."><span class="cap">A world of the conquest</span></a></li><li><a href="screens/custom.png?v=2" data-lb><img src="screens/custom.png?v=2" width="960" height="720" loading="lazy" alt="The custom world tablet: land, map, plain, Titans and powers, each between two arrows."><span class="cap">A custom world</span></a></li><li><a href="screens/victory.png?v=2" data-lb><img src="screens/victory.png?v=2" width="960" height="720" loading="lazy" alt="A tablet: Victory in world 1, Argos, in 15:00, with your people, homes captured and spells cast. Worlds skipped: 2. On to world 4: Kora."><span class="cap">Won in good time: two worlds skipped</span></a></li><li><a href="screens/pause.png?v=2" data-lb><img src="screens/pause.png?v=2" width="960" height="720" loading="lazy" alt="A marble tablet with the buttons Resume, Settings, Help, Save world and Leave world."><span class="cap">The pause menu</span></a></li></ul>
+    <div class="th"><span class="gr" aria-hidden="true">&Eta;</span><div><h2 id="h-screens">Screens</h2><p>From the game, as a IIgs monitor shows them &middot; click to enlarge</p></div></div>
+    <ul class="gal"><li><a href="screens/game.png?v=2" data-lb><img src="screens/game.png?v=2" width="960" height="720" loading="lazy" alt="Four white homes on tilled fields by the sea, walkers around them, and the panel below: the minimap, the nine powers, the mana bar and the orders."><span class="cap">A few minutes in: homes, fields, walkers</span></a></li><li><a href="screens/gather.png?v=2" data-lb><img src="screens/gather.png?v=2" width="960" height="720" loading="lazy" alt="Tents among tilled fields, your walkers gathering at the Sacred Flame."><span class="cap">Gathered: the Oracle by the Sacred Flame</span></a></li><li><a href="screens/siege.png?v=2" data-lb><img src="screens/siege.png?v=2" width="960" height="720" loading="lazy" alt="Titan tents among fields in a valley, a blue band beside one of them."><span class="cap">A siege</span></a></li><li><a href="screens/earthquake.png?v=2" data-lb><img src="screens/earthquake.png?v=2" width="960" height="720" loading="lazy" alt="Broken, uneven green ground where the earthquake struck, walkers scattered."><span class="cap">After an earthquake</span></a></li><li><a href="screens/volcano.png?v=2" data-lb><img src="screens/volcano.png?v=2" width="960" height="720" loading="lazy" alt="A grey mountain with boulders rising out of green land."><span class="cap">A volcano where homes stood</span></a></li><li><a href="screens/hero.png?v=2" data-lb><img src="screens/hero.png?v=2" width="960" height="720" loading="lazy" alt="Red Titan walkers on their fields, and your Hero with his shield coming at them."><span class="cap">The Hero among the Titans' tents</span></a></li><li><a href="screens/bog.png?v=2" data-lb><img src="screens/bog.png?v=2" width="960" height="720" loading="lazy" alt="Dark marsh squares among the fields."><span class="cap">A bog by a home</span></a></li><li><a href="screens/deluge.png?v=2" data-lb><img src="screens/deluge.png?v=2" width="960" height="720" loading="lazy" alt="Only hilltops left above a wide sea."><span class="cap">After two deluges</span></a></li><li><a href="screens/tablet.png?v=2" data-lb><img src="screens/tablet.png?v=2" width="960" height="720" loading="lazy" alt="A marble tablet: World 1 of 128, Argos, Birth of Man, landscape Arcadia, your plain wide, the enemy god mild, your powers 3 of 9, with Begin, Atlas, Back and Change patron."><span class="cap">A world of the conquest</span></a></li><li><a href="screens/custom.png?v=2" data-lb><img src="screens/custom.png?v=2" width="960" height="720" loading="lazy" alt="The custom world tablet: land, map, plain, Titans and powers, each between two arrows."><span class="cap">A custom world</span></a></li><li><a href="screens/victory.png?v=2" data-lb><img src="screens/victory.png?v=2" width="960" height="720" loading="lazy" alt="A tablet: Victory in world 1, Argos, in 15:00, with your people, homes captured and spells cast. Worlds skipped: 2. On to world 4: Kora."><span class="cap">Won in good time: two worlds skipped</span></a></li><li><a href="screens/stats.png?v=1" data-lb><img src="screens/stats.png?v=1" width="960" height="720" loading="lazy" alt="World statistics for Argos: people at home and in bands, homes, bands, citadels, homes won, spells and mana, yours against the Titans', and the time."><span class="cap">The statistics: the two peoples, row by row</span></a></li><li><a href="screens/defeat.png?v=1" data-lb><img src="screens/defeat.png?v=1" width="960" height="720" loading="lazy" alt="A tablet: Defeat. Your people are no more, under a broken helmet."><span class="cap">A world lost</span></a></li><li><a href="screens/pause.png?v=2" data-lb><img src="screens/pause.png?v=2" width="960" height="720" loading="lazy" alt="A marble tablet with the buttons Resume, Settings, Help, Save world and Leave world."><span class="cap">The pause menu</span></a></li><li><a href="screens/atlas.png?v=1" data-lb><img src="screens/atlas.png?v=1" width="960" height="720" loading="lazy" alt="The Atlas of world 1, Argos: a map of the world with your home in blue and the Titans' in red, the rival and the powers of this world."><span class="cap">The Atlas, before you begin</span></a></li><li><a href="screens/local.png?v=1" data-lb><img src="screens/local.png?v=1" width="960" height="720" loading="lazy" alt="The game paused, the panel's order reading Local Defend: your people near the Flame defend, the rest settle."><span class="cap">Orders near the Flame: Local Defend</span></a></li></ul>
   </section>
 
   <!-- ===== what you need ===== -->
   <section class="tablet" id="need" aria-labelledby="h-need">
-    <div class="th"><span class="gr" aria-hidden="true">&Eta;</span><div><h2 id="h-need">What you need</h2><p>A IIgs as it comes, or an emulator</p></div></div>
+    <div class="th"><span class="gr" aria-hidden="true">&Theta;</span><div><h2 id="h-need">What you need</h2><p>A IIgs as it comes, or an emulator</p></div></div>
     <div class="spec">
       <div class="opt">
         <h3><span>Option A</span>A real Apple IIgs</h3>
@@ -437,7 +467,7 @@ dialog.lb button:hover{background:var(--gold)}
 
   <!-- ===== more ===== -->
   <section class="tablet" id="more" aria-labelledby="h-more">
-    <div class="th"><span class="gr" aria-hidden="true">&Theta;</span><div><h2 id="h-more">More for the Apple IIgs</h2><p>Other software by Walter Tengler</p></div></div>
+    <div class="th"><span class="gr" aria-hidden="true">&Iota;</span><div><h2 id="h-more">More for the Apple IIgs</h2><p>Other software by Walter Tengler</p></div></div>
     <ul class="more"><li><a href="../TileTown%202/"><img src="../assets/icons/tiletown2.png" width="64" height="64" loading="lazy" alt=""><span><b>TileTown 2</b>An isometric city builder, for an 8 MB IIgs with an accelerator</span></a></li><li><a href="../TileTown/"><img src="../assets/icons/tiletown.png" width="64" height="64" loading="lazy" alt=""><span><b>TileTown</b>The original city builder, for any 2 MB IIgs</span></a></li><li><a href="../Conquer-GS/"><img src="../assets/icons/conquer-gs.png" width="64" height="64" loading="lazy" alt=""><span><b>Conquer GS</b>Real-time strategy: build a base, harvest ore, conquer the enemy</span></a></li><li><a href="../Conquer3/"><img src="../assets/icons/conquer3.png" width="64" height="64" loading="lazy" alt=""><span><b>Conquer 3: Sandstorm</b>Real-time strategy, three armies in the desert</span></a></li><li><a href="../Terra%20Incognita/"><img src="../assets/icons/terraincognita.png" width="64" height="64" loading="lazy" alt=""><span><b>Terra Incognita</b>Exploration and trade: sail west in 1495</span></a></li><li><a href="../Hyperhaul/"><img src="../assets/icons/hyperhaul.png" width="64" height="64" loading="lazy" alt=""><span><b>Hyperhaul</b>Space trading and combat, filled 3D ships</span></a></li><li><a href="../GTApple/"><img src="../assets/icons/gtapple.png" width="64" height="64" loading="lazy" alt=""><span><b>Grand Theft Apple</b>A top-down crime game</span></a></li><li><a href="../Gaivota/"><img src="../assets/icons/gaivota.png" width="64" height="64" loading="lazy" alt=""><span><b>GAIVOTA</b>A helicopter rescue game over a map of Portugal</span></a></li><li><a href="../EmuBuddy/"><img src="../assets/icons/emubuddy.png" width="64" height="64" loading="lazy" alt=""><span><b>EmuBuddy</b>An Apple IIgs emulator for the Mac - to play Theos</span></a></li></ul>
   </section>
   </main>
