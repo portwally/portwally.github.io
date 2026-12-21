@@ -453,7 +453,7 @@
           match /databases/{database}/documents {
             match /generals_votes/{person} {
               allow read: if true;
-              allow create: if person in ['justin','christoph','walter','wally','craig']
+              allow create: if person in ['justin','walter','wally','craig']
                             && request.resource.data.keys().hasOnly(['count'])
                             && request.resource.data.count == 1;
               allow update: if request.resource.data.keys().hasOnly(['count'])
@@ -464,7 +464,6 @@
         */
 
         const PEOPLE = [
-            { id: 'christoph', name: 'Christoph', photo: 'christoph.jpg' },
             { id: 'craig',     name: 'Craig',     photo: 'craig.jpg' },
             { id: 'wally',     name: 'Wally',     photo: 'wally.JPG' },
             { id: 'justin',    name: 'Justin',    photo: 'justin.jpg' },
