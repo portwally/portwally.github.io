@@ -235,92 +235,6 @@
         .rank-3 { --rank-color: var(--neon-pink); }
         .rank-4 { --rank-color: #ffd700; }
 
-        .vote-hint {
-            text-align: center;
-            margin: -30px 0 35px;
-            font-size: 1.3em;
-            color: var(--fire-orange);
-            letter-spacing: 0.05em;
-        }
-
-        .vote-share {
-            height: 8px;
-            margin: 6px 0 4px;
-            background: rgba(255,255,255,0.08);
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .vote-share span {
-            display: block;
-            height: 100%;
-            background: var(--rank-color);
-            box-shadow: 0 0 10px var(--rank-color);
-            transition: width 0.4s ease;
-        }
-
-        .vote-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            min-width: 110px;
-            position: relative;
-        }
-
-        .vote-count {
-            font-family: 'Creepster', cursive;
-            font-size: 3.6em;
-            line-height: 1;
-            text-align: center;
-            color: var(--rank-color);
-            text-shadow: 0 0 12px var(--rank-color);
-        }
-
-        .vote-count small {
-            display: block;
-            margin-top: 4px;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 0.28em;
-            font-weight: 700;
-            letter-spacing: 0.2em;
-            color: var(--text-primary);
-            text-shadow: none;
-            opacity: 0.8;
-        }
-
-        .vote-btn {
-            font-family: 'Rajdhani', sans-serif;
-            font-weight: 700;
-            font-size: 1em;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            padding: 10px 20px;
-            border-radius: 10px;
-            border: 2px solid var(--fire-orange);
-            background: transparent;
-            color: var(--fire-orange);
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .vote-btn:hover:not(:disabled) {
-            background: var(--fire-orange);
-            color: var(--bg-dark);
-            box-shadow: 0 0 20px var(--fire-orange);
-        }
-
-        .vote-btn:disabled {
-            opacity: 0.35;
-            cursor: default;
-        }
-
-        .vote-btn.mine {
-            opacity: 1;
-            border-color: #39ff14;
-            color: #39ff14;
-        }
-
         .rank-gap {
             display: flex;
             flex-direction: column;
@@ -331,16 +245,6 @@
             font-size: 1.6em;
             color: var(--fire-red);
             text-shadow: 0 0 12px var(--fire-red), 0 0 24px var(--fire-orange);
-        }
-
-        .vote-error {
-            text-align: center;
-            color: var(--fire-yellow);
-            margin-bottom: 20px;
-        }
-
-        @media (max-width: 600px) {
-            .vote-hint { margin-top: -40px; }
         }
 
         @media (max-width: 600px) {
@@ -379,8 +283,6 @@
             <p class="tagline">Hall of Shame</p>
         </header>
 
-        <p class="vote-hint" id="voteHint">Vote for the biggest pervert. One vote each. Most votes = Supreme Pervert. <span id="voteTotal"></span></p>
-
         <div class="rankings" id="rankings"></div>
 
         <div class="warning">
@@ -388,67 +290,18 @@
         </div>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, collection, doc, onSnapshot, setDoc, updateDoc, increment, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-        // Same Firebase project as /Generals. The web API key is public by design;
-        // access is controlled by the Firestore rules (collection: perversos_votes).
-        const firebaseConfig = {
-            apiKey: "AIzaSyBqtOdfvxr2EWWAnZRZItKcS_D9QuUX-as",
-            authDomain: "generals-23152.firebaseapp.com",
-            projectId: "generals-23152",
-            appId: "1:1004497827219:web:479248dd2bcbe7e38aa466"
-        };
-
-        /* Firestore rules to add next to the generals_votes block:
-
-            match /perversos_votes/{person} {
-              allow read: if true;
-              allow create: if person in ['craig','justin','wally']
-                            && request.resource.data.keys().hasOnly(['count'])
-                            && request.resource.data.count == 1;
-              allow update: if request.resource.data.keys().hasOnly(['count'])
-                            && request.resource.data.count == resource.data.count + 1;
-            }
-        */
-
+    <script>
         const PEOPLE = [
-            { id: 'craig',     name: 'Craig',     photo: 'craig.jpg' },
-            { id: 'justin',    name: 'Justin',    photo: 'justin.jpg' },
-            { id: 'wally',     name: 'Wally',     photo: 'wally.JPG' }
+            { name: 'Craig',  photo: 'craig.jpg' },
+            { name: 'Justin', photo: 'justin.jpg' },
+            { name: 'Wally',  photo: 'wally.JPG' }
         ];
         const TITLES = ['Supreme Pervert', 'Major Pervert', 'Pervert Apprentice', 'Pervert Rookie'];
         const FLAMES = [5, 3, 2, 1];
-        const COLLECTION = 'perversos_votes';
-        const STORAGE_KEY = 'perversosVote';
 
-        const container = document.getElementById('rankings');
-        const hint = document.getElementById('voteHint');
-        const counts = {};
-        PEOPLE.forEach(p => counts[p.id] = 0);
-
-        let myVote = null;
-        try { myVote = localStorage.getItem(STORAGE_KEY); } catch (e) {}
-
-        const configured = !!firebaseConfig.projectId;
-        let db = null;
-        if (configured) db = getFirestore(initializeApp(firebaseConfig, 'perversos'));
-
-        function render() {
-            const sorted = PEOPLE
-                .map((p, i) => ({ ...p, i }))
-                .sort((a, b) => counts[b.id] - counts[a.id] || a.i - b.i);
-            const total = PEOPLE.reduce((n, p) => n + counts[p.id], 0);
-            const totalEl = document.getElementById('voteTotal');
-            if (totalEl) totalEl.textContent = total + (total === 1 ? ' vote' : ' votes') + ' cast';
-
-            container.innerHTML = sorted.map((p, pos) => {
-                const gap = pos === 1 ? '<div class="rank-gap" aria-hidden="true"><span>&bull;</span><span>&bull;</span><span>&bull;</span></div>' : '';
-                const mine = myVote === p.id;
-                const disabled = !configured || myVote;
-                const pct = total ? Math.round(counts[p.id] / total * 100) : 0;
-                return gap + `
+        document.getElementById('rankings').innerHTML = PEOPLE.map((p, pos) => {
+            const gap = pos === 1 ? '<div class="rank-gap" aria-hidden="true"><span>&bull;</span><span>&bull;</span><span>&bull;</span></div>' : '';
+            return gap + `
             <div class="rank-card rank-${pos + 1}">
                 <img src="${p.photo}" alt="${p.name}" class="photo">
                 <div class="rank-info">
@@ -456,44 +309,9 @@
                     <div class="rank-title">${TITLES[pos]}</div>
                     <div class="flames">${'🔥'.repeat(FLAMES[pos])}</div>
                     <div class="name">${p.name}</div>
-                    <div class="vote-share" title="${pct}% of votes"><span style="width:${pct}%"></span></div>
-                </div>
-                <div class="vote-box">
-                    <div class="vote-count">${counts[p.id]}<small>${counts[p.id] === 1 ? 'VOTE' : 'VOTES'}</small></div>
-                    <button class="vote-btn${mine ? ' mine' : ''}" data-id="${p.id}" ${disabled ? 'disabled' : ''}>${mine ? 'Your vote' : 'Vote'}</button>
                 </div>
             </div>`;
-            }).join('');
-        }
-
-        container.addEventListener('click', async (e) => {
-            const btn = e.target.closest('.vote-btn');
-            if (!btn || btn.disabled || myVote || !db) return;
-            const id = btn.dataset.id;
-            btn.disabled = true;
-            try {
-                const ref = doc(db, COLLECTION, id);
-                const snap = await getDoc(ref);
-                if (snap.exists()) await updateDoc(ref, { count: increment(1) });
-                else await setDoc(ref, { count: 1 });
-                myVote = id;
-                try { localStorage.setItem(STORAGE_KEY, id); } catch (err) {}
-                render();
-            } catch (err) {
-                console.error(err);
-                hint.insertAdjacentHTML('afterend', '<p class="vote-error">Vote failed, try again.</p>');
-                btn.disabled = false;
-            }
-        });
-
-        render();
-
-        if (configured) {
-            onSnapshot(collection(db, COLLECTION), (snap) => {
-                snap.forEach(d => { if (d.id in counts) counts[d.id] = d.data().count || 0; });
-                render();
-            }, (err) => console.error(err));
-        }
+        }).join('');
     </script>
 
 <footer style="margin-top:40px;border-top:1px solid rgba(128,128,128,0.2);padding:32px 20px;text-align:center;font-size:0.82em;color:#888;">
