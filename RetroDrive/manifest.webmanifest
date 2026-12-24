@@ -1,0 +1,14 @@
+{
+  "name": "RetroDrive",
+  "short_name": "RetroDrive",
+  "description": "An endless drive through a neon city at night.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#07000c",
+  "theme_color": "#07000c",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
