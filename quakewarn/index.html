@@ -41,10 +41,12 @@
     </div>
   </section>
   <section id="recent" role="tabpanel" aria-labelledby="tab-recent" hidden>
+    <button id="locate" aria-pressed="false">Show quakes near me</button>
+    <p id="locnote">Lists quakes by distance, including small ones. Your exact location stays in this browser; only the map images for the area are loaded from OpenStreetMap.</p>
     <div class="filters">
-      <label>Magnitude <select id="f-mag"><option value="2.5">2.5+</option><option value="4">4+</option><option value="5">5+</option><option value="6">6+</option></select></label>
+      <label>Strength <select id="f-mag"><option value="1">1+ (all)</option><option value="2">2+</option><option value="2.5" selected>2.5+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option><option value="6">6+</option><option value="7">7+</option></select></label>
       <label>Time <select id="f-time"><option value="1">24 hours</option><option value="7">7 days</option></select></label>
-      <label>Near me <select id="f-dist"><option value="0">Off</option><option value="300">300 km</option><option value="1000">1000 km</option><option value="3000">3000 km</option></select></label>
+      <label id="l-dist" hidden>Within <select id="f-dist"><option value="0">Anywhere</option><option value="100">100 km</option><option value="300">300 km</option><option value="1000">1000 km</option><option value="3000">3000 km</option></select></label>
     </div>
     <p id="summary"></p>
     <ul id="quakes"></ul>

@@ -16,13 +16,14 @@ const at = /^\d{4}-\d{2}-\d{2}$/.test(atParam || "") && Date.parse(atParam + "T0
 const now = () => at || Date.now() / 1000;
 
 let quakes = [], episodes = [], detector = null, bigQuakes = null, bigFetched = 0;
-let here = null, updated = 0, problem = "", known = null, selected = null, detectorError = "";
+let small = [], smallFetched = 0, smallProblem = false; // all sizes from USGS and EMSC, only loaded when needed
+let here = null, hereDot = null, updated = 0, problem = "", known = null, selected = null, detectorError = "";
 
 /* ---------- map ---------- */
 const map = L.map("map", { worldCopyJump: true, minZoom: 2, preferCanvas: true, zoomControl: false }).setView([20, 10], 2);
 L.control.zoom({ position: "topright" }).addTo(map);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 12, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | Quakes: USGS'
+  maxZoom: 12, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | Quakes: USGS, EMSC'
 }).addTo(map);
 const regionLayer = L.layerGroup().addTo(map), quakeLayer = L.layerGroup().addTo(map);
 const legend = L.control({ position: "bottomright" });
@@ -77,13 +78,45 @@ async function loadBig() {
   if (!at) store.set("big", { bigQuakes, bigFetched });
 }
 
+// USGS records few small quakes outside the US, so EMSC fills the gaps. This is for the list and map only:
+// the unusual-activity check needs one source with even coverage and uses USGS alone.
+const titleCase = s => s.toLowerCase().replace(/(^|[\s\-.,(])\p{L}/gu, c => c.toUpperCase()).replace(/ (Of|The|And|Off|Near) /g, c => c.toLowerCase());
+const parseEmsc = g => g.features.filter(f => /^[ks]e$/.test(f.properties.evtype) && f.properties.mag != null).map(({ properties: p }) => ({
+  id: p.unid, emsc: true, t: Date.parse(p.time) / 1000, mag: Math.round(p.mag * 10) / 10,
+  place: titleCase(p.flynn_region || ""), lon: p.lon, lat: p.lat, depth: p.depth
+})).sort((a, b) => a.t - b.t);
+const needSmall = () => here || +$("f-mag").value < 2.5;
+function merge(first, second) { // both time-ordered; the same quake in both lists is kept once
+  const out = first.slice();
+  let i = 0;
+  for (const q of second) {
+    while (i < first.length && first[i].t < q.t - 60) i++;
+    let same = false;
+    for (let k = i; k < first.length && first[k].t <= q.t + 60 && !same; k++)
+      same = first[k].id === q.id || QuakeDetector.km(first[k].lat, first[k].lon, q.lat, q.lon) < 150;
+    if (!same) out.push(q);
+  }
+  return out.sort((a, b) => a.t - b.t);
+}
+async function loadSmall() {
+  if (smallFetched && (at || Date.now() - smallFetched < 5 * 60e3)) return;
+  smallFetched = Date.now();
+  const n = now(), iso = t => new Date(t * 1000).toISOString().slice(0, 19);
+  const [us, eu] = await Promise.allSettled([
+    at ? query(n - 7 * DAY, n, 1) : getJSON(API + "earthquakes/feed/v1.0/summary/1.0_week.geojson").then(parse),
+    getJSON(`https://www.seismicportal.eu/fdsnws/event/1/query?format=json&minmag=1&limit=20000&start=${iso(n - 7 * DAY)}&end=${iso(n)}`).then(parseEmsc)]);
+  smallProblem = us.status === "rejected" || eu.status === "rejected";
+  if (smallProblem) smallFetched = Date.now() - 4 * 60e3; // try again in a minute
+  if (us.status === "fulfilled" || eu.status === "fulfilled") small = merge(us.value || [], eu.value || []);
+}
+
 let busy = false;
 async function refresh() {
   if (busy) return;
   busy = true;
   try {
     const [q, big] = await Promise.allSettled([
-      at ? query(at - 7 * DAY, at, 2.5) : getJSON(API + "earthquakes/feed/v1.0/summary/2.5_week.geojson").then(parse), loadBig()]);
+      at ? query(at - 7 * DAY, at, 2.5) : getJSON(API + "earthquakes/feed/v1.0/summary/2.5_week.geojson").then(parse), loadBig(), needSmall() && loadSmall()]);
     if (q.status === "fulfilled") {
       quakes = q.value; updated = Date.now(); problem = "";
       if (!at) store.set("quakes", { quakes, updated });
@@ -147,8 +180,13 @@ function beep() {
 /* ---------- drawing ---------- */
 const filtered = () => {
   const m = +$("f-mag").value, d = +$("f-time").value, r = here ? +$("f-dist").value : 0, n = now();
-  return quakes.filter(q => q.mag >= m && q.t > n - d * DAY && (!r || QuakeDetector.km(here[0], here[1], q.lat, q.lon) <= r));
+  const list = (needSmall() ? merge(quakes, small) : quakes).filter(q => q.mag >= m && q.t > n - d * DAY);
+  if (!here) return list.reverse(); // newest first
+  for (const q of list) q.away = distance(q);
+  return list.filter(q => !r || q.away <= r).sort((a, b) => a.away - b.away);
 };
+const distance = q => QuakeDetector.km(here[0], here[1], q.lat, q.lon);
+const kmText = d => `${d < 10 ? d.toFixed(1) : Math.round(d).toLocaleString()} km`;
 const copies = [-360, 0, 360]; // so nothing is cut off at the date line
 
 function draw() { drawStatus(); drawQuakes(); drawEpisodes(); }
@@ -164,9 +202,10 @@ function popup(q) {
   const d = el("div", "popup"), dl = el("dl");
   d.append(el("h3", "", `M ${q.mag.toFixed(1)}, ${q.place || "unknown location"}`));
   const rows = [["Time", `${when(q.t)} (${ago(q.t)})`], ["Depth", q.depth == null ? "unknown" : `${Math.round(q.depth)} km`], ["Position", `${q.lat.toFixed(2)}, ${q.lon.toFixed(2)}`]];
-  if (here) rows.push(["From you", `${Math.round(QuakeDetector.km(here[0], here[1], q.lat, q.lon))} km`]);
+  if (here) rows.push(["From you", kmText(distance(q))]);
   for (const [k, v] of rows) dl.append(el("dt", "", k), el("dd", "", v));
-  const a = el("a", "", "Details at USGS"); a.href = `${API}earthquakes/eventpage/${encodeURIComponent(q.id)}`; a.target = "_blank"; a.rel = "noopener";
+  const a = el("a", "", q.emsc ? "Details at EMSC" : "Details at USGS");
+  a.href = (q.emsc ? "https://www.seismicportal.eu/eventdetails.html?unid=" : `${API}earthquakes/eventpage/`) + encodeURIComponent(q.id); a.target = "_blank"; a.rel = "noopener";
   d.append(dl, a);
   return d;
 }
@@ -178,13 +217,15 @@ function drawQuakes() {
   const list = filtered();
   quakeLayer.clearLayers();
   const colour = { hour: css("--hour"), day: css("--day"), week: css("--week") };
-  for (const q of list) for (const c of copies)
+  for (const q of [...list].sort((a, b) => a.t - b.t)) for (const c of q.mag < 2.5 ? [0] : copies)
     L.circleMarker([q.lat, q.lon + c], { radius: Math.max(3, 1.7 ** (q.mag - 1.6)), color: "#fff", weight: 1, fillColor: colour[ageClass(q.t)], fillOpacity: 0.8 })
       .on("click", () => openQuake(q, c)).addTo(quakeLayer);
   const top = list.reduce((a, b) => (!a || b.mag > a.mag ? b : a), null);
-  $("summary").textContent = list.length ? `${plural(list.length, "quake")}, largest M ${top.mag.toFixed(1)}${list.length > 300 ? ". The list shows the latest 300." : ""}` : "No quakes match these filters.";
-  $("quakes").replaceChildren(...list.slice(-300).reverse().map(q => {
+  $("summary").textContent = list.length ? `${plural(list.length, "quake")}, largest M ${top.mag.toFixed(1)}${list.length > 300 ? `. The list shows the ${here ? "nearest" : "latest"} 300.` : ""}` : "No quakes match these filters.";
+  if (needSmall() && smallProblem) $("summary").textContent += " Some small quakes could not be loaded.";
+  $("quakes").replaceChildren(...list.slice(0, 300).map(q => {
     const li = el("li"), b = el("button"), t = el("span");
+    if (here) t.append(el("span", "away", kmText(q.away) + " away"), document.createElement("br"));
     t.append(q.place || "Unknown location", el("small", "", `${ago(q.t)}, ${q.depth == null ? "depth unknown" : Math.round(q.depth) + " km deep"}`));
     b.append(el("span", "mag " + ageClass(q.t), q.mag.toFixed(1)), t);
     b.onclick = () => { map.setView([q.lat, q.lon], Math.max(map.getZoom(), 6), { animate: false }); openQuake(q, 0); };
@@ -219,7 +260,7 @@ function drawEpisodes() {
     const kind = ep.label === "swarm" ? "Unusual swarm" : `Aftershocks of M ${Math.max(ep.main.mag, i.largest.mag).toFixed(1)}`;
     b.append(el("div", "kind", kind + (quiet ? ", now quiet" : "")), el("h2", "", ep.name),
       el("p", "", `${plural(i.n7, "quake")} in 7 days, ${i.n24} in the last 24 hours. Normally ${normally(i.rate)}.`),
-      el("p", "dim", `Counts M${i.mc.toFixed(1)}+ within 100 km. Largest M ${i.largest.mag.toFixed(1)}, latest ${ago(i.quakes[0].t)}.`));
+      el("p", "dim", `Counts M${i.mc.toFixed(1)}+ within 100 km. Largest M ${i.largest.mag.toFixed(1)}, latest ${ago(i.quakes[0].t)}.${here ? ` About ${kmText(Math.min(...i.quakes.map(distance)))} from you.` : ""}`));
     b.onclick = () => selectEpisode(ep);
     return b;
   }));
@@ -242,13 +283,39 @@ function showTab(name) {
 }
 $("tab-unusual").onclick = () => showTab("unusual");
 $("tab-recent").onclick = () => showTab("recent");
-$("f-mag").onchange = $("f-time").onchange = drawQuakes;
-$("f-dist").onchange = () => {
-  if ($("f-dist").value === "0" || here) return drawQuakes();
-  const fail = () => { $("f-dist").value = "0"; toast("Your location is not available, so the distance filter is off."); drawQuakes(); };
+async function filterChanged() {
+  drawQuakes();
+  if (needSmall() && !smallFetched) { $("summary").textContent = "Loading small quakes…"; await loadSmall(); drawQuakes(); }
+}
+$("f-mag").onchange = $("f-time").onchange = $("f-dist").onchange = filterChanged;
+
+async function setHere(pos) { // pos = [lat, lon], or null to switch it off
+  here = pos; store.set("near", !!pos);
+  $("locate").textContent = pos ? "Stop using my location" : "Show quakes near me";
+  $("locate").setAttribute("aria-pressed", !!pos);
+  $("l-dist").hidden = !pos;
+  if (hereDot) { hereDot.remove(); hereDot = null; }
+  if (pos) {
+    $("f-mag").value = "1"; $("f-time").value = "7";
+    hereDot = L.marker(pos, { icon: L.divIcon({ className: "me", iconSize: [18, 18] }), title: "You are here", alt: "You are here" }).addTo(map);
+    map.setView(pos, 6, { animate: false });
+  } else { $("f-mag").value = "2.5"; $("f-dist").value = "0"; }
+  drawEpisodes();
+  await filterChanged();
+}
+function locate() {
+  const b = $("locate"), fail = e => {
+    b.disabled = false; b.textContent = "Show quakes near me";
+    toast(e && e.code === 1 ? "Location is blocked. Allow it for this site in your browser or phone settings, then try again." : "Your location could not be found. Please try again.");
+  };
   if (!navigator.geolocation) return fail();
-  navigator.geolocation.getCurrentPosition(p => { here = [p.coords.latitude, p.coords.longitude]; drawQuakes(); }, fail, { timeout: 10000, maximumAge: 600000 });
-};
+  b.disabled = true; b.textContent = "Finding your location…";
+  navigator.geolocation.getCurrentPosition(p => { b.disabled = false; setHere([p.coords.latitude, p.coords.longitude]); }, fail, { timeout: 15000, maximumAge: 600000 });
+}
+$("locate").onclick = () => here ? setHere(null) : locate();
+// Next visit: switch it on again, but only if the browser won't have to ask
+if (store.get("near")) navigator.permissions?.query({ name: "geolocation" }).then(p => { if (p.state === "granted") { showTab("recent"); locate(); } }).catch(() => {});
+
 $("alerts").checked = !!store.get("alerts");
 $("alerts").onchange = async () => {
   const on = $("alerts").checked; store.set("alerts", on);
