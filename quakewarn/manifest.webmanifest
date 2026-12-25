@@ -1,6 +1,6 @@
 {
-  "name": "QuakeWatch",
-  "short_name": "QuakeWatch",
+  "name": "QuakeWarn",
+  "short_name": "QuakeWarn",
   "description": "Live earthquakes worldwide, and regions with more activity than usual.",
   "start_url": "./",
   "scope": "./",
