@@ -5578,27 +5578,40 @@ vec3 grown(float r, float q, float along, float cx, float open, out vec3 under) 
   return wheat ? mix(five(9, .22 + .55 * r + .25 * bush) * .92, inkOf(9, q > .97 ? 11 : 10), step(.93, q)) : field < .85 ? five(3, .25 + .5 * r + .3 * bush) : five(0, .3 + .5 * r);
 }
 
+// Beside the road the strokes stand upright, in rows that run along it, each a little higher in the picture than the one before. So they are as broad as all others although the land is seen
+// so flat, and yet each has its place on the ground and passes by with it: strokes that stay where they are in the picture make the land look far below the road.
+const float FIRST = 9.7, ROWS = .013; // metres from the middle of the road to the first row; 1 / distance goes down by so much from row to row, which makes them equally high in the picture
+float rowAt(float i) { return 1. / max(1. / FIRST - i * ROWS, .002); }
+Dab standing(float row, vec2 m, vec3 r, vec3 t, vec3 u, float side, float open, float dist) {
+  float out_ = dot(r, u) * side, back = (abs(m.y) - row) / max(abs(out_), max(.04, 2.5 * abs(r.y))); // from the ground back to the row, along the line of sight
+  vec3 p = vWorld - r * back; vec2 at = vec2(m.x - dot(r, t) * back, -r.y * back);
+  Dab d = onto(at, p, t, vec3(0., 1., 0.), vec2(mix(1., .6, smoothstep(20., 160., dist))), vec2(uRush - 1., -9.), along_((open > 1.5 ? .80 : .42) * side), 5., 3. + row);
+  return d;
+}
+
 void main() {
   if (uCeiling > .5) discard;
   vec2 at = onRoad(vWorld.xz); vec4 way = roadByS(at.y); float c_ = other(way.z), x = at.x, along = at.y + uPhase.y;
   vec3 from = vWorld - cameraPosition, ahead_ = vec3(way.z, 0., -c_), right = vec3(c_, 0., way.z); float dist = length(from), graze = pow(1. - abs(from.y) / dist, 4.);
   vec2 m = vec2(along, x), g = grain(vWorld, ahead_, right);
-  bool land = abs(x) > 9.6;
-  Dab d = onRoadway(m, vWorld, ahead_, right, vec2(1., land ? 1.3 : 1.25), vec2(land ? uRush - 1. : uRush, -9.), land ? 7. : 3., land ? 3. : 1.);
-  float cx = d.at.y, off = abs(cx), cloud = bumps(d.at.x * .06 + 3.) * .6 + bumps(d.at.x * .021 + cx * .35) * .7 - .65; vec3 ink, under;
-  if (off < 7.25) { // two paler tracks where the wheels run
+  bool land = abs(x) > FIRST; Dab d; float open = at.y - uEye < uBorder ? uLand.x : uLand.y, row = 0.;
+  if (land) {
+    vec3 r = from / dist; float side = sign(x), i = floor((1. / FIRST - 1. / abs(x)) / ROWS); row = rowAt(i); d = standing(row, m, r, ahead_, right, side, open, dist);
+    if (i > .5) { // strokes of the row in front reach over its upper edge
+      float front = rowAt(i - 1.), top = (row - front) * abs(r.y) / max(abs(dot(r, right)), max(.04, 2.5 * abs(r.y))); Dab f = standing(front, m, r, ahead_, right, side, open, dist);
+      if (f.at.y < top && f.cover > .5) { d = f; row = front; }
+    }
+  } else d = onRoadway(m, vWorld, ahead_, right, vec2(1., 1.25), vec2(uRush, -9.), 3., 1.);
+  float cx = land ? row * sign(x) : d.at.y, off = abs(cx), cloud = bumps(d.at.x * .06 + 3.) * .6 + bumps(d.at.x * .021 + cx * .35) * .7 - .65; vec3 ink, under;
+  if (land) ink = grown(d.r, d.q, d.at.x, cx, open, under);
+  else if (off < 7.25) { // two paler tracks where the wheels run
     float track = exp(-pow((off - 1.9) / .8, 2.)) + .7 * exp(-pow((off - 5.4) / .8, 2.)); ink = five(7, .27 + (d.r - .5) * .52 + .13 * track + .22 * cloud); if (d.q > .93) ink = mix(ink, d.q > .965 ? inkOf(7, 5) : vec3(.36, .33, .62), .7); under = inkOf(7, 0) * .9;
-  } else if (off < 9.7) { float stone = hash(vec3(floor(d.at.x / 1.6), floor(off / 1.2), 3.)); ink = mix(inkOf(7, 7), inkOf(7, 8), clamp(.12 + .5 * d.r + .35 * (stone - .5), 0., 1.)) * .82; if (d.q > .92) ink = inkOf(7, 11) * .8; under = inkOf(7, 6) * 1.3; }
-  else {
-    float open = at.y - uEye < uBorder ? uLand.x : uLand.y;
-    Dab s = dab(vec2(atan(from.x, -from.z), asin(from.y / dist)) / uLens, vec2(-.95, -.8), along_((open > 1.5 ? .62 : .16) * sign(x)), 6., 11.); // seen so flat, strokes on the ground would be thin lines
-    if (s.q < smoothstep(9., 34., dist)) d = s; ink = grown(d.r, d.q, along, x, open, under);
-  }
+  } else { float stone = hash(vec3(floor(d.at.x / 1.6), floor(off / 1.2), 3.)); ink = mix(inkOf(7, 7), inkOf(7, 8), clamp(.12 + .5 * d.r + .35 * (stone - .5), 0., 1.)) * .82; if (d.q > .92) ink = inkOf(7, 11) * .8; under = inkOf(7, 6) * 1.3; }
   float over = wave(at.y - uEye); if (d.r < over * (1. - over) * 3.6) ink = mix(vec3(.97, .74, .20), vec3(1., .95, .66), d.q); // the wave: a belt of golden strokes
   vec3 paint = mix(under, skin(ink, vec3(1. + d.lit)), d.cover);
 
   // the sky in the wet road, and above all the lights: flat dabs that rest on the picture while the road rushes on under them
-  if (off < 9.7) {
+  if (!land) {
     Dab w = dab(gl_FragCoord.xy / uPx, vec2(-.95, -.65), vec2(1., 0.), 5., 5.); vec2 uv = w.at * uPx / uRes; vec4 seen = texture(uMirror, uv);
     vec3 look = normalize(from); look = normalize(vec3(look.x, abs(look.y) * (.75 + .5 * w.r) + .01, look.z)); vec3 sky = airAt(look, 3.4);
     float blue = graze * .62 * (1. - min(seen.a, 1.)) * step(.35, w.r) * w.cover; paint = mix(paint, skin(sky, vec3(1. + w.lit)), blue * .8);
