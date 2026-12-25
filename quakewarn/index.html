@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QuakeWatch</title>
+<meta name="description" content="Live earthquakes worldwide, and regions with more activity than usual.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://portwally.com/quakewarn/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QuakeWatch">
+<meta property="og:description" content="Live earthquakes worldwide, and regions with more activity than usual.">
+<meta property="og:url" content="https://portwally.com/quakewarn/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="QuakeWatch">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M2 17h7l3-9 5 18 4-13 2 4h7' fill='none' stroke='%23d1342f' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="map" aria-label="World map of earthquakes"></main>
+<aside id="panel">
+  <header>
+    <h1>QuakeWatch</h1>
+    <p id="status" role="status">Loading earthquakes…</p>
+  </header>
+  <p id="replay" hidden></p>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-unusual" aria-controls="unusual" aria-selected="true">Unusual activity <span id="count"></span></button>
+    <button role="tab" id="tab-recent" aria-controls="recent" aria-selected="false">Recent quakes</button>
+  </div>
+  <section id="unusual" role="tabpanel" aria-labelledby="tab-unusual">
+    <div id="episodes"></div>
+    <label class="toggle"><input type="checkbox" id="alerts"> Alert me about new regions while this page is open</label>
+    <div class="note">
+      <p><strong>This is not a prediction.</strong> It shows where more quakes are happening than usual. Most swarms end without a large quake. In an emergency, follow your local authorities.</p>
+      <p>Only quakes of about magnitude 4 and above are compared, because smaller ones are not recorded evenly worldwide.</p>
+      <p>Official information: <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">USGS</a> · <a href="https://www.emsc-csem.org/" target="_blank" rel="noopener">EMSC</a></p>
+      <p id="examples">See a past week: <a href="?at=2025-02-05">Santorini 2025</a> · <a href="?at=2025-07-03">Tokara 2025</a> · <a href="?at=2025-07-31">Kamchatka 2025</a></p>
+    </div>
+  </section>
+  <section id="recent" role="tabpanel" aria-labelledby="tab-recent" hidden>
+    <div class="filters">
+      <label>Magnitude <select id="f-mag"><option value="2.5">2.5+</option><option value="4">4+</option><option value="5">5+</option><option value="6">6+</option></select></label>
+      <label>Time <select id="f-time"><option value="1">24 hours</option><option value="7">7 days</option></select></label>
+      <label>Near me <select id="f-dist"><option value="0">Off</option><option value="300">300 km</option><option value="1000">1000 km</option><option value="3000">3000 km</option></select></label>
+    </div>
+    <p id="summary"></p>
+    <ul id="quakes"></ul>
+  </section>
+</aside>
+<div id="toast" role="alert" hidden></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="detector.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
