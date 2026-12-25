@@ -71,6 +71,25 @@ a{color:var(--cyan)}
 .step h3{display:inline;font-size:18px}
 .step p{color:var(--muted);margin-top:10px;font-size:15px}
 
+/* ---------- animated guides ---------- */
+.guides{margin:80px auto 0;text-align:center}
+.guides h2{font-size:30px;letter-spacing:-.01em}
+.guides>p{color:var(--muted);margin-top:8px}
+.guide-pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.guide{border-radius:14px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid var(--line);padding-bottom:20px}
+.guide h3{font-size:18px;padding:16px 20px}
+.guide video{width:100%;height:auto;display:block;aspect-ratio:1040/428}
+.guide ol{list-style:none;display:grid;padding:14px 24px 0;text-align:left}
+.guide li{color:#d4e2f3;font-size:15px;padding:3px 0}
+/* with the script: one caption at a time, all in the same cell so the height never jumps */
+.guide.live ol{text-align:center}
+.guide.live li{grid-area:1/1;visibility:hidden}
+.guide.live li.on{visibility:visible}
+.guide-ctl{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:14px;font-size:14px;color:var(--muted)}
+.guide-ctl[hidden]{display:none}
+.guide-ctl button{font:inherit;color:var(--text);background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:8px;min-width:44px;height:36px;padding:0 12px;cursor:pointer}
+.guide-ctl button:hover{background:rgba(255,255,255,.18)}
+.guide-ctl span{min-width:36px}
 /* ---------- at a glance ---------- */
 .glance{margin:80px auto 0;text-align:center}
 .glance h2{font-size:30px;letter-spacing:-.01em}
@@ -113,7 +132,7 @@ footer .apps{max-width:960px;margin:18px auto 0;font-size:13px;line-height:2}
 footer .apps a{margin:0 8px;white-space:nowrap}
 @media (max-width:900px){
   .manual{grid-template-columns:1fr}.toc{display:none}
-  .steps,.pair{grid-template-columns:1fr}
+  .steps,.pair,.guide-pair{grid-template-columns:1fr}
   .hero .claim{font-size:23px}
 }
 </style>
@@ -144,6 +163,49 @@ footer .apps a{margin:0 8px;white-space:nowrap}
     <div class="step"><b>1</b><h3>Set up</h3><p>Choose the profile (paper, emulsion, light source) and type the reading from your UVA meter. The time appears at once.</p></div>
     <div class="step"><b>2</b><h3>Expose</h3><p>Start the timer. If the light changes, type the new reading: the rest of the time is worked out from the dose still missing.</p></div>
     <div class="step"><b>3</b><h3>Rate</h3><p>When the print is dry, say whether it is too light, perfect or too dark. The next print gets the right dose.</p></div>
+  </div>
+</section>
+
+<section class="wrap guides" id="guides">
+  <h2>See how it’s done</h2>
+  <p>First a test strip to find the right exposure, then the print. Let them play, or go step by step.</p>
+  <div class="guide-pair">
+    <div class="guide">
+      <h3>How to make a test strip</h3>
+      <video src="img/guide-strip.mp4" poster="img/guide-strip.jpg" width="1040" height="428" muted loop playsinline controls preload="none" aria-label="Animation: How to make a test strip"></video>
+      <ol>
+        <li data-start="0" data-still="3">Hold the UV meter where the paper will lie, facing the light. Enter its number.</li>
+        <li data-start="5" data-still="10.9">Away from the light, lay a negative or leaves on the coated paper, with glass on top. Mark equal sections along the edge.</li>
+        <li data-start="11" data-still="14.9">Bring everything into the light and start. All sections are uncovered.</li>
+        <li data-start="15" data-still="17.28">At each signal, slide the card one section further. Covered sections stay covered.</li>
+        <li data-start="25.5" data-still="31">Take the paper out of the light and wash it. The blue appears in the water.</li>
+        <li data-start="32.5" data-still="36">Let it dry and choose the section you like best. CianoDose uses it for your next print.</li>
+      </ol>
+      <div class="guide-ctl" hidden>
+        <button type="button" data-step="-1" aria-label="Previous step">‹</button>
+        <button type="button" data-play>Play</button>
+        <button type="button" data-step="1" aria-label="Next step">›</button>
+        <span></span>
+      </div>
+    </div>
+    <div class="guide">
+      <h3>How to make a print</h3>
+      <video src="img/guide-print.mp4" poster="img/guide-print.jpg" width="1040" height="428" muted loop playsinline controls preload="none" aria-label="Animation: How to make a print"></video>
+      <ol>
+        <li data-start="0" data-still="3">Hold the UV meter where the paper will lie, facing the light. Enter its number.</li>
+        <li data-start="5" data-still="9">Away from the light, lay a negative or leaves on the coated paper, with glass on top.</li>
+        <li data-start="10" data-still="15.5">Bring everything into the light and start the timer. If the light changes, measure again and enter the new number.</li>
+        <li data-start="18" data-still="19.25">When the signal sounds, cover the paper and confirm it in the timer.</li>
+        <li data-start="23" data-still="28.5">Take the paper out of the light and wash it. The blue appears in the water.</li>
+        <li data-start="30" data-still="34">Let it dry and rate it: too light, perfect or too dark. CianoDose uses that for your next print.</li>
+      </ol>
+      <div class="guide-ctl" hidden>
+        <button type="button" data-step="-1" aria-label="Previous step">‹</button>
+        <button type="button" data-play>Play</button>
+        <button type="button" data-step="1" aria-label="Next step">›</button>
+        <span></span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -368,5 +430,30 @@ footer .apps a{margin:0 8px;white-space:nowrap}
   </p>
   <p style="margin-top:14px">Made with ❤️ for cyanotype printers · Walter Tengler</p>
 </footer>
+<script>
+// Animated guides: caption follows the video; plays only while visible, never by itself with Reduce Motion.
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.guide').forEach(function(box){
+    var v=box.querySelector('video'),steps=[].slice.call(box.querySelectorAll('li')),
+        ctl=box.querySelector('.guide-ctl'),play=ctl.querySelector('[data-play]'),count=ctl.querySelector('span'),
+        wanted=!reduce,cur=-1;
+    function show(i){if(i===cur)return;cur=i;steps.forEach(function(s,n){s.classList.toggle('on',n===i)});count.textContent=(i+1)+' / '+steps.length}
+    function sync(){var i=0;steps.forEach(function(s,n){if(v.currentTime>=+s.dataset.start-.02)i=n});show(i)}
+    function label(){play.textContent=v.paused?'Play':'Pause'}
+    function start(){var p=v.play();if(p)p.catch(label)}
+    v.controls=false;box.classList.add('live');ctl.hidden=false;v.preload='metadata';show(0);label();
+    if(reduce)v.addEventListener('loadedmetadata',function(){v.currentTime=+steps[0].dataset.still},{once:true});
+    ['timeupdate','seeked'].forEach(function(e){v.addEventListener(e,sync)});
+    ['play','pause'].forEach(function(e){v.addEventListener(e,label)});
+    play.addEventListener('click',function(){wanted=v.paused;if(wanted)start();else v.pause()});
+    ctl.querySelectorAll('[data-step]').forEach(function(b){b.addEventListener('click',function(){
+      var i=(cur+ +b.dataset.step+steps.length)%steps.length;
+      v.currentTime=+(v.paused?steps[i].dataset.still:steps[i].dataset.start);show(i)})});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(e){
+      if(e[e.length-1].isIntersecting){if(wanted)start()}else v.pause()},{threshold:.4}).observe(v);
+  });
+})();
+</script>
 </body>
 </html>
