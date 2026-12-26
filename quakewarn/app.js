@@ -20,23 +20,53 @@ let small = [], smallFetched = 0, smallProblem = false; // all sizes from USGS a
 let here = null, hereDot = null, updated = 0, problem = "", known = null, selected = null, detectorError = "";
 
 /* ---------- map ---------- */
-const map = L.map("map", { worldCopyJump: true, minZoom: 2, preferCanvas: true, zoomControl: false }).setView([20, 10], 2);
+const narrow = () => $("map").clientWidth < 600; // a phone may zoom out one step further, to see most of the world
+const map = L.map("map", { worldCopyJump: true, minZoom: narrow() ? 1 : 2, maxZoom: 12, preferCanvas: true, zoomControl: false }).setView([20, 10], narrow() ? 1 : 2);
+map.on("resize", () => map.setMinZoom(narrow() ? 1 : 2));
 L.control.zoom({ position: "topright" }).addTo(map);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 12, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | Quakes: USGS, EMSC'
-}).addTo(map);
+map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>').addAttribution("Quakes: USGS, EMSC").addAttribution("Plates: Bird 2003");
+const darkMode = matchMedia("(prefers-color-scheme: dark)");
+const basemap = addBasemap(map, darkMode.matches);
+map.createPane("plates").style.zIndex = 350; // under the dots
+map.createPane("pulse").style.zIndex = 390;
+const plateLayer = L.layerGroup().addTo(map), pulseLayer = L.layerGroup().addTo(map);
 const regionLayer = L.layerGroup().addTo(map), quakeLayer = L.layerGroup().addTo(map);
 const legend = L.control({ position: "bottomright" });
 legend.onAdd = () => {
   const d = el("div", "legend");
-  for (const [v, t, ring] of [["--hour", "Last hour"], ["--day", "Last 24 hours"], ["--week", "Older"], ["--swarm", "Unusual swarm", 1], ["--after", "Aftershocks", 1]]) {
-    const row = el("div"), i = el("i", ring && "ring");
-    i.style[ring ? "borderColor" : "background"] = `var(${v})`;
+  for (const [v, t, ring] of [["--hour", "Last hour"], ["--day", "Last 24 hours"], ["--week", "Older"], ["--swarm", "Unusual swarm", 1], ["--after", "Aftershocks", 1], ["--plate", "Plate boundary", 2]]) {
+    const row = el("div"), i = el("i", ["", "ring", "line"][ring || 0]);
+    i.style[ring === 1 ? "borderColor" : "background"] = `var(${v})`;
     row.append(i, t); d.append(row);
   }
   return d;
 };
 legend.addTo(map);
+
+const copies = [-360, 0, 360]; // so nothing is cut off at the date line
+let plates = [];
+function drawPlates() {
+  plateLayer.clearLayers();
+  for (const c of copies) L.polyline(plates.map(l => l.map(([lat, lon]) => [lat, lon + c])),
+    { pane: "plates", interactive: false, color: css("--plate"), weight: 1.1, opacity: 0.6 }).addTo(plateLayer);
+}
+fetch("data/plates.json").then(r => r.json()).then(p => { plates = p; drawPlates(); }).catch(() => { /* the map works without them */ });
+
+// The first view shows as many of the listed quakes as fit. After that the map is only moved on request.
+let viewSet = false;
+map.on("dragstart zoomstart keydown", () => { viewSet = true; });
+function openingView() {
+  const list = filtered();
+  if (viewSet || !list.length) return;
+  const half = Math.min(180, map.getSize().x / (256 * 2 ** map.getZoom()) * 180 - 8);
+  let best = null;
+  for (let lon = -180; lon < 180; lon += 5) {
+    const off = list.map(q => Math.abs((q.lon - lon + 540) % 360 - 180)), n = off.filter(o => o <= half).length, sum = off.reduce((s, o) => s + o, 0);
+    if (!best || n > best.n || (n === best.n && sum < best.sum)) best = { lon, n, sum };
+  }
+  map.setView([20, best.lon], map.getZoom(), { animate: false });
+  viewSet = true;
+}
 
 /* ---------- text helpers ---------- */
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
@@ -187,9 +217,7 @@ const filtered = () => {
 };
 const distance = q => QuakeDetector.km(here[0], here[1], q.lat, q.lon);
 const kmText = d => `${d < 10 ? d.toFixed(1) : Math.round(d).toLocaleString()} km`;
-const copies = [-360, 0, 360]; // so nothing is cut off at the date line
-
-function draw() { drawStatus(); drawQuakes(); drawEpisodes(); }
+function draw() { drawStatus(); drawQuakes(); drawEpisodes(); openingView(); }
 
 function drawStatus() {
   const s = $("status");
@@ -211,15 +239,21 @@ function popup(q) {
 }
 
 // Not tied to a map dot, so it stays open when the dots are redrawn every minute
+const showQuake = q => { viewSet = true; map.setView([q.lat, q.lon], Math.max(map.getZoom(), 6), { animate: false }); openQuake(q, 0); };
+const badge = q => el("span", `mag s${Math.min(6, Math.max(2, Math.floor(q.mag)))} ${ageClass(q.t)}`, q.mag.toFixed(1));
 const openQuake = (q, shift) => L.popup({ maxWidth: 260 }).setLatLng([q.lat, q.lon + shift]).setContent(popup(q)).openOn(map);
 
 function drawQuakes() {
   const list = filtered();
-  quakeLayer.clearLayers();
+  quakeLayer.clearLayers(); pulseLayer.clearLayers();
   const colour = { hour: css("--hour"), day: css("--day"), week: css("--week") };
   for (const q of [...list].sort((a, b) => a.t - b.t)) for (const c of q.mag < 2.5 ? [0] : copies)
-    L.circleMarker([q.lat, q.lon + c], { radius: Math.max(3, 1.7 ** (q.mag - 1.6)), color: "#fff", weight: 1, fillColor: colour[ageClass(q.t)], fillOpacity: 0.8 })
+    L.circleMarker([q.lat, q.lon + c], { radius: Math.max(3, 1.7 ** (q.mag - 1.6)), color: "#fff", weight: 1, fillColor: colour[ageClass(q.t)], fillOpacity: 0.85 })
       .on("click", () => openQuake(q, c)).addTo(quakeLayer);
+  for (const q of list) if (ageClass(q.t) === "hour") for (const c of copies) {
+    const size = 2 * Math.max(9, 1.7 ** (q.mag - 1.6) + 4);
+    L.marker([q.lat, q.lon + c], { pane: "pulse", interactive: false, keyboard: false, icon: L.divIcon({ className: "pulse", iconSize: [size, size], html: "<i></i>" }) }).addTo(pulseLayer);
+  }
   const top = list.reduce((a, b) => (!a || b.mag > a.mag ? b : a), null);
   $("summary").textContent = list.length ? `${plural(list.length, "quake")}, largest M ${top.mag.toFixed(1)}${list.length > 300 ? `. The list shows the ${here ? "nearest" : "latest"} 300.` : ""}` : "No quakes match these filters.";
   if (needSmall() && smallProblem) $("summary").textContent += " Some small quakes could not be loaded.";
@@ -227,8 +261,8 @@ function drawQuakes() {
     const li = el("li"), b = el("button"), t = el("span");
     if (here) t.append(el("span", "away", kmText(q.away) + " away"), document.createElement("br"));
     t.append(q.place || "Unknown location", el("small", "", `${ago(q.t)}, ${q.depth == null ? "depth unknown" : Math.round(q.depth) + " km deep"}`));
-    b.append(el("span", "mag " + ageClass(q.t), q.mag.toFixed(1)), t);
-    b.onclick = () => { map.setView([q.lat, q.lon], Math.max(map.getZoom(), 6), { animate: false }); openQuake(q, 0); };
+    b.append(badge(q), t);
+    b.onclick = () => showQuake(q);
     li.append(b); return li;
   }));
   drawRegions();
@@ -240,7 +274,20 @@ function circleOf(ep) { // centre and size of the affected area, safe across the
   return { lat, lon, r: Math.max(100, 30 + Math.max(...qs.map(q => QuakeDetector.km(lat, lon, q.lat, q.lon)))) };
 }
 
+// Nothing unusual: say so, and show the strongest quake of the day for interest
+function quietCard() {
+  const p = el("p", "empty", "No region is unusually active right now.");
+  const top = quakes.filter(q => q.t > now() - DAY && q.t <= now()).reduce((a, b) => (!a || b.mag > a.mag ? b : a), null);
+  if (!top) return [p];
+  const b = el("button", "strongest"), t = el("span");
+  t.append(el("span", "over", "Strongest quake of the last 24 hours"), el("strong", "", top.place || "Unknown location"),
+    el("small", "", `${ago(top.t)}, ${top.depth == null ? "depth unknown" : Math.round(top.depth) + " km deep"}`));
+  b.append(badge(top), t); b.onclick = () => showQuake(top);
+  return [p, b];
+}
+
 function selectEpisode(ep) {
+  viewSet = true;
   selected = ep; showTab("unusual"); drawEpisodes();
   const c = circleOf(ep), d = c.r / 111, w = d / Math.max(0.1, Math.cos(c.lat * Math.PI / 180));
   if ($("f-time").value !== "7") { $("f-time").value = "7"; drawQuakes(); }
@@ -254,7 +301,7 @@ function drawEpisodes() {
     $("episodes").replaceChildren(el("p", "empty", detectorError || (updated || !problem ? "Loading…" : "No data yet.")));
     return;
   }
-  if (!episodes.length) $("episodes").replaceChildren(el("p", "empty", "No region is unusually active right now."));
+  if (!episodes.length) $("episodes").replaceChildren(...quietCard());
   else $("episodes").replaceChildren(...episodes.map(ep => {
     const i = ep.info, b = el("button", `episode ${ep.label}${ep === selected ? " on" : ""}`), quiet = now() - i.quakes[0].t > 2 * DAY;
     const kind = ep.label === "swarm" ? "Unusual swarm" : `Aftershocks of M ${Math.max(ep.main.mag, i.largest.mag).toFixed(1)}`;
@@ -290,7 +337,7 @@ async function filterChanged() {
 $("f-mag").onchange = $("f-time").onchange = $("f-dist").onchange = filterChanged;
 
 async function setHere(pos) { // pos = [lat, lon], or null to switch it off
-  here = pos; store.set("near", !!pos);
+  viewSet = true; here = pos; store.set("near", !!pos);
   $("locate").textContent = pos ? "Stop using my location" : "Show quakes near me";
   $("locate").setAttribute("aria-pressed", !!pos);
   $("l-dist").hidden = !pos;
@@ -326,7 +373,7 @@ $("alerts").onchange = async () => {
   toast(ok ? "Alerts are on while this page is open." : "Alerts will appear on this page with a sound. System notifications are not allowed.");
 };
 map.on("zoomend", drawRegions);
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+darkMode.addEventListener("change", () => { basemap.setDark(darkMode.matches); drawPlates(); draw(); });
 
 /* ---------- start ---------- */
 if (at) {

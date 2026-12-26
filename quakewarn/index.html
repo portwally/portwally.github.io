@@ -42,7 +42,7 @@
   </section>
   <section id="recent" role="tabpanel" aria-labelledby="tab-recent" hidden>
     <button id="locate" aria-pressed="false">Show quakes near me</button>
-    <p id="locnote">Lists quakes by distance, including small ones. Your exact location stays in this browser; only the map images for the area are loaded from OpenStreetMap.</p>
+    <p id="locnote">Lists quakes by distance, including small ones. Your exact location stays in this browser; only the map for the area is loaded from OpenFreeMap, or from OpenStreetMap if that fails.</p>
     <div class="filters">
       <label>Strength <select id="f-mag"><option value="1">1+ (all)</option><option value="2">2+</option><option value="2.5" selected>2.5+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option><option value="6">6+</option><option value="7">7+</option></select></label>
       <label>Time <select id="f-time"><option value="1">24 hours</option><option value="7">7 days</option></select></label>
@@ -55,6 +55,7 @@
 <div id="toast" role="alert" hidden></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="detector.js"></script>
+<script src="basemap.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
