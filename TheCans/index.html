@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Cans - eight-bit machines in an Apple IIgs</title>
-<meta name="description" content="The Cans: emulators of the Commodore 64, PET, VIC-20 and 128, the Atari 2600 and 5200 and the Sinclair ZX81 that run on the Apple IIgs itself, written in 65816 assembly.">
+<meta name="description" content="The Cans: emulators of the Commodore 64, PET, VIC-20 and 128, the Atari 2600 and 5200 and the Sinclair ZX81 and Spectrum that run on the Apple IIgs itself, written in 65816 assembly.">
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,6 +86,8 @@ h2 { font-family: var(--px); font-weight: 400; text-transform: uppercase; font-s
 .c128 { --c-label: #3b3b3b; --c-ink: #a9ff9f; --c-border: #a9ff9f; }
 .zx81 { --c-label: #0d0d0d; --c-ink: #f4f4f4; --c-border: #f4f4f4; }
 .zx81 .label::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: 10px; height: 6px; background: repeating-linear-gradient(90deg, #f4f4f4 0 4px, transparent 4px 8px); }
+.spectrum { --c-label: #17181c; --c-ink: #f1f1ec; --c-border: #8b93a1; }
+.spectrum .label::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: 10px; height: 6px; background: linear-gradient(90deg, #d8262a 0 25%, #f2c800 25% 50%, #1fa546 50% 75%, #17a3c4 75%); }
 .a2600 { --c-label: repeating-linear-gradient(90deg, #5b3518 0 9px, #6b4120 9px 15px, #4d2c13 15px 22px); --c-ink: #f2d49b; --c-border: #111; }
 .a5200 { --c-label: linear-gradient(180deg, #1b1b1b, #2c2c2c); --c-ink: #d8d8d8; --c-border: #8f8f8f; }
 .a5200 .name { background: linear-gradient(180deg, #fff, #8e8e8e); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -118,12 +120,12 @@ footer a:hover { color: #fff; }
 
 <header>
     <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <h1>THE CANS<small>Seven eight-bit machines, canned for the Apple IIgs</small></h1>
+    <h1>THE CANS<small>Eight eight-bit machines, canned for the Apple IIgs</small></h1>
     <p class="lede">The Cans are emulators of Commodore, Atari and Sinclair computers and consoles that run on the Apple IIgs itself. Not on the Mac or PC beside it: each one is written in 65816 assembly, starts from GS/OS or a ProDOS disk, and takes the whole IIgs over while it runs.</p>
     <ul class="facts">
-        <li><b>7</b> machines</li>
+        <li><b>8</b> machines</li>
         <li><b>4</b> released</li>
-        <li><b>3</b> in the works</li>
+        <li><b>4</b> in the works</li>
         <li><b>65816</b> assembly</li>
         <li><b>0</b> euros</li>
     </ul>
@@ -244,6 +246,22 @@ footer a:hover { color: #fff; }
         <a class="more" href="../zx81can/">LOAD "ZX81CAN"</a>
     </article>
 
+    <article class="item spectrum">
+        <div class="can"><div class="label">
+            <span class="chip dev">Coming soon</span>
+            <div class="brand">Sinclair</div>
+            <div class="name" style="font-size: 20px; margin-top: 14px">SpectrumCan</div>
+            <div class="tv"><img src="img/spectrum.png" width="640" height="400" alt="The Return of Traxtor loading in SpectrumCan, with stripes in the border"></div>
+            <p class="tag">The ZX Spectrum: the 48K and the 128K, with the stripes in the border while a tape loads.</p>
+        </div></div>
+        <div class="about"><ul>
+            <li><b>Runs</b> Z80, SNA, TAP, TZX, BASIC</li>
+            <li><b>Sound</b> beeper, and the 128K's AY</li>
+            <li><b>CPU</b> Z80, translated</li>
+        </ul></div>
+        <a class="more" href="../SpectrumCan/">Coming soon &rarr;</a>
+    </article>
+
 </div>
 
 <h2>What every can has</h2>
@@ -251,7 +269,7 @@ footer a:hover { color: #fff; }
     <div style="--k: var(--a1)"><h3>A launcher</h3><p>A GS/OS program lists your disks, cartridges and tapes in folders, with a picture of each game.</p></div>
     <div style="--k: var(--a2)"><h3>A menu in the game</h3><p>Tab stops the machine: swap disks, change the sound, or quit straight back to the launcher.</p></div>
     <div style="--k: var(--a3)"><h3>Saved states</h3><p>The whole machine is saved, memory, processor, video and sound. Go on where you were.</p></div>
-    <div style="--k: var(--a4)"><h3>Translated code</h3><p>Programs are translated block by block into 65816 code, not interpreted one instruction at a time. Even the ZX81's Z80.</p></div>
+    <div style="--k: var(--a4)"><h3>Translated code</h3><p>Programs are translated block by block into 65816 code, not interpreted one instruction at a time. Even the Sinclairs' Z80.</p></div>
     <div style="--k: var(--a5)"><h3>Ensoniq sound</h3><p>The SID, the VIC, POKEY and the TIA are played on the IIgs's own sound chip.</p></div>
     <div style="--k: var(--a6)"><h3>A manual</h3><p>Each released can comes with a printed-style guide, free with the download.</p></div>
 </div>
@@ -259,11 +277,11 @@ footer a:hover { color: #fff; }
 <h2>What they need</h2>
 <div class="needs">
     <p>An Apple IIgs with an accelerator, 7 MHz or more, and 4 MB of memory. Or an emulator that runs the IIgs faster than a real one, such as EmuBuddy. System 6 for the launchers.</p>
-    <p>The machines' own ROMs are not part of the Cans: you bring your own. The 2600 needs none.</p>
+    <p>The machines' own ROMs are not part of the Cans: you bring your own. The 2600 needs none, and the ZX81's comes with ZX81Can: Amstrad allows it to be given away with emulators.</p>
 </div>
 
 <footer>
-    <p><b>Apple IIgs:</b> <a href="../64can/">C64Can</a> &middot; <a href="../petcan/">PETCan</a> &middot; <a href="../vic20can/">VIC20Can</a> &middot; <a href="../zx81can/">ZX81Can</a> &middot; <a href="../128Can/">C128Can</a> &middot; <a href="../5200can/">5200Can</a> &middot; <a href="../2600Can/">2600Can</a> &middot; <a href="../GSLauncher/">GSLauncher</a> &middot; <a href="../GSCommander/">GS Commander</a> &middot; <a href="../MegaconvertGS/">MegaconvertGS</a> &middot; <a href="../Conquer-GS/">Conquer GS</a> &middot; <a href="../Conquer3/">Conquer 3: Sandstorm</a> &middot; <a href="../Conquer4/">Conquer 4: Mirage</a> &middot; <a href="../warcon/">WARCON</a> &middot; <a href="../iron-front/">Iron Front</a> &middot; <a href="../orbweaver/">Orbweaver</a> &middot; <a href="../GTApple/">Grand Theft Apple</a> &middot; <a href="../Terra%20Incognita/">Terra Incognita</a> &middot; <a href="../Gaivota/">GAIVOTA</a> &middot; <a href="../Theos/">Theos</a> &middot; <a href="../TenthSun/">Tenth Sun</a> &middot; <a href="../Hyperhaul/">Hyperhaul</a> &middot; <a href="../TileTown/">TileTown</a> &middot; <a href="../TileTown%202/">TileTown 2</a></p>
+    <p><b>Apple IIgs:</b> <a href="../64can/">C64Can</a> &middot; <a href="../petcan/">PETCan</a> &middot; <a href="../vic20can/">VIC20Can</a> &middot; <a href="../zx81can/">ZX81Can</a> &middot; <a href="../SpectrumCan/">SpectrumCan</a> &middot; <a href="../128Can/">C128Can</a> &middot; <a href="../5200can/">5200Can</a> &middot; <a href="../2600Can/">2600Can</a> &middot; <a href="../GSLauncher/">GSLauncher</a> &middot; <a href="../GSCommander/">GS Commander</a> &middot; <a href="../MegaconvertGS/">MegaconvertGS</a> &middot; <a href="../Conquer-GS/">Conquer GS</a> &middot; <a href="../Conquer3/">Conquer 3: Sandstorm</a> &middot; <a href="../Conquer4/">Conquer 4: Mirage</a> &middot; <a href="../warcon/">WARCON</a> &middot; <a href="../iron-front/">Iron Front</a> &middot; <a href="../orbweaver/">Orbweaver</a> &middot; <a href="../GTApple/">Grand Theft Apple</a> &middot; <a href="../Terra%20Incognita/">Terra Incognita</a> &middot; <a href="../Gaivota/">GAIVOTA</a> &middot; <a href="../Theos/">Theos</a> &middot; <a href="../TenthSun/">Tenth Sun</a> &middot; <a href="../Hyperhaul/">Hyperhaul</a> &middot; <a href="../TileTown/">TileTown</a> &middot; <a href="../TileTown%202/">TileTown 2</a></p>
     <p><b>Apple II tools for the Mac:</b> <a href="../EmuBuddy/">EmuBuddy</a> &middot; <a href="../Demos/">IIgs Demos</a> &middot; <a href="../GSRemap/">GS Remap</a> &middot; <a href="../RetroBrowse/">RetroBrowse</a> &middot; <a href="../AppleIIASCIIArt/">1977 ASCII Art</a></p>
     <p><b>More retro for the Mac:</b> <a href="../RetroGraphicsConverter/">Retro Graphics Converter</a> &middot; <a href="../Bitpast/">BitPast</a> &middot; <a href="../RetroTube/">Retro Tube</a> &middot; <a href="../RetroTV/">Retro TV</a> &middot; <a href="../Retro%20Computing/">1977: all retro tools</a></p>
     <p>The Cans are made by Walter Tengler. <a href="../">All of it on one page</a>. Commodore, Atari and Sinclair are trademarks of their owners; the Cans are not connected to them.</p>

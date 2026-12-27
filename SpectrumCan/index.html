@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://portwally.com/SpectrumCan/">
+    <title>SpectrumCan - a Sinclair ZX Spectrum emulator for the Apple IIgs</title>
+    <meta name="description" content="SpectrumCan is a Sinclair ZX Spectrum emulator that runs on the Apple IIgs, written in 65816 assembly: the 48K, the 128K and the +2, their BASIC, snapshots and tapes, fast loaders included, the beeper and the AY chip, and a launcher for GS/OS. Coming soon.">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="keywords" content="Apple IIgs, Sinclair ZX Spectrum, ZX Spectrum 48K, Spectrum 128K, ZX Spectrum emulator, Z80, GS/OS, 65816, TAP, TZX, SNA, Merlin 32, retro computing">
+    <meta property="og:title" content="SpectrumCan">
+    <meta property="og:description" content="A Sinclair ZX Spectrum that runs on an Apple IIgs. Coming soon.">
+    <meta property="og:image" content="https://portwally.com/SpectrumCan/screens/loading.png">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script data-goatcounter="https://portwally.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="frame">
+<a class="back" href="../">&larr; portwally.com</a>
+
+<div class="monitor">
+<main class="screen">
+    <header class="hero">
+        <div>
+            <h1>SpectrumCan</h1>
+            <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <p class="lede">A Sinclair ZX Spectrum that runs on an Apple IIgs. The 48K and the 128K, their BASIC, games from snapshots and tapes, the beeper, and the stripes in the border while a game loads.</p>
+            <a class="go" href="#soon">Coming soon</a>
+            <a class="go" href="#manual">The manual</a>
+        </div>
+        <figure>
+            <div class="shot"><img src="screens/loading.png" width="640" height="400" alt="The loading picture of The Return of Traxtor on the IIgs, blue and black stripes in the border around it"></div>
+            <figcaption>The Return of Traxtor loads from its .TZX tape, by its own fast loader.</figcaption>
+        </figure>
+    </header>
+
+    <h2><span class="ln">10</span> <span class="rv">WHAT IT IS</span></h2>
+    <p>SpectrumCan makes an Apple IIgs behave like a Sinclair ZX Spectrum. The Z80, the ULA with its picture, border and beeper, the 128K&rsquo;s memory pages and its AY sound chip are rebuilt in 65816 assembly, and the Spectrum&rsquo;s own ROM runs on them.</p>
+    <p>It is a program for the IIgs itself, not for the Mac or PC next to it. It starts from GS/OS or from a ProDOS disk and takes the whole machine over while it runs.</p>
+
+    <h2><span class="ln">20</span> <span class="rv">WHAT IT RUNS</span></h2>
+    <ul class="list">
+        <li><b>48K</b> The Spectrum of 1982, its BASIC typed on the IIgs&rsquo;s keyboard.</li>
+        <li><b>128K</b> The 128K and the +2: the memory pages, the second screen, the AY&rsquo;s three voices.</li>
+        <li><b>Snaps</b> .Z80 and .SNA snapshots of both. The launcher starts the right machine.</li>
+        <li><b>Tapes</b> .TAP and .TZX. Most load at once; a game&rsquo;s own fast loader runs with its stripes.</li>
+        <li><b>SAVE</b> SAVE "NAME" writes onto a tape file on your disk, which other emulators read.</li>
+        <li><b>Sticks</b> Kempston, Sinclair, Cursor, or keys: from a joystick, the keypad or the arrows.</li>
+        <li><b>States</b> Three saved states for each machine. Go on where you were.</li>
+        <li><b>Colour</b> The Spectrum&rsquo;s 15 colours, FLASH, and the border line by line.</li>
+    </ul>
+
+    <h2><span class="ln">30</span> <span class="rv">THE LAUNCHER</span></h2>
+    <div class="row2">
+        <figure>
+            <div class="shot"><img src="screens/launcher.png" width="640" height="400" alt="The SpectrumCan launcher on the Apple IIgs desktop: a list of games on the left, the keys on the right, the chosen game's name, size and machine below" loading="lazy"></div>
+            <figcaption>The launcher under GS/OS: your games, the keys, and which Spectrum the chosen one is of.</figcaption>
+        </figure>
+        <figure>
+            <div class="shot"><img src="screens/options.png" width="640" height="400" alt="The options window with four rows: Speed, Joystick, Tapes and BASIC, Settings" loading="lazy"></div>
+            <figcaption>The options: speed, joystick, 48K or 128K. For all titles, or for one alone.</figcaption>
+        </figure>
+    </div>
+
+    <h2><span class="ln">40</span> <span class="rv">IN THE SPECTRUM</span></h2>
+    <div class="split">
+        <div>
+            <p><kbd>Open-Apple</kbd>-<kbd>Option</kbd>-<kbd>M</kbd> stops the Spectrum and opens a menu. From there you change the joystick, lift the speed limit, save the state of the whole machine or load it again, or go back to the IIgs.</p>
+            <p>The keys are where you expect them. <kbd>Option</kbd> is CAPS SHIFT and <kbd>Control</kbd> SYMBOL SHIFT, symbols come from the IIgs&rsquo;s own keys, <kbd>Delete</kbd> is DELETE, <kbd>Esc</kbd> is BREAK and <kbd>Tab</kbd> is EXTEND MODE. In a game the arrows steer and <kbd>Open-Apple</kbd> fires.</p>
+        </div>
+        <div class="menu">
+<pre class="listing" aria-label="The menu in the Spectrum">   <span class="hi">**** SPECTRUMCAN ****</span>
+
+   <span class="rev">RESUME                      </span>
+   SPEED: AS A SPECTRUM
+   JOYSTICK: KEMPSTON
+
+   STATE: 1 OF 3 (EMPTY)
+   SAVE THIS STATE
+   LOAD THIS STATE
+
+   RESET THE SPECTRUM
+   START AGAIN: OUTPOST.Z80</pre>
+        </div>
+    </div>
+
+    <h2><span class="ln">50</span> <span class="rv">ON THE SCREEN</span></h2>
+    <p>On the IIgs&rsquo;s Super Hi-Res screen, a Spectrum dot a dot. These games, and The Return of Traxtor above, are by Juan J. Martinez, who gives them away at <a href="https://www.usebox.net/">usebox.net</a>. They are not on SpectrumCan&rsquo;s disks.</p>
+    <div class="row2">
+        <figure>
+            <div class="shot"><img src="screens/castaway.png" width="640" height="400" alt="Castaway: a small spaceman on red rocks before a blue sky" loading="lazy"></div>
+            <figcaption>Castaway.</figcaption>
+        </figure>
+        <figure>
+            <div class="shot"><img src="screens/outpost.png" width="640" height="400" alt="Outpost: a room of the abandoned mine, with ladders and a door" loading="lazy"></div>
+            <figcaption>Outpost.</figcaption>
+        </figure>
+        <figure>
+            <div class="shot"><img src="screens/colony8.png" width="640" height="400" alt="Escape from Colony 8: a yellow corridor seen from above" loading="lazy"></div>
+            <figcaption>Escape from Colony 8.</figcaption>
+        </figure>
+        <figure>
+            <div class="shot"><img src="screens/microinc.png" width="640" height="400" alt="Micro INC: coloured chips on a circuit" loading="lazy"></div>
+            <figcaption>Micro INC.</figcaption>
+        </figure>
+        <figure>
+            <div class="shot"><img src="screens/basic.png" width="640" height="400" alt="A BASIC program's output: HELLO FROM SPECTRUMCAN and the squares of 1 to 12" loading="lazy"></div>
+            <figcaption>BASIC, typed on the IIgs.</figcaption>
+        </figure>
+        <figure>
+            <div class="shot"><img src="screens/menu128.png" width="640" height="400" alt="The Spectrum 128's menu: Tape Loader, 128 BASIC, Calculator, 48 BASIC, Tape Tester" loading="lazy"></div>
+            <figcaption>The 128K&rsquo;s own menu.</figcaption>
+        </figure>
+    </div>
+
+    <h2><span class="ln">60</span> <span class="rv">HOW FAST IT IS</span></h2>
+    <p>Pictures a second in play, measured in MAME with its accelerator. A Spectrum makes 50. On a IIgs without an accelerator SpectrumCan is good for BASIC, but too slow for most games.</p>
+    <table>
+        <thead><tr><th>Game</th><td>16 MHz</td><td>8 MHz</td></tr></thead>
+        <tbody>
+            <tr><th>Colony 8, Micro INC</th><td>50</td><td>50</td></tr>
+            <tr><th>Castaway</th><td>50</td><td>48</td></tr>
+            <tr><th>Outpost</th><td>50</td><td>42</td></tr>
+            <tr><th>Legend of Traxtor</th><td>50</td><td>36</td></tr>
+            <tr><th>Black Star</th><td>45</td><td>29</td></tr>
+        </tbody>
+    </table>
+
+    <h2><span class="ln">70</span> <span class="rv">WHAT IT NEEDS</span></h2>
+    <ul class="list">
+        <li><b>Machine</b> An Apple IIgs, for games with an accelerator: 16 MHz is best.</li>
+        <li><b>Memory</b> 4 MB.</li>
+        <li><b>System</b> System 6 (GS/OS) for the launcher. The 800K disk also starts by itself, into BASIC.</li>
+        <li><b>ROMs</b> They will be on its disks: Amstrad allows them to be given away with emulators.</li>
+        <li><b>Or</b> An Apple IIgs emulator, such as MAME.</li>
+    </ul>
+
+    <h2><span class="ln">80</span> <span class="rv">WHAT IT DOES NOT DO</span></h2>
+    <ul class="list">
+        <li><b>+2A, +3</b> Not these, and no disk drive, Microdrive or printer.</li>
+        <li><b>Loaders</b> Copy-protected ones, such as Speedlock, have not been tried.</li>
+        <li><b>128K</b> Runs its BASIC and test programs; no 128K game has been tried yet.</li>
+        <li><b>Timing</b> No slowing of the Z80 by the ULA, so no effects timed to the dot.</li>
+        <li><b>Real IIgs</b> Tested in MAME so far, not yet on a real machine.</li>
+    </ul>
+
+    <h2><span class="ln">90</span> <span class="rv">HOW IT IS MADE</span></h2>
+    <p>SpectrumCan is written in 65816 assembly with Merlin 32. The Spectrum&rsquo;s programs are translated, block by block as they run, into 65816 code that keeps count of every T-state; the rest runs one instruction at a time, by routines that a program generates.</p>
+    <p>Every Z80 instruction is tested against MAME&rsquo;s Spectrum, 54,748 tests of registers, flags and memory. Snapshots, tapes, sound and ten games are compared with it too.</p>
+
+    <h2 id="manual"><span class="ln">100</span> <span class="rv">THE MANUAL</span></h2>
+    <p>The User&rsquo;s Guide: getting started, your first game, keys and joysticks, the launcher and its options, tapes, the menu and saved states, starting without GS/OS, what to do when something goes wrong, and what SpectrumCan does not do.</p>
+    <a class="go" href="SpectrumCan-Manual.pdf" download ping="/ping">The manual (PDF, 0.6 MB)</a>
+
+    <h2 id="soon"><span class="ln">110</span> <span class="rv">COMING SOON</span></h2>
+<pre class="listing"><span class="rev">SPECTRUMCAN               </span>
+COMING SOON
+0 OK, 0:1</pre>
+    <p style="margin-top:14px">There is no download yet. SpectrumCan has been tested in the MAME emulator, not yet on a real Apple IIgs. It will be free, with the Spectrum&rsquo;s ROMs and without games: you bring your own snapshots and tapes.</p>
+    <p style="margin-top:14px">The ZX Spectrum&rsquo;s ROMs are &copy; Amstrad plc. Amstrad has kindly given its permission for the redistribution of its copyrighted material but retains that copyright. The ROMs are not part of SpectrumCan and may not be sold.</p>
+
+    <h2><span class="ln">120</span> <span class="rv">MORE FOR THE APPLE IIGS</span></h2>
+    <p>By Walter Tengler. <a href="../">All of it on one page</a>. The others: <a href="../64can/">C64Can</a>, <a href="../petcan/">PETCan</a>, <a href="../vic20can/">VIC20Can</a>, <a href="../zx81can/">ZX81Can</a>, <a href="../128Can/">C128Can</a>, <a href="../5200can/">5200Can</a> and <a href="../2600Can/">2600Can</a>. All of them on one shelf: <a href="../TheCans/">The Cans</a>.</p>
+    <div class="dir">
+        <div>
+            <h3>Apple IIgs</h3>
+            <ul>
+                <li><a href="../64can/">C64Can</a></li>
+                <li><a href="../petcan/">PETCan</a></li>
+                <li><a href="../vic20can/">VIC20Can</a></li>
+                <li><a href="../5200can/">5200Can</a></li>
+                <li><a href="../zx81can/">ZX81Can</a></li>
+                <li><a href="../GSLauncher/">GSLauncher</a></li>
+                <li><a href="../GSCommander/">GS Commander</a></li>
+                <li><a href="../MegaconvertGS/">MegaconvertGS</a></li>
+                <li><a href="../Conquer-GS/">Conquer GS</a></li>
+                <li><a href="../Conquer3/">Conquer 3: Sandstorm</a></li>
+                <li><a href="../Conquer4/">Conquer 4: Mirage</a></li>
+                <li><a href="../warcon/">WARCON</a></li>
+                <li><a href="../iron-front/">Iron Front</a></li>
+                <li><a href="../orbweaver/">Orbweaver</a></li>
+                <li><a href="../GTApple/">Grand Theft Apple</a></li>
+                <li><a href="../Terra%20Incognita/">Terra Incognita</a></li>
+                <li><a href="../Gaivota/">GAIVOTA</a></li>
+                <li><a href="../Theos/">Theos</a></li>
+                <li><a href="../TenthSun/">Tenth Sun</a></li>
+                <li><a href="../Hyperhaul/">Hyperhaul</a></li>
+                <li><a href="../TileTown/">TileTown</a></li>
+                <li><a href="../TileTown%202/">TileTown 2</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Apple II tools for the Mac</h3>
+            <ul>
+                <li><a href="../EmuBuddy/">EmuBuddy</a></li>
+                <li><a href="../Demos/">IIgs Demos</a></li>
+                <li><a href="../GSRemap/">GS Remap</a></li>
+                <li><a href="../RetroBrowse/">RetroBrowse</a></li>
+                <li><a href="../AppleIIASCIIArt/">1977 ASCII Art</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>More retro for the Mac</h3>
+            <ul>
+                <li><a href="../RetroGraphicsConverter/">Retro Graphics Converter</a></li>
+                <li><a href="../Bitpast/">BitPast</a></li>
+                <li><a href="../RetroTube/">Retro Tube</a></li>
+                <li><a href="../RetroTV/">Retro TV</a></li>
+                <li><a href="../Retro%20Computing/">1977: all retro tools</a></li>
+            </ul>
+        </div>
+    </div>
+</main>
+</div>
+
+<div class="plate"><span class="name"><span class="sn">sinclair</span> ZX Spectrum<b>Can</b></span><span class="rule"></span><div class="stripes rain" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+<div class="keys" aria-hidden="true"><i>Q</i><i>W</i><i>E</i><i>R</i><i>T</i><i>Y</i><i>U</i><i>I</i><i>O</i><i>P</i></div>
+
+<footer class="footer">
+    <span>&copy; 2026 Walter Tengler</span>
+    <span>Sinclair and ZX Spectrum are trademarks of their owners. This page is dressed as the computer.</span>
+</footer>
+</div>
+</body>
+</html>
