@@ -94,6 +94,8 @@ section { padding: 96px 0; }
 .gallery img { display: block; width: 100%; height: auto; aspect-ratio: 12 / 7; object-fit: cover; object-position: top left; }
 .gallery figcaption { padding: 12px 2px 0; font-size: 14px; color: var(--dim); }
 .gallery figcaption b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+.gallery.explorer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.gallery.explorer img { aspect-ratio: 1600 / 1058; }
 #lightbox { border: 0; padding: 0; margin: 0; background: transparent; width: 100vw; height: 100vh; max-width: none; max-height: none; }
 #lightbox[open] { display: flex; align-items: center; justify-content: center; }
 #lightbox::backdrop { background: rgba(6, 5, 9, .9); }
@@ -143,6 +145,7 @@ footer { border-top: 1px solid var(--line); padding: 44px 0 28px; font-size: 13.
 }
 @media (max-width: 560px) {
   .all, .fcols, .steps .wrap, .gallery { grid-template-columns: minmax(0, 1fr); }
+  .gallery.explorer { grid-template-columns: minmax(0, 1fr); }
   .step { border-right: 0; border-bottom: 1px solid var(--line); }
   .box { padding: 28px; }
 }
@@ -236,6 +239,34 @@ footer { border-top: 1px solid var(--line); padding: 44px 0 28px; font-size: 13.
       <figure class="stage">
         <img id="stageImg" src="img/extract-dark.jpg" width="1600" height="933" loading="lazy" alt="Colorful houses: a five-color palette with color names.">
         <figcaption id="stageCap">Colorful houses: a five-color palette with color names.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="explorer" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">New in version 2.0</div>
+      <h2 class="serif">Meet Color Explorer</h2>
+      <p>A place to play with color, with or without a photo. Click any color in your palette, or press ⌘E. Click a picture to see it full size.</p>
+    </div>
+    <div class="gallery explorer">
+      <figure>
+        <a href="img/explorer-colors-dark.jpg" data-full><img src="img/explorer-colors-dark.jpg" width="1600" height="1058" loading="lazy" alt="Explore any color: Hue, saturation and brightness, with tints, shades, tones, harmonies and approximate CMYK values."></a>
+        <figcaption><b>Explore any color</b>Hue, saturation and brightness, with tints, shades, tones, harmonies and approximate CMYK values.</figcaption>
+      </figure>
+      <figure>
+        <a href="img/explorer-gradients-dark.jpg" data-full><img src="img/explorer-gradients-dark.jpg" width="1600" height="1058" loading="lazy" alt="Build gradients: Linear, radial or angular. Export them as PNG in five sizes or copy the CSS."></a>
+        <figcaption><b>Build gradients</b>Linear, radial or angular. Export them as PNG in five sizes or copy the CSS.</figcaption>
+      </figure>
+      <figure>
+        <a href="img/explorer-mix-dark.jpg" data-full><img src="img/explorer-mix-dark.jpg" width="1600" height="1058" loading="lazy" alt="Mix two colors: Drag colors onto the circles and pick any blend in between."></a>
+        <figcaption><b>Mix two colors</b>Drag colors onto the circles and pick any blend in between.</figcaption>
+      </figure>
+      <figure>
+        <a href="img/explorer-designs-dark.jpg" data-full><img src="img/explorer-designs-dark.jpg" width="1600" height="1058" loading="lazy" alt="See your palette in use: Preview your colors on a website and a poster before you decide."></a>
+        <figcaption><b>See your palette in use</b>Preview your colors on a website and a poster before you decide.</figcaption>
       </figure>
     </div>
   </div>
