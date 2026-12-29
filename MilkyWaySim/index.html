@@ -212,6 +212,8 @@
         [data-look="glass"] .shot { box-shadow: 0 40px 120px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.12), 0 0 80px rgba(111,211,255,0.12); }
         [data-look="amber"] .shot { box-shadow: 0 0 0 1px var(--a1), 0 0 60px rgba(255,176,0,0.16); }
         .shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+        .shot.yt { aspect-ratio: 16 / 9; }
+        .shot.yt iframe { display: block; width: 100%; height: 100%; border: 0; }
 
         /* ---------- figures ---------- */
         .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -381,6 +383,16 @@
                         <span class="hint">or hold W &middot; the stars behind this page are the drive&rsquo;s sky</span>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <section id="video">
+            <div class="wrap">
+                <div class="label">In 95 seconds</div>
+                <h2>Watch it fly</h2>
+                <p style="max-width:760px;margin-bottom:34px">To the centre of the galaxy near the speed of light, round Saturn in Zoom mode, past the erupting Sun, Betelgeuse and the beating Vela pulsar, and down into the black hole. Every picture comes from the simulator itself.</p>
+                <div class="shot yt reveal"><iframe src="https://www.youtube-nocookie.com/embed/l0Jv8f0aBc8?rel=0" title="Milky Way Sim: fly the real stars near light speed, and into a black hole" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                <div class="filmbar"><a class="btn ghost" href="https://youtu.be/l0Jv8f0aBc8" target="_blank" rel="noopener">Watch on YouTube</a></div>
             </div>
         </section>
 
