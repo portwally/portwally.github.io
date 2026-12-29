@@ -48,12 +48,27 @@ const addBasemap = (() => {
   const load = ([url, integrity]) => new Promise((ok, fail) => {
     const css = url.endsWith(".css"), e = document.createElement(css ? "link" : "script");
     e.integrity = integrity; e.crossOrigin = ""; e.onload = ok; e.onerror = () => fail(new Error(url));
-    if (css) { e.rel = "stylesheet"; e.href = url; } else e.src = url;
+    if (css) { e.rel = "stylesheet"; e.href = url; } else { e.async = false; e.src = url; } // fetched together, run in order
     document.head.append(e);
   });
 
+  // MapLibre reads its style and paints only when the browser hands it an animation frame. A covered or embedded
+  // window can count as visible and still get none, which left flat land colour without sea, borders or names.
+  // So when no frame comes within a quarter second, a timer stands in for it.
+  function framesOrTimer() {
+    const request = window.requestAnimationFrame.bind(window), cancel = window.cancelAnimationFrame.bind(window), timers = new Map();
+    const drop = id => { cancel(id); clearTimeout(timers.get(id)); timers.delete(id); };
+    window.requestAnimationFrame = f => {
+      const id = request(t => { drop(id); f(t); });
+      timers.set(id, setTimeout(() => { if (!document.hidden) { drop(id); f(performance.now()); } }, 250));
+      return id;
+    };
+    window.cancelAnimationFrame = drop;
+  }
+
   return function addBasemap(map, dark) {
     let layer = null, plain = false;
+    framesOrTimer();
     const usePlain = () => {
       if (plain) return;
       plain = true;
@@ -69,8 +84,7 @@ const addBasemap = (() => {
       }).addTo(map);
     };
     (async () => {
-      const css = load(FILES[0]);
-      await load(FILES[1]); await load(FILES[2]); await css;
+      await Promise.all(FILES.map(load));
       layer = L.maplibreGL({ style: style(dark), attributionControl: { customAttribution: CREDIT } });
       layer.addTo(map);
       const gl = layer.getMaplibreMap();
