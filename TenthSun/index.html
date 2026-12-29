@@ -28,7 +28,17 @@
       "author": { "@type": "Person", "name": "Walter Tengler" },
       "image": "https://portwally.com/TenthSun/art/share.jpg",
       "url": "https://portwally.com/TenthSun/",
-      "sameAs": "https://portwally.itch.io/tenth-sun"
+      "sameAs": "https://portwally.itch.io/tenth-sun",
+      "trailer": {
+        "@type": "VideoObject",
+        "name": "Tenth Sun: a new shoot 'em up for the Apple IIgs",
+        "description": "Three of the ten stages, their bosses and the hyperspace jumps after them.",
+        "thumbnailUrl": "https://i.ytimg.com/vi/5t1TZnx0uRU/hqdefault.jpg",
+        "uploadDate": "2026-12-29T14:43:43+00:00",
+        "duration": "PT2M57S",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/5t1TZnx0uRU",
+        "url": "https://youtu.be/5t1TZnx0uRU"
+      }
     }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -241,6 +251,10 @@
         .monitor .t1 { top: 26px; left: 26px; } .monitor .t2 { top: 26px; right: 26px; } .monitor .t3 { bottom: 26px; left: 26px; } .monitor .t4 { bottom: 26px; right: 26px; }
         .monitor .play { position: absolute; inset: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: rgba(4,5,13,.35); border: 0; cursor: pointer; color: #fff; transition: background .3s; }
         .monitor .play:hover { background: rgba(4,5,13,.15); }
+        .monitor .film { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+        .monitor.playing .tag, .monitor.playing .play { display: none; }
+        .filmbar { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 28px; }
+        button.btn { border: 0; cursor: pointer; }
         .monitor .ring { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--cyan); background: rgba(57,230,255,.14); box-shadow: 0 0 40px rgba(57,230,255,.5), inset 0 0 30px rgba(57,230,255,.25); transition: transform .3s; }
         .monitor .play:hover .ring { transform: scale(1.08); }
         .monitor .ring svg { width: 34px; height: 34px; margin-left: 6px; fill: var(--cyan); }
@@ -557,11 +571,15 @@
             <span class="tag t2">Stage 04 // Dragon</span>
             <span class="tag t3">320 &times; 200 &middot; 16 colours a line</span>
             <span class="tag t4">30 fps</span>
-            <button class="play" id="trailerBtn" type="button" aria-label="Play the trailer: a slideshow of screens from the game">
+            <button class="play" id="trailerBtn" type="button" aria-label="Play the video: three stages, their bosses and the hyperspace jumps (from YouTube)">
                 <span class="ring"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span>
                 <b>PLAY TRAILER</b>
-                <small>A slideshow of real screens &middot; the video is still to come</small>
+                <small>3 minutes &middot; plays from YouTube</small>
             </button>
+        </div>
+        <div class="filmbar rv">
+            <a class="btn ghost" href="https://youtu.be/5t1TZnx0uRU" target="_blank" rel="noopener">Watch on YouTube</a>
+            <button class="btn ghost" id="slidesBtn" type="button">Slideshow</button>
         </div>
         <div class="specs rv">
             <div><b>Smooth scrolling</b><span>Every byte of the screen redrawn only where it changes</span></div>
@@ -853,7 +871,17 @@
         if (!viewer.classList.contains('open')) return;
         if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1);
     });
-    $('trailerBtn').addEventListener('click', function () { open(0, true); });
+    $('slidesBtn').addEventListener('click', function () { open(0, true); });
+
+    /* ---- the video: YouTube is asked for only when it is to play ---- */
+    $('trailerBtn').addEventListener('click', function () {
+        var m = this.parentNode, f = document.createElement('iframe');
+        f.className = 'film'; f.title = 'Tenth Sun: three stages, their bosses and the hyperspace jumps';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.src = 'https://www.youtube-nocookie.com/embed/5t1TZnx0uRU?autoplay=1&rel=0';
+        m.querySelector('.frame').replaceChildren(f); m.classList.add('playing'); f.focus();
+    });
 
     /* ---- the stages ---- */
     var grid = $('stageGrid');
